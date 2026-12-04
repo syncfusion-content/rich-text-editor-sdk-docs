@@ -8,7 +8,7 @@ documentation: ug
 appliesto: UI Component Suite, Rich Text Editor SDK
 ---
 
-# Block Schema in .NET MAUI Rich Text Editor
+# Block schema in .NET MAUI Rich Text Editor
 
 The [.NET MAUI Rich Text Editor](https://www.syncfusion.com/rich-text-editor-sdk/maui-rich-text-editor) supports a block-based document. To work with block schema content, set the [TValue](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_TValue) property to `Schema` and bind a collection of [BlockNode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.BlockNode.html) to the [Value](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_Value) property. The block schema represents document content as a collection of strongly typed nodes, enabling developers to create, load, and manipulate rich text content programmatically without using HTML.
 

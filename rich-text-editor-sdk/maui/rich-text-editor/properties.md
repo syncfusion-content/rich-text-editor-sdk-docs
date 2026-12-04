@@ -7,7 +7,7 @@ control: SfRichTextEditor
 documentation: ug
 ---
 
-# API Reference for .NET MAUI Rich Text Editor
+# API reference for .NET MAUI Rich Text Editor
 
 
 ## Properties

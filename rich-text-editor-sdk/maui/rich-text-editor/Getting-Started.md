@@ -9,7 +9,7 @@ documentation: ug
 appliesto: UI Component Suite, Rich Text Editor SDK
 ---
 
-# Getting Started with .NET MAUI Rich Text Editor
+# Getting started with .NET MAUI Rich Text Editor
 
 This section guides you through setting up and configuring a **Rich Text Editor** in your .NET MAUI application. Follow the steps below to add a basic Rich Text Editor to your project.
 
@@ -32,7 +32,7 @@ Before proceeding, ensure the following are set up:
 2. Name the project and choose a location. Then, click **Next**.
 3. Select the .NET framework version and click **Create**.
 
-## Step 2: Install the Syncfusion<sup>®</sup> MAUI RichTextEditor NuGet package
+## Step 2: Install the Syncfusion<sup>®</sup> MAUI Rich Text Editor NuGet package
 
 1. In **Solution Explorer**, right-click the project and choose **Manage NuGet Packages**.
 2. Search for [Syncfusion.Maui.RichTextEditor](https://www.nuget.org/packages/Syncfusion.Maui.RichTextEditor) and install the latest version.
@@ -54,14 +54,14 @@ Before proceeding, ensure the following are set up:
 1. Open the Command Palette by pressing **Ctrl+Shift+P** and type **.NET:New Project** and press Enter.
 2. Choose the **.NET MAUI App** template.
 3. Select the project location, type the project name and press Enter.
-4. Then choose **Create project**
+4. Then choose **Create project**.
 
-## Step 2: Install the Syncfusion<sup>®</sup> MAUI RichTextEditor NuGet package
+## Step 2: Install the Syncfusion<sup>®</sup> MAUI Rich Text Editor NuGet package
 
 1. Press <kbd>Ctrl</kbd> + <kbd>`</kbd> (backtick) to open the integrated terminal in Visual Studio Code.
 2. Ensure you're in the project root directory where your .csproj file is located.
 3. Run the command `dotnet add package Syncfusion.Maui.RichTextEditor` to install the Syncfusion .NET MAUI Rich Text Editor package.
-4. Ensure the necessary dependencies are installed correctly, and the project is restored, If not, open the Terminal and manually run: `dotnet restore`.
+4. Ensure the necessary dependencies are installed correctly and the project is restored. If not, open the Terminal and manually run `dotnet restore`.
 
 {% endtabcontent %}
 {% tabcontent JetBrains Rider %}
@@ -77,22 +77,21 @@ Before proceeding, ensure the following are set up:
 ## Step 1: Create a new .NET MAUI project
 
 1. Go to **File > New Solution**, select **.NET (C#)** and choose the **.NET MAUI App** template.
-2. Enter the Project Name, Solution Name, and Location.
-3. Select the .NET framework version and click Create.
+2. Enter the project name, solution name, and location.
+3. Select the .NET framework version and click **Create**.
 
-## Step 2: Install the Syncfusion<sup>®</sup> MAUI RichTextEditor NuGet package
+## Step 2: Install the Syncfusion<sup>®</sup> MAUI Rich Text Editor NuGet package
 
-1. In **Solution Explorer,** right-click the project and choose **Manage NuGet Packages.**
+1. In **Solution Explorer**, right-click the project and choose **Manage NuGet Packages**.
 2. Search for [Syncfusion.Maui.RichTextEditor](https://www.nuget.org/packages/Syncfusion.Maui.RichTextEditor) and install the latest version.
-3. Ensure the necessary dependencies are installed correctly, and the project is restored. If not, open the Terminal in Rider and manually run: `dotnet restore`
+3. Ensure the necessary dependencies are installed correctly and the project is restored. If not, open the Terminal in Rider and manually run `dotnet restore`.
 
 {% endtabcontent %}
 {% endtabcontents %}
 
-## Step 3: Register the Syncfusion Handler
+## Step 3: Register the Syncfusion handler
 
-Open the `MauiProgram.cs` file in your project. Add the following
-using directive at the top of the file:
+Open the `MauiProgram.cs` file in your project. Add the following using directive at the top of the file:
 
 {% tabs %}
 {% highlight c# %}
@@ -114,7 +113,7 @@ public static MauiApp CreateMauiApp()
 {% endhighlight %} 
 {% endtabs %}
 
-## Step 4: Import the RichTextEditor Namespace
+## Step 4: Import the Rich Text Editor namespace
 
 Add the following namespace in your XAML or C#.
 
@@ -131,7 +130,7 @@ using Syncfusion.Maui.RichTextEditor;
 {% endhighlight %}
 {% endtabs %}
 
-## Step 5: Add the RichTextEditor Component
+## Step 5: Add the Rich Text Editor component
 
 The [SfRichTextEditor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html) provides a comprehensive toolbar that allows users to format their content easily. The toolbar is enabled by default — the [ShowToolbar](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_ShowToolbar)
 property defaults to `true`.

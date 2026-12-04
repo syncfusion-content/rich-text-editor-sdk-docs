@@ -9,29 +9,29 @@ documentation: ug
 appliesto: UI Component Suite, Rich Text Editor SDK
 ---
 
-# About Syncfusion .NET MAUI Rich Text Editor Control 
+# About the Syncfusion .NET MAUI Rich Text Editor
 
 The Syncfusion® [.NET MAUI Rich Text Editor](https://www.syncfusion.com/rich-text-editor-sdk/maui-rich-text-editor) provides a simple yet powerful editor interface to compose richly formatted text with all the common formatting options like bold and italics. The Rich Text Editor is used to create messaging applications, email composers, blog editors, forum post text boxes, feedback and review sections, notes sections, and more. It has a variety of tools to edit and format rich content and returns valid HTML markup content.
 
 ![RichTextEditor Overview Image](images/rich-text-editor-overview.png)
 
-## Business use cases
+## Use cases
 
-- Messaging and email applications that require rich text composition with formatting options.  
-- Content management systems that allow users to create and edit blogs, articles, or posts.  
-- Feedback and review sections that support formatted text input with links, lists, and styling.  
-- Note-taking applications that require structured and visually formatted content editing.  
+- Messaging and email applications
+- Content management systems for blogs, articles, and posts
+- Feedback and review sections
+- Note-taking applications
 
-## Key features
+## Key capabilities
 
-- **WYSIWYG editing** provides visual editing with real-time formatting feedback.
-- **Comprehensive formatting tools** lets users apply styles such as bold, italic, underline, font size, color, alignment, lists, and indentation.
-- **Hyperlink support** enables inserting and editing links within the content.
-- **Image insertion** supports embedding media within the editor.
-- **Table insertion** allows embedding structured data within the editor.
-- **Customizable toolbar** offers configuring toolbar actions and visibility based on application requirements.
-- **Clipboard operation** includes copy, paste, and cut actions for efficient editing.
-- **Undo and redo** help manage editing history for better user control.
+- WYSIWYG editing: Edit content visually with real-time formatting feedback.
+- Formatting tools: Apply bold, italic, underline, font, color, alignment, list, and indentation styles.
+- Hyperlinks: Insert and edit links within the content.
+- Images: Insert media within the editor.
+- Tables: Insert structured data within the editor.
+- Toolbar: Configure toolbar actions and visibility.
+- Clipboard operations: Copy, paste, and cut content.
+- Undo and redo: Manage editing history.
 
 ## Globalization
 
@@ -84,7 +84,7 @@ The following table summarizes the globalization support available in this contr
 - [Text Input Layout](https://help.syncfusion.com/maui/textinputlayout/overview) for enhancing simple text input fields with labels and validation. 
 - [ListView](https://help.syncfusion.com/maui/listview/overview) for presenting collections of rich text or formatted content within scrollable views.
 
-## See Also
+## See also
 
 - [Getting Started](https://help.syncfusion.com/rich-text-editor-sdk/maui/rich-text-editor/getting-started) shows a step‑by‑step guide to begin using the Rich Text Editor control.  
 - [Toolbar](https://help.syncfusion.com/rich-text-editor-sdk/maui/rich-text-editor/toolbar) explains how to configure toolbar items and actions.  

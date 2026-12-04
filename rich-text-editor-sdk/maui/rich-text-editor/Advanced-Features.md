@@ -8,11 +8,11 @@ documentation: ug
 appliesto: UI Component Suite, Rich Text Editor SDK
 ---
 
-# Advanced Features in .NET MAUI Rich Text Editor
+# Advanced features in .NET MAUI Rich Text Editor
 
 This section covers the essential properties, methods, and events of the [.NET MAUI Rich Text Editor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html) for handling content and user interactions.
 
-## Setting Plain Text
+## Setting plain text
 
 The Rich Text Editor control displays plain text content through the [Value](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_Value) property. To work with text-based content, set the [TValue](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_TValue) property to `Html` and assign plain text to the `Value` property.
 
@@ -38,7 +38,7 @@ richTextEditor.TValue = RichTextEditorValueType.HTML;
 
 ![.NET MAUI Rich Text Editor with Text](images/richtexteditor-text-property.png)
 
-## Setting HTML Formatted Text
+## Setting HTML-formatted text
 
 The [Value](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_Value) property of the [SfRichTextEditor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html) control is used to set HTML formatted content. To render HTML content correctly, set the [TValue](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_TValue) property to `Html`.
 
@@ -63,7 +63,7 @@ richTextEditor.TValue = RichTextEditorValueType.HTML;
 {% endtabs %}
 ![.NET MAUI Rich Text Editor with HtmlText](images/richtexteditor-htmltext-property.png)
 
-## Getting Raw Text
+## Getting raw text
 
 To retrieve the plain text content from the Rich Text Editor, use the `GetText()` method. This is an asynchronous method that returns a `Task<string>` and must be awaited.
 
@@ -77,7 +77,7 @@ string text = await richTextEditor.GetText();
 
 {% endtabs %}
 
-## Getting Selected HTML
+## Getting selected HTML
 
 To retrieve the HTML representation of the currently selected content, use the [GetSelectedText](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_GetSelectedText) method. This is an asynchronous method that returns a Task<string> and must be awaited.
 
@@ -95,9 +95,9 @@ string selectedText = await richTextEditor.GetSelectedText();
 
 The editor can display a [placeholder](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_Placeholder) text when the content is empty. This is useful for prompting the user to enter content or providing a hint about the expected input. The placeholder is cleared as soon as the user starts typing. Default value is "Type Here...".
 
-*   [PlaceholderFontFamily](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_PlaceholderFontFamily) : Sets the font family of the placeholder text. Default value is null (string).
-*   [PlaceholderFontSize](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_PlaceholderFontSize): Sets the font size of the placeholder text. Default value is 12.0d (double).
-*   [PlaceholderColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_PlaceholderColor): Sets the color of the placeholder text. Default value is Colors.Gray (Color).
+- [PlaceholderFontFamily](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_PlaceholderFontFamily) : Sets the font family of the placeholder text. Default value is null (string).
+- [PlaceholderFontSize](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_PlaceholderFontSize): Sets the font size of the placeholder text. Default value is 12.0d (double).
+- [PlaceholderColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_PlaceholderColor): Sets the color of the placeholder text. Default value is Colors.Gray (Color).
 
 {% tabs %}
 
@@ -126,11 +126,11 @@ richTextEditor.PlaceholderColor = Colors.Green;
 ![.NET MAUI Rich Text Editor with Placeholder](images/richtexteditor-placeholder.png)
 
 
-## Programmatic Control
+## Programmatic control
 
 The [SfRichTextEditor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html) provides several methods to programmatically control its behavior, such as managing focus, history, and cursor position.
 
-### Move Cursor to Start
+### Move cursor to start
 
 Moves the cursor to the very beginning of the content in the editor.
 
@@ -144,7 +144,7 @@ richTextEditor.MoveCursorToStart();
 
 {% endtabs %}
 
-### Move Cursor to End
+### Move cursor to end
 
 Moves the cursor to the very end of the content in the editor.
 
@@ -158,7 +158,7 @@ richTextEditor.MoveCursorToEnd();
 
 {% endtabs %}
 
-### Increase Indent
+### Increase indent
 
 Increases the indentation of the current paragraph or selected paragraphs.
 
@@ -172,7 +172,7 @@ richTextEditor.IncreaseIndent();
 
 {% endtabs %}
 
-### Decrease Indent
+### Decrease indent
 
 Decreases the indentation of the current paragraph or selected paragraphs.
 
@@ -186,7 +186,7 @@ richTextEditor.DecreaseIndent();
 
 {% endtabs %}
 
-### Set Focus
+### Set focus
 
 Programmatically sets the input focus to the rich text editor.
 
@@ -200,7 +200,7 @@ richTextEditor.Focus();
 
 {% endtabs %}
 
-### Remove Focus
+### Remove focus
 
 Programmatically removes the input focus from the rich text editor.
 
@@ -214,7 +214,7 @@ richTextEditor.Unfocus();
 
 {% endtabs %}
 
-### Undo Last Action
+### Undo last action
 
 Reverts the last action performed in the editor.
 
@@ -228,7 +228,7 @@ richTextEditor.Undo();
 
 {% endtabs %}
 
-### Redo Last Action
+### Redo last action
 
 Restores the most recently undone action in the editor.
 
@@ -245,7 +245,7 @@ richTextEditor.Redo();
 ## Events
 The [SfRichTextEditor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html) provides a variety of events to notify the changes and user interactions within the control. You can subscribe to these events to execute custom logic in response to actions like text changes, format changes, focus shifts, hyperlink clicks, or image requests.
 
-### FormatChanged Event
+### FormatChanged event
 
 The [FormatChanged](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_FormatChanged) event occurs when the formatting status changes. This is useful for implementing contextual formatting options.
 
@@ -277,7 +277,7 @@ private void OnFormatChanged(object sender, RichTextEditorFormatChangedEventArgs
 
 {% endtabs %}
 
-### HyperlinkClicked Event
+### HyperlinkClicked event
 
 The [HyperlinkClicked](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_HyperlinkClicked) event is fired when a user taps on a hyperlink within the content. The event arguments contain the URL and the text of the clicked link.
 
@@ -309,7 +309,7 @@ private void OnHyperlinkClicked(object sender, RichTextEditorHyperlinkClickedEve
 
 {% endtabs %}
 
-### TextChanged Event
+### TextChanged event
 
 The [TextChanged](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_TextChanged) event is fired whenever the content in the editor is changed. The event arguments provide the old and new plain text (without HTML formatting) via the OldText and NewText properties.
 
@@ -340,7 +340,7 @@ private void OnTextChanged(object sender, RichTextEditorTextChangedEventArgs e)
 {% endtabs %}
 
 
-### Focused Event
+### Focused event
 
 The [Focused](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_Focused) event occurs when the Rich Text Editor receives input focus.
 
@@ -365,7 +365,7 @@ private void OnEditorFocused(object sender, EventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
-### Unfocused Event
+### Unfocused event
 
 The [Unfocused](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_Unfocused) event occurs when the Rich Text Editor loses input focus.
 

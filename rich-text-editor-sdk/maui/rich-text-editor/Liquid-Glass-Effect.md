@@ -8,13 +8,13 @@ documentation: ug
 appliesto: UI Component Suite, Rich Text Editor SDK
 ---
 
-# Liquid Glass Effect in .NET MAUI Rich Text Editor
+# Liquid glass effect in .NET MAUI Rich Text Editor
 
-The Liquid Glass Effect is a modern design style that provides a sleek, minimalist appearance with clean lines, subtle visual effects, and elegant styling. It features smooth rounded corners, refined color palettes, and sophisticated visual treatments that create a polished, professional look for your RichTextEditor.
+The Liquid Glass Effect is a modern design style that provides a sleek, minimalist appearance with clean lines, subtle visual effects, and elegant styling. It features smooth rounded corners, refined color palettes, and sophisticated visual treatments that create a polished, professional look for the Rich Text Editor.
 
-N> The liquid glass effect is supported only on `.NET 10` and on `iOS` and `macOS` versions 26 or later
+N> The Liquid Glass Effect is supported only on `.NET 10` and on `iOS` and `macOS` versions 26 or later.
 
-## How it Enhances RichTextEditor UI on macOS and iOS
+## How it enhances the Rich Text Editor UI on macOS and iOS
 
 The Liquid Glass Effect elevates the [SfRichTextEditor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html) with a modern, glassy aesthetic and a refined, high-quality editing experience.
 
@@ -29,7 +29,7 @@ The Liquid Glass Effect elevates the [SfRichTextEditor](https://help.syncfusion.
     - Inline toolbar for links
 - Editor: Presents a sleek, polished text editing area optimized for clear, focused content creation.
 
-## Apply Liquid Glass Effect to SfRichTextEditor
+## Apply the Liquid Glass Effect to SfRichTextEditor
 
 To enable the Cupertino theme's liquid glass effect, set the [EnableLiquidGlassEffect](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_EnableLiquidGlassEffect) property to `True` on the [SfRichTextEditor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html). By default, `EnableLiquidGlassEffect` is `False`. For optimal visual appearance with a sleek and glassy output, set transparent backgrounds for both the editor and toolbar using the [EditorBackgroundColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_EditorBackgroundColor) property of `SfRichTextEditor` and the [BackgroundColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorToolbarSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorToolbarSettings_BackgroundColor) property of ToolbarSettings.
 
@@ -66,9 +66,9 @@ richTextEditor.ToolbarSettings = new RichTextEditorToolbarSettings()
 
 {% endtabs %}
 
-### Customize Toolbar and Editor Corner Radius  
+### Customize toolbar and editor corner radius
 
-The toolbar corner radius, toolbar selection corner radius, and editor corner radius are not exposed as public properties, so they are customized by overriding the Syncfusion theme resource keys, which target the internal styling used by the RichTextEditor renderer.
+The toolbar corner radius, toolbar selection corner radius, and editor corner radius are not exposed as public properties, so they are customized by overriding the Syncfusion theme resource keys that target the internal styling used by the Rich Text Editor renderer.
 
 {% tabs %}
 

@@ -1,20 +1,20 @@
 ---
 layout: post
-title: Accessibility in .NET MAUI RichTextEditor control | Syncfusion®
-description: Learn here all about accessibility features and keyboard shortcuts in Syncfusion® .NET MAUI RichTextEditor (SfRichTextEditor) control.
+title: Accessibility in .NET MAUI Rich Text Editor control | Syncfusion®
+description: Learn here all about accessibility features and keyboard shortcuts in the Syncfusion® .NET MAUI Rich Text Editor (SfRichTextEditor) control.
 platform: MAUI
 control: SfRichTextEditor
 documentation: ug
 appliesto: UI Component Suite, Rich Text Editor SDK
 ---
 
-# Accessibility in .NET MAUI RichTextEditor
+# Accessibility in .NET MAUI Rich Text Editor
 
-The RichTextEditor works effectively with the icons on its toolbar, providing voice descriptions of their names and functions.
+The Rich Text Editor works effectively with the icons on its toolbar, providing voice descriptions of their names and functions.
 
 ## Keyboard shortcuts
 
-The [Syncfusion .NET MAUI RichTextEditor](https://www.syncfusion.com/rich-text-editor-sdk/maui-rich-text-editor) supports keyboard shortcuts for user interaction. The following table outlines the available shortcuts and their associated functions.
+The [Syncfusion .NET MAUI Rich Text Editor](https://www.syncfusion.com/rich-text-editor-sdk/maui-rich-text-editor) supports keyboard shortcuts for user interaction. The following table outlines the available shortcuts and their associated functions.
 
 ### Toolbar
 
@@ -22,8 +22,8 @@ The [Syncfusion .NET MAUI RichTextEditor](https://www.syncfusion.com/rich-text-e
 
 N> Use the `Command` key instead of the `Ctrl` key on macOS.
 
-## Accessing RichTextEditor ToolbarItem Elements
+## Accessing Rich Text Editor ToolbarItem elements
 
-The following table illustrates the predefined automation identifier patterns for RichTextEditor toolbar elements. These identifiers enable UI automation frameworks and test scripts to locate and interact with individual toolbar items directly.
+The following table illustrates the predefined automation identifier patterns for Rich Text Editor toolbar elements. These identifiers enable UI automation frameworks and test scripts to locate and interact with individual toolbar items directly.
 
 <table> <tr> <td><b>Element</b></td> <td><b>AutomationId Pattern</b></td> </tr> <tr> <td>Bold</td> <td>Bold</td> </tr> <tr> <td>Italic</td> <td>Italic</td> </tr> <tr> <td>Underline</td> <td>Underline</td> </tr> <tr> <td>Strikethrough</td> <td>Strikethrough</td> </tr> <tr> <td>Subscript</td> <td>Subscript</td> </tr> <tr> <td>Superscript</td> <td>Superscript</td> </tr> <tr> <td>Undo</td> <td>Undo</td> </tr> <tr> <td>Redo</td> <td>Redo</td> </tr> <tr> <td>Inline Code</td> <td>InlineCode</td> </tr> <tr> <td>Clear Format</td> <td>ClearFormat</td> </tr> <tr> <td>Blockquote</td> <td>BlockQuote</td> </tr> <tr> <td>Horizontal Line</td> <td>HorizontalLine</td> </tr> <tr> <td>Increase Indent</td> <td>IncreaseIndent</td> </tr> <tr> <td>Decrease Indent</td> <td>DecreaseIndent</td> </tr> <tr> <td>Task List</td> <td>TaskList</td> </tr> <tr> <td>Hyperlink</td> <td>Hyperlink</td> </tr> <tr> <td>Code Block</td> <td>CodeBlock</td> </tr> <tr> <td>Image</td> <td>Image</td> </tr> <tr> <td>Table</td> <td>Table</td> </tr> <tr> <td>Export PDF</td> <td>ExportPdf</td> </tr> </table>

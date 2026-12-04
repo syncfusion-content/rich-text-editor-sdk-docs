@@ -8,11 +8,11 @@ documentation: ug
 appliesto: UI Component Suite, Rich Text Editor SDK
 ---
 
-# Image Insertion in .NET MAUI Rich Text Editor
+# Image insertion in .NET MAUI Rich Text Editor
 
 The [SfRichTextEditor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html) supports inserting images (JPEG, PNG) into the content area. Images can be added by the end-user through the toolbar or programmatically from various sources like a stream or a file path.
 
-## Enable File Access Permission
+## Enable file access permission
 
 On MacCatalyst devices, you need to enable file access by adding the required permission in the platform specific `Entitlements.plist` file located under Platforms → MacCatalyst → Entitlements.plist in your .NET MAUI project, as illustrated in the following code snippet.
 

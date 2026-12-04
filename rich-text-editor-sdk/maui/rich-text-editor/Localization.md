@@ -1,14 +1,14 @@
 ---
 layout: post
-title: Localization in .NET MAUI RichTextEditor control | Syncfusion®
-description: Learn here all about Localization feature of Syncfusion® .NET MAUI RichTextEditor (SfRichTextEditor) control and its elements, and more.
+title: Localization in .NET MAUI Rich Text Editor control | Syncfusion®
+description: Learn here all about localization support in the Syncfusion® .NET MAUI Rich Text Editor (SfRichTextEditor) control.
 platform: MAUI
 control: SfRichTextEditor
 documentation: ug
 appliesto: UI Component Suite, Rich Text Editor SDK
 ---
 
-# Localization in .NET MAUI RichTextEditor
+# Localization in .NET MAUI Rich Text Editor
 
 `Localization` is the process of translating the application resources into different languages for specific cultures. The [SfRichTextEditor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html?tabs=tabid-11) can be localized by adding a `resource` file. The `SfRichTextEditor` allows you to localize the following built-in strings to suit your application’s language and culture:
 
@@ -143,7 +143,7 @@ appliesto: UI Component Suite, Rich Text Editor SDK
 </tr>
 </table>
 
-## Setting CurrentUICulture to the application
+## Set the CurrentUICulture for the application
 
 Application culture can be changed by setting the `CurrentUICulture` in the `App.xaml.cs` file.
 
@@ -173,7 +173,7 @@ namespace MauiRichTextEditor
 
 N> The required `resx` files with `Build Action` as `EmbeddedResource` (File name should contain culture code) into the `Resources` folder.
 
-## Localize application level
+## Localize the application
 
 To localize the `RichTextEditor` based on the `CurrentUICulture` using the `resource` files, follow these steps.
 
