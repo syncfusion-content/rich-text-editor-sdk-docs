@@ -24,12 +24,6 @@ Each color has its own property on [SfRichTextEditor](https://help.syncfusion.co
 * Change the colors at run time. The editor updates the content right away.
 * Bind the properties to resources, so that they follow your application theme.
 
-## How the colors reach the content
-
-The editor shows its content in a web view. When you set one of these properties, the editor converts the value to a CSS color and updates the styles of the content. The editor applies the current values when it loads, and applies them again each time one of the four properties changes.
-
-The properties change how the elements look in the editor. They do not add color styles to the HTML text that you get from the editor.
-
 ## Getting started
 
 Add the namespace and set the color properties on the editor.
@@ -101,7 +95,7 @@ xmlns:richTextEditor="clr-namespace:Syncfusion.Maui.RichTextEditor;assembly=Sync
 {% highlight c# %}
 using Syncfusion.Maui.RichTextEditor;
 
-private void OnBrandColorsClicked(object sender, EventArgs e)
+private void OnBrandColorsClicked(object? sender, EventArgs e)
 {
     richTextEditor.HorizontalLineColor = Color.FromArgb("#6750A4");
     richTextEditor.BlockQuoteBorderColor = Color.FromArgb("#6750A4");
@@ -109,7 +103,7 @@ private void OnBrandColorsClicked(object sender, EventArgs e)
     richTextEditor.TaskListFillColor = Color.FromArgb("#6750A4");
 }
 
-private void OnResetColorsClicked(object sender, EventArgs e)
+private void OnResetColorsClicked(object? sender, EventArgs e)
 {
     richTextEditor.HorizontalLineColor = Color.FromArgb("#CFD8DC");
     richTextEditor.BlockQuoteBorderColor = Color.FromArgb("#6B7280");

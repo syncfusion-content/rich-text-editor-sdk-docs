@@ -88,7 +88,6 @@ The quick toolbar is a floating bar that shows the actions for the selected imag
 | Replace | `Replace` | Opens the system picker and replaces the image. |
 | Delete | `Delete` | Removes the image from the content. |
 
-![.NET MAUI Rich Text Editor image alignment menu](images/image-customization-alignment-menu.png)
 
 ### Show or hide the quick toolbar
 
@@ -132,13 +131,11 @@ xmlns:richTextEditor="clr-namespace:Syncfusion.Maui.RichTextEditor;assembly=Sync
     <richTextEditor:SfRichTextEditor.ImageSettings>
         <richTextEditor:RichTextEditorImageSettings>
             <richTextEditor:RichTextEditorImageSettings.ImageQuickToolbarItems>
-                <richTextEditor:ImageToolBarItemCollection>
                     <richTextEditor:ImageToolbarItem Type="AltText" />
                     <richTextEditor:ImageToolbarItem Type="Caption" />
                     <richTextEditor:ImageToolbarItem Type="Separator" />
                     <richTextEditor:ImageToolbarItem Type="Resize" />
                     <richTextEditor:ImageToolbarItem Type="Delete" />
-                </richTextEditor:ImageToolBarItemCollection>
             </richTextEditor:RichTextEditorImageSettings.ImageQuickToolbarItems>
         </richTextEditor:RichTextEditorImageSettings>
     </richTextEditor:SfRichTextEditor.ImageSettings>

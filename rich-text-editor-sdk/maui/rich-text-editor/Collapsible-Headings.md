@@ -21,7 +21,7 @@ Common scenarios:
 
 ## Key features
 
-* Make a paragraph or a heading (levels 1 to 6) the title of a collapsible section.
+* Make a paragraph or a heading (levels 1 to 4) the title of a collapsible section.
 * Collapse and expand a section from the toolbar, from code, or with the caret next to the title.
 * Nest collapsible sections inside other collapsible sections.
 * Collapsed content is preserved in the document and in the saved HTML.
@@ -99,8 +99,6 @@ Place the cursor in the title and choose a row again:
 
 * Choosing the row that matches the current title removes the collapsible container.
 * Choosing a different row converts the title in place. For example, choosing Collapsible Heading 2 on a Heading 1 title changes the title to a Heading 2.
-
-The dropdown highlights the row that matches the title at the cursor. The label of the dropdown always stays "Collapsible".
 
 ### Collapse and expand
 
@@ -216,7 +214,7 @@ This example adds a button that makes the current block a Heading 5 title, and a
 {% highlight c# %}
 private async void OnHeading5Clicked(object sender, EventArgs e)
 {
-    await richTextEditor.ToggleCollapsibleHeadingAsync(5);
+    await richTextEditor.ToggleCollapsibleHeadingAsync(4);
 }
 
 private async void OnToggleStateClicked(object sender, EventArgs e)
