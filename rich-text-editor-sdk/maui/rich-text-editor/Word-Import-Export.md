@@ -36,7 +36,7 @@ Import and export are request and response operations between the app and the co
 **Import**
 
 1. The user taps the **Import Word** toolbar item, or your code calls `ImportFromWordAsync`.
-2. The editor reads the .docx file and uploads it to `ImportServiceUrl` as a `multipart/form-data` POST request. The file part is named `UploadFiles`.
+2. The editor reads the .docx file and uploads it to `ImportServiceUrl` as a `multipart/form-data` POST request.
 3. The service returns HTML. The response can be a JSON object that has an `html` or `content` string, or a body that is plain HTML.
 4. The editor inserts the HTML at the current selection. The rest of the document is not changed.
 

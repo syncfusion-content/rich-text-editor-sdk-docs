@@ -97,7 +97,7 @@ Hello world
 When `KeepFormat` is `false`, the editor:
 
 * Removes the `style` attribute from every element.
-* Removes these inline formatting tags and keeps their content: `b`, `strong`, `i`, `em`, `u`, `s`, `strike`, `del`, `font`, `span`, `sub`, `sup`, `mark`, `a`, and `code`.
+* Removes these inline formatting tags and keeps their content: `b`, `strong`, `i`, `em`, `u`, `s`, `strike`, `font`, `span`, `sub`, `sup`, `mark`, `a`, and `code`.
 * Keeps block structure such as paragraphs, headings, lists, and tables.
 
 Tags inside a `pre` element keep their formatting even when `KeepFormat` is `false`.
@@ -118,7 +118,7 @@ When `KeepFormat` is `true`, the editor keeps the inline tags and filters the `s
 
 ### Keep only allowed styles
 
-[AllowedStyles](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorPasteCleanupSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorPasteCleanupSettings_AllowedStyles) lists the CSS property names that the editor keeps in `style` attributes when `KeepFormat` is `true`. The editor removes every other property, including all `mso-` properties that Word adds. If no allowed property remains, the editor removes the `style` attribute.
+[AllowedStyles](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorPasteCleanupSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorPasteCleanupSettings_AllowedStyles) lists the CSS property names that the editor keeps in `style` attributes when `KeepFormat` is `true`. The editor removes every other property, including Microsoft Word-specific CSS properties (`mso-*`). If no allowed property remains, the editor removes the `style` attribute.
 
 The default list is `font-weight`, `font-style`, `text-decoration`, and `text-transform`. Names are trimmed and compared in lowercase. Use full property names, for example `color`, not values.
 
@@ -134,7 +134,7 @@ The default list is `font-weight`, `font-style`, `text-decoration`, and `text-tr
 <p style="font-weight:bold">Hello world</p>
 ```
 
-The editor removes the `class` attribute, drops `color` and the `mso-` property, and unwraps the `span` after its only style is removed.
+The editor removes the `class` attribute, drops `color` and the (`mso-*`) property, and unwraps the `span` after its only style is removed.
 
 To keep text color as well, add it to the list:
 
