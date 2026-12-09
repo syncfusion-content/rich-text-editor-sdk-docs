@@ -91,7 +91,7 @@ The quick toolbar is a floating bar that shows the actions for the selected imag
 
 ### Show or hide the quick toolbar
 
-Set [ShowQuickToolbar](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorImageSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorImageSettings_ShowQuickToolbar) to `false` to stop the quick toolbar from appearing. The image methods on the editor keep working.
+Set `ShowQuickToolbar` to `false` to stop the quick toolbar from appearing. The image methods on the editor keep working.
 
 {% tabs %}
 {% highlight xaml %}
@@ -121,7 +121,7 @@ SfRichTextEditor richTextEditor = new SfRichTextEditor
 
 ### Choose the quick toolbar items
 
-Add items to [ImageQuickToolbarItems](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorImageSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorImageSettings_ImageQuickToolbarItems) to show only those items. The collection is empty by default, which means the editor shows the default items listed above. When you add items, they replace the defaults.
+Add items to `ImageQuickToolbarItems` to show only those items. The collection is empty by default, which means the editor shows the default items listed above. When you add items, they replace the defaults.
 
 {% tabs %}
 {% highlight xaml %}
@@ -213,7 +213,7 @@ SfRichTextEditor richTextEditor = new SfRichTextEditor
 
 ### Resize from code
 
-Call [SetImageDimension](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_SetImageDimension_System_Nullable_System_Double__System_Nullable_System_Double__) with a width, a height, or both. Pass `null` for a value to leave that dimension unchanged.
+Call `SetImageDimension` with a width, a height, or both. Pass `null` for a value to leave that dimension unchanged.
 
 N> `SetImageDimension` sends the values to the editor as given. The minimum, maximum, and aspect ratio settings apply to the **Change Size** dialog. Check the values in your code if you need the same limits.
 
@@ -239,7 +239,7 @@ The alignment menu offers Align Left, Align Center, and Align Right. Alignment a
 | `Right` | Image floats to the right, and text wraps on its left. |
 | `None` | Removes the alignment. This value is not shown in the menu. |
 
-Call [SetImageAlignment](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_SetImageAlignment_Syncfusion_Maui_RichTextEditor_RichTextEditorImageAlignment_) to align from code.
+Call `SetImageAlignment` to align from code.
 
 {% tabs %}
 {% highlight c# %}
@@ -345,7 +345,7 @@ await richTextEditor.DeleteImage();
 
 ## Read the selected image
 
-[GetSelectedImage](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_GetSelectedImage) returns a `RichTextEditorImageInfo` for the selected image, or `null` when no image is selected.
+`GetSelectedImage` returns a `RichTextEditorImageInfo` for the selected image, or `null` when no image is selected.
 
 {% tabs %}
 {% highlight c# %}
@@ -360,7 +360,7 @@ if (image != null)
 
 ## React to image changes
 
-The [ImageChanged](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_ImageChanged) event fires after an image changes. `e.Action` is a string, and `e.ImageInfo` holds the state after the change.
+The `ImageChanged` event fires after an image changes. `e.Action` is a string, and `e.ImageInfo` holds the state after the change.
 
 The editor reports these `Action` values:
 
@@ -401,8 +401,8 @@ private void OnImageChanged(object sender, RichTextEditorImageChangedEventArgs e
 
 ### SfRichTextEditor members
 
-* **[ImageSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_ImageSettings)** Type: `RichTextEditorImageSettings` Default: a new `RichTextEditorImageSettings` with all defaults. Configures the quick toolbar and the resize limits. Setting it to `null` creates a new default instance.
-* **[ImageChanged](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_ImageChanged)** Type: `EventHandler<RichTextEditorImageChangedEventArgs>` Occurs after an image changes.
+* **ImageSettings** Type: `RichTextEditorImageSettings` Default: a new `RichTextEditorImageSettings` with all defaults. Configures the quick toolbar and the resize limits. Setting it to `null` creates a new default instance.
+* **ImageChanged** Type: `EventHandler<RichTextEditorImageChangedEventArgs>` Occurs after an image changes.
 * **GetSelectedImage()** Returns `Task<RichTextEditorImageInfo?>`. Returns the selected image, or `null`. Does not depend on a quick toolbar item.
 * **ReplaceImage(RichTextEditorImageSource? newSource)** Returns `Task`. Replaces the image source. Needs the `Replace` item.
 * **ReplaceImage(string dataUri, string? altText = null)** Returns `Task`. Replaces the image source with a data URI or URL. Needs the `Replace` item.
@@ -416,13 +416,13 @@ private void OnImageChanged(object sender, RichTextEditorImageChangedEventArgs e
 
 ### RichTextEditorImageSettings properties
 
-* **[ShowQuickToolbar](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorImageSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorImageSettings_ShowQuickToolbar)** Type: `bool` Default: `true` Shows the quick toolbar when an image is selected.
-* **[ImageQuickToolbarItems](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorImageSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorImageSettings_ImageQuickToolbarItems)** Type: `ImageToolBarItemCollection` Default: empty collection (the editor then shows the default items) Items shown in the quick toolbar.
-* **[MinWidth](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorImageSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorImageSettings_MinWidth)** Type: `double?` Default: `null` Minimum width in pixels in the Change Size dialog. When `null`, the minimum is 8.
-* **[MaxWidth](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorImageSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorImageSettings_MaxWidth)** Type: `double?` Default: `null` Maximum width in pixels. When `null`, the width has no maximum.
-* **[MinHeight](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorImageSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorImageSettings_MinHeight)** Type: `double?` Default: `null` Minimum height in pixels. When `null`, the minimum is 8.
-* **[MaxHeight](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorImageSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorImageSettings_MaxHeight)** Type: `double?` Default: `null` Maximum height in pixels. When `null`, the height has no maximum.
-* **[AlwaysPreserveAspectRatio](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorImageSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorImageSettings_AlwaysPreserveAspectRatio)** Type: `bool` Default: `false` Keeps the width-to-height ratio while the user edits one value in the Change Size dialog.
+* **ShowQuickToolbar** Type: `bool` Default: `true` Shows the quick toolbar when an image is selected.
+* **ImageQuickToolbarItems** Type: `ImageToolBarItemCollection` Default: empty collection (the editor then shows the default items) Items shown in the quick toolbar.
+* **MinWidth** Type: `double?` Default: `null` Minimum width in pixels in the Change Size dialog. When `null`, the minimum is 8.
+* **MaxWidth** Type: `double?` Default: `null` Maximum width in pixels. When `null`, the width has no maximum.
+* **MinHeight** Type: `double?` Default: `null` Minimum height in pixels. When `null`, the minimum is 8.
+* **MaxHeight** Type: `double?` Default: `null` Maximum height in pixels. When `null`, the height has no maximum.
+* **AlwaysPreserveAspectRatio** Type: `bool` Default: `false` Keeps the width-to-height ratio while the user edits one value in the Change Size dialog.
 
 ### ImageToolbarItem
 

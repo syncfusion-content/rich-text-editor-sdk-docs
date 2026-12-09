@@ -97,10 +97,10 @@ There are no settings objects for Markdown. The behavior is fixed.
 |---|---|---|
 | `InsertMarkdownAsync(string markdown)` | `Task` method | Inserts a Markdown fragment at the current cursor position. Does nothing if the editor is not yet initialized. |
 | `InsertMarkdownAtAsync(int position, string markdown)` | `Task` method | Inserts a Markdown fragment at a 0-based document position. Does nothing if the editor is not yet initialized. |
-| [MarkdownImporting](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_MarkdownImporting) | `EventHandler<RichTextEditorImportingEventArgs>` | Occurs after the user picks a file and the editor reads it, and before the content is loaded. Set `Cancel` to `true` to stop the import. |
-| [MarkdownImported](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_MarkdownImported) | `EventHandler<RichTextEditorImportedEventArgs>` | Occurs after the file content is loaded into the editor. |
-| [MarkdownExporting](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_MarkdownExporting) | `EventHandler<RichTextEditorExportingEventArgs>` | Occurs after the content is converted and before the stream is created. Set `Cancel` to `true` to stop the export. |
-| [MarkdownExported](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_MarkdownExported) | `EventHandler<RichTextEditorExportedEventArgs>` | Occurs when the Markdown stream is ready. |
+| `MarkdownImporting` | `EventHandler<RichTextEditorImportingEventArgs>` | Occurs after the user picks a file and the editor reads it, and before the content is loaded. Set `Cancel` to `true` to stop the import. |
+| `MarkdownImported` | `EventHandler<RichTextEditorImportedEventArgs>` | Occurs after the file content is loaded into the editor. |
+| `MarkdownExporting`| `EventHandler<RichTextEditorExportingEventArgs>` | Occurs after the content is converted and before the stream is created. Set `Cancel` to `true` to stop the export. |
+| `MarkdownExported` | `EventHandler<RichTextEditorExportedEventArgs>` | Occurs when the Markdown stream is ready. |
 
 ### Event arguments
 

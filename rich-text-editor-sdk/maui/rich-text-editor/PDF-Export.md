@@ -92,7 +92,7 @@ N> The editor sends the full content to this service. Use a service that you tru
 
 ### Step 2: Set the service URL
 
-Set [ServiceUrl](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorExportPdfSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorExportPdfSettings_ServiceUrl) on [ExportPdfSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_ExportPdfSettings). Use an `https` URL. The editor also accepts `http`, but that sends the content unencrypted, so use it only for local testing.
+Set `ServiceUrl` on `ExportPdfSettings`. Use an `https` URL. The editor also accepts `http`, but that sends the content unencrypted, so use it only for local testing.
 
 ### Step 3: Add the toolbar item or call the method
 
@@ -108,16 +108,16 @@ Subscribe to `PdfExported`. Check `IsSuccessful`, then save or share `Stream`.
 
 | Property | Type | Default | Description |
 |---|---|---|---|
-| [ServiceUrl](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorExportPdfSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorExportPdfSettings_ServiceUrl) | `string?` | `null` | Endpoint that converts HTML to PDF. The value is required. When it is empty, the export raises `PdfExported` with `IsSuccessful` set to `false` and the message `ServiceUrl is not configured.` |
+| `ServiceUrl` | `string?` | `null` | Endpoint that converts HTML to PDF. The value is required. When it is empty, the export raises `PdfExported` with `IsSuccessful` set to `false` and the message `ServiceUrl is not configured.` |
 
 ### SfRichTextEditor members
 
 | Member | Type | Description |
 |---|---|---|
-| [ExportPdfSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_ExportPdfSettings) | `RichTextEditorExportPdfSettings` property | PDF export settings. The default is a new settings object with no `ServiceUrl`. |
+| `ExportPdfSettings` | `RichTextEditorExportPdfSettings` property | PDF export settings. The default is a new settings object with no `ServiceUrl`. |
 | `ExportToPdf()` | `void` method | Starts an export. The method does not return a task, so wait for `PdfExported` to know the result. It does nothing if the editor is not yet initialized or is disposed. |
-| [PdfExporting](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_PdfExporting) | `EventHandler<RichTextEditorExportingEventArgs>` | Occurs before the request is sent. Set `Cancel` to `true` to stop the export. |
-| [PdfExported](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_PdfExported) | `EventHandler<RichTextEditorExportedEventArgs>` | Occurs after the export succeeds or fails. |
+| `PdfExporting` | `EventHandler<RichTextEditorExportingEventArgs>` | Occurs before the request is sent. Set `Cancel` to `true` to stop the export. |
+| `PdfExported` | `EventHandler<RichTextEditorExportedEventArgs>` | Occurs after the export succeeds or fails. |
 
 ### Event arguments
 
@@ -272,5 +272,3 @@ After the user taps **Export to PDF** and the service responds, `PdfExported` ru
 ## Related features
 
 * [Toolbar](https://help.syncfusion.com/rich-text-editor-sdk/maui/rich-text-editor/toolbar)
-* [Word import and export](https://help.syncfusion.com/rich-text-editor-sdk/maui/rich-text-editor/word-import-export)
-* [Markdown import and export](https://help.syncfusion.com/rich-text-editor-sdk/maui/rich-text-editor/markdown-import-export)

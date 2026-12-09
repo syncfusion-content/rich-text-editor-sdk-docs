@@ -11,7 +11,7 @@ appliesto: UI Component Suite, Rich Text Editor SDK
 
 # Paste Cleanup in .NET MAUI Rich Text Editor
 
-Content copied from web pages, Microsoft Word, or other applications often carries inline styles, CSS classes, and markup that does not belong in your document. The [.NET MAUI Rich Text Editor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html) cleans this content before it inserts it. You configure the cleanup with the [PasteCleanupSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_PasteCleanupSettings) property.
+Content copied from web pages, Microsoft Word, or other applications often carries inline styles, CSS classes, and markup that does not belong in your document. The [.NET MAUI Rich Text Editor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html) cleans this content before it inserts it. You configure the cleanup with the `PasteCleanupSettings` property.
 
 Use paste cleanup to:
 
@@ -74,7 +74,7 @@ SfRichTextEditor richTextEditor = new SfRichTextEditor
 
 ### Paste as plain text
 
-Set [PlainText](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorPasteCleanupSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorPasteCleanupSettings_PlainText) to `true` to discard all formatting. The editor converts pasted HTML to its text content. When `PlainText` is `true`, the `KeepFormat`, `DeniedTags`, and `AllowedStyles` properties have no effect.
+Set `PlainText` to `true` to discard all formatting. The editor converts pasted HTML to its text content. When `PlainText` is `true`, the `KeepFormat`, `DeniedTags`, and `AllowedStyles` properties have no effect.
 
 Pasted text that contains line breaks is inserted as multiple lines. Text that is empty after trimming is ignored.
 
@@ -92,7 +92,7 @@ Hello world
 
 ### Keep or remove formatting
 
-[KeepFormat](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorPasteCleanupSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorPasteCleanupSettings_KeepFormat) decides whether inline formatting survives. The default is `true`.
+`KeepFormat` decides whether inline formatting survives. The default is `true`.
 
 When `KeepFormat` is `false`, the editor:
 
@@ -118,7 +118,7 @@ When `KeepFormat` is `true`, the editor keeps the inline tags and filters the `s
 
 ### Keep only allowed styles
 
-[AllowedStyles](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorPasteCleanupSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorPasteCleanupSettings_AllowedStyles) lists the CSS property names that the editor keeps in `style` attributes when `KeepFormat` is `true`. The editor removes every other property, including Microsoft Word-specific CSS properties (`mso-*`). If no allowed property remains, the editor removes the `style` attribute.
+`AllowedStyles` lists the CSS property names that the editor keeps in `style` attributes when `KeepFormat` is `true`. The editor removes every other property, including Microsoft Word-specific CSS properties (`mso-*`). If no allowed property remains, the editor removes the `style` attribute.
 
 The default list is `font-weight`, `font-style`, `text-decoration`, and `text-transform`. Names are trimmed and compared in lowercase. Use full property names, for example `color`, not values.
 
@@ -178,7 +178,7 @@ SfRichTextEditor richTextEditor = new SfRichTextEditor
 
 ### Remove specific tags
 
-[DeniedTags](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorPasteCleanupSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorPasteCleanupSettings_DeniedTags) lists tag names that the editor removes from pasted content. Write names without angle brackets. Names are trimmed and compared in lowercase. The default list is empty.
+`DeniedTags` lists tag names that the editor removes from pasted content. Write names without angle brackets. Names are trimmed and compared in lowercase. The default list is empty.
 
 The editor removes only the tag and keeps its content. For container tags, it also removes the structural tags inside, so the text remains:
 

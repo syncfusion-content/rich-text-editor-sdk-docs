@@ -39,7 +39,7 @@ The popup closes when `MentionItems` is `null`, when no item matches, or when th
 
 ## Getting started
 
-Bind a collection to [MentionItems](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_MentionItems) and set [DisplayMemberPath](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_DisplayMemberPath) to the property that holds the text to show.
+Bind a collection to `MentionItems` and set `DisplayMemberPath` to the property that holds the text to show.
 
 The following example uses a list of names.
 
@@ -85,7 +85,7 @@ When `DisplayMemberPath` is not set, the editor calls `ToString()` on each item 
 
 ### Set the trigger character
 
-[MentionTriggerCharacter](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_MentionTriggerCharacter) is a string that contains exactly one character and is not white space. The default is `@`. The editor rejects any other value, including an empty string, a string with several characters, or a space.
+`MentionTriggerCharacter` is a string that contains exactly one character and is not white space. The default is `@`. The editor rejects any other value, including an empty string, a string with several characters, or a space.
 
 {% tabs %}
 
@@ -101,7 +101,7 @@ richTextEditor.MentionTriggerCharacter = "#";
 
 ### Provide the suggestions
 
-[MentionItems](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_MentionItems) accepts any `IEnumerable`. The editor reads the collection each time the popup opens or the typed text changes.
+`MentionItems` accepts any `IEnumerable`. The editor reads the collection each time the popup opens or the typed text changes.
 
 * If the collection implements `INotifyCollectionChanged`, such as `ObservableCollection<T>`, the editor refreshes an open popup when items are added or removed.
 * The editor shows at most 25 matching items.
@@ -110,13 +110,13 @@ richTextEditor.MentionTriggerCharacter = "#";
 
 ### Choose the label
 
-[DisplayMemberPath](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_DisplayMemberPath) names a public instance property on each item. Use dots to reach a nested property, for example `Contact.Name`. The editor uses this text for the popup row, for matching, and for the text of the inserted mention.
+`DisplayMemberPath` names a public instance property on each item. Use dots to reach a nested property, for example `Contact.Name`. The editor uses this text for the popup row, for matching, and for the text of the inserted mention.
 
 If the property does not exist, or you do not set `DisplayMemberPath`, the editor uses `ToString()`.
 
 ### Customize the suggestion row
 
-Set [MentionItemTemplate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_MentionItemTemplate) to a `DataTemplate` to replace the default row. The binding context of the template exposes a `Label` property that holds the text from `DisplayMemberPath`.
+Set `MentionItemTemplate` to a `DataTemplate` to replace the default row. The binding context of the template exposes a `Label` property that holds the text from `DisplayMemberPath`.
 
 {% tabs %}
 

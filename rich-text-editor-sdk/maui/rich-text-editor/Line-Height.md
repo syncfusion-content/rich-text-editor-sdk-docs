@@ -22,7 +22,7 @@ Use line height to:
 ## Key features
 
 * A **Line Height** toolbar item with a list of values.
-* A configurable list of values through [LineHeightItems](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_LineHeightItems).
+* A configurable list of values through `LineHeightItems`.
 * The `ApplyLineHeight` method to set or clear the value from code.
 * The toolbar shows the value of the block that contains the cursor.
 * Line height is saved in the HTML output as an inline `line-height` style.
@@ -128,7 +128,7 @@ richTextEditor.ToolbarItems.Add(new RichTextToolbarItem { Type = RichTextToolbar
 
 ## Apply line height from code
 
-Call [ApplyLineHeight](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_ApplyLineHeight_System_String_) with a value to apply it to the blocks in the current selection. Pass `null` or an empty string to clear the line height.
+Call `ApplyLineHeight` with a value to apply it to the blocks in the current selection. Pass `null` or an empty string to clear the line height.
 
 {% tabs %}
 {% highlight c# %}
@@ -171,8 +171,8 @@ private void OnResetClicked(object sender, EventArgs e) => richTextEditor.ApplyL
 
 ## API reference
 
-* **[LineHeightItems](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_LineHeightItems)** Type: `IList<string>` Default: `1`, `1.15`, `1.5`, `2`, `2.5`, `3` The values shown in the **Line Height** toolbar item.
-* **[ApplyLineHeight](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_ApplyLineHeight_System_String_)(string? value)** Returns `void`. Applies the value to the blocks in the selection. `null` or an empty string clears the value.
+* **LineHeightItems** Type: `IList<string>` Default: `1`, `1.15`, `1.5`, `2`, `2.5`, `3` The values shown in the **Line Height** toolbar item.
+* **ApplyLineHeight** Returns `void`. Applies the value to the blocks in the selection. `null` or an empty string clears the value.
 * **RichTextToolbarOptions.LineHeight** Enum member. Adds the **Line Height** item to the toolbar through `ToolbarItems`.
 
 ## Expected output

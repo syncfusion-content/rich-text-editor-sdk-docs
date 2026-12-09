@@ -63,19 +63,19 @@ Use the `BlockQuote`, `HorizontalLine`, `InlineCode`, and `TaskList` toolbar ite
 
 ### Horizontal line color
 
-[HorizontalLineColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_HorizontalLineColor) sets the color of the line that the `HorizontalLine` toolbar item inserts. The editor draws the line as a 4 pixel thick border in this color.
+`HorizontalLineColor` sets the color of the line that the `HorizontalLine` toolbar item inserts. The editor draws the line as a 4 pixel thick border in this color.
 
 ### Blockquote border color
 
-[BlockQuoteBorderColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_BlockQuoteBorderColor) sets the color of the vertical bar on the left of a blockquote. The bar is 3 pixels wide. The property does not change the quote text.
+`BlockQuoteBorderColor` sets the color of the vertical bar on the left of a blockquote. The bar is 3 pixels wide. The property does not change the quote text.
 
 ### Inline code text color
 
-[InlineCodeTextColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_InlineCodeTextColor) sets the text color of text that has the inline code format, which the `InlineCode` toolbar item applies.
+`InlineCodeTextColor` sets the text color of text that has the inline code format, which the `InlineCode` toolbar item applies.
 
 ### Task list fill color
 
-[TaskListFillColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_TaskListFillColor) sets the accent color of the checkboxes in a task list, which the `TaskList` toolbar item inserts. The color shows in the checked state.
+`TaskListFillColor` sets the accent color of the checkboxes in a task list, which the `TaskList` toolbar item inserts. The color shows in the checked state.
 
 ## Change colors at run time
 
@@ -152,10 +152,10 @@ N> The editor background also needs a dark value in dark mode. The default `Edit
 
 All four properties are bindable properties of `SfRichTextEditor`, and each is of type `Color`.
 
-* **[HorizontalLineColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_HorizontalLineColor)** Type: `Color` Default: `#CFD8DC` Color of the horizontal line.
-* **[BlockQuoteBorderColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_BlockQuoteBorderColor)** Type: `Color` Default: `#6B7280` Color of the left border of a blockquote.
-* **[InlineCodeTextColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_InlineCodeTextColor)** Type: `Color` Default: `#FF0000` Text color of inline code.
-* **[TaskListFillColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_TaskListFillColor)** Type: `Color` Default: `#5A4EF5` Fill color of the task list checkboxes.
+* **HorizontalLineColor** Type: `Color` Default: `#CFD8DC` Color of the horizontal line.
+* **BlockQuoteBorderColor** Type: `Color` Default: `#6B7280` Color of the left border of a blockquote.
+* **InlineCodeTextColor** Type: `Color` Default: `#FF0000` Text color of inline code.
+* **TaskListFillColor** Type: `Color` Default: `#5A4EF5` Fill color of the task list checkboxes.
 
 The editor converts each color to a CSS `rgba` value. Transparency (alpha) is kept.
 

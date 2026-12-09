@@ -104,7 +104,7 @@ N> The editor sends the full document content to the service. Use a service that
 
 ### Step 2: Set the service URLs
 
-Set [ImportServiceUrl](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorWordSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorWordSettings_ImportServiceUrl) and [ExportServiceUrl](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorWordSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorWordSettings_ExportServiceUrl) to absolute `https` or `http` URLs. The editor rejects other schemes and relative URLs. Use `https` so the document is encrypted in transit.
+Set `ImportServiceUrl` and `ExportServiceUrl` to absolute `https` or `http` URLs. The editor rejects other schemes and relative URLs. Use `https` so the document is encrypted in transit.
 
 The editor reads the settings on every operation, so a change at runtime applies to the next import or export.
 
@@ -120,26 +120,26 @@ Subscribe to `WordImported` to detect failures, and to `WordExported` to receive
 
 ### RichTextEditorWordSettings
 
-[RichTextEditorWordSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorWordSettings.html) configures the conversion service.
+`RichTextEditorWordSettings` configures the conversion service.
 
 | Property | Type | Default | Description |
 |---|---|---|---|
-| [ImportServiceUrl](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorWordSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorWordSettings_ImportServiceUrl) | `string?` | `null` | Endpoint that receives the uploaded .docx file and returns HTML. Import stops with a failure event when this value is empty. |
-| [ExportServiceUrl](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorWordSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorWordSettings_ExportServiceUrl) | `string?` | `null` | Endpoint that receives the editor HTML and returns the .docx bytes. Export stops with a failure event when this value is empty. |
-| [ExportStylesheet](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorWordSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorWordSettings_ExportStylesheet) | `string?` | `null` | CSS text added after the default export styles in the HTML that is sent to the service. |
-| [RequestTimeout](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorWordSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorWordSettings_RequestTimeout) | `int` | `100` | Timeout of each request, in seconds. A value of zero or less uses 100 seconds. |
+| ImportServiceUrl | `string?` | `null` | Endpoint that receives the uploaded .docx file and returns HTML. Import stops with a failure event when this value is empty. |
+| `ExportServiceUrl`| `string?` | `null` | Endpoint that receives the editor HTML and returns the .docx bytes. Export stops with a failure event when this value is empty. |
+| `ExportStylesheet` | `string?` | `null` | CSS text added after the default export styles in the HTML that is sent to the service. |
+| `RequestTimeout` | `int` | `100` | Timeout of each request, in seconds. A value of zero or less uses 100 seconds. |
 
 ### SfRichTextEditor members
 
 | Member | Type | Description |
 |---|---|---|
-| [WordSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_WordSettings) | `RichTextEditorWordSettings` property | Word service configuration. The default value is `null`. |
+| `WordSettings` | `RichTextEditorWordSettings` property | Word service configuration. The default value is `null`. |
 | `ImportFromWordAsync(string filePath, CancellationToken cancellationToken = default)` | `Task<bool>` method | Reads the .docx file at `filePath`, uploads it, and inserts the converted HTML at the current selection. Returns `true` when the content was inserted. Returns `false` when the path is empty, the editor is read-only, another Word operation is running, the request is canceled, or an error occurs. |
 | `ExportToWordAsync()` | `Task` method | Exports the current content and raises `WordExported`. |
-| [WordImporting](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_WordImporting) | `EventHandler<RichTextEditorImportingEventArgs>` | Occurs before an import starts. Set `Cancel` to `true` to stop it. |
-| [WordImported](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_WordImported) | `EventHandler<RichTextEditorImportedEventArgs>` | Occurs after an import succeeds or fails. |
-| [WordExporting](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_WordExporting) | `EventHandler<RichTextEditorExportingEventArgs>` | Occurs before an export starts. Set `Cancel` to `true` to stop it. |
-| [WordExported](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_WordExported) | `EventHandler<RichTextEditorExportedEventArgs>` | Occurs after an export succeeds or fails. |
+| `WordImporting` | `EventHandler<RichTextEditorImportingEventArgs>` | Occurs before an import starts. Set `Cancel` to `true` to stop it. |
+| `WordImported` | `EventHandler<RichTextEditorImportedEventArgs>` | Occurs after an import succeeds or fails. |
+| `WordExporting` | `EventHandler<RichTextEditorExportingEventArgs>` | Occurs before an export starts. Set `Cancel` to `true` to stop it. |
+| `WordExported` | `EventHandler<RichTextEditorExportedEventArgs>` | Occurs after an export succeeds or fails. |
 
 ### Event arguments
 
@@ -343,5 +343,3 @@ When the user taps **Import Word**, the system file picker opens and shows .docx
 ## Related features
 
 * [Toolbar](https://help.syncfusion.com/rich-text-editor-sdk/maui/rich-text-editor/toolbar)
-* [PDF export](https://help.syncfusion.com/rich-text-editor-sdk/maui/rich-text-editor/pdf-export)
-* [Markdown import and export](https://help.syncfusion.com/rich-text-editor-sdk/maui/rich-text-editor/markdown-import-export)

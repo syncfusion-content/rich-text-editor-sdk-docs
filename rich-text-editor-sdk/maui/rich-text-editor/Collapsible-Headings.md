@@ -130,9 +130,9 @@ The dropdown has five rows in this order:
 
 All methods are on [SfRichTextEditor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html). They return `Task<bool>`. The result is `true` when the command was sent to the editor, and `false` when the editor is not ready. The result does not tell you whether the document changed.
 
-* [ToggleCollapsibleParagraphAsync()](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_ToggleCollapsibleParagraphAsync): Makes the current block the title of a collapsible section. If the block is already a paragraph title, it removes the collapsible container. If the block is a title of another type, it converts the title.
-* [ToggleCollapsibleHeadingAsync(int level)](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_ToggleCollapsibleHeadingAsync_System_Int32_): Does the same for a heading title of the given level. Values below 1 become 1, and values above 6 become 6. The toolbar offers levels 1 to 4. Levels 5 and 6 are available only through this method.
-* [ToggleCollapsibleStateAsync()](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_ToggleCollapsibleStateAsync): Collapses the nearest collapsible section when it is expanded, and expands it when it is collapsed. The method uses the collapsed state that the editor last reported for the cursor position.
+* `ToggleCollapsibleParagraphAsync()`: Makes the current block the title of a collapsible section. If the block is already a paragraph title, it removes the collapsible container. If the block is a title of another type, it converts the title.
+* `ToggleCollapsibleHeadingAsync(int level)`: Does the same for a heading title of the given level. Values below 1 become 1, and values above 6 become 6. The toolbar offers levels 1 to 4. Levels 5 and 6 are available only through this method.
+* `ToggleCollapsibleStateAsync()`: Collapses the nearest collapsible section when it is expanded, and expands it when it is collapsed. The method uses the collapsed state that the editor last reported for the cursor position.
 
 ## Examples
 

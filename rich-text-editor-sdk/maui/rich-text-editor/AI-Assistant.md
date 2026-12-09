@@ -108,7 +108,7 @@ For more information about the toolbar, see [Toolbar](https://help.syncfusion.co
 
 ### Step 2: Bind the AI Assistant settings
 
-Set the [AIAssistantSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_AIAssistantSettings) property to a `RichTextEditorAIAssistantSettings` object. Bind its `AssistItems`, `RequestCommand` and `ItemRetryCommand` properties to your view model.
+Set the `AIAssistantSettings` property to a `RichTextEditorAIAssistantSettings` object. Bind its `AssistItems`, `RequestCommand` and `ItemRetryCommand` properties to your view model.
 
 {% tabs %}
 
@@ -206,9 +206,9 @@ public class AIAssistantViewModel
 
 ### SfRichTextEditor
 
-* [AIAssistantSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_AIAssistantSettings) `RichTextEditorAIAssistantSettings?`: Holds the conversation and the commands that connect the AI Assistant to your application. Bindable property. Default: a new `RichTextEditorAIAssistantSettings` instance. When you set it to `null`, the assistant runs with no conversation and no commands.
-* [ReplaceSelectionAsync(string content)](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_ReplaceSelectionAsync_System_String_) `Task<bool>`: Replaces the selected text with plain text. When nothing is selected, it inserts the text at the cursor. The change takes part in undo and redo. Returns `true` when the content was applied, and `false` when the editor is not initialized or is disposed.
-* [InsertAtCursorAsync(string content)](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_InsertAtCursorAsync_System_String_) `Task<bool>`: Inserts plain text at the cursor position. The change takes part in undo and redo. Returns `true` when the content was inserted.
+* `AIAssistantSettings` RichTextEditorAIAssistantSettings?`: Holds the conversation and the commands that connect the AI Assistant to your application. Bindable property. Default: a new `RichTextEditorAIAssistantSettings` instance. When you set it to `null`, the assistant runs with no conversation and no commands.
+* `ReplaceSelectionAsync(string content)` `Task<bool>`: Replaces the selected text with plain text. When nothing is selected, it inserts the text at the cursor. The change takes part in undo and redo. Returns `true` when the content was applied, and `false` when the editor is not initialized or is disposed.
+* `InsertAtCursorAsync(string content)` `Task<bool>`: Inserts plain text at the cursor position. The change takes part in undo and redo. Returns `true` when the content was inserted.
 
 Both methods accept plain text only. They do not parse HTML.
 
