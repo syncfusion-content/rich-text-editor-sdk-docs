@@ -142,7 +142,7 @@ The editor converts the following elements in both directions.
 | Strikethrough | `~~text~~` |
 | Inline code | `` `code` `` |
 | Link | `[text](url "title")` |
-| Image | `![alt](src "title")` |
+| Image | `!` `[alt](src "title")` |
 | Block quote | `> text` |
 | Code block | Fenced with three backticks, with the language name after the opening fence |
 | Horizontal line | `---` |
