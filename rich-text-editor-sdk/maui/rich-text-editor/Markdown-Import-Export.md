@@ -300,8 +300,6 @@ private async void OnOpenMarkdownClicked(object? sender, EventArgs e)
 
 After the user imports a file, the editor shows the formatted result: headings, lists, tables, and links appear as rich text, not as Markdown symbols. After the user exports, `MarkdownExported` runs and your handler receives the Markdown text.
 
-![.NET MAUI Rich Text Editor Markdown import and export](images/richtexteditor-markdown-import-export.png)
-
 ## Behavior and limitations
 
 * **Import replaces content.** The toolbar import replaces the whole document. `InsertMarkdownAsync` and `InsertMarkdownAtAsync` insert and keep the existing content.

@@ -64,8 +64,6 @@ richTextEditor.ToolbarItems.Add(new RichTextToolbarItem { Type = RichTextToolbar
 
 Place the cursor in a paragraph or heading, open the **Line Height** item, and pick a value.
 
-![.NET MAUI Rich Text Editor line height toolbar item](images/line-height-toolbar.png)
-
 ## Supported values
 
 The default list in `LineHeightItems` is:

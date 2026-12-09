@@ -343,8 +343,6 @@ private void OnPlainTextSwitchToggled(object sender, ToggledEventArgs e)
 
 After you paste Word content with the default settings, the editor shows the text with bold, italic, underline, and capitalization kept. Fonts, colors, sizes, and Word classes do not carry over. With `PlainText="True"`, the editor shows only the text.
 
-![.NET MAUI Rich Text Editor paste cleanup result](images/paste-cleanup-result.png)
-
 ## User experience notes and limitations
 
 * Paste cleanup runs inside the editor content, so it works the same on Windows, Android, iOS, and macOS.

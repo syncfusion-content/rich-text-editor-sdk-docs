@@ -252,8 +252,6 @@ Formatting that the user applies in the editor, such as bold, colors, and alignm
 
 After the user taps **Export to PDF** and the service responds, `PdfExported` runs and your handler receives the PDF stream. In the examples above, the file is saved as `RichTextEditor.pdf`, and the share sheet opens when you use the share example.
 
-![.NET MAUI Rich Text Editor PDF export](images/richtexteditor-pdf-export.png)
-
 ## Behavior and limitations
 
 * **Service dependency.** PDF creation needs network access to your service. The editor does not create PDFs locally.

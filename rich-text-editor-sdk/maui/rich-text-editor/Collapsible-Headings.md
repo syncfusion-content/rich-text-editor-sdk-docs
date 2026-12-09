@@ -91,7 +91,7 @@ For more information about the toolbar, see [Toolbar](https://help.syncfusion.co
 
 The editor wraps the current block in a collapsible section. The block becomes the title.
 
-![.NET MAUI Rich Text Editor collapsible dropdown](images/collapsible-toolbar-dropdown.png)
+![.NET MAUI Rich Text Editor collapsible dropdown](images/collapsible-heading-paragraph.png)
 
 ### Remove or change a collapsible section
 
@@ -248,8 +248,6 @@ richTextEditor.Value =
 ## Expected output
 
 A collapsible section shows its title with a caret next to it. When the section is expanded, the body appears below the title. When it is collapsed, only the title is visible. The **Collapsible** toolbar item opens a list with Collapsible Paragraph and Collapsible Heading 1 to 4.
-
-![.NET MAUI Rich Text Editor collapsible sections](images/collapsible-sections.png)
 
 ## User experience notes and limitations
 

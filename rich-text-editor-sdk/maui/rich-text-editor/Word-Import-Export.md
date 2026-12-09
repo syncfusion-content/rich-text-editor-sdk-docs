@@ -319,8 +319,6 @@ public partial class MainPage : ContentPage
 
 When the user taps **Import Word**, the system file picker opens and shows .docx files. After the user selects a file and the service responds, the converted content appears at the cursor position. When the user taps **Export Word**, the editor sends the content to the service and then raises `WordExported`. In the full example, the share sheet then opens with the generated .docx file.
 
-![.NET MAUI Rich Text Editor Word import and export toolbar items](images/richtexteditor-word-import-export.png)
-
 ## Behavior and limitations
 
 * **Service dependency.** Import and export require network access to your service. Without a configured URL, the operation stops and raises the `Imported` or `Exported` event with `IsSuccessful` set to `false`. No request is sent.

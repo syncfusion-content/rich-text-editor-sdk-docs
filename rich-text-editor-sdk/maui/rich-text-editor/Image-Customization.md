@@ -481,8 +481,6 @@ All properties are read-only.
 
 After you select an image, a quick toolbar with the configured items appears above or below the image. Choosing an action updates the image in place. Alignment, display, and wrap changes move the image and reflow the text around it. A caption appears with the image.
 
-![.NET MAUI Rich Text Editor image customization](images/image-customization-overview.gif)
-
 ## User experience notes and limitations
 
 * **Quick toolbar items:** The quick toolbar has no rotate action. The editor does not provide a public rotate API.

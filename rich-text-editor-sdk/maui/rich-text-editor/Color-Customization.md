@@ -163,8 +163,6 @@ The editor converts each color to a CSS `rgba` value. Transparency (alpha) is ke
 
 With the values in [Getting started](#getting-started), the horizontal line is blue, the left bar of the blockquote is green, the inline code text is pink, and the checked task list checkbox is orange. When you change a property at run time, the matching element changes color without reloading the content.
 
-![.NET MAUI Rich Text Editor color customization](images/color-customization-expected-output.png)
-
 ## User experience notes and limitations
 
 * **Scope:** The colors apply to every element of that type in the editor. You cannot set a different color for one blockquote or one checkbox with these properties.
