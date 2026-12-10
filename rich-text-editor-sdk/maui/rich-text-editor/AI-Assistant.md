@@ -1,7 +1,7 @@
 ---
 layout: post
-title: AI Assistant in .NET MAUI Rich Text Editor control | Syncfusion
-description: Learn here how to integrate an AI service with the .NET MAUI Rich Text Editor (SfRichTextEditor).
+title: AI Assistant in .NET MAUI Rich Text Editor control | Syncfusion®
+description: Learn here how to integrate an AI service with the Syncfusion® .NET MAUI Rich Text Editor (SfRichTextEditor).
 platform: rich-text-editor-sdk
 control: SfRichTextEditor
 documentation: ug

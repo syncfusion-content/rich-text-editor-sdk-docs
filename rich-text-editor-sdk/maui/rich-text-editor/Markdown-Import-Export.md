@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Markdown import and export in .NET MAUI Rich Text Editor control | Syncfusion
+title: Markdown import and export in .NET MAUI Rich Text Editor | Syncfusion
 description: Learn how to import Markdown and export editor content to Markdown in the .NET MAUI Rich Text Editor (SfRichTextEditor).
 platform: rich-text-editor-sdk
 control: SfRichTextEditor
