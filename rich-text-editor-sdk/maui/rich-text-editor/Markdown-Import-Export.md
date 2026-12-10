@@ -1,11 +1,10 @@
 ---
 layout: post
 title: Markdown import and export in .NET MAUI Rich Text Editor control | Syncfusion
-description: Learn how to import Markdown files, insert Markdown text, and export editor content to Markdown in the Syncfusion® .NET MAUI Rich Text Editor (SfRichTextEditor) control.
+description: Learn how to import Markdown and export editor content to Markdown in the .NET MAUI Rich Text Editor (SfRichTextEditor).
 platform: rich-text-editor-sdk
 control: SfRichTextEditor
 documentation: ug
-keywords: maui rich text editor markdown, maui rte import markdown, maui rte export markdown, insert markdown maui editor, md file maui rich text editor.
 appliesto: UI Component Suite, Rich Text Editor SDK
 ---
 
@@ -55,12 +54,12 @@ N> Populating `ToolbarItems` replaces the default toolbar items. See [Toolbar](h
 
 ## Import and export events
 
-Both operations can be canceled from their `-ing` events. The arguments of the `-ed` events have `IsSuccessful`, `Error`, and `Message`.
+Both operations can be canceled from their pre-operation events. The arguments of the completion events provide `IsSuccessful`, `Error`, and `Message`.
 
-* **MarkdownImporting** Type: `EventHandler<RichTextEditorImportingEventArgs>` Occurs after the user picks a file and before the content is loaded. Set `Cancel` to `true` to stop the import.
-* **MarkdownImported** Type: `EventHandler<RichTextEditorImportedEventArgs>` Occurs after the file content is loaded into the editor.
-* **MarkdownExporting** Type: `EventHandler<RichTextEditorExportingEventArgs>` Occurs before the stream is created. Set `Cancel` to `true` to stop the export.
-* **MarkdownExported** Type: `EventHandler<RichTextEditorExportedEventArgs>` Occurs when the Markdown stream is ready. `Stream` is a `MemoryStream?` that holds the UTF-8 Markdown. Your app must dispose it.
+* **MarkdownImporting** Type: `EventHandler<RichTextEditorImportingEventArgs>` Occurs after the user selects a file and before the editor loads the content. Set `Cancel` to `true` to stop the import operation.
+* **MarkdownImported** Type: `EventHandler<RichTextEditorImportedEventArgs>` Occurs when the editor finishes loading the file content.
+* **MarkdownExporting** Type: `EventHandler<RichTextEditorExportingEventArgs>` Occurs before the editor creates the Markdown stream. Set `Cancel` to `true` to stop the export operation.
+* **MarkdownExported** Type: `EventHandler<RichTextEditorExportedEventArgs>` Occurs when the Markdown stream becomes available. `Stream` is a `MemoryStream?` that contains the UTF-8 Markdown content. Your application must dispose of the stream.
 
 {% tabs %}
 

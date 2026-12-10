@@ -1,11 +1,10 @@
 ---
 layout: post
 title: AI Assistant in .NET MAUI Rich Text Editor control | Syncfusion
-description: Learn here how to integrate an AI service with the Syncfusion® .NET MAUI Rich Text Editor (SfRichTextEditor) AI Assistant to improve, shorten, summarize, translate and generate content.
+description: Learn here how to integrate an AI service with the .NET MAUI Rich Text Editor (SfRichTextEditor).
 platform: rich-text-editor-sdk
 control: SfRichTextEditor
 documentation: ug
-keywords: maui rich text editor ai assistant, maui rte ai commands, maui rte ai query, AIAssistantSettings, RequestCommand, AssistItems, maui rte summarize translate, maui rte rewrite content.
 appliesto: UI Component Suite, Rich Text Editor SDK
 ---
 
@@ -140,11 +139,3 @@ bool inserted = await richTextEditor.InsertAtCursorAsync("Text added at the curs
 {% endhighlight %}
 
 {% endtabs %}
-
-## Limitations
-
-* The set of predefined actions and their instructions are fixed.
-* Insert, `ReplaceSelectionAsync` and `InsertAtCursorAsync` write plain text. Markdown or HTML in a response appears as literal characters.
-* Closing the panel clears the conversation.
-* Without `RequestCommand`, a request adds a request item and nothing else happens.
-* On Android and iOS, the panel opens in full screen. On Windows and macOS (Mac Catalyst), it opens beside the editor.

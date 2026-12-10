@@ -1,11 +1,10 @@
 ---
 layout: post
 title: Mentions in .NET MAUI Rich Text Editor control | Syncfusion
-description: Learn how to let users mention people or items by typing a trigger character in the Syncfusion® .NET MAUI Rich Text Editor (SfRichTextEditor) control.
+description: Learn how to let users mention people or items by typing a trigger character in the .NET MAUI Rich Text Editor (SfRichTextEditor)
 platform: rich-text-editor-sdk
 control: SfRichTextEditor
 documentation: ug
-keywords: maui rich text editor mention, maui rte at mention, MentionItems, MentionTriggerCharacter, MentionItemTemplate, DisplayMemberPath, maui rte suggestions popup.
 appliesto: UI Component Suite, Rich Text Editor SDK
 ---
 

@@ -1,11 +1,10 @@
 ---
 layout: post
-title: Collapsible headings and paragraphs in .NET MAUI Rich Text Editor | Syncfusion
-description: Learn here how to create collapsible headings and paragraphs, expand and collapse sections, and nest them in the Syncfusion® .NET MAUI Rich Text Editor (SfRichTextEditor) control.
+title: Collapsible headings and paragraphs in .NET MAUI Rich Text Editor
+description: Learn here how to create collapsible headings and paragraphs in the .NET MAUI Rich Text Editor (SfRichTextEditor).
 platform: rich-text-editor-sdk
 control: SfRichTextEditor
 documentation: ug
-keywords: maui rich text editor collapsible, maui rte collapsible heading, maui rte collapsible paragraph, ToggleCollapsibleHeadingAsync, ToggleCollapsibleParagraphAsync, ToggleCollapsibleStateAsync, CollapsibleBlock.
 appliesto: UI Component Suite, Rich Text Editor SDK
 ---
 
@@ -90,10 +89,3 @@ SfRichTextEditor richTextEditor = new SfRichTextEditor
 {% endhighlight %}
 
 {% endtabs %}
-
-## Limitations
-
-* The title must be a heading or a paragraph.
-* The toolbar and the methods act on the block at the cursor.
-* The toolbar item is a picker with **OK** and **Cancel** buttons on Android and iOS, and a dropdown on Windows and macOS (Mac Catalyst).
-* There are no separate Collapse and Expand toolbar items.

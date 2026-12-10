@@ -1,11 +1,10 @@
 ---
 layout: post
 title: Paste Cleanup in .NET MAUI Rich Text Editor control | Syncfusion
-description: Learn how to control the formatting, tags, and styles kept when users paste content into the Syncfusion® .NET MAUI Rich Text Editor (SfRichTextEditor) control.
+description: Learn how to control the formatting, tags, and styles kept when users paste content into the .NET MAUI Rich Text Editor (SfRichTextEditor)
 platform: rich-text-editor-sdk
 control: SfRichTextEditor
 documentation: ug
-keywords: maui rich text editor paste cleanup, maui rte paste plain text, maui rte paste word content, PasteCleanupSettings, DeniedTags, AllowedStyles, KeepFormat.
 appliesto: UI Component Suite, Rich Text Editor SDK
 ---
 
@@ -80,7 +79,7 @@ SfRichTextEditor richTextEditor = new SfRichTextEditor
 
 {% endtabs %}
 
-With the default `AllowedStyles`, the editor removes the `class` attribute, the `mso-*` properties, and any property that is not in the list:
+With the default `AllowedStyles`, the editor removes the `class` attribute, Microsoft Office-specific CSS properties, and any property that is not in the list:
 
 ```html
 <!-- Clipboard HTML -->

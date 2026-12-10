@@ -1,11 +1,10 @@
 ---
 layout: post
 title: Word import and export in .NET MAUI Rich Text Editor control | Syncfusion
-description: Learn how to import Word (.docx) documents into and export editor content from the Syncfusion® .NET MAUI Rich Text Editor (SfRichTextEditor) control using a conversion service.
+description: Learn how to import Word (.docx) and export editor content from the .NET MAUI Rich Text Editor (SfRichTextEditor) control.
 platform: rich-text-editor-sdk
 control: SfRichTextEditor
 documentation: ug
-keywords: maui rich text editor word import, maui rte export to docx, maui rte word settings, import docx maui editor, export word document maui rich text editor.
 appliesto: UI Component Suite, Rich Text Editor SDK
 ---
 

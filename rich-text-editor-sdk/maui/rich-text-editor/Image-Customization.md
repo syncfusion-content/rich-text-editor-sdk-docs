@@ -1,11 +1,10 @@
 ---
 layout: post
 title: Image Customization in .NET MAUI Rich Text Editor control | Syncfusion
-description: Learn how to resize, align, wrap, caption, replace, and delete images, and how to configure the image quick toolbar in the Syncfusion® .NET MAUI Rich Text Editor (SfRichTextEditor) control.
+description: Learn how to customize the image, and how to configure the image quick toolbar in the .NET MAUI Rich Text Editor (SfRichTextEditor).
 platform: rich-text-editor-sdk
 control: SfRichTextEditor
 documentation: ug
-keywords: maui rich text editor image resize, image alignment maui rte, image caption maui rte, image alt text maui rte, image quick toolbar maui, replace image maui rte
 appliesto: UI Component Suite, Rich Text Editor SDK
 ---
 
@@ -139,26 +138,5 @@ private void OnImageChanged(object sender, RichTextEditorImageChangedEventArgs e
 
 {% endhighlight %}
 {% endtabs %}
-
-## Enums and image info
-
-* **ImageQuickToolbarItem** `AltText`, `Caption`, `Alignment`, `Display`, `Wrap`, `Resize`, `Replace`, `Delete`, `Separator`.
-* **RichTextEditorImageAlignment** `Left`, `Center`, `Right`, `None`. `None` removes the alignment.
-* **RichTextEditorImageDisplay** `Block` (default, the image sits on its own block), `Inline` (the image sits inside a line of text).
-* **RichTextEditorImageWrap** `None` (default), `Left` (image floats left, text wraps on its right), `Right` (image floats right, text wraps on its left).
-
-`RichTextEditorImageInfo` has these read-only properties:
-
-* **Source** Type: `string?` The image URL or data URI.
-* **AltText** Type: `string?` The alternative text.
-* **Title** Type: `string?` The title attribute.
-* **Width**, **Height** Type: `double?` Size in pixels. `null` when the editor did not report a value.
-* **Display** Type: `RichTextEditorImageDisplay` Default: `Block`.
-* **Alignment** Type: `RichTextEditorImageAlignment` Default: `None`.
-* **Wrap** Type: `RichTextEditorImageWrap` Default: `None`.
-* **HasCaption** Type: `bool` Default: `false`.
-* **CaptionText** Type: `string?` The caption text. `null` when there is no caption.
-* **X**, **Y** Type: `double?` Top-left position of the image in the editor view, in pixels.
-* **Indent** Type: `int` Default: `0` The indent level.
 
 ![.NET MAUI Rich Text Editor image text wrapping](images/image-customization-text-wrapping.png)

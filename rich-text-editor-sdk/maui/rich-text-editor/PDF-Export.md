@@ -1,11 +1,10 @@
 ---
 layout: post
 title: PDF export in .NET MAUI Rich Text Editor control | Syncfusion
-description: Learn how to export content from the Syncfusion® .NET MAUI Rich Text Editor (SfRichTextEditor) control to a PDF file using a conversion service, and how to save or share the result.
+description: Learn how to export content from the .NET MAUI Rich Text Editor (SfRichTextEditor) control.
 platform: rich-text-editor-sdk
 control: SfRichTextEditor
 documentation: ug
-keywords: maui rich text editor pdf export, maui rte export to pdf, ExportPdfSettings maui, save pdf maui rich text editor, share pdf maui editor.
 appliesto: UI Component Suite, Rich Text Editor SDK
 ---
 

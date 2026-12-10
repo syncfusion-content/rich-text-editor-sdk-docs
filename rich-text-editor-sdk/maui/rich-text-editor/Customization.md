@@ -171,8 +171,8 @@ richTextEditor.AlignRight();
 
 Line height sets the vertical space of each line in a block, such as a paragraph or a heading (`H1` to `H6`).
 
-*   [LineHeightItems](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_LineHeightItems): Gets or sets the values shown in the **Line Height** toolbar item. Type: `IList<string>`. Default value is `1`, `1.15`, `1.5`, `2`, `2.5`, `3`. A value is a positive number without a unit, such as `1.5`, and is a multiple of the font size. Values with units, such as `24px`, are not written to the HTML output.
-*   [ApplyLineHeight(string? lineHeight)](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_ApplyLineHeight_System_String_): Applies the value to the blocks in the current selection. Pass `null` or an empty string to clear it. The method does nothing until the editor finishes loading.
+*   **LineHeightItems**: Gets or sets the values shown in the **Line Height** toolbar item. Type: `IList<string>`. Default value is `1`, `1.15`, `1.5`, `2`, `2.5`, `3`. A value is a positive number without a unit, such as `1.5`, and is a multiple of the font size. Values with units, such as `24px`, are not written to the HTML output.
+*   **ApplyLineHeight(string? lineHeight)**: Applies the value to the blocks in the current selection. Pass `null` or an empty string to clear it. The method does nothing until the editor finishes loading.
 
 To show the **Line Height** item in the toolbar, add `RichTextToolbarOptions.LineHeight` to `ToolbarItems`.
 
