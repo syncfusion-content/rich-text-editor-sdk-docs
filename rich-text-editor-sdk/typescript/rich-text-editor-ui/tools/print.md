@@ -16,15 +16,18 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 ## Add the print toolbar item
 
-```typescript
-import { RichTextEditorUI, basicExtension, printExtension } from '@syncfusion/ej2-richtexteditor-ui';
+Load `printExtension` and add the `Print` item to the toolbar. Clicking it opens the browser's print dialog with the editor content.
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, printExtension],
-    toolbarSettings: { items: ['Bold', 'Italic', '|', 'Print'] }
-});
-editor.appendTo('#editor');
-```
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/print-add-print-toolbar-item/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/print-add-print-toolbar-item/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/print-add-print-toolbar-item" %}
 
 ## Print editor content programmatically
 
@@ -44,21 +47,16 @@ N> Browsers open the print window only in response to a user action. The editor 
 
 Printing runs the `print` command. Cancel it in `beforeCommandExecute`.
 
-```typescript
-import {
-    RichTextEditorUI, basicExtension, printExtension, BeforeCommandExecuteEventArgs
-} from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/print-cancel-printing/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/print-cancel-printing/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, printExtension],
-    beforeCommandExecute: (args: BeforeCommandExecuteEventArgs) => {
-        if (args.command === 'print' && editor.getText().trim() === '') {
-            args.cancel = true;
-        }
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/print-cancel-printing" %}
 
 ## See also
 

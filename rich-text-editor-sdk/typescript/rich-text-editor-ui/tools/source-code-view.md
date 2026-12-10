@@ -16,15 +16,18 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 ## Open the source code view
 
-```typescript
-import { RichTextEditorUI, basicExtension, sourceCodeExtension } from '@syncfusion/ej2-richtexteditor-ui';
+Load `sourceCodeExtension` and add the `SourceCode` item to the toolbar to let users view and edit the content as HTML.
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, sourceCodeExtension],
-    toolbarSettings: { items: ['Bold', 'Italic', '|', 'SourceCode'] }
-});
-editor.appendTo('#editor');
-```
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/source-code-view-open-source-code-view/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/source-code-view-open-source-code-view/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/source-code-view-open-source-code-view" %}
 
 Click **Source Code** or press Ctrl + Shift + H (Cmd + Shift + H on macOS) to open the view, and do the same to return to the editor.
 
@@ -48,6 +51,8 @@ When the user closes the view, the editor reads the edited source and updates th
 In a read-only editor, the view opens in read-only mode.
 
 ## Show, hide and toggle the source code view programmatically
+
+Use the methods of `editor.ui.sourceCode` to switch between the editor and the source code view from code.
 
 ```typescript
 // `editor` is the RichTextEditorUI instance created earlier on this page.

@@ -103,6 +103,8 @@ editor.executeAIPrompt('Fix grammar and spelling', 'Selection');
 
 ## Handle AI Assist events
 
+Use the AI Assist events to check prompts before they are sent, handle failed responses and control how responses are inserted.
+
 | Event | Raised | Arguments |
 | --- | --- | --- |
 | `beforeAIPromptSend` | Before a prompt is sent. Set `cancel` to `true` to stop it | `prompt`, `context`, `skill`, `connectors`, `quickAction`, `cancel` |

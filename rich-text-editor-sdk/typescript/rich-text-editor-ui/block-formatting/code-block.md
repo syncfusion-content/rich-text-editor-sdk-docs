@@ -16,16 +16,18 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 ## Insert a code block
 
-```typescript
-import { RichTextEditorUI, basicExtension, codeBlockExtension, codeBlockList } from '@syncfusion/ej2-richtexteditor-ui';
+Load `codeBlockExtension`, set the languages users can choose from, and add the `CodeBlock` toolbar item. Place the cursor in a paragraph and click **Code Block** to turn it into a code block.
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, codeBlockExtension],
-    codeBlockSettings: { languages: codeBlockList },
-    toolbarSettings: { items: ['Formats', '|', 'CodeBlock'] }
-});
-editor.appendTo('#editor');
-```
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/code-block-insert-code-block/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/code-block-insert-code-block/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/code-block-insert-code-block" %}
 
 Users can also press Ctrl + Shift + B (Cmd + Shift + B on macOS). With [auto-format](../editor-configuration/interaction-settings#turn-auto-format-on-or-off) on, typing three backticks at the start of a paragraph creates a code block.
 
@@ -33,22 +35,16 @@ Users can also press Ctrl + Shift + B (Cmd + Shift + B on macOS). With [auto-for
 
 `codeBlockSettings.languages` sets the options of the language dropdown in each code block header. Each option has a `label` shown to the user and a `language` value stored in the content. The `codeBlockList` export holds a ready-made list of 15 languages, such as C#, JavaScript, Python and SQL.
 
-```typescript
-import { RichTextEditorUI, basicExtension, codeBlockExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/code-block-configure-code-block-languages/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/code-block-configure-code-block-languages/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, codeBlockExtension],
-    codeBlockSettings: {
-        languages: [
-            { language: 'plaintext', label: 'Plain text' },
-            { language: 'typescript', label: 'TypeScript' },
-            { language: 'json', label: 'JSON' }
-        ]
-    },
-    toolbarSettings: { items: ['CodeBlock'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/code-block-configure-code-block-languages" %}
 
 When `languages` is empty, the header shows the current language without a dropdown. A language value that is not in the list, for example from loaded content, is kept.
 
@@ -56,15 +52,16 @@ When `languages` is empty, the header shows the current language without a dropd
 
 `codeBlockSettings.defaultLanguage` sets the language of new code blocks. The default is `'plaintext'`. Changing it does not affect existing code blocks.
 
-```typescript
-import { RichTextEditorUI, basicExtension, codeBlockExtension, codeBlockList } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/code-block-set-default-code-block-language/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/code-block-set-default-code-block-language/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, codeBlockExtension],
-    codeBlockSettings: { defaultLanguage: 'typescript', languages: codeBlockList }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/code-block-set-default-code-block-language" %}
 
 To insert a code block or change its language from code:
 
@@ -88,20 +85,16 @@ The editor does not color code itself. Use `codeBlockSettings.languageChange` to
 | `code` | The plain text of the code block |
 | `codeBlock` | The code block element |
 
-```typescript
-import { RichTextEditorUI, basicExtension, codeBlockExtension, codeBlockList, CodeBlockLanguageChangeEventArgs } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/code-block-add-syntax-highlighting-code-blocks/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/code-block-add-syntax-highlighting-code-blocks/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, codeBlockExtension],
-    codeBlockSettings: {
-        languages: codeBlockList,
-        languageChange: (args: CodeBlockLanguageChangeEventArgs) => {
-            console.log(`Code block changed from ${args.previousLanguage} to ${args.language}`);
-        }
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/code-block-add-syntax-highlighting-code-blocks" %}
 
 ## See also
 

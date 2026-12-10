@@ -18,15 +18,16 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 Clicking **Audio**, or pressing Ctrl + Shift + A (Cmd + Shift + A on macOS), opens the Insert Audio dialog. The user can browse for a file, drop a file on the dialog, or type a link.
 
-```typescript
-import { RichTextEditorUI, basicExtension, audioExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/audio-insert-audio/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/audio-insert-audio/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, audioExtension],
-    toolbarSettings: { items: ['Bold', 'Italic', '|', 'Audio'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/audio-insert-audio" %}
 
 ```typescript
 // `editor` is the RichTextEditorUI instance created earlier on this page.
@@ -34,6 +35,8 @@ editor.commands().audio().insertAudio({ src: 'https://example.com/podcast.mp3' }
 ```
 
 ## Configure audio settings
+
+Use `audioSettings` to control which audio files users can insert, how they are stored and displayed, and where they are uploaded.
 
 | Property | Default | Description |
 | --- | --- | --- |

@@ -27,21 +27,16 @@ Every editor action, whether it starts from the toolbar, a shortcut, a slash com
 
 Stop bold only when it comes from a keyboard shortcut:
 
-```typescript
-import { RichTextEditorUI, BeforeCommandExecuteEventArgs, CommandExecutedEventArgs } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/events-cancel-track-editor-commands/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/events-cancel-track-editor-commands/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    beforeCommandExecute: (args: BeforeCommandExecuteEventArgs) => {
-        if (args.command === 'bold' && args.source === 'keyboard') {
-            args.cancel = true;
-        }
-    },
-    commandExecuted: (args: CommandExecutedEventArgs) => {
-        console.log(`${args.command}: ${args.status}`);
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/events-cancel-track-editor-commands" %}
 
 Commands that are handled by the editor itself, such as `print`, `exportPdf`, `exportHtml`, `showSourceCode`, `enterFullScreen` and `insertAIContent`, also let you change `args.value` in `beforeCommandExecute`.
 
@@ -49,21 +44,16 @@ Commands that are handled by the editor itself, such as `print`, `exportPdf`, `e
 
 `beforeKeyAction` fires before the editor handles Enter, Backspace or Delete. Set `args.cancel` to `true` to skip the editor's handling.
 
-```typescript
-import { RichTextEditorUI, BeforeKeyActionEventArgs } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/events-intercept-enter-backspace-delete/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/events-intercept-enter-backspace-delete/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    beforeKeyAction: (args: BeforeKeyActionEventArgs) => {
-        if (args.key === 'Enter' && args.originalEvent.ctrlKey) {
-            args.cancel = true;
-            submitMessage();
-        }
-    }
-});
-editor.appendTo('#editor');
-
-function submitMessage(): void { /* send the content */ }
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/events-intercept-enter-backspace-delete" %}
 
 ## Events reference
 

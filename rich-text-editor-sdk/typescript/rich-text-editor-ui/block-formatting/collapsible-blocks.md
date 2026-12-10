@@ -18,15 +18,16 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 The `Collapsible` toolbar item opens a dropdown with Paragraph and Heading 1 to Heading 4. The option you choose sets the style of the toggle line.
 
-```typescript
-import { RichTextEditorUI, basicExtension, collapsibleExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/collapsible-blocks-insert-collapsible-block/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/collapsible-blocks-insert-collapsible-block/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, collapsibleExtension],
-    toolbarSettings: { items: ['Formats', '|', 'Collapsible'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/collapsible-blocks-insert-collapsible-block" %}
 
 The toolbar icon shows the type of the collapsible block that contains the cursor.
 
@@ -39,6 +40,8 @@ When `slashCommandExtension` is loaded, type `/` and choose **Collapsible Paragr
 Click the toggle arrow next to the heading or paragraph to show or hide the body. A newly inserted collapsible block starts collapsed.
 
 ## Insert a collapsible block programmatically
+
+Use the `collapsible()` command to insert a collapsible block from code. Set `triggerType()` to `'heading'` or `'paragraph'`, and `level()` for a heading.
 
 ```typescript
 // `editor` is the RichTextEditorUI instance created earlier on this page.

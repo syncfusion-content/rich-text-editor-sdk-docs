@@ -18,17 +18,20 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 Add the `Callout` item to show a dropdown of all callout types, or add the type items directly.
 
-```typescript
-import { RichTextEditorUI, basicExtension, calloutExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/callout-insert-callout-block/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/callout-insert-callout-block/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, calloutExtension],
-    toolbarSettings: { items: ['Formats', '|', 'Callout'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/callout-insert-callout-block" %}
 
 ## Callout types
+
+The editor offers five callout types, each with its own toolbar item and slash command item. The following sample adds three of them to the toolbar.
 
 | Type | Toolbar item | Slash command item |
 | --- | --- | --- |
@@ -38,17 +41,20 @@ editor.appendTo('#editor');
 | Error | `CalloutError` | `Error` |
 | Note | `CalloutNote` | `Note` |
 
-```typescript
-import { RichTextEditorUI, basicExtension, calloutExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/callout-callout-types/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/callout-callout-types/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, calloutExtension],
-    toolbarSettings: { items: ['CalloutInfo', 'CalloutWarning', 'CalloutNote'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/callout-callout-types" %}
 
 ## Insert a callout programmatically
+
+Use the `callout()` command to turn the current paragraph into a callout from code. Pass the callout variant to `callout()`.
 
 ```typescript
 // `editor` is the RichTextEditorUI instance created earlier on this page.

@@ -22,14 +22,16 @@ The editor stores content as a structured document. Only the nodes, marks and at
 
 `linkSettings.allowedProtocols` lists the protocols accepted for links. The default is `['http', 'https', 'mailto', 'tel']`, so links such as `javascript:` are rejected.
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/security-restrict-link-protocols/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/security-restrict-link-protocols/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    linkSettings: { allowedProtocols: ['https'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/security-restrict-link-protocols" %}
 
 Video and audio links are checked by the editor before they can be inserted.
 
@@ -37,15 +39,16 @@ Video and audio links are checked by the editor before they can be inserted.
 
 [Paste cleanup](./paste-cleanup) removes unsupported and unsafe markup from pasted content. Use `pasteCleanupSettings.deniedTags` and `deniedAttrs` to remove more.
 
-```typescript
-import { RichTextEditorUI, basicExtension, pasteCleanupExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/security-clean-pasted-content/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/security-clean-pasted-content/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, pasteCleanupExtension],
-    pasteCleanupSettings: { deniedTags: ['iframe', 'object', 'embed'], deniedAttrs: ['style'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/security-clean-pasted-content" %}
 
 ## Control file uploads
 

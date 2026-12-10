@@ -18,14 +18,16 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 Place the cursor in a paragraph and click **Quote**. Click it again to turn the blockquote back into a paragraph.
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/blockquote-insert-blockquote/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/blockquote-insert-blockquote/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    toolbarSettings: { items: ['Formats', 'Quote'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/blockquote-insert-blockquote" %}
 
 With [auto-format](../editor-configuration/interaction-settings#turn-auto-format-on-or-off) on, typing `> ` at the start of a paragraph creates a blockquote.
 
@@ -34,6 +36,8 @@ With [auto-format](../editor-configuration/interaction-settings#turn-auto-format
 When `slashCommandExtension` is loaded, type `/` and choose **Blockquote**.
 
 ## Insert a blockquote programmatically
+
+Use the `blockQuote()` command to turn the current paragraph into a blockquote from code.
 
 ```typescript
 // `editor` is the RichTextEditorUI instance created earlier on this page.

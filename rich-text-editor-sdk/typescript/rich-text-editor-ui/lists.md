@@ -24,14 +24,18 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 ## Create a numbered list
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+Add the `NumberFormatList` and `BulletFormatList` toolbar items to let users turn paragraphs into numbered or bulleted lists. Select one or more paragraphs and click an item to create the list.
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    toolbarSettings: { items: ['NumberFormatList', 'BulletFormatList'] }
-});
-editor.appendTo('#editor');
-```
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/lists-create-numbered-list/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/lists-create-numbered-list/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/lists-create-numbered-list" %}
 
 Keyboard shortcut: Ctrl + Shift + O (Cmd + Shift + O on macOS). With [auto-format](./editor-configuration/interaction-settings#turn-auto-format-on-or-off) on, typing `1. ` at the start of a paragraph starts a numbered list.
 
@@ -51,59 +55,54 @@ The `BulletFormatList` dropdown offers Disc, Circle and Square.
 
 Use `listSettings.numberFormatListItems` and `listSettings.bulletFormatListItems` to choose the styles in each dropdown. Each item has an `id`, the `text` shown, the `command` (`'setListStyle'`) and the CSS `listType`.
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/lists-customize-list-style-items/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/lists-customize-list-style-items/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    listSettings: {
-        numberFormatListItems: [
-            { id: 'NumberDecimal', text: '1, 2, 3', command: 'setListStyle', listType: 'decimal' },
-            { id: 'NumberUpperRoman', text: 'I, II, III', command: 'setListStyle', listType: 'upper-roman' }
-        ],
-        bulletFormatListItems: [
-            { id: 'BulletDisc', text: 'Disc', command: 'setListStyle', listType: 'disc' },
-            { id: 'BulletSquare', text: 'Square', command: 'setListStyle', listType: 'square' }
-        ]
-    },
-    toolbarSettings: { items: ['NumberFormatList', 'BulletFormatList'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/lists-customize-list-style-items" %}
 
 ## Insert a checklist
 
 A checklist shows a checkbox before each item. Users click a checkbox to mark the item done; pressing Enter adds a new unchecked item.
 
-```typescript
-import { RichTextEditorUI, basicExtension, checklistExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/lists-insert-checklist/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/lists-insert-checklist/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, checklistExtension],
-    toolbarSettings: { items: ['NumberFormatList', 'BulletFormatList', 'Checklist'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/lists-insert-checklist" %}
 
 ### Change the checklist marker style
 
 `listSettings.checklistType` sets the checkbox shape: `'Square'` (default) or `'Circle'`.
 
-```typescript
-import { RichTextEditorUI, basicExtension, checklistExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/lists-change-checklist-marker-style/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/lists-change-checklist-marker-style/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, checklistExtension],
-    listSettings: { checklistType: 'Circle' },
-    toolbarSettings: { items: ['Checklist'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/lists-change-checklist-marker-style" %}
 
 ## Create nested lists
 
 Press Tab at the start of a list item to nest it under the item above, and Shift + Tab to move it back out.
 
 ## Create lists programmatically
+
+Use the list commands to create and change lists from code. Each command applies to the paragraphs in the selection.
 
 ```typescript
 // `editor` is the RichTextEditorUI instance created earlier on this page.

@@ -16,22 +16,18 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 ## Enable version history
 
-```typescript
-import {
-    RichTextEditorUI, standardExtension, versionHistoryExtension, IndexedDbVersionHistoryStorage
-} from '@syncfusion/ej2-richtexteditor-ui';
+Load `versionHistoryExtension` and set a storage in `versionHistorySettings.storage`. The following sample stores versions in the browser with `IndexedDbVersionHistoryStorage` and adds the `VersionHistory` toolbar item.
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [standardExtension, versionHistoryExtension],
-    versionHistorySettings: {
-        storage: new IndexedDbVersionHistoryStorage('my-app'),
-        documentId: 'article-42',
-        user: { id: 'u1', name: 'Alex Morgan' }
-    },
-    toolbarSettings: { items: ['Bold', 'Italic', '|', 'VersionHistory'] }
-});
-editor.appendTo('#editor');
-```
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/version-history-enable-version-history/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/version-history-enable-version-history/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/version-history-enable-version-history" %}
 
 The `VersionHistory` toolbar item opens the History panel. Its dropdown offers **Save current revision** and **Open version history**.
 
@@ -75,21 +71,16 @@ editor.ui.versionHistory.createVersion({ name: 'Draft 1' });
 | `maxAgeMs` | `2592000000` (30 days) | Age of the oldest automatic version kept |
 | `maxCount` | `null` | Most automatic versions kept |
 
-```typescript
-import {
-    RichTextEditorUI, IndexedDbVersionHistoryStorage, standardExtension, versionHistoryExtension
-} from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/version-history-limit-how-many-versions-are-kept/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/version-history-limit-how-many-versions-are-kept/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [standardExtension, versionHistoryExtension],
-    versionHistorySettings: {
-        storage: new IndexedDbVersionHistoryStorage('my-app'),
-        autoSnapshot: { debounceMs: 5000 },
-        retention: { enable: true, maxCount: 50 }
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/version-history-limit-how-many-versions-are-kept" %}
 
 ## View and restore a version
 
@@ -105,20 +96,16 @@ From a version's menu, users can rename, pin or delete it.
 
 `canPerform` receives the action (`'create'`, `'rename'`, `'protect'`, `'delete'`, `'restore'` or `'import'`) and the version. Return `false` to block it; the matching menu items are disabled.
 
-```typescript
-import {
-    RichTextEditorUI, IndexedDbVersionHistoryStorage, standardExtension, versionHistoryExtension
-} from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/version-history-control-version-history-permissi/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/version-history-control-version-history-permissi/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [standardExtension, versionHistoryExtension],
-    versionHistorySettings: {
-        storage: new IndexedDbVersionHistoryStorage('my-app'),
-        canPerform: (action) => action !== 'delete'
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/version-history-control-version-history-permissi" %}
 
 ## Manage versions programmatically
 

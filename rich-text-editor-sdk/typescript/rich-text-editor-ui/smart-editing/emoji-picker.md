@@ -18,15 +18,16 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 Add the `EmojiPicker` toolbar item. The picker groups emoji by category and has a search box that matches names and keywords. A Special characters group lists symbols such as ©, ™ and →.
 
-```typescript
-import { RichTextEditorUI, basicExtension, emojiExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/emoji-picker-insert-emoji-toolbar/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/emoji-picker-insert-emoji-toolbar/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, emojiExtension],
-    toolbarSettings: { items: ['Bold', 'Italic', '|', 'EmojiPicker'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/emoji-picker-insert-emoji-toolbar" %}
 
 ## Insert emoji by typing a colon
 
@@ -48,47 +49,31 @@ When `slashCommandExtension` is also loaded, include `'Emoji'` in `slashCommandS
 
 Each custom item has a `value` (the character inserted), a `name`, optional `keywords` used by search, and a `groupBy` category. Special characters are always added after your items.
 
-```typescript
-import { RichTextEditorUI, basicExtension, emojiExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/emoji-picker-customize-emoji-picker/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/emoji-picker-customize-emoji-picker/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, emojiExtension],
-    emojiSettings: {
-        items: [
-            { value: '👍', name: 'Thumbs up', keywords: ['approve', 'ok'], groupBy: 'Reactions' },
-            { value: '❤️', name: 'Heart', keywords: ['love'], groupBy: 'Reactions' },
-            { value: '✅', name: 'Done', keywords: ['check', 'complete'], groupBy: 'Status' }
-        ],
-        showRecent: false,
-        popupWidth: '320px'
-    },
-    toolbarSettings: { items: ['EmojiPicker'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/emoji-picker-customize-emoji-picker" %}
 
 ## Handle emoji selection
 
 `emojiSettings.itemSelect` fires before an emoji is inserted. Set `args.cancel` to `true` to stop the insertion; `args.item` is the selected item.
 
-```typescript
-import {
-    RichTextEditorUI, basicExtension, emojiExtension, EmojiItemSelectEventArgs
-} from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/emoji-picker-handle-emoji-selection/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/emoji-picker-handle-emoji-selection/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, emojiExtension],
-    emojiSettings: {
-        itemSelect: (args: EmojiItemSelectEventArgs) => {
-            if (args.item.value === '👎') {
-                args.cancel = true;
-            }
-        }
-    },
-    toolbarSettings: { items: ['EmojiPicker'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/emoji-picker-handle-emoji-selection" %}
 
 ## See also
 

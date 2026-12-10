@@ -14,14 +14,16 @@ Paste cleanup processes content pasted from other applications so it fits the ed
 
 N> The samples on this page assume the package, a theme and a host element are set up. See [Prerequisites](./editor-configuration/basic-setup#prerequisites).
 
-```typescript
-import { RichTextEditorUI, basicExtension, pasteCleanupExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/paste-cleanup-paste-cleanup/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/paste-cleanup-paste-cleanup/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, pasteCleanupExtension]
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/paste-cleanup-paste-cleanup" %}
 
 ## Configure paste cleanup settings
 
@@ -41,44 +43,46 @@ With `prompt` set to `true`, a dialog asks the user how to paste:
 * **Clean formatting** keeps the structure (headings, lists, tables, links) and removes styles.
 * **Plain text** pastes the text only.
 
-```typescript
-import { RichTextEditorUI, basicExtension, pasteCleanupExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/paste-cleanup-show-paste-options-prompt/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/paste-cleanup-show-paste-options-prompt/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, pasteCleanupExtension],
-    pasteCleanupSettings: { prompt: true }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/paste-cleanup-show-paste-options-prompt" %}
 
 ## Paste as plain text
 
 Set `plainText` to `true` to always paste plain text. Users can also paste plain text once with Ctrl + Shift + V (Cmd + Shift + V on macOS).
 
-```typescript
-import { RichTextEditorUI, basicExtension, pasteCleanupExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/paste-cleanup-paste-as-plain-text/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/paste-cleanup-paste-as-plain-text/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, pasteCleanupExtension],
-    pasteCleanupSettings: { plainText: true }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/paste-cleanup-paste-as-plain-text" %}
 
 ## Remove denied tags and attributes
 
-```typescript
-import { RichTextEditorUI, basicExtension, pasteCleanupExtension } from '@syncfusion/ej2-richtexteditor-ui';
+Use `deniedTags` to remove elements, and `deniedAttrs` to remove attributes, from content pasted from other sources. In the following sample, pasted `iframe`, `object` and `form` elements are removed, and the `class`, `id` and `title` attributes are stripped from the rest.
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, pasteCleanupExtension],
-    pasteCleanupSettings: {
-        deniedTags: ['iframe', 'object', 'form'],
-        deniedAttrs: ['class', 'id', 'title']
-    }
-});
-editor.appendTo('#editor');
-```
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/paste-cleanup-remove-denied-tags-attributes/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/paste-cleanup-remove-denied-tags-attributes/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/paste-cleanup-remove-denied-tags-attributes" %}
 
 ## Paste images from external sources
 
@@ -97,18 +101,16 @@ When `markdownExtension` is loaded, Markdown text pasted into the editor is conv
 
 Both events are raised for HTML pastes. A plain-text paste raises neither.
 
-```typescript
-import { RichTextEditorUI, basicExtension, pasteCleanupExtension, PasteCleanupArgs } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/paste-cleanup-customize-pasted-content-paste-cle/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/paste-cleanup-customize-pasted-content-paste-cle/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, pasteCleanupExtension],
-    afterPasteCleanup: (args: PasteCleanupArgs) => {
-        console.log(`Pasted from ${args.pasteSource}`);
-        args.value = args.value.replace(/Confidential/g, '');
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/paste-cleanup-customize-pasted-content-paste-cle" %}
 
 N> Pasting a URL over selected text creates a link. See [Links](./links).
 

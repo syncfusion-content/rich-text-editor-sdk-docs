@@ -18,19 +18,16 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 Import the extensions you need from `@syncfusion/ej2-richtexteditor-ui` and pass them to the `extensions` property. Then add their items to the toolbar.
 
-```typescript
-import {
-    RichTextEditorUI, basicExtension, tableExtension, imageExtension
-} from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-load-extensions-extensions-property/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-load-extensions-extensions-property/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, tableExtension, imageExtension],
-    toolbarSettings: {
-        items: ['Undo', 'Redo', '|', 'Bold', 'Italic', 'Underline', '|', 'Formats', '|', 'Link', 'Image', 'Table']
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-load-extensions-extensions-property" %}
 
 N> Set `extensions` when you create the editor. Changing it after the editor is rendered has no effect.
 
@@ -40,12 +37,16 @@ If the same extension appears more than once, for example on its own and inside 
 
 `basicExtension` loads the extensions for everyday text editing. The editor loads it when `extensions` is not set or is an empty array, so the following two editors are the same.
 
-```typescript
-import { RichTextEditorUI, basicExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-use-basic-extension-preset/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-use-basic-extension-preset/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editorA: RichTextEditorUI = new RichTextEditorUI({});
-const editorB: RichTextEditorUI = new RichTextEditorUI({ extensions: [basicExtension] });
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-use-basic-extension-preset" %}
 
 The basic preset contains bold, italic, underline, strikethrough, headings and paragraph formats, blockquote, links, numbered and bulleted lists, inline code and horizontal line. Its default toolbar is:
 
@@ -58,19 +59,16 @@ The basic preset contains bold, italic, underline, strikethrough, headings and p
 
 `standardExtension` loads everything in the basic preset plus the full set of built-in editing features, such as tables, images, video, audio, font and color tools, code blocks, callouts, find and replace, import and export, and AI Assist. Use it when you want a full-featured editor without listing each extension.
 
-```typescript
-import { RichTextEditorUI, standardExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-use-standard-extension-preset/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-use-standard-extension-preset/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [standardExtension],
-    toolbarSettings: {
-        items: ['Undo', 'Redo', '|', 'Bold', 'Italic', 'FontName', 'FontSize', 'FontColor', 'BackgroundColor', '|',
-            'Formats', 'Alignment', 'NumberFormatList', 'BulletFormatList', '|',
-            'Link', 'Image', 'Video', 'Table', 'CodeBlock', '|', 'FindReplace', 'SourceCode', 'FullScreen']
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-use-standard-extension-preset" %}
 
 N> A preset loads features, but it does not change the toolbar. Add the items you want with `toolbarSettings.items`.
 
@@ -78,19 +76,16 @@ N> A preset loads features, but it does not change the toolbar. Add the items yo
 
 List a preset and individual extensions together to start from the preset and add only what you need.
 
-```typescript
-import {
-    RichTextEditorUI, basicExtension, fontColorExtension, backgroundColorExtension, emojiExtension
-} from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-combine-preset-individual-extensions/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-combine-preset-individual-extensions/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, fontColorExtension, backgroundColorExtension, emojiExtension],
-    toolbarSettings: {
-        items: ['Bold', 'Italic', 'FontColor', 'BackgroundColor', '|', 'EmojiPicker']
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-combine-preset-individual-extensions" %}
 
 When you list extensions without a preset, the editor loads only those extensions. For example, `extensions: [boldExtension]` gives an editor with bold formatting only.
 
@@ -114,16 +109,16 @@ The following extensions are not part of either preset. Add them to `extensions`
 | `versionHistoryExtension` | Saved versions with view and restore | `versionHistorySettings` |
 | `collaborationExtension` | Real-time collaboration with Yjs | `collaborationSettings` |
 
-```typescript
-import { RichTextEditorUI, standardExtension, commentsExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-load-optional-extensions/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-load-optional-extensions/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [standardExtension, commentsExtension],
-    commentSettings: { user: { id: 'u1', name: 'Alex' } },
-    toolbarSettings: { items: ['Bold', 'Italic', '|', 'AddComment', 'ViewComments'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-load-optional-extensions" %}
 
 ## Built-in extensions reference
 

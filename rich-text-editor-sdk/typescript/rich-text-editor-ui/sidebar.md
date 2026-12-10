@@ -16,6 +16,8 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 ## Configure sidebar settings
 
+Use `sidebarSettings` to set where the sidebar opens, how it is laid out and how wide it is. The sidebar hosts panels such as Comments, Changes and History.
+
 | Property | Default | Description |
 | --- | --- | --- |
 | `position` | `'Right'` | Shows the sidebar on the `'Left'` or `'Right'` |
@@ -27,17 +29,16 @@ N> The samples on this page assume the package, a theme and a host element are s
 | `dockBreakpoint` | `'960px'` | In `'Auto'` layout, editor width from which the sidebar is placed beside the content |
 | `overlayBreakpoint` | `'600px'` | In `'Auto'` layout, editor width below which the sidebar covers the content |
 
-```typescript
-import { RichTextEditorUI, standardExtension, commentsExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/sidebar-configure-sidebar-settings/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/sidebar-configure-sidebar-settings/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [standardExtension, commentsExtension],
-    commentSettings: { user: { id: 'u1', name: 'Alex' } },
-    sidebarSettings: { position: 'Right', type: 'Auto', width: '320px' },
-    toolbarSettings: { items: ['Bold', 'Italic', '|', 'AddComment', 'ViewComments'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/sidebar-configure-sidebar-settings" %}
 
 ## Choose a sidebar layout
 
@@ -52,24 +53,23 @@ Users can also switch between the docked and floating views from the view menu i
 
 ## Prevent the sidebar from opening or closing
 
+The `beforeSidebarOpen` and `beforeSidebarClose` events are raised before a panel opens or closes. Set `args.cancel` to `true` to stop it. The following sample logs which panel is opening and in which layout.
+
 | Event | Arguments |
 | --- | --- |
 | `beforeSidebarOpen` | `panelId`, `mode`, `cancel` |
 | `beforeSidebarClose` | `panelId`, `mode`, `cancel` |
 
-```typescript
-import {
-    RichTextEditorUI, commentsExtension, standardExtension, BeforeSidebarOpenEventArgs
-} from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/sidebar-prevent-sidebar-opening-closing/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/sidebar-prevent-sidebar-opening-closing/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [standardExtension, commentsExtension],
-    beforeSidebarOpen: (args: BeforeSidebarOpenEventArgs) => {
-        console.log(`Opening ${args.panelId} in ${args.mode} layout`);
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/sidebar-prevent-sidebar-opening-closing" %}
 
 ## See also
 

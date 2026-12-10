@@ -16,18 +16,18 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 ## Enable track changes
 
-```typescript
-import { RichTextEditorUI, standardExtension, trackChangesExtension } from '@syncfusion/ej2-richtexteditor-ui';
+Load `trackChangesExtension`, set the current user in `trackChangesSettings.user`, and add the `TrackChanges` toolbar item. Turn on **Track Changes** from the item's menu, then edit the content to record changes.
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [standardExtension, trackChangesExtension],
-    trackChangesSettings: {
-        user: { id: 'u1', name: 'Alex Morgan', color: '#2563EB' }
-    },
-    toolbarSettings: { items: ['Bold', 'Italic', '|', 'TrackChanges'] }
-});
-editor.appendTo('#editor');
-```
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/track-changes-enable-track-changes/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/track-changes-enable-track-changes/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/track-changes-enable-track-changes" %}
 
 The `TrackChanges` toolbar item opens a menu with:
 
@@ -77,20 +77,16 @@ editor.ui.trackChanges.acceptTrackedChanges(ids);
 
 `canResolve` receives the change and the action (`'accept'` or `'reject'`).
 
-```typescript
-import { RichTextEditorUI, standardExtension, trackChangesExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/track-changes-control-who-can-resolve-changes/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/track-changes-control-who-can-resolve-changes/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const isReviewer: boolean = false;
-
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [standardExtension, trackChangesExtension],
-    trackChangesSettings: {
-        user: { id: 'u1', name: 'Alex Morgan' },
-        canResolve: (change, action) => action === 'accept' || isReviewer
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/track-changes-control-who-can-resolve-changes" %}
 
 ## Handle track changes events
 

@@ -18,15 +18,16 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 Clicking **Table** opens a grid. The user points to the number of columns and rows and clicks to insert the table. Users can also press Ctrl + Shift + E (Cmd + Shift + E on macOS), or choose **Table** in the slash command popup, to open the Insert Table dialog and type the number of rows and columns.
 
-```typescript
-import { RichTextEditorUI, basicExtension, tableExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/table-insert-table/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/table-insert-table/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, tableExtension],
-    toolbarSettings: { items: ['Bold', 'Italic', '|', 'Table'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/table-insert-table" %}
 
 To insert a table from code:
 
@@ -39,19 +40,16 @@ editor.commands().table().insertTable({ rows: 3, columns: 4, withHeaderRow: true
 
 When the cursor is in a table, the table quick toolbar appears. Its default items are `Row`, `Column`, `CellBackgroundColor`, `Align`, `VerticalAlign`, `Styles` and `Remove`. You can add `MergeCells`, `CellProperties` and `TableProperties`.
 
-```typescript
-import { RichTextEditorUI, basicExtension, tableExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/table-edit-tables-table-quick-toolbar/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/table-edit-tables-table-quick-toolbar/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, tableExtension],
-    quickToolbarSettings: {
-        table: ['Row', 'Column', '|', 'MergeCells', 'CellBackgroundColor', 'Align', 'VerticalAlign', '|',
-            'CellProperties', 'TableProperties', 'Styles', '|', 'Remove']
-    },
-    toolbarSettings: { items: ['Table'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/table-edit-tables-table-quick-toolbar" %}
 
 ## Insert and delete rows and columns
 
@@ -117,15 +115,16 @@ A style stays on the table when rows or columns are added.
 
 Users can drag column borders to resize columns. Set `tableSettings.resize` to `false` to turn this off.
 
-```typescript
-import { RichTextEditorUI, basicExtension, tableExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/table-resize-table-columns/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/table-resize-table-columns/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, tableExtension],
-    tableSettings: { resize: false }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/table-resize-table-columns" %}
 
 ## Delete a table
 

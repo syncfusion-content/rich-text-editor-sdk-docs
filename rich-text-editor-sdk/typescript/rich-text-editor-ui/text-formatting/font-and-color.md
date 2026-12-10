@@ -23,15 +23,18 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 ## Change the font family
 
-```typescript
-import { RichTextEditorUI, basicExtension, fontFamilyExtension, fontSizeExtension } from '@syncfusion/ej2-richtexteditor-ui';
+Load `fontFamilyExtension` and `fontSizeExtension`, and add the `FontName` and `FontSize` toolbar items. Select text and choose a font or size from the dropdown.
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, fontFamilyExtension, fontSizeExtension],
-    toolbarSettings: { items: ['FontName', 'FontSize', '|', 'Bold', 'Italic'] }
-});
-editor.appendTo('#editor');
-```
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/font-color-change-font-family/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/font-color-change-font-family/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/font-color-change-font-family" %}
 
 The default list contains Default, Arial, Helvetica, Times New Roman and Courier New. `Default` removes the font family so the text uses the editor's font.
 
@@ -39,24 +42,16 @@ The default list contains Default, Arial, Helvetica, Times New Roman and Courier
 
 Set `fontFamily.items` to the fonts you want. Each item has a `text` shown in the dropdown and a `value` applied to the text. Use `fontFamily.width` to set the dropdown width.
 
-```typescript
-import { RichTextEditorUI, basicExtension, fontFamilyExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/font-color-customize-font-family-items/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/font-color-customize-font-family-items/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, fontFamilyExtension],
-    fontFamily: {
-        width: '160px',
-        items: [
-            { text: 'Default', value: 'Default' },
-            { text: 'Segoe UI', value: 'Segoe UI' },
-            { text: 'Roboto', value: 'Roboto' },
-            { text: 'Georgia', value: 'Georgia' }
-        ]
-    },
-    toolbarSettings: { items: ['FontName'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/font-color-customize-font-family-items" %}
 
 N> To use a web font, load it on the page (for example with a Google Fonts link) before you add it to the list.
 
@@ -66,39 +61,33 @@ The default list contains Default, 8, 10, 12, 14, 16, 18 and 24 pixels.
 
 ## Customize font size items
 
-```typescript
-import { RichTextEditorUI, basicExtension, fontSizeExtension } from '@syncfusion/ej2-richtexteditor-ui';
+Use the `fontSize` property to replace the sizes in the dropdown and set its width. The following sample offers four sizes and `Default`.
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, fontSizeExtension],
-    fontSize: {
-        width: '80px',
-        items: [
-            { text: 'Default', value: 'Default' },
-            { text: '12', value: '12px' },
-            { text: '16', value: '16px' },
-            { text: '20', value: '20px' },
-            { text: '32', value: '32px' }
-        ]
-    },
-    toolbarSettings: { items: ['FontSize'] }
-});
-editor.appendTo('#editor');
-```
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/font-color-customize-font-size-items/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/font-color-customize-font-size-items/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/font-color-customize-font-size-items" %}
 
 ## Change the font color and background color
 
 `FontColor` changes the color of the text, and `BackgroundColor` highlights it. Both open a color picker. The default font color is `#DC2626` and the default background color is `#FFF7C7`; clicking the main part of the button applies the current color.
 
-```typescript
-import { RichTextEditorUI, basicExtension, fontColorExtension, backgroundColorExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/font-color-change-font-color-background-color/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/font-color-change-font-color-background-color/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, fontColorExtension, backgroundColorExtension],
-    toolbarSettings: { items: ['FontColor', 'BackgroundColor'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/font-color-change-font-color-background-color" %}
 
 ## Customize the color picker
 
@@ -113,26 +102,20 @@ editor.appendTo('#editor');
 | `modeSwitcher` | `false` | Shows a button to switch between palette and picker |
 | `showRecentColors` | `true` | Shows the colors the user picked recently |
 
-```typescript
-import {
-    RichTextEditorUI, backgroundColorExtension, basicExtension, fontColorExtension
-} from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/font-color-customize-color-picker/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/font-color-customize-color-picker/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, fontColorExtension, backgroundColorExtension],
-    fontColor: {
-        default: '#1D4ED8',
-        columns: 4,
-        modeSwitcher: true,
-        preset: { 'Brand': ['#1D4ED8', '#0F766E', '#B45309', '#BE123C', '#111827', '#6B7280', '#FFFFFF', '#000000'] }
-    },
-    backgroundColor: { mode: 'Picker', showRecentColors: false },
-    toolbarSettings: { items: ['FontColor', 'BackgroundColor'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/font-color-customize-color-picker" %}
 
 ## Apply fonts and colors programmatically
+
+Use the font and color commands to format the selected text from code.
 
 ```typescript
 // `editor` is the RichTextEditorUI instance created earlier on this page.

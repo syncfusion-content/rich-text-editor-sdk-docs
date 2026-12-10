@@ -23,51 +23,63 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 ## Auto toolbar
 
-```typescript
-import { RichTextEditorUI, standardExtension } from '@syncfusion/ej2-richtexteditor-ui';
+Set `type` to `'Auto'`, the default, to let the editor choose the layout for the device: `Scrollable` on touch devices and `Expanded` on desktop.
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [standardExtension],
-    toolbarSettings: { type: 'Auto' }
-});
-editor.appendTo('#editor');
-```
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar-types-auto-toolbar/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar-types-auto-toolbar/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar-types-auto-toolbar" %}
 
 ## Expanded toolbar
 
-```typescript
-import { RichTextEditorUI, standardExtension } from '@syncfusion/ej2-richtexteditor-ui';
+Set `type` to `'Expanded'` to show the items that fit in the toolbar and move the rest into a panel that opens below it from the overflow button.
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [standardExtension],
-    toolbarSettings: { type: 'Expanded' }
-});
-editor.appendTo('#editor');
-```
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar-types-expanded-toolbar/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar-types-expanded-toolbar/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar-types-expanded-toolbar" %}
 
 ## Multi-row toolbar
 
-```typescript
-import { RichTextEditorUI, standardExtension } from '@syncfusion/ej2-richtexteditor-ui';
+Set `type` to `'MultiRow'` to wrap items onto as many rows as needed, so every item stays visible.
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [standardExtension],
-    toolbarSettings: { type: 'MultiRow' }
-});
-editor.appendTo('#editor');
-```
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar-types-multi-row-toolbar/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar-types-multi-row-toolbar/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar-types-multi-row-toolbar" %}
 
 ## Scrollable toolbar
 
-```typescript
-import { RichTextEditorUI, standardExtension } from '@syncfusion/ej2-richtexteditor-ui';
+Set `type` to `'Scrollable'` to keep all items in one row and let users scroll the row horizontally.
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [standardExtension],
-    toolbarSettings: { type: 'Scrollable' }
-});
-editor.appendTo('#editor');
-```
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar-types-scrollable-toolbar/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar-types-scrollable-toolbar/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar-types-scrollable-toolbar" %}
 
 You can change `type` at runtime; the toolbar re-renders with the new layout.
 

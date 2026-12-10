@@ -27,18 +27,16 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 List the items you want in `toolbarSettings.items`. Use `'|'` to add a separator between groups.
 
-```typescript
-import { RichTextEditorUI, standardExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar-configure-toolbar-items/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar-configure-toolbar-items/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [standardExtension],
-    toolbarSettings: {
-        items: ['Undo', 'Redo', '|', 'Bold', 'Italic', 'Underline', '|',
-            'Formats', 'FontName', 'FontSize', '|', 'NumberFormatList', 'BulletFormatList', '|', 'Link', 'Image', 'Table']
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar-configure-toolbar-items" %}
 
 N> An item is shown only when its extension is loaded. See [Extensions](../extensions).
 
@@ -73,38 +71,46 @@ When `items` is not set, the toolbar shows the items of the basic preset:
 
 Set `toolbarSettings.enable` to `false` to hide the toolbar. The quick toolbar, slash commands and keyboard shortcuts keep working.
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar-show-hide-toolbar/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar-show-hide-toolbar/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    toolbarSettings: { enable: false }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar-show-hide-toolbar" %}
 
 ## Set the toolbar position
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+Use `toolbarSettings.position` to show the toolbar at the `'Top'` (default) or `'Bottom'` of the editor. The following sample places it at the bottom.
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    toolbarSettings: { position: 'Bottom' }
-});
-editor.appendTo('#editor');
-```
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar-set-toolbar-position/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar-set-toolbar-position/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar-set-toolbar-position" %}
 
 ## Enable a floating toolbar
 
 With `enableFloating` on, the toolbar stays at the top of the viewport while the user scrolls through a long document. Use `floatingOffset` to leave space for a fixed page header.
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar-enable-floating-toolbar/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar-enable-floating-toolbar/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    toolbarSettings: { enableFloating: true, floatingOffset: 64 }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar-enable-floating-toolbar" %}
 
 ## Update toolbar items at runtime
 
@@ -132,18 +138,16 @@ editor.updateToolbarItems([
 
 The `toolbarSettings.updatedToolbarStatus` event fires when the formatting at the cursor changes. Use it to keep your own UI in sync with the editor. The arguments report the active marks (such as bold and italic), the block formats (such as heading, list or alignment) and the styles (font color, background color, font size, font family and line height).
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar-get-toolbar-formatting-status/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar-get-toolbar-formatting-status/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    toolbarSettings: {
-        updatedToolbarStatus: (args) => {
-            console.log(args.activeMarks, args.blockFormats, args.styles);
-        }
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar-get-toolbar-formatting-status" %}
 
 ## Navigate the toolbar with the keyboard
 

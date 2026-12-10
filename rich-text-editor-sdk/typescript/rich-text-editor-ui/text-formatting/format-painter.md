@@ -16,15 +16,18 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 ## Copy and apply formatting with the format painter
 
-```typescript
-import { RichTextEditorUI, standardExtension } from '@syncfusion/ej2-richtexteditor-ui';
+The format painter is part of `standardExtension`. Add the `FormatPainter` item to the toolbar to let users copy formatting from one piece of text and apply it to another.
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [standardExtension],
-    toolbarSettings: { items: ['Bold', 'Italic', 'FontColor', '|', 'FormatPainter'] }
-});
-editor.appendTo('#editor');
-```
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/format-painter-copy-apply-formatting-format-pain/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/format-painter-copy-apply-formatting-format-pain/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/format-painter-copy-apply-formatting-format-pain" %}
 
 1. Place the cursor in text that has the formatting you want.
 2. Click **Format Painter**.
@@ -51,22 +54,22 @@ Double-click **Format Painter** to keep it on (sticky mode). You can then apply 
 | `blocks` | Block names, such as `heading` or `blockquote`. `'*'` matches every block |
 | `attributes` | Attribute names per mark or block, such as `{ textStyle: ['color'] }` |
 
-```typescript
-import { RichTextEditorUI, standardExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/format-painter-choose-which-formats-format-paint/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/format-painter-choose-which-formats-format-paint/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [standardExtension],
-    formatPainterSettings: {
-        exclude: { blocks: ['*'], attributes: { textStyle: ['fontSize'] } }
-    },
-    toolbarSettings: { items: ['FormatPainter'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/format-painter-choose-which-formats-format-paint" %}
 
 N> Links, comments and tracked deletions are never copied.
 
 ## Use format painter commands
+
+Use the format painter commands to copy and apply formatting from code.
 
 | Command | Description |
 | --- | --- |
@@ -84,24 +87,23 @@ editor.commands().stopFormatPainter().apply();
 
 ## Handle format painter events
 
+Use the format painter events to track its mode and react when formatting is applied. The following sample logs each mode change.
+
 | Event | Raised | Arguments |
 | --- | --- | --- |
 | `formatPainterStateChange` | When the mode changes between `idle`, `once` and `sticky` | `previousMode`, `mode`, `hasCopiedFormat` |
 | `formatPainted` | After the copied formatting is applied | `ranges`, `marks`, `blockApplied`, `mode` |
 
-```typescript
-import {
-    RichTextEditorUI, standardExtension, FormatPainterStateChangeEventArgs
-} from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/format-painter-handle-format-painter-events/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/format-painter-handle-format-painter-events/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [standardExtension],
-    formatPainterStateChange: (args: FormatPainterStateChangeEventArgs) => {
-        console.log(`Format painter: ${args.previousMode} -> ${args.mode}`);
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/format-painter-handle-format-painter-events" %}
 
 ## See also
 

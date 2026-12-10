@@ -14,7 +14,7 @@ This page covers the setup the samples in this guide rely on, and the properties
 
 ## Prerequisites
 
-Every sample in this guide assumes the following setup.
+Every sample in this guide assumes the following setup. To create a new project with these steps, see [Getting started](../getting-started).
 
 1. Install the editor package. It installs the other Syncfusion packages the editor uses.
 
@@ -34,43 +34,46 @@ Every sample in this guide assumes the following setup.
 
 Use `width` and `height` to size the editor. Both accept pixels, percentages or any CSS unit. A number is treated as pixels. By default the editor fills the width of its container (`'100%'`) and grows with its content (`height: 'auto'`).
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/basic-setup-set-editor-width-height/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/basic-setup-set-editor-width-height/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    width: '800px',
-    height: 400
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/basic-setup-set-editor-width-height" %}
 
 ## Enable or disable the editor
 
 Set `enabled` to `false` to disable the editor. A disabled editor ignores input, and all toolbar items are disabled.
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/basic-setup-enable-disable-editor/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/basic-setup-enable-disable-editor/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    enabled: false
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/basic-setup-enable-disable-editor" %}
 
 ## Make the editor read-only
 
 Set `readOnly` to `true` to let users read and select content without changing it. Toolbar items that change content are disabled.
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/basic-setup-make-editor-read-only/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/basic-setup-make-editor-read-only/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    readOnly: true,
-    valueFormat: 'html',
-    value: '<p>This content cannot be edited.</p>'
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/basic-setup-make-editor-read-only" %}
 
 Some tools still work in read-only mode because they do not change content: for example, the source code view opens in read-only mode, and find and replace can search but not replace.
 
@@ -78,33 +81,31 @@ Some tools still work in read-only mode because they do not change content: for 
 
 Use `cssClass` to add one or more space-separated CSS classes to the editor's root element, and style the editor through them.
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/basic-setup-add-custom-css-classes/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/basic-setup-add-custom-css-classes/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    cssClass: 'e-custom-editor e-compact'
-});
-editor.appendTo('#editor');
-```
-
-```css
-.e-custom-editor {
-    border: 2px solid #4f46e5;
-}
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/basic-setup-add-custom-css-classes" %}
 
 ## Add HTML attributes to the editor
 
 Use `htmlAttributes` to set attributes on the editor's root element, such as `title`, `aria-label` or `name`.
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/basic-setup-add-html-attributes-editor/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/basic-setup-add-html-attributes-editor/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    htmlAttributes: { title: 'Article editor', name: 'article' }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/basic-setup-add-html-attributes-editor" %}
 
 ## See also
 

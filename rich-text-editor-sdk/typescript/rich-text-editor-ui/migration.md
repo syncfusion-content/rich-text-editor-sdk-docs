@@ -16,6 +16,8 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 ## Package and component name
 
+The Modern Rich Text Editor is published in its own package, and its class has a new name. Update the package and the imports in your code.
+
 | Rich Text Editor | Modern Rich Text Editor |
 | --- | --- |
 | `@syncfusion/ej2-richtexteditor` | `@syncfusion/ej2-richtexteditor-ui` |
@@ -48,14 +50,16 @@ const editor: RichTextEditorUI = new RichTextEditorUI({ extensions: [standardExt
 
 Content is set with the `value` property in the format named by `valueFormat`: `'json'` (default), `'html'` or `'markdown'`. Content placed inside the host element is not loaded. See [Editor value](./editor-value).
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/migration-content-loading/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/migration-content-loading/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    valueFormat: 'html',
-    value: '<p>Sample content</p>'
-});
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/migration-content-loading" %}
 
 ## Toolbar item name changes
 

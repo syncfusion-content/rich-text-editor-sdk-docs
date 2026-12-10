@@ -18,15 +18,16 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 Clicking **Video**, or pressing Ctrl + Alt + V (Cmd + Option + V on macOS), opens the Insert Video dialog. The user can browse for a file, drop a file on the dialog, or type a link. **Insert** is enabled when a file is chosen or the link is valid.
 
-```typescript
-import { RichTextEditorUI, basicExtension, videoExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/video-insert-video/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/video-insert-video/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, videoExtension],
-    toolbarSettings: { items: ['Bold', 'Italic', '|', 'Video'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/video-insert-video" %}
 
 ```typescript
 // `editor` is the RichTextEditorUI instance created earlier on this page.
@@ -34,6 +35,8 @@ editor.commands().video().insertVideo({ src: 'https://example.com/intro.mp4', wi
 ```
 
 ## Configure video settings
+
+Use `videoSettings` to control which videos users can insert, how they are stored, displayed and played, and where they are uploaded.
 
 | Property | Default | Description |
 | --- | --- | --- |

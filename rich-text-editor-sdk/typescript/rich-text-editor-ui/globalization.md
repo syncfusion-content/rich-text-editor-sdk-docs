@@ -18,29 +18,16 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 The editor's toolbar tooltips, dialog labels, buttons and messages are in English by default. To show them in another language, load the translations with `L10n.load` under the `richtexteditor-ui` key, and set the `locale` property.
 
-```typescript
-import { L10n } from '@syncfusion/ej2-base';
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/globalization-localize-editor/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/globalization-localize-editor/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-L10n.load({
-    'de-DE': {
-        'richtexteditor-ui': {
-            undo: 'Rückgängig',
-            redo: 'Wiederholen',
-            bold: 'Fett',
-            italic: 'Kursiv',
-            underline: 'Unterstrichen',
-            strikethrough: 'Durchgestrichen'
-        }
-    }
-});
-
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    locale: 'de-DE',
-    toolbarSettings: { items: ['Undo', 'Redo', '|', 'Bold', 'Italic', 'Underline', 'Strikethrough'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/globalization-localize-editor" %}
 
 Keys you don't translate fall back to English. You can change `locale` at runtime; the toolbar and quick toolbars update.
 
@@ -52,15 +39,16 @@ Each built-in item and dialog has a key, for example `bold`, `insertImage`, `dia
 
 Set `enableRtl` to `true` for right-to-left languages such as Arabic and Hebrew. The editor layout, toolbar and content direction are flipped.
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/globalization-right-left-support/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/globalization-right-left-support/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    enableRtl: true,
-    locale: 'ar'
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/globalization-right-left-support" %}
 
 ## See also
 

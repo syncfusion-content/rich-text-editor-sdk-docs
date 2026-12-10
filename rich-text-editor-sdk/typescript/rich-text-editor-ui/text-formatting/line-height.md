@@ -16,54 +16,54 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 ## Set the line height of paragraphs
 
-```typescript
-import { RichTextEditorUI, basicExtension, lineHeightExtension } from '@syncfusion/ej2-richtexteditor-ui';
+Load `lineHeightExtension` and add the `LineHeight` toolbar item. Place the cursor in a paragraph, or select several, and choose a value from the dropdown.
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, lineHeightExtension],
-    toolbarSettings: { items: ['Bold', 'Italic', '|', 'LineHeight'] }
-});
-editor.appendTo('#editor');
-```
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/line-height-set-line-height-paragraphs/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/line-height-set-line-height-paragraphs/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/line-height-set-line-height-paragraphs" %}
 
 The default list contains Default, 1, 1.15, 1.5, 2, 2.5 and 3. A number is a multiplier of the font size, as in CSS. `Default` removes the line height so the paragraph uses the editor's style.
 
 ## Customize line height items
 
-```typescript
-import { RichTextEditorUI, basicExtension, lineHeightExtension } from '@syncfusion/ej2-richtexteditor-ui';
+Use the `lineHeight` property to replace the values in the dropdown. The following sample offers named values such as **Single**, **Relaxed** and **Double**.
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, lineHeightExtension],
-    lineHeight: {
-        items: [
-            { text: 'Default', value: 'Default' },
-            { text: 'Single', value: '1' },
-            { text: 'Relaxed', value: '1.6' },
-            { text: 'Double', value: '2' }
-        ]
-    },
-    toolbarSettings: { items: ['LineHeight'] }
-});
-editor.appendTo('#editor');
-```
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/line-height-customize-line-height-items/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/line-height-customize-line-height-items/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/line-height-customize-line-height-items" %}
 
 ## Allow custom line height values
 
 Content loaded or pasted into the editor can use line heights that are not in the list. With `supportAllValues` set to `true`, the dropdown shows such a value as a custom entry, so the user can see and keep it.
 
-```typescript
-import { RichTextEditorUI, basicExtension, lineHeightExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/line-height-allow-custom-line-height-values/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/line-height-allow-custom-line-height-values/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, lineHeightExtension],
-    lineHeight: { supportAllValues: true },
-    toolbarSettings: { items: ['LineHeight'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/line-height-allow-custom-line-height-values" %}
 
 ## Set the line height programmatically
+
+Use the `lineHeight()` command to set the line height of the paragraphs in the selection from code.
 
 ```typescript
 // `editor` is the RichTextEditorUI instance created earlier on this page.

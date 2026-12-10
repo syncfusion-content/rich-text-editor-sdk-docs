@@ -32,26 +32,31 @@ On macOS, use Cmd in place of Ctrl.
 
 These formats are part of the basic preset, so the default editor already has them.
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/inline-formats-apply-bold-italic-underline-strik/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/inline-formats-apply-bold-italic-underline-strik/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    toolbarSettings: { items: ['Bold', 'Italic', 'Underline', 'Strikethrough'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/inline-formats-apply-bold-italic-underline-strik" %}
 
 ## Apply subscript and superscript
 
-```typescript
-import { RichTextEditorUI, basicExtension, subscriptExtension, superscriptExtension } from '@syncfusion/ej2-richtexteditor-ui';
+Load `subscriptExtension` and `superscriptExtension`, and add the `Subscript` and `Superscript` toolbar items. Select text and click an item to lower or raise it, as in H₂O or x².
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, subscriptExtension, superscriptExtension],
-    toolbarSettings: { items: ['Bold', 'Italic', '|', 'Subscript', 'Superscript'] }
-});
-editor.appendTo('#editor');
-```
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/inline-formats-apply-subscript-superscript/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/inline-formats-apply-subscript-superscript/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/inline-formats-apply-subscript-superscript" %}
 
 ## Format text as inline code
 
@@ -61,15 +66,16 @@ editor.appendTo('#editor');
 
 `UpperCase` and `LowerCase` change the letters of the selected text. Unlike a style, the change is made to the text itself.
 
-```typescript
-import { RichTextEditorUI, basicExtension, toUpperCaseExtension, toLowerCaseExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/inline-formats-change-text-case-uppercase-lowerc/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/inline-formats-change-text-case-uppercase-lowerc/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, toUpperCaseExtension, toLowerCaseExtension],
-    toolbarSettings: { items: ['UpperCase', 'LowerCase'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/inline-formats-change-text-case-uppercase-lowerc" %}
 
 ## Apply inline formats programmatically
 

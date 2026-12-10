@@ -43,55 +43,31 @@ Any other field causes an error. The types of these fields, such as `NodeDefinit
 
 This extension adds a `note` block rendered as `<div class="e-note">`.
 
-```typescript
-import { RichTextEditorUI, basicExtension, editorDefineExtension, NodeContent } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/custom-extensions-add-custom-node/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/custom-extensions-add-custom-node/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const noteExtension = editorDefineExtension({
-    name: 'note',
-    priority: 10,
-    nodes: () => [{ name: 'note', group: 'block', content: NodeContent.inline().zeroOrMore() }],
-    domSpecs: () => ({ nodes: { note: { toDOM: () => ['div', { class: 'e-note' }, 0] } } })
-});
-
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, noteExtension]
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/custom-extensions-add-custom-node" %}
 
 ### Add a command and a keyboard shortcut
 
-```typescript
-import {
-    RichTextEditorUI, basicExtension, editorDefineExtension,
-    ExtensionDefinition, Command, CommandContext, ExtensionScope
-} from '@syncfusion/ej2-richtexteditor-ui';
+An extension can register commands with `commands` and bind keys to them with `keyboardShortcuts`. In the following sample, the `blockCounter` extension adds a `countBlocks` command and runs it when the user presses Mod+Shift+Y (Ctrl+Shift+Y on Windows, Cmd+Shift+Y on macOS).
 
-const blockCounter: ExtensionDefinition = {
-    name: 'blockCounter',
-    commands: (): Command[] => [{
-        name: 'countBlocks',
-        canExecute: (context: CommandContext): boolean => !!context.document,
-        execute: (context: CommandContext): void => {
-            console.log('Count the blocks of the document here.');
-        }
-    }],
-    keyboardShortcuts: function (this: ExtensionScope) {
-        const scope: ExtensionScope = this;
-        return {
-            'Mod-Shift-y': (): boolean => {
-                (scope.editor as any).execute('countBlocks');
-                return true;
-            }
-        };
-    }
-};
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/custom-extensions-add-command-keyboard-shortcut/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/custom-extensions-add-command-keyboard-shortcut/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, editorDefineExtension(blockCounter)]
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/custom-extensions-add-command-keyboard-shortcut" %}
 
 The handle can't be changed after it is created; to change an extension, call `editorDefineExtension()` again. You can list the same handle in several editors.
 
@@ -99,37 +75,16 @@ The handle can't be changed after it is created; to change an extension, call `e
 
 `editorDefineUIExtension()` takes a `name`, optional `defaultOptions` and a `create(editor, context, options)` function. `create` runs once when the editor renders, after the toolbar is built and before the `created` event. It returns an object with a `destroy()` method, which the editor calls when it is destroyed.
 
-```typescript
-import {
-    RichTextEditorUI, basicExtension, editorDefineUIExtension,
-    EditorUIExtensionContext, EditorUIExtensionInstance, EditorTemplateView
-} from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/custom-extensions-create-custom-ui-extension/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/custom-extensions-create-custom-ui-extension/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const wordCountBar = editorDefineUIExtension<{ template: string }>({
-    name: 'wordCountBar',
-    defaultOptions: { template: '<span>${words} words</span>' },
-    create: (editor: RichTextEditorUI, context: EditorUIExtensionContext, options: { template: string }): EditorUIExtensionInstance => {
-        const bar: HTMLElement = document.createElement('div');
-        editor.element.appendChild(bar);
-        const count = (): Object => ({ words: editor.getText().split(/\s+/).filter(Boolean).length });
-        const view: EditorTemplateView = context.renderTemplate(options.template, count(), bar);
-        const update = (): void => view.update(count());
-        editor.addEventListener('change', update);
-        return {
-            destroy: (): void => {
-                editor.removeEventListener('change', update);
-                view.destroy();
-                bar.remove();
-            }
-        };
-    }
-});
-
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, wordCountBar]
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/custom-extensions-create-custom-ui-extension" %}
 
 ### Render templates in a UI extension
 

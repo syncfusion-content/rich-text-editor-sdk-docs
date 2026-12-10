@@ -16,15 +16,18 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 ## Clear formatting from selected text
 
-```typescript
-import { RichTextEditorUI, basicExtension, clearFormatExtension } from '@syncfusion/ej2-richtexteditor-ui';
+Load `clearFormatExtension` and add the `ClearFormat` toolbar item. Select formatted text and click **Clear Format** to remove its formatting.
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, clearFormatExtension],
-    toolbarSettings: { items: ['Bold', 'Italic', 'Underline', '|', 'ClearFormat'] }
-});
-editor.appendTo('#editor');
-```
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/clear-format-clear-formatting-selected-text/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/clear-format-clear-formatting-selected-text/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/clear-format-clear-formatting-selected-text" %}
 
 The keyboard shortcut is Ctrl + Shift + R (Cmd + Shift + R on macOS). To clear formatting from code, call:
 
@@ -43,16 +46,16 @@ editor.commands().clearFormat().apply();
 | `clearBlockFormat` | `false` | Block formatting such as headings, blockquotes, alignment, indentation and lists, turning the blocks back into paragraphs |
 | `clearProtectedFormat` | `false` | Formatting that is normally kept, such as hyperlinks |
 
-```typescript
-import { RichTextEditorUI, basicExtension, clearFormatExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/clear-format-configure-what-clear-format-removes/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/clear-format-configure-what-clear-format-removes/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, clearFormatExtension],
-    clearFormatSettings: { clearInlineFormat: true, clearBlockFormat: true },
-    toolbarSettings: { items: ['Formats', 'Bold', '|', 'ClearFormat'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/clear-format-configure-what-clear-format-removes" %}
 
 ## See also
 

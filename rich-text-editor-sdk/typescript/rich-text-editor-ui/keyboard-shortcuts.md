@@ -62,31 +62,31 @@ Toolbar tooltips show the shortcut of each item.
 
 Set `keyBindings` to an object of actions and key combinations. Keys are separated by `+` and are not case-sensitive. The rest of the defaults stay as they are.
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/keyboard-shortcuts-change-keyboard-shortcuts/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/keyboard-shortcuts-change-keyboard-shortcuts/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    keyBindings: {
-        bold: 'alt+b',
-        redo: 'ctrl+y',
-        link: 'ctrl+shift+k'
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/keyboard-shortcuts-change-keyboard-shortcuts" %}
 
 ## Remove a keyboard shortcut
 
 Set an action to an empty string to remove its shortcut.
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/keyboard-shortcuts-remove-keyboard-shortcut/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/keyboard-shortcuts-remove-keyboard-shortcut/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    keyBindings: { strikethrough: '' }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/keyboard-shortcuts-remove-keyboard-shortcut" %}
 
 ## Keyboard shortcuts on macOS
 

@@ -29,29 +29,31 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 Set `quickToolbarSettings.enable` to `false` to turn off every quick toolbar.
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/quick-toolbar-enable-disable-quick-toolbar/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/quick-toolbar-enable-disable-quick-toolbar/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    quickToolbarSettings: { enable: false }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/quick-toolbar-enable-disable-quick-toolbar" %}
 
 ## Text quick toolbar
 
 The text quick toolbar opens when the user selects text. It is off by default; set `text` to the items you want. It accepts any main toolbar item.
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/quick-toolbar-text-quick-toolbar/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/quick-toolbar-text-quick-toolbar/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    quickToolbarSettings: {
-        text: ['Bold', 'Italic', 'Underline', '|', 'Formats', 'Link']
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/quick-toolbar-text-quick-toolbar" %}
 
 ## Link quick toolbar
 
@@ -106,30 +108,31 @@ Open when the user selects a video or an audio element. Both offer `Caption`, `A
 
 Set any quick toolbar list to the items you want, in order. Use `'|'` for separators and objects with an `actionId` for custom items.
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/quick-toolbar-customize-quick-toolbar-items/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/quick-toolbar-customize-quick-toolbar-items/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    quickToolbarSettings: {
-        image: ['AltText', 'Caption', '|', 'Replace', 'Remove'],
-        table: ['Row', 'Column', '|', 'MergeCells', 'CellProperties', 'TableProperties', '|', 'Remove']
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/quick-toolbar-customize-quick-toolbar-items" %}
 
 ## Append the quick toolbar to the document body
 
 When the editor sits in a narrow or scrollable container, the quick toolbar can be clipped. Set `enableAppendToBody` to `true` to mount it on `document.body`.
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/quick-toolbar-append-quick-toolbar-document-body/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/quick-toolbar-append-quick-toolbar-document-body/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    quickToolbarSettings: { enableAppendToBody: true }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/quick-toolbar-append-quick-toolbar-document-body" %}
 
 ## See also
 

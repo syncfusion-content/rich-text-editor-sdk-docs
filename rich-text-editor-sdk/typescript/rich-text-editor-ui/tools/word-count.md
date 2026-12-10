@@ -16,14 +16,18 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 ## Show the word and character count
 
-```typescript
-import { RichTextEditorUI, basicExtension, counterExtension } from '@syncfusion/ej2-richtexteditor-ui';
+Load `counterExtension` to show the number of words and characters at the bottom of the editor. The counts update as the user types.
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, counterExtension]
-});
-editor.appendTo('#editor');
-```
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/word-count-show-word-character-count/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/word-count-show-word-character-count/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/word-count-show-word-character-count" %}
 
 ## Configure the counter
 
@@ -37,34 +41,37 @@ editor.appendTo('#editor');
 
 Show only the character count:
 
-```typescript
-import { RichTextEditorUI, basicExtension, counterExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/word-count-configure-counter/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/word-count-configure-counter/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, counterExtension],
-    counterSettings: { words: { enable: false } }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/word-count-configure-counter" %}
 
 ## Set a character or word limit
 
-```typescript
-import { RichTextEditorUI, basicExtension, counterExtension } from '@syncfusion/ej2-richtexteditor-ui';
+Set `limit` in `counterSettings.characters` or `counterSettings.words` to cap the length of the content. In the following sample, content is limited to 500 characters, with extra characters trimmed automatically (`autoTrim`), and 100 words.
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, counterExtension],
-    counterSettings: {
-        characters: { limit: 500, autoTrim: true },
-        words: { limit: 100 }
-    }
-});
-editor.appendTo('#editor');
-```
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/word-count-set-character-word-limit/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/word-count-set-character-word-limit/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/word-count-set-character-word-limit" %}
 
 When both counts are turned off, the counter is hidden, but you can still read the counts from code.
 
 ## Get the character and word count programmatically
+
+Use the methods of `editor.ui.counter` to read the current counts, for example before saving the content.
 
 ```typescript
 // `editor` is the RichTextEditorUI instance created earlier on this page.

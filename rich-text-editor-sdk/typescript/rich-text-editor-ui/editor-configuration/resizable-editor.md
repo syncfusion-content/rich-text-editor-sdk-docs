@@ -16,42 +16,48 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 ## Enable editor resizing
 
-```typescript
-import { RichTextEditorUI, basicExtension, resizeExtension } from '@syncfusion/ej2-richtexteditor-ui';
+The following sample loads `resizeExtension`. Drag the resize handle to change the editor's height; vertical is the default direction.
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, resizeExtension]
-});
-editor.appendTo('#editor');
-```
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/resizable-editor-enable-editor-resizing/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/resizable-editor-enable-editor-resizing/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/resizable-editor-enable-editor-resizing" %}
 
 ## Set the resize direction
 
 `resizeSettings.direction` sets which way the editor can be resized: `'vertical'` (default), `'horizontal'` or `'both'`.
 
-```typescript
-import { RichTextEditorUI, basicExtension, resizeExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/resizable-editor-set-resize-direction/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/resizable-editor-set-resize-direction/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, resizeExtension],
-    resizeSettings: { direction: 'both' }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/resizable-editor-set-resize-direction" %}
 
 ## Set the minimum and maximum editor size
 
 Use `minWidth`, `maxWidth`, `minHeight` and `maxHeight` to limit how far the editor can be resized. Each accepts a number in pixels or a CSS size string.
 
-```typescript
-import { RichTextEditorUI, basicExtension, resizeExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/resizable-editor-set-minimum-maximum-editor-size/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/resizable-editor-set-minimum-maximum-editor-size/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, resizeExtension],
-    resizeSettings: { direction: 'both', minHeight: 200, maxHeight: 800, minWidth: 400, maxWidth: '100%' }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/resizable-editor-set-minimum-maximum-editor-size" %}
 
 ## Handle editor resize events
 
@@ -63,17 +69,16 @@ editor.appendTo('#editor');
 
 `width` and `height` are the current size in pixels; `originalWidth` and `originalHeight` are the size when the resize started.
 
-```typescript
-import { RichTextEditorUI, ResizeStopEventArgs, basicExtension, resizeExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/resizable-editor-handle-editor-resize-events/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/resizable-editor-handle-editor-resize-events/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, resizeExtension],
-    resizeStop: (args: ResizeStopEventArgs) => {
-        localStorage.setItem('editorHeight', String(args.height));
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/resizable-editor-handle-editor-resize-events" %}
 
 N> The same events are raised when the user resizes an image or a video in the editor.
 

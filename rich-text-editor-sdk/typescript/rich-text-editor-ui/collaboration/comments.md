@@ -16,19 +16,18 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 ## Enable comments
 
-```typescript
-import { RichTextEditorUI, standardExtension, commentsExtension } from '@syncfusion/ej2-richtexteditor-ui';
+Load `commentsExtension`, set the current user in `commentSettings.user`, and add the `AddComment` and `ViewComments` toolbar items. Select text and click **Add Comment** to start a thread.
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [standardExtension, commentsExtension],
-    commentSettings: {
-        user: { id: 'u1', name: 'Alex Morgan' },
-        documentId: 'article-42'
-    },
-    toolbarSettings: { items: ['Bold', 'Italic', '|', 'AddComment', 'ViewComments'] }
-});
-editor.appendTo('#editor');
-```
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/comments-enable-comments/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/comments-enable-comments/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/comments-enable-comments" %}
 
 | Toolbar item | Action |
 | --- | --- |
@@ -121,20 +120,16 @@ When a provider call fails, the editor keeps the user's changes and raises `comm
 
 `canPerform` receives the action (`'create'`, `'edit'`, `'delete'`, `'resolve'` or `'reopen'`) and the author of the item. Return `false` to block the action.
 
-```typescript
-import { RichTextEditorUI, commentsExtension, standardExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/comments-control-comment-permissions/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/comments-control-comment-permissions/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const currentUser = { id: 'u1', name: 'Alex Morgan' };
-
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [standardExtension, commentsExtension],
-    commentSettings: {
-        user: currentUser,
-        canPerform: (action, actor) => action === 'create' || actor.id === currentUser.id
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/comments-control-comment-permissions" %}
 
 ## Manage comments programmatically
 
@@ -165,20 +160,16 @@ These events are set inside `commentSettings`.
 | `beforeCommentDelete` | Before an orphaned thread is deleted by the orphan policy | `threadId`, `thread`, `deleteReason`, `cancel` |
 | `commentSyncStateChange` | When the sync state with the provider changes | `status`, `previousState`, `currentState`, `reason` |
 
-```typescript
-import { RichTextEditorUI, commentsExtension, standardExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/comments-handle-comment-events/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/comments-handle-comment-events/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [standardExtension, commentsExtension],
-    commentSettings: {
-        user: { id: 'u1', name: 'Alex Morgan' },
-        commentChange: (args) => {
-            console.log(args.action, args.threadId);
-        }
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/comments-handle-comment-events" %}
 
 ## Using comments with collaboration
 

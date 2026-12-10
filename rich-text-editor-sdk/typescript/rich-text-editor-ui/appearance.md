@@ -23,7 +23,7 @@ npm install @syncfusion/ej2-tailwind3-theme
 ```
 
 ```css
-@import '../node_modules/@syncfusion/ej2-tailwind3-theme/styles/rich-text-editor-ui/index.css';
+@import '../node_modules/@syncfusion/ej2-tailwind3-theme/styles/richtexteditor-ui/index.css';
 ```
 
 For the full list of themes, see [Themes](https://ej2.syncfusion.com/documentation/appearance/theme#theme-packages).
@@ -38,20 +38,16 @@ Use [Theme Studio](https://ej2.syncfusion.com/themestudio/) to change theme colo
 
 Add your own classes with `cssClass` and style the editor through them.
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/appearance-customize-styles-css/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/appearance-customize-styles-css/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    cssClass: 'e-article-editor'
-});
-editor.appendTo('#editor');
-```
-
-```css
-.e-article-editor {
-    border-radius: 8px;
-}
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/appearance-customize-styles-css" %}
 
 ## Use the editor with Tailwind CSS
 

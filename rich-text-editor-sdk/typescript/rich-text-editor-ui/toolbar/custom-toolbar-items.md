@@ -18,40 +18,31 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 Add an object to `toolbarSettings.items` with an `actionId` and the usual toolbar item fields, such as `tooltipText`, `prefixIcon` or `text`.
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/custom-toolbar-items-add-custom-toolbar-item/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/custom-toolbar-items-add-custom-toolbar-item/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    toolbarSettings: {
-        items: ['Bold', 'Italic', '|',
-            { actionId: 'insertSignature', tooltipText: 'Insert signature', prefixIcon: 'e-icons e-signature' }
-        ]
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/custom-toolbar-items-add-custom-toolbar-item" %}
 
 ## Handle custom toolbar item clicks
 
 The `toolbarSettings.itemClicked` event fires when the user clicks any toolbar item. Check the item's `id` to run your action. The editor gives a custom item the `actionId` as its `id` when you don't set one.
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/custom-toolbar-items-handle-custom-toolbar-item/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/custom-toolbar-items-handle-custom-toolbar-item/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    toolbarSettings: {
-        items: ['Bold', 'Italic', '|',
-            { actionId: 'insertSignature', tooltipText: 'Insert signature', prefixIcon: 'e-icons e-signature' }
-        ],
-        itemClicked: (args) => {
-            if (args.item && args.item.id && args.item.id.indexOf('insertSignature') > -1) {
-                editor.commands().insertContent().content('<p>Best regards,<br>The Support Team</p>').apply();
-            }
-        }
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/custom-toolbar-items-handle-custom-toolbar-item" %}
 
 N> `itemClicked` reports the click; it cannot cancel built-in items. To stop a built-in action, cancel its command in `beforeCommandExecute`.
 
@@ -59,17 +50,16 @@ N> `itemClicked` reports the click; it cannot cancel built-in items. To stop a b
 
 The quick toolbars accept custom items in the same way. Add an object with an `actionId` to `quickToolbarSettings.text`, `image`, `link`, `table`, `video` or `audio`.
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/custom-toolbar-items-add-custom-items-quick-tool/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/custom-toolbar-items-add-custom-items-quick-tool/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    quickToolbarSettings: {
-        link: ['Open', 'Edit', 'Remove', '|',
-            { actionId: 'shareLink', tooltipText: 'Share link', prefixIcon: 'e-icons e-share' }]
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/custom-toolbar-items-add-custom-items-quick-tool" %}
 
 ## See also
 

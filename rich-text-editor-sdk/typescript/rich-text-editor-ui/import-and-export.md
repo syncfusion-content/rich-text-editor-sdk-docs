@@ -25,6 +25,8 @@ The `Import` and `Export` items show all formats in one dropdown each.
 
 ## Add import and export toolbar items
 
+Load `importExportExtension`, set the service URL of each conversion in `importExportSettings`, and add the `Import` and `Export` toolbar items. Word import and Word and PDF export need a server that converts the content, so the following sample uses placeholder URLs; replace them with your service endpoints.
+
 ```typescript
 import { RichTextEditorUI, basicExtension, importExportExtension } from '@syncfusion/ej2-richtexteditor-ui';
 
@@ -85,6 +87,8 @@ editor.appendTo('#editor');
 
 ## Export content programmatically
 
+Call the export methods of `editor.ui.importExport` to export the content from code, for example from your own button.
+
 ```typescript
 // `editor` is the RichTextEditorUI instance created earlier on this page.
 editor.ui.importExport.exportPdf();
@@ -121,21 +125,16 @@ editor.appendTo('#editor');
 
 Every import and export runs a command: `importWord`, `importHtml`, `importMarkdown`, `exportWord`, `exportPdf`, `exportHtml` or `exportMarkdown`. In `beforeCommandExecute` you can cancel it, or change the exported `html` (or `markdown`) and `fileName` in `args.value`.
 
-```typescript
-import {
-    RichTextEditorUI, basicExtension, importExportExtension, BeforeCommandExecuteEventArgs
-} from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/import-export-cancel-change-import-export/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/import-export-cancel-change-import-export/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, importExportExtension],
-    beforeCommandExecute: (args: BeforeCommandExecuteEventArgs) => {
-        if (args.command === 'exportHtml') {
-            args.value.fileName = 'Article-' + new Date().toISOString().slice(0, 10) + '.html';
-        }
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/import-export-cancel-change-import-export" %}
 
 ## See also
 

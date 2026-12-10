@@ -18,15 +18,16 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 Clicking **Image**, or pressing Ctrl + Shift + I (Cmd + Shift + I on macOS), opens the Insert Image dialog. The user can browse for a file, drop a file on the dialog, or type a web address.
 
-```typescript
-import { RichTextEditorUI, basicExtension, imageExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/images-insert-image/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/images-insert-image/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, imageExtension],
-    toolbarSettings: { items: ['Bold', 'Italic', '|', 'Image'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/images-insert-image" %}
 
 Users can also drag image files into the editor, paste images from the clipboard, or choose **Image** in the slash command popup.
 
@@ -39,6 +40,8 @@ editor.commands().image().insertImage({ src: 'https://example.com/photo.jpg', al
 
 ## Configure image settings
 
+Use `imageSettings` to control which images users can insert, how they are stored and how they are displayed.
+
 | Property | Default | Description |
 | --- | --- | --- |
 | `allowedTypes` | `['.jpg', '.jpeg', '.png', '.gif', '.bmp', '.webp']` | File types users can insert |
@@ -49,22 +52,16 @@ editor.commands().image().insertImage({ src: 'https://example.com/photo.jpg', al
 | `resize` | `true` | Lets users resize images with the handles |
 | `uploadUrl`, `removeUrl`, `imageUrl` | `null` | Server endpoints. See below |
 
-```typescript
-import { RichTextEditorUI, basicExtension, imageExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/images-configure-image-settings/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/images-configure-image-settings/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, imageExtension],
-    imageSettings: {
-        allowedTypes: ['.png', '.jpg'],
-        maxFileSize: 5000000,
-        saveFormat: 'Base64',
-        display: 'break',
-        dimension: { width: 600, height: 'auto', maxWidth: 800 }
-    },
-    toolbarSettings: { items: ['Image'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/images-configure-image-settings" %}
 
 N> When you change `dimension` at runtime, assign the whole object.
 

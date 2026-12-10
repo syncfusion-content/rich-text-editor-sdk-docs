@@ -18,24 +18,16 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 Set `dataSource` to the list of people, and `fields` to the names of the ID and display name fields.
 
-```typescript
-import { RichTextEditorUI, basicExtension, mentionExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/mentions-enable-mentions-data-source/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/mentions-enable-mentions-data-source/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const members: { [key: string]: Object }[] = [
-    { id: 'u1', name: 'Selma Rose', email: 'selma@example.com' },
-    { id: 'u2', name: 'Maria Garcia', email: 'maria@example.com' },
-    { id: 'u3', name: 'Robert Chen', email: 'robert@example.com' }
-];
-
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, mentionExtension],
-    mentionSettings: {
-        dataSource: members,
-        fields: { text: 'name', value: 'id' }
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/mentions-enable-mentions-data-source" %}
 
 ## Map mention data fields
 
@@ -67,21 +59,16 @@ editor.appendTo('#editor');
 
 The template is for display only; it is not stored in the content.
 
-```typescript
-import { RichTextEditorUI, basicExtension, mentionExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/mentions-customize-mention-items-templates/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/mentions-customize-mention-items-templates/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-// `members` is the array defined in the first example on this page.
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, mentionExtension],
-    mentionSettings: {
-        dataSource: members,
-        fields: { text: 'name', value: 'id' },
-        itemTemplate: '<div class="mention-item"><span class="name">${name}</span><span class="email">${email}</span></div>',
-        noRecordsTemplate: '<span>No matching team members</span>'
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/mentions-customize-mention-items-templates" %}
 
 ## Load suggestions from a server
 
@@ -108,6 +95,8 @@ editor.appendTo('#editor');
 
 ## Handle mention events
 
+Use the mention events to react to searching, inserting and clicking mentions. The following sample handles `mentionClick` to show which person was clicked.
+
 | Event | Raised | Arguments |
 | --- | --- | --- |
 | `filtering` | When the search text changes | `text`, `signal`, `updateData`, `cancel` |
@@ -115,24 +104,16 @@ editor.appendTo('#editor');
 | `mentionInserted` | After a mention is inserted | `id`, `label`, `kind`, `origin` |
 | `mentionClick` | When the user clicks a mention | `id`, `label`, `kind`, `element`, `originalEvent` |
 
-```typescript
-import {
-    RichTextEditorUI, basicExtension, mentionExtension, MentionClickEventArgs
-} from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/mentions-handle-mention-events/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/mentions-handle-mention-events/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-// `members` is the array defined in the first example on this page.
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, mentionExtension],
-    mentionSettings: {
-        dataSource: members,
-        fields: { text: 'name', value: 'id' },
-        mentionClick: (args: MentionClickEventArgs) => {
-            console.log(`Show the profile card of ${args.label} (${args.id})`);
-        }
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/mentions-handle-mention-events" %}
 
 N> To notify the people mentioned, read the mention IDs from the saved content on your server. Use `mentionInserted` only for UI hints.
 

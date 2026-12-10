@@ -36,14 +36,16 @@ The editor uses WAI-ARIA roles and attributes so assistive technologies can desc
 
 Use `htmlAttributes` to give the editor an accessible name that describes its purpose.
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/accessibility-screen-reader-support/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/accessibility-screen-reader-support/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    htmlAttributes: { 'aria-label': 'Article body' }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/accessibility-screen-reader-support" %}
 
 Add alternative text to images with the `AltText` item of the image quick toolbar so screen reader users get the same information.
 

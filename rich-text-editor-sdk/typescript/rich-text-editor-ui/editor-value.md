@@ -30,62 +30,48 @@ When `valueFormat` changes at runtime, the editor converts `value` to the new fo
 
 A JSON value is an `EditorDocument` object. Its `children` array holds the block nodes, and each text node can carry marks such as `bold`.
 
-```typescript
-import { RichTextEditorUI, EditorDocument } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/editor-value-load-content-as-json/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/editor-value-load-content-as-json/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const content: EditorDocument = {
-    type: 'document',
-    schemaVersion: 1,
-    attrs: {},
-    marks: [],
-    children: [
-        { type: 'heading', attrs: { level: 2 }, children: [{ type: 'text', text: 'Release notes' }] },
-        {
-            type: 'paragraph',
-            children: [
-                { type: 'text', text: 'The editor stores content as a ' },
-                { type: 'text', text: 'JSON document', marks: [{ type: 'bold' }] },
-                { type: 'text', text: '.' }
-            ]
-        }
-    ]
-};
-
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    valueFormat: 'json',
-    value: content
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/editor-value-load-content-as-json" %}
 
 T> To get a valid JSON document for your own content, load it once as HTML and read it back with `getDocument()`.
 
 ### Load content as HTML
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+Set `valueFormat` to `'html'` to load and save content as an HTML string. The following sample loads a heading and a paragraph from HTML.
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    valueFormat: 'html',
-    value: '<h2>Release notes</h2><p>The editor stores content as <strong>HTML</strong>.</p>'
-});
-editor.appendTo('#editor');
-```
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/editor-value-load-content-as-html/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/editor-value-load-content-as-html/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/editor-value-load-content-as-html" %}
 
 ### Load content as Markdown
 
 Load `markdownExtension` before you set `valueFormat` to `markdown`. When you set the `extensions` property, list every extension you need: the example adds `basicExtension` so the default formatting tools stay available.
 
-```typescript
-import { RichTextEditorUI, basicExtension, markdownExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/editor-value-load-content-as-markdown/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/editor-value-load-content-as-markdown/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, markdownExtension],
-    valueFormat: 'markdown',
-    value: '## Release notes\n\nThe editor stores content as **Markdown**.'
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/editor-value-load-content-as-markdown" %}
 
 ## Set the editor value
 
@@ -131,14 +117,16 @@ console.log(editor.value);
 
 Use the `placeholder` property to show hint text while the editor is empty. The text disappears when the user starts typing.
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/editor-value-show-placeholder-text/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/editor-value-show-placeholder-text/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    placeholder: 'Start typing your release notes...'
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/editor-value-show-placeholder-text" %}
 
 ## Detect content changes with the change event
 
@@ -151,18 +139,16 @@ The `change` event fires after the user stops editing for the time set in `saveI
 | `action` | The kind of change: `Insertion`, `Deletion`, `Moved`, `Replaced`, `Update` or `Unknown` |
 | `affectedNodes` | The document nodes touched by the latest change |
 
-```typescript
-import { RichTextEditorUI, ChangeEventArgs } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/editor-value-detect-content-changes-change-event/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/editor-value-detect-content-changes-change-event/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    valueFormat: 'html',
-    saveInterval: 2000,
-    change: (args: ChangeEventArgs) => {
-        console.log(args.action, args.value);
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/editor-value-detect-content-changes-change-event" %}
 
 N> A `saveInterval` of zero, a negative number or `null` falls back to `10000` milliseconds. A new interval applies from the next edit.
 
@@ -178,18 +164,16 @@ The `selectionChanged` event fires every time the selection moves, including car
 | `selection` | The full selection object. Check `selection.type` before using the offsets, because a selection can also be a node, table cell or whole-document selection |
 | `docChanged` | `true` when the same change also edited the document |
 
-```typescript
-import { RichTextEditorUI, SelectionChangedEventArgs } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/editor-value-track-selection-changes-selectionch/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/editor-value-track-selection-changes-selectionch/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    selectionChanged: (args: SelectionChangedEventArgs) => {
-        if (!args.empty) {
-            console.log(`Selected: "${args.text}" (${args.from}-${args.to})`);
-        }
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/editor-value-track-selection-changes-selectionch" %}
 
 ## Submit editor content with an HTML form
 
@@ -197,24 +181,16 @@ Set `enableFormSupport` to `true` to submit the editor content with a native HTM
 
 The textarea takes its `name` from `htmlAttributes.name`, then from the `name` attribute of the host element, then from the host element's `id`. In JSON format, the textarea holds the document as a JSON string.
 
-```html
-<form id="articleForm" action="/save" method="post">
-    <div id="editor" name="article"></div>
-    <button type="submit">Submit</button>
-    <button type="reset">Reset</button>
-</form>
-```
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/editor-value-submit-editor-content-html-form/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/editor-value-submit-editor-content-html-form/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
-
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    enableFormSupport: true,
-    valueFormat: 'html',
-    value: '<p>Draft article</p>'
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/editor-value-submit-editor-content-html-form" %}
 
 ## Reset the editor content
 
@@ -232,14 +208,16 @@ With form support on, a form reset restores the editor to its initial `value`. T
 
 Set `enablePersistence` to `true` to save the editor content in the browser's local storage and restore it when the page reloads. Give each editor host element a unique `id`.
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/editor-value-keep-content-across-page-reloads/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/editor-value-keep-content-across-page-reloads/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    enablePersistence: true
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/editor-value-keep-content-across-page-reloads" %}
 
 ## See also
 

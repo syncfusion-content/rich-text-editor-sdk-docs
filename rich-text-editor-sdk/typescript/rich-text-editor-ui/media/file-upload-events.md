@@ -25,6 +25,8 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 ## Cancel a file upload before it starts
 
+The `beforeFileUpload` event is raised before a file is sent to `uploadUrl`. Set `args.cancel` to `true` to stop the upload. The following sample cancels uploads while the browser is offline.
+
 ```typescript
 import { RichTextEditorUI, standardExtension, BeforeFileUploadEventArgs } from '@syncfusion/ej2-richtexteditor-ui';
 
@@ -59,6 +61,8 @@ editor.appendTo('#editor');
 
 ## Handle file upload success and failure
 
+Use `fileUploadSuccess` and `fileUploadFailed` to react when an upload finishes. The following sample logs the result of each upload.
+
 ```typescript
 import {
     RichTextEditorUI, standardExtension, FileUploadFailedEventArgs, FileUploadSuccessEventArgs
@@ -81,17 +85,16 @@ editor.appendTo('#editor');
 
 Set `args.cancel` to `true` in `fileRemoving` to keep the file. The Blob URL is not revoked and `removeUrl` is not called.
 
-```typescript
-import { RichTextEditorUI, standardExtension, FileRemovingEventArgs } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/file-upload-events-keep-uploaded-file-when-it-re/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/file-upload-events-keep-uploaded-file-when-it-re/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [standardExtension],
-    fileRemoving: (args: FileRemovingEventArgs) => {
-        args.cancel = true;
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/file-upload-events-keep-uploaded-file-when-it-re" %}
 
 ## See also
 

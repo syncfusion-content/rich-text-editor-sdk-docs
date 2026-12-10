@@ -18,14 +18,16 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 Load `slashCommandExtension`, which is also part of `standardExtension`.
 
-```typescript
-import { RichTextEditorUI, basicExtension, slashCommandExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/slash-command-enable-slash-commands/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/slash-command-enable-slash-commands/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, slashCommandExtension]
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/slash-command-enable-slash-commands" %}
 
 ## Available slash command items
 
@@ -48,40 +50,31 @@ An item appears only when its extension is loaded.
 
 Set `slashCommandSettings.items` to choose which items appear and in what order.
 
-```typescript
-import { RichTextEditorUI, standardExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/slash-command-configure-slash-command-items/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/slash-command-configure-slash-command-items/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [standardExtension],
-    slashCommandSettings: {
-        items: ['Paragraph', 'Heading 1', 'Heading 2', 'BulletList', 'NumberedList', 'Table', 'Image']
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/slash-command-configure-slash-command-items" %}
 
 ## Add custom slash command items
 
 Add an object with `text`, `command`, `iconCss`, `type` and an optional `description`. Handle it in the `itemSelect` event.
 
-```typescript
-import { RichTextEditorUI, standardExtension, SlashCommandItemSelectArgs } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/slash-command-add-custom-slash-command-items/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/slash-command-add-custom-slash-command-items/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [standardExtension],
-    slashCommandSettings: {
-        items: ['Paragraph', 'Heading 1', 'BulletList',
-            { text: 'Signature', command: 'signature', iconCss: 'e-icons e-signature', type: 'Custom', description: 'Insert your signature' }
-        ],
-        itemSelect: (args: SlashCommandItemSelectArgs) => {
-            if (args.itemData.command === 'signature') {
-                editor.commands().insertContent().content('<p>Best regards,<br>Alex</p>').apply();
-            }
-        }
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/slash-command-add-custom-slash-command-items" %}
 
 ## Handle slash command selection
 
@@ -99,15 +92,16 @@ editor.appendTo('#editor');
 
 `popupWidth` (default `'300px'`) and `popupHeight` (default `'320px'`) accept pixels, numbers or percentages.
 
-```typescript
-import { RichTextEditorUI, standardExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/slash-command-set-slash-command-popup-size/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/slash-command-set-slash-command-popup-size/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [standardExtension],
-    slashCommandSettings: { popupWidth: '360px', popupHeight: 400 }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/slash-command-set-slash-command-popup-size" %}
 
 ## See also
 

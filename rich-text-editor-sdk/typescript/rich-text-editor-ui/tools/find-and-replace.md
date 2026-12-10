@@ -18,15 +18,16 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 Add the `FindReplace` toolbar item, or press Ctrl + F or Ctrl + H (Cmd + F or Cmd + H on macOS). When a short, single-line selection exists, it is placed in the Find box.
 
-```typescript
-import { RichTextEditorUI, basicExtension, findReplaceExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/find-replace-open-find-replace-dialog/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/find-replace-open-find-replace-dialog/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, findReplaceExtension],
-    toolbarSettings: { items: ['Bold', 'Italic', '|', 'FindReplace'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/find-replace-open-find-replace-dialog" %}
 
 ## Find text and move between matches
 
@@ -60,15 +61,18 @@ In a read-only editor, the dialog opens and searching works, but the Replace box
 
 ## Change the find and replace shortcuts
 
-```typescript
-import { RichTextEditorUI, basicExtension, findReplaceExtension } from '@syncfusion/ej2-richtexteditor-ui';
+Use `keyBindings` to change the shortcuts that open the dialog. In the following sample, Ctrl+Shift+F opens find and Ctrl+Shift+H opens replace.
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, findReplaceExtension],
-    keyBindings: { find: 'ctrl+shift+f', replace: 'ctrl+shift+h' }
-});
-editor.appendTo('#editor');
-```
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/find-replace-change-find-replace-shortcuts/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/find-replace-change-find-replace-shortcuts/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/find-replace-change-find-replace-shortcuts" %}
 
 ## Prevent the dialog from opening or closing
 

@@ -18,14 +18,16 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 The `Formats` dropdown turns the current block into a paragraph or a heading (Heading 1 to Heading 4). It is part of the basic preset. You can also add the single items `Paragraph`, `Heading 1`, `Heading 2`, `Heading 3` and `Heading 4` to the toolbar.
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/text-formats-apply-heading-paragraph-formats/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/text-formats-apply-heading-paragraph-formats/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    toolbarSettings: { items: ['Formats', '|', 'Heading 1', 'Heading 2', 'Paragraph'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/text-formats-apply-heading-paragraph-formats" %}
 
 With [auto-format](../editor-configuration/interaction-settings#turn-auto-format-on-or-off) on, typing `# `, `## `, `### ` or `#### ` at the start of a paragraph creates a heading.
 
@@ -33,22 +35,16 @@ With [auto-format](../editor-configuration/interaction-settings#turn-auto-format
 
 Use the `format` property to set the dropdown items and width. Each item has an `id`, the `text` shown and the `command` it runs.
 
-```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/text-formats-customize-formats-dropdown/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/text-formats-customize-formats-dropdown/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    format: {
-        width: '140px',
-        items: [
-            { id: 'Paragraph', text: 'Body text', command: 'paragraph' },
-            { id: 'Heading 1', text: 'Title', command: 'heading1' },
-            { id: 'Heading 2', text: 'Section', command: 'heading2' }
-        ]
-    },
-    toolbarSettings: { items: ['Formats'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/text-formats-customize-formats-dropdown" %}
 
 To apply a format from code:
 
@@ -62,15 +58,16 @@ editor.commands().paragraph().apply();
 
 Load `alignmentExtension`, which is also part of `standardExtension`. Add the `Alignment` dropdown or the single items `AlignLeft`, `AlignCenter`, `AlignRight` and `AlignJustify`.
 
-```typescript
-import { RichTextEditorUI, basicExtension, alignmentExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/text-formats-align-text/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/text-formats-align-text/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, alignmentExtension],
-    toolbarSettings: { items: ['Formats', '|', 'Alignment'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/text-formats-align-text" %}
 
 ```typescript
 // `editor` is the RichTextEditorUI instance created earlier on this page.
@@ -81,15 +78,16 @@ editor.commands().setTextAlign().align('center').apply();
 
 Load `indentOutdentExtension`, which is also part of `standardExtension`, and add the `Indent` and `Outdent` items. In lists, Tab indents and Shift + Tab outdents the current item.
 
-```typescript
-import { RichTextEditorUI, basicExtension, indentOutdentExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/text-formats-increase-decrease-indentation/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/text-formats-increase-decrease-indentation/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension, indentOutdentExtension],
-    toolbarSettings: { items: ['Indent', 'Outdent'] }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/text-formats-increase-decrease-indentation" %}
 
 ```typescript
 // `editor` is the RichTextEditorUI instance created earlier on this page.

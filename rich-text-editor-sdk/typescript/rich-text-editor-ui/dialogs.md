@@ -24,15 +24,16 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 When the editor is small or inside a scrolling container, place dialogs on the page body so they are not clipped.
 
-```typescript
-import { RichTextEditorUI, standardExtension } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/dialogs-set-dialog-container/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/dialogs-set-dialog-container/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [standardExtension],
-    dialogSettings: { target: 'body', modalMode: 'Modal', zIndex: 2000 }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/dialogs-set-dialog-container" %}
 
 A selector that doesn't match an element falls back to the editor.
 
@@ -40,21 +41,16 @@ A selector that doesn't match an element falls back to the editor.
 
 `beforeDialogOpen` and `beforeDialogClose` fire before a dialog opens or closes. `args.source` names the feature, such as `Link`, `Image` or `Table`. Set `args.cancel` to `true` to stop the action.
 
-```typescript
-import { RichTextEditorUI, standardExtension, BeforeDialogOpenEventArgs } from '@syncfusion/ej2-richtexteditor-ui';
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/dialogs-prevent-dialog-opening-closing/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/dialogs-prevent-dialog-opening-closing/index.html %}
+{% endhighlight %}
+{% endtabs %}
 
-const userCanUpload: boolean = false;
-
-const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [standardExtension],
-    beforeDialogOpen: (args: BeforeDialogOpenEventArgs) => {
-        if (args.source === 'Image' && !userCanUpload) {
-            args.cancel = true;
-        }
-    }
-});
-editor.appendTo('#editor');
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/dialogs-prevent-dialog-opening-closing" %}
 
 ## Close a dialog programmatically
 

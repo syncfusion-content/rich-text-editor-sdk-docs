@@ -71,6 +71,8 @@ See [Editor value](./editor-value).
 
 ## Manage focus and selection
 
+Use these methods to move focus into or out of the editor and to select content from code.
+
 | Method | Description |
 | --- | --- |
 | `focusIn()` | Moves focus into the editor and raises `focus` |
