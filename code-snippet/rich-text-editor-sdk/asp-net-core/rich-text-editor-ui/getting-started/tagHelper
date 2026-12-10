@@ -1,0 +1,12 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<div id='richtexteditorui-container'>
+    <ejs-richtexteditorui id="editor" extensions="@Model.Extensions">
+    </ejs-richtexteditorui>
+</div>
+
+<style>
+    #richtexteditorui-container {
+        margin: 20px auto;
+    }
+</style>
