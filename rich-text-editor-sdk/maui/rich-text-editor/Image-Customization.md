@@ -114,8 +114,6 @@ await richTextEditor.SetImageCaption("Figure 1: Quarterly revenue");
 {% endhighlight %}
 {% endtabs %}
 
-N> The editor has no public method that sets alternative text directly. Users edit it from the quick toolbar, and `GetSelectedImage` returns it in `RichTextEditorImageInfo.AltText`.
-
 ## ImageChanged event
 
 The `ImageChanged` event fires after an image changes. `e.Action` is a string, and `e.ImageInfo` holds the state after the change.
