@@ -1,0 +1,105 @@
+---
+layout: post
+title: Methods in React Modern Rich Text Editor | Syncfusion
+description: Learn how to control the React Modern Rich Text Editor from code with the commands API, feature APIs, content methods, focus and selection methods.
+platform: rich-text-editor-sdk
+control: Modern Rich Text Editor
+documentation: ug
+domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
+---
+
+# Methods in React Modern Rich Text Editor
+
+This page lists the methods you can call on the editor instance. In the samples, `editor` is a `RichTextEditorUIComponent` instance (`editorRef.current`) created as shown in [Basic setup](./editor-configuration/basic-setup).
+
+N> The samples on this page assume the package, a theme and the component are set up. See [Prerequisites](./editor-configuration/basic-setup#prerequisites).
+
+## Run editor commands with commands()
+
+`commands()` returns a command builder. Choose a command, set its options and call `apply()`. `apply()` returns a promise that resolves with the result of the command and never rejects.
+
+```typescript
+editor.commands().bold().apply();
+editor.commands().fontColor().color('#1D4ED8').apply();
+editor.commands().link().url('https://www.syncfusion.com').text('Syncfusion').apply();
+editor.commands().table().insertTable({ rows: 2, columns: 3 }).apply();
+
+editor.commands().heading2().apply().then((result) => {
+    console.log(result.status, result.documentChanged);
+});
+```
+
+| Area | Commands |
+| --- | --- |
+| Text styles | `bold`, `italic`, `underline`, `strikethrough`, `subscript`, `superscript`, `inlineCode`, `uppercase`, `lowercase` |
+| Fonts and colors | `fontName().family()`, `fontSize().size()`, `fontColor().color()`, `backgroundColor().color()`, `lineHeight().lineHeight()` |
+| Blocks | `paragraph`, `heading1`–`heading4`, `blockQuote`, `codeBlock().language()`, `callout().callout()`, `collapsible().triggerType().level()`, `horizontalRule`, `setTextAlign().align()`, `indent`, `outdent` |
+| Lists | `numberedList`, `bulletList`, `setListStyle().listType()`, `toggleTaskList` |
+| Insert | `link()`, `image()`, `video()`, `audio()`, `table()`, `insertContent().content()` |
+| Formatting tools | `clearFormat`, `copyFormat`, `pasteFormat`, `stopFormatPainter`, `clearCopiedFormat` |
+| History | `undo`, `redo` |
+
+The `result` has `command`, `status` (`success`, `noop`, `cancelled`, `aborted` or `failed`), `documentChanged` and, for some failures, `reason`.
+
+## Use feature APIs with editor.ui
+
+Features that are not single commands have their own API on `editor.ui`. Each is `undefined` when its extension is not loaded.
+
+| API | Methods |
+| --- | --- |
+| `editor.ui.fullScreen` | `enter()`, `exit()`, `toggle()` |
+| `editor.ui.sourceCode` | `show()`, `hide()`, `toggle()` |
+| `editor.ui.importExport` | `exportPdf()`, `exportWord()`, `exportHtml()`, `exportMarkdown()` |
+| `editor.ui.counter` | `getCharacterCount()`, `getWordCount()` |
+| `editor.ui.print()` | Prints the content |
+| `editor.ui.comment` | See [Comments](./collaboration/comments) |
+| `editor.ui.trackChanges` | See [Track changes](./collaboration/track-changes) |
+| `editor.ui.versionHistory` | See [Version history](./collaboration/version-history) |
+
+## Get and set content
+
+| Method | Description |
+| --- | --- |
+| `getDocument()` | Returns the content as an `EditorDocument` object |
+| `getHtml()` | Returns the content as HTML |
+| `getText()` | Returns the plain text |
+| `getMarkdown()` | Returns the content as Markdown. Requires `markdownExtension` |
+| `save()` | Writes the current content to `value` without raising `change` |
+| `reset()` | Restores the initial value |
+
+See [Editor value](./editor-value).
+
+## Manage focus and selection
+
+Use these methods to move focus into or out of the editor and to select content from code.
+
+| Method | Description |
+| --- | --- |
+| `focusIn()` | Moves focus into the editor and raises `focus` |
+| `focusOut()` | Removes focus from the editor, raises any pending `change` and raises `blur` |
+| `selectRange(range)` | Selects a DOM `Range` in the editor |
+
+```typescript
+const paragraph: HTMLElement | null = editor.element.querySelector('p');
+if (paragraph) {
+    const range: Range = document.createRange();
+    range.selectNodeContents(paragraph);
+    editor.selectRange(range);
+}
+```
+
+## Other methods
+
+| Method | Description |
+| --- | --- |
+| `updateToolbarItems(updates)` | Adds, removes, shows, hides, enables or disables toolbar items. See [Toolbar](./toolbar/toolbar) |
+| `closeDialog(type)` | Closes an insert dialog. See [Dialogs](./dialogs) |
+| `executeAIPrompt(prompt, context?)` | Sends a prompt to AI Assist. See [AI Assist](./ai-assist) |
+| `destroy()` | Removes the editor and frees its resources |
+
+The editor also has the common Syncfusion component methods, such as `dataBind()` and `refresh()`.
+
+## See also
+
+* [Events](./events)
+* [Editor value](./editor-value)

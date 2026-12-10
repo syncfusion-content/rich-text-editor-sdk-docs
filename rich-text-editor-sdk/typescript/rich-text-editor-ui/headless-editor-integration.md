@@ -12,12 +12,12 @@ domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 
 The Modern Rich Text Editor is built in two layers:
 
-N> The samples on this page assume the package, a theme and a host element are set up. See [Prerequisites](./editor-configuration/basic-setup#prerequisites).
-
 * The **Headless Editor** (`@syncfusion/ej2-headless-editor`) is the editing engine. It has no UI of its own.
 * The **Modern Rich Text Editor** (`@syncfusion/ej2-richtexteditor-ui`) adds the user interface: toolbar, quick toolbars, slash commands, dialogs, sidebar panels, themes and localization.
 
 The Headless Editor is installed with the Modern Rich Text Editor, and the types you need are exported from `@syncfusion/ej2-richtexteditor-ui`, so you don't import it yourself for common tasks.
+
+N> The samples on this page assume the package, a theme and a host element are set up. See [Prerequisites](./editor-configuration/basic-setup#prerequisites).
 
 ## What the Headless Editor provides
 

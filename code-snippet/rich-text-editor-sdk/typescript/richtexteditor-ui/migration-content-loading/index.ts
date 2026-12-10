@@ -4,3 +4,4 @@ const editor: RichTextEditorUI = new RichTextEditorUI({
     valueFormat: 'html',
     value: '<p>Sample content</p>'
 });
+editor.appendTo('#editor');
