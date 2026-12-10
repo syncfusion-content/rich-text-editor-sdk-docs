@@ -1,200 +1,142 @@
 ---
 layout: post
 title: Tables in Vue Modern Rich Text Editor | Syncfusion
-description: Learn how to insert, format, and manage tables in the Vue Modern Rich Text Editor with row, column, and cell customization options.
+description: Learn how to insert tables, add and delete rows and columns, merge cells, set table and cell properties and apply table styles in the Vue Modern Rich Text Editor.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor
 documentation: ug
 domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
-appliesto: UI Component Suite, Rich Text Editor SDK
 ---
 
-# Table Configuration & Properties in Vue Modern Rich Text Editor
+# Tables in Vue Modern Rich Text Editor
 
-## Overview
+Load `tableExtension`, which is also part of `standardExtension`, and add the `Table` toolbar item to let users insert and edit tables.
 
-The Modern Rich Text Editor provides comprehensive table functionality that allows users to create, edit, and format tables within editor content. Tables can be inserted through multiple methods, and offer extensive configuration options for rows, columns, headers, cell formatting, and alignment. This reference document describes all supported table actions and configurable properties.
+N> The samples on this page assume the package, a theme and the component are set up. See [Prerequisites](./editor-configuration/basic-setup#prerequisites).
 
-## Supported Actions
+## Insert a table
 
-### Table Insertion
-
-#### Insert Table (Toolbar & Slash Command)
-Insert a new table into the editor content.
-
-**Access Methods:**
-- Toolbar button: **Table**
-- Slash command: **/table**
-- Keyboard shortcut: **Ctrl+Shift+E**
-
-**Interactive Table Popup Grid:**
-- Displays a **3×10 grid** for quick table selection
-- Hover over cells to preview table dimensions (e.g., "3 x 2")
-- Click to insert table with selected rows and columns
-- Includes "Insert Table" button to open detailed dialog
-
-The following screenshot shows the table popup grid
-
-![Modern Rich Text Editor table popup](images/table-popup.png).
-
-
-**Insert Table Dialog:**
-- Allows custom specification of rows and columns
-- Row range: 1–100
-- Column range: 1–50
-- Optional header row configuration
-
-The following screenshot shows the table insert dialog
-
-![Modern Rich Text Editor table insert dialog ](images/table-dialog.png).
-
-### Row Operations
-
-The following screenshot shows the available options of the row item.
-
-![Modern Rich Text Editor table row](images/table-row.png)
-
-#### Insert Row Before
-Insert a new row above the current row in the table.
-
-Access via Quick Toolbar → **Row** dropdown menu.
-
-#### Insert Row After
-Insert a new row below the current row in the table.
-
-Access via Quick Toolbar → **Row** dropdown menu.
-
-#### Delete Row
-Remove the current row from the table.
-
-Access via Quick Toolbar → **Row** dropdown menu.
-
-### Column Operations
-
-The following screenshot shows the available options of the column item.
-
-![Modern Rich Text Editor table column](images/table-column.png)
-
-#### Insert Column Before
-Insert a new column to the left of the current column.
-
-Access via Quick Toolbar → **Column** dropdown menu.
-
-#### Insert Column After
-Insert a new column to the right of the current column.
-
-Access via Quick Toolbar → **Column** dropdown menu.
-
-#### Delete Column
-Remove the current column from the table.
-
-Access via Quick Toolbar → **Column** dropdown menu.
-
-### Header Management
-
-The following image illustrates the table header.
-
-![Modern Rich Text Editor table header](images/table-header.png)
-
-#### Toggle Header Row
-Enable or disable the table header row, which applies distinct formatting to the first row.
-
-Access via Quick Toolbar → **Header** button.
-
-### Cell Formatting
-
-#### Cell Background Color
-Set or modify the background color of selected table cells.
-
-Access via Quick Toolbar → **CellBackgroundColor** (color picker).
-
-![Modern Rich Text Editor table backgroundcolor](images/table-bgcolor.png)
-
-#### Horizontal Alignment
-Set the text alignment within cells: **Left**, **Center**, **Right**, or **Justify**.
-
-Access via Quick Toolbar → **Align** dropdown menu.
-
-![Modern Rich Text Editor table align](images/table-horizontal-aling.png)
-
-#### Vertical Alignment
-Set the vertical alignment of cell content: **Top**, **Middle**, or **Bottom**.
-
-Access via Quick Toolbar → **VerticalAlign** dropdown menu.
-
-![Modern Rich Text Editor table verticalAlign](images/table-vertical-Align.png)
-
-### Table Deletion
-
-#### Delete Table
-Remove the entire table from the editor content.
-
-Access via Quick Toolbar → **Remove** button.
-
-## Properties
-
-### TableSettings
-
-Use the [`tableSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/tableSettings) property to configure the default behavior and interaction settings in the Modern Rich Text Editor.
-
-**Available Properties**
-
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `resize` | `boolean` | `true` | Enables or disables table resize drag handles.|
-
-**Vue Configuration Example:**
-```typescript
-tableSettings: {
-  resize: false
-}
-```
-
-### Quick Toolbar Items
-
-The Quick Toolbar appears when a table is selected, providing quick access to common table operations. Configure which items appear in the Quick Toolbar using the [`quickToolbarSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/quickToolbarSettings###table) property.
-
-**Available Table Items:**
-- `Header` — Toggle header row button
-- `Row` — Dropdown menu (Insert Row Before, Insert Row After, Delete Row)
-- `Column` — Dropdown menu (Insert Column Before, Insert Column After, Delete Column)
-- `CellBackgroundColor` — Color picker for cell background
-- `Align` — Dropdown for horizontal alignment (Left, Center, Right, Justify)
-- `VerticalAlign` — Dropdown for vertical alignment (Top, Middle, Bottom)
-- `Remove` — Delete table button
-
-**Default Configuration:**
-```typescript
-['Header', 'Remove', '|', 'Row', 'Column', '|', 'CellBackgroundColor', 'Align', 'VerticalAlign']
-```
-
-### Keyboard Shortcuts
-
-Quick keyboard access for common table operations:
-
-| Shortcut | Action |
-|----------|--------|
-| **Ctrl+Shift+E** | Open Insert Table popup/dialog |
-| **Arrow Keys** | Navigate within table grid selector (when popup is open) |
-| **Enter** | Insert table with selected dimensions (when popup is open) |
-| **Escape** | Close table popup or dialog |
-
-The following example demonstrates how to enable table support and perform common table operations such as inserting rows, columns, formatting cells, and managing table content in the Modern Rich Text Editor.
+Clicking **Table** opens a grid. The user points to the number of columns and rows and clicks to insert the table. Users can also press Ctrl + Shift + E (Cmd + Shift + E on macOS), or choose **Table** in the slash command popup, to open the Insert Table dialog and type the number of rows and columns.
 
 {% tabs %}
-
 {% highlight html tabtitle="Composition API (~/src/App.vue)" %}
-
-{% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/table/app-composition.vue %}
-
+{% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/table-insert-table/app-composition.vue %}
 {% endhighlight %}
-
 {% highlight html tabtitle="Options API (~/src/App.vue)" %}
-
-{% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/table/app.vue %}
-
+{% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/table-insert-table/app.vue %}
 {% endhighlight %}
-
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/table/" %}
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/table-insert-table" %}
+
+To insert a table from code:
+
+```javascript
+// `editor` is the RichTextEditorUI instance (`this.$refs.editor.ej2Instances`) created earlier on this page.
+editor.commands().table().insertTable({ rows: 3, columns: 4, withHeaderRow: true }).apply();
+```
+
+## Edit tables with the table quick toolbar
+
+When the cursor is in a table, the table quick toolbar appears. Its default items are `Row`, `Column`, `CellBackgroundColor`, `Align`, `VerticalAlign`, `Styles` and `Remove`. You can add `MergeCells`, `CellProperties` and `TableProperties`.
+
+{% tabs %}
+{% highlight html tabtitle="Composition API (~/src/App.vue)" %}
+{% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/table-edit-tables-table-quick-toolbar/app-composition.vue %}
+{% endhighlight %}
+{% highlight html tabtitle="Options API (~/src/App.vue)" %}
+{% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/table-edit-tables-table-quick-toolbar/app.vue %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/table-edit-tables-table-quick-toolbar" %}
+
+## Insert and delete rows and columns
+
+The `Row` dropdown inserts a row above or below the current row or deletes it. The `Column` dropdown inserts a column to the left or right or deletes it.
+
+```javascript
+// `editor` is the RichTextEditorUI instance (`this.$refs.editor.ej2Instances`) created earlier on this page.
+editor.commands().table().insertRowAfter().apply();
+editor.commands().table().insertColumnRight().apply();
+editor.commands().table().deleteRow().apply();
+```
+
+## Turn the header row and header column on or off
+
+The **Header Row** switch in the `Row` dropdown and the **Header Column** switch in the `Column` dropdown turn the first row or first column into header cells.
+
+```javascript
+// `editor` is the RichTextEditorUI instance (`this.$refs.editor.ej2Instances`) created earlier on this page.
+editor.commands().table().toggleHeaderRow().apply();
+editor.commands().table().toggleHeaderColumn().apply();
+```
+
+## Merge and split table cells
+
+The `MergeCells` item merges the selected cells. Its dropdown also merges the current cell with the cell above, to the right, below or to the left, and splits a merged cell horizontally or vertically. An option is disabled when the cells can't be merged or split.
+
+## Set table properties
+
+The `TableProperties` item opens a dialog for the whole table: width, background color, cell padding, cell spacing, and border width, style and color. The changes apply as one undo step.
+
+## Set table cell properties
+
+The `CellProperties` item opens a dialog for the selected cells. Only the fields you change are applied.
+
+## Set the cell background color
+
+`CellBackgroundColor` sets the background color of the selected cells.
+
+```javascript
+// `editor` is the RichTextEditorUI instance (`this.$refs.editor.ej2Instances`) created earlier on this page.
+editor.commands().table().cellBackground('#E0F2FE').apply();
+```
+
+## Align table cell content
+
+`Align` aligns the content of the selected cells horizontally, and `VerticalAlign` aligns it to the top, middle or bottom.
+
+```javascript
+// `editor` is the RichTextEditorUI instance (`this.$refs.editor.ej2Instances`) created earlier on this page.
+editor.commands().table().verticalAlign('middle').apply();
+```
+
+## Apply table styles
+
+The `Styles` dropdown applies a style to the whole table:
+
+* **Dashed Borders** draws dashed cell borders.
+* **Alternate Rows** shades every other row.
+
+A style stays on the table when rows or columns are added.
+
+## Resize table columns
+
+Users can drag column borders to resize columns. Set `tableSettings.resize` to `false` to turn this off.
+
+{% tabs %}
+{% highlight html tabtitle="Composition API (~/src/App.vue)" %}
+{% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/table-resize-table-columns/app-composition.vue %}
+{% endhighlight %}
+{% highlight html tabtitle="Options API (~/src/App.vue)" %}
+{% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/table-resize-table-columns/app.vue %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/table-resize-table-columns" %}
+
+## Delete a table
+
+Click `Remove` in the table quick toolbar, or call:
+
+```javascript
+// `editor` is the RichTextEditorUI instance (`this.$refs.editor.ej2Instances`) created earlier on this page.
+editor.commands().table().remove().apply();
+```
+
+## See also
+
+* [Quick toolbar](./quick-toolbar)
+* [Slash commands](./slash-command)
+* [Keyboard shortcuts](./keyboard-shortcuts)

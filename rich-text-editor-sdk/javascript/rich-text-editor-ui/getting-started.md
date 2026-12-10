@@ -9,82 +9,66 @@ domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 appliesto: UI Component Suite, Rich Text Editor SDK
 ---
 
-# Getting started in JavaScript Modern Rich Text Editor
+# Getting Started with JavaScript Modern Rich Text Editor
 
-The Essential JS 2 for JavaScript (global script) is an ES5-formatted pure JavaScript framework that can be directly used in the latest web browsers.
+The JavaScript Modern Rich Text Editor is a WYSIWYG control for creating, editing and formatting rich text content. This page explains how to add the Modern Rich Text Editor to a JavaScript application with the Syncfusion CDN scripts and run it.
 
-## Dependencies
+## Prerequisites
 
-The following list of dependencies are required to use the `Modern Rich Text Editor` control in the application.
+* A code editor, such as Visual Studio Code.
+* A local web server to run the application, such as `npx http-server` or the Visual Studio Code Live Server extension.
 
-```javascript
-|-- @syncfusion/ej2-richtexteditor-ui
-    |-- @syncfusion/ej2-base
-    |-- @syncfusion/ej2-dropdowns
-    |-- @syncfusion/ej2-inputs
-    |-- @syncfusion/ej2-navigations
-    |-- @syncfusion/ej2-popups
-    |-- @syncfusion/ej2-splitbuttons
+N> This guide applies to version `36.1.1` and later of `@syncfusion/ej2-richtexteditor-ui`. Earlier versions do not support the `extensions` property used in this guide.
 
+## Create a JavaScript application
+
+Create a folder named `my-app`, and add an **index.html** file and an **index.js** file to it.
+
+## Add the CSS reference
+
+Syncfusion provides several themes for the Modern Rich Text Editor. For the full list, see [Theme packages](https://ej2.syncfusion.com/documentation/appearance/theme#theme-packages).
+
+Add the following [Tailwind 3](https://www.npmjs.com/package/@syncfusion/ej2-tailwind3-theme) theme styles to the `<head>` of **index.html**. Keep the order shown, because the editor styles depend on the styles of the controls the editor uses.
+
+```html
+<link href="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-base/styles/tailwind3.css" rel="stylesheet" />
+<link href="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-buttons/styles/tailwind3.css" rel="stylesheet" />
+<link href="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-inputs/styles/tailwind3.css" rel="stylesheet" />
+<link href="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-lists/styles/tailwind3.css" rel="stylesheet" />
+<link href="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-dropdowns/styles/tailwind3.css" rel="stylesheet" />
+<link href="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-navigations/styles/tailwind3.css" rel="stylesheet" />
+<link href="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-popups/styles/tailwind3.css" rel="stylesheet" />
+<link href="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-splitbuttons/styles/tailwind3.css" rel="stylesheet" />
+<link href="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-richtexteditor-ui/styles/tailwind3.css" rel="stylesheet" />
 ```
-## Setup for local development
 
-Refer to the following steps to set up your local environment.
+## Add the script references
 
-**Step 1:** Create an app folder `my-app` for Essential JS 2 JavaScript controls.
+Add the following scripts to **index.html**, before **index.js**. Keep the order shown, because each script depends on the scripts above it.
 
-**Step 2:** Create a `my-app/resources` folder to store local script and style files.
-
-**Step 3:** Open Visual Studio Code and create `my-app/index.js` and `my-app/index.html` files for initializing the Essential JS 2 Modern Rich Text Editor control.
-
-## Adding Modern Rich Text Editor styles
-
-Add the following styles inside the `my-app/index.html` file to include the `tailwind3` theme styles:
-
-{% tabs %}
-{% highlight html tabtitle="index.html" %}
-
-
-<link href="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-base/styles/tailwind3.css" rel="stylesheet">
-<link href="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-dropdowns/styles/tailwind3.css" rel="stylesheet">
-<link href="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-inputs/styles/tailwind3.css" rel="stylesheet">
-<link href="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-navigations/styles/tailwind3.css" rel="stylesheet">
-<link href="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-popups/styles/tailwind3.css" rel="stylesheet">
-<link href="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-splitbuttons/styles/tailwind3.css" rel="stylesheet">
-<link href="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-richtexteditor-ui/styles/tailwind3.css" rel="stylesheet">
-
-{% endhighlight %}
-{% endtabs %}
-
-I> Ensure that all Modern Rich Text Editor theme style files are loaded in the exact order shown above. The order is important because these styles have dependencies, and loading them incorrectly may cause styling issues in the controls. You can also refer to the [themes section](https://ej2.syncfusion.com/documentation/appearance/theme) for details about built-in themes and CSS references for individual controls.
-
-## Adding Modern Rich Text Editor scripts
-
-Add the following scripts inside the `my-app/index.html` file to include the Modern Rich Text Editor functionality:
-
-{% tabs %}
-{% highlight html tabtitle="index.html" %}
-
+```html
 <script src="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-base/dist/global/ej2-base.min.js" type="text/javascript"></script>
+<script src="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-data/dist/global/ej2-data.min.js" type="text/javascript"></script>
+<script src="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-buttons/dist/global/ej2-buttons.min.js" type="text/javascript"></script>
 <script src="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-popups/dist/global/ej2-popups.min.js" type="text/javascript"></script>
-<script src="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-dropdowns/dist/global/ej2-dropdowns.min.js" type="text/javascript"></script>
+<script src="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-lists/dist/global/ej2-lists.min.js" type="text/javascript"></script>
 <script src="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-inputs/dist/global/ej2-inputs.min.js" type="text/javascript"></script>
+<script src="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-dropdowns/dist/global/ej2-dropdowns.min.js" type="text/javascript"></script>
 <script src="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-navigations/dist/global/ej2-navigations.min.js" type="text/javascript"></script>
 <script src="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-splitbuttons/dist/global/ej2-splitbuttons.min.js" type="text/javascript"></script>
+<script src="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-progressbar/dist/global/ej2-progressbar.min.js" type="text/javascript"></script>
+<script src="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-notifications/dist/global/ej2-notifications.min.js" type="text/javascript"></script>
+<script src="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-layouts/dist/global/ej2-layouts.min.js" type="text/javascript"></script>
+<script src="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-emoji-picker/dist/global/ej2-emoji-picker.min.js" type="text/javascript"></script>
+<script src="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-interactive-chat/dist/global/ej2-interactive-chat.min.js" type="text/javascript"></script>
+<script src="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-markdown-converter/dist/global/ej2-markdown-converter.min.js" type="text/javascript"></script>
+<script src="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-headless-editor/dist/global/ej2-headless-editor.min.js" type="text/javascript"></script>
 <script src="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-richtexteditor-ui/dist/global/ej2-richtexteditor-ui.min.js" type="text/javascript"></script>
+```
 
-{% endhighlight %}
-{% endtabs %}
+## Add the Modern Rich Text Editor
 
-I> Ensure that all Modern Rich Text Editor script files are loaded in the correct order and included before initializing the control. The order is important because the scripts have dependencies, and loading them incorrectly may prevent the Modern Rich Text Editor from working properly or cause runtime errors. Make sure the required base and dependent scripts are included along with the Modern Rich Text Editor script.
-
-## Adding Modern Rich Text Editor control
-
-Add the Modern Rich Text Editor control to the application as follows. Place the target element in **index.html** and the initialization code in **index.js** using the sample below.
-
-> Add a target element such as `<div id="editor"></div>` in `index.html` before calling `appendTo` in `index.js`.
-
-The Modern Rich Text Editor can be initialized on a `div` element, as shown below:
+Add a host element to **index.html**, and add the following code to **index.js**. The **index.js** file creates the editor and renders it into the `#editor` element of **index.html**.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
@@ -95,10 +79,33 @@ The Modern Rich Text Editor can be initialized on a `div` element, as shown belo
 {% endhighlight %}
 {% endtabs %}
 
-## Run the Application
+The editor is created with no options, so it loads `basicExtension`, the default set of features, and shows the default toolbar. To add features such as tables, images or comments, see [Extensions](./extensions).
 
-Run the `index.html` file through a local web server (for example, `npx http-server` or VS Code Live Server). Opening the file directly with `file://` may break script loading.
+## Run the application
 
-The Syncfusion<sup style="font-size:70%">&reg;</sup> JavaScript Modern Rich Text Editor is displayed as shown below.
+Run **index.html** through a local web server, for example with the following command in the `my-app` folder. Opening the file directly with `file://` can stop the scripts from loading.
+
+```bash
+npx http-server
+```
+
+Open the local URL that the server shows in the terminal. The Syncfusion<sup style="font-size:70%">&reg;</sup> JavaScript Modern Rich Text Editor is displayed in the browser as shown below.
 
 ![Syncfusion JavaScript Modern Rich Text Editor output](images/getting-started.png)
+
+## Troubleshoot getting started
+
+| Problem | Cause | Solution |
+| --- | --- | --- |
+| The editor appears without styles | A theme style reference is missing or in the wrong order | Add the style references in the order shown in [Add the CSS reference](#add-the-css-reference) |
+| The console reports that `ej` or `ej.richtexteditorui` is not defined | A script reference is missing, in the wrong order, or loaded after **index.js** | Add the script references in the order shown in [Add the script references](#add-the-script-references), before **index.js** |
+| Nothing renders and the console shows an error from `appendTo` | No element with the ID `editor` exists in **index.html** | Add `<div id="editor"></div>` to the body of **index.html** |
+| The scripts don't load | The page is opened with `file://` | Run the page through a local web server |
+
+## See also
+
+* [Basic setup](./editor-configuration/basic-setup)
+* [Extensions](./extensions)
+* [Toolbar](./toolbar/toolbar)
+* [Editor value](./editor-value)
+* [Appearance](./appearance)

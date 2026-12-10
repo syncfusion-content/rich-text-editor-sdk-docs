@@ -1,179 +1,112 @@
 ---
 layout: post
-title: Getting started with Vue Modern Rich Text Editor | Syncfusion
+title: Getting Started with Vue Modern Rich Text Editor | Syncfusion
 description: Learn how to get started with the Vue Modern Rich Text Editor and explore setup, configuration, and core feature examples.
-control: Get started 
 platform: rich-text-editor-sdk
+control: Modern Rich Text Editor
 documentation: ug
-domainurl: https://help.syncfusion.com/rich-text-editor-sdk
+domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 appliesto: UI Component Suite, Rich Text Editor SDK
 ---
 
 # Getting Started with Vue Modern Rich Text Editor
 
-The Vue Modern Rich Text Editor is a WYSIWYG component for creating, editing, and formatting rich text content. This guide explains how to integrate it into a Vue application using Vite and TypeScript.
-
-{% tabcontents %}
-
-{% tabcontent Syncfusion CLI %}
+The Vue Modern Rich Text Editor is a WYSIWYG control for creating, editing and formatting rich text content. This page explains how to add the Modern Rich Text Editor to a Vite-based Vue project and run it.
 
 ## Prerequisites
 
-- [Node.js 24+](https://nodejs.org/en) (LTS recommended).
-- Syncfusion CLI.
+* Node.js `24.13.0` or later, which includes npm.
+* A terminal to run the commands on this page.
 
-## Install the Syncfusion CLI 
+This guide uses Vite as the bundler and development server. For more information about Vite, see the [Vite documentation](https://vite.dev).
 
-Install the Syncfusion CLI globally using the following command:
+N> This guide applies to version `36.1.1` and later of `@syncfusion/ej2-vue-richtexteditor-ui`. Earlier versions do not support the `extensions` property used in this guide.
 
-{% tabs %}
-{% highlight bash tabtitle="npm" %}
-npm install -g @syncfusion/syncfusion-cli
-{% endhighlight %}
-{% endtabs %}
+## Create a Vue application
 
-## Set up the Vite project using Syncfusion CLI
-
-You can create a Vue application with [Vite](https://vite.dev/) using the Syncfusion CLI. The CLI provides two ways to create a project:
-
-### Non-interactive mode
-
-Non-interactive mode allows you to create a project directly using a single command with the required command-line arguments.
-
-{% tabs %}
-{% highlight bash tabtitle="CMD" %}
-sf new my-app --framework vue --type ts --template rich-text-editor-ui --theme tailwind3
-{% endhighlight %}
-{% endtabs %}
-
-In this mode, the project configuration is passed directly in the command. The above command creates a `Vue` application with Vite and configured it with the Syncfusion<sup style="font-size:70%">&reg;</sup> `Modern Rich Text Editor` component. The generated project uses the TypeScript and the Composition API.
-
-### Interactive mode
-
-Interactive mode guides you through the project creation process with step-by-step prompts.
-
-{% tabs %}
-{% highlight bash tabtitle="CMD" %}
-sf
-{% endhighlight %}
-{% endtabs %}
-
-When you run the `sf` command, the CLI prompts you to select the required project configuration options. To create a Vue application with Vite and the Syncfusion<sup style="font-size:70%">&reg;</sup> `Modern Rich Text Editor` component, select the following options:
-
-{% tabs %}
-{% highlight bash tabtitle="CMD" %}
-
-√ Project name? ... my-app
-√ Choose Framework: » Vue
-√ Choose Language: » TypeScript
-√ Choose Template: » Rich Text Editor UI
-√ Choose Theme: » Tailwind3
-√ Choose Style Format: » CSS
-√ Would you like to integrate the Syncfusion MCP Server (AI Assistant) into this project? ... no
-√ Would you like to install Syncfusion Component Skills for AI-powered development? ... no      
-√ Install dependencies and start app now? ... no
-
-{% endhighlight %}
-{% endtabs %}
-
-The above selections generate a `Vue` application with Vite and configure it with the Syncfusion<sup style="font-size:70%">&reg;</sup> `Modern Rich Text Editor` component. You can choose different values for language, theme, style format, MCP setup, and skills installation based on your project requirements.
-
-The Syncfusion<sup style="font-size:70%">&reg;</sup> CLI creates the project with a predefined template. After the project is generated, you can customize or replace the component code based on your application requirements.
-
-## Run the project
-
-Once the project is created, navigate to the project directory and run the following commands in your terminal.
-
-{% tabs %}
-{% highlight bash tabtitle="CMD" %}
-cd my-app
-npm install
-npm run dev
-{% endhighlight %}
-{% endtabs %}
-
-The output will appear as follows:
-
-![Modern Rich Text Editor Component](./images/cli-rte.png)
-
-{% endtabcontent %}
-
-{% tabcontent Vite CLI %}
-
-## Prerequisites
-
-This guide uses Vite as the bundler and development environment. Install Node.js `24.13.0` or `higher` before proceeding. For detailed information about Vite’s capabilities and configuration options, refer to the [Vite documentation](https://vitejs.dev/).
-
-N> For information about supported Vue versions and Syncfusion package compatibility, refer to the [Version Compatibility](https://ej2.syncfusion.com/vue/documentation/upgrade/version-compatibility) documentation.
-
-## Create a Vue Application
-
-To set up a Vue application, run the following command.
+Run the following command to create a Vue application with the Vite `vue-ts` template.
 
 ```bash
 npm create vite@latest my-app -- --template vue-ts
 ```
-This command will prompt you to install the required packages and start the application. Select the options as shown below.
 
-![Modern Rich Text Editor Initial setup](images/Initial-setup.png)
+The command asks whether to install the dependencies and start the application now. Select **No**, because the Syncfusion packages are not installed yet.
 
-Since the Syncfusion packages are not installed at this stage, choose the `No` option when prompted. Then, navigate to the project directory and install the dependencies using the following commands:
+![Vite prompt to install dependencies and start the application](images/npm_setup.png)
+
+Go to the project folder and install the dependencies.
 
 ```bash
 cd my-app
 npm install
 ```
 
-## Adding Syncfusion Modern Rich Text Editor package
+## Install the Modern Rich Text Editor package
 
-All available Essential JS 2 packages are published in the [npmjs.com](https://www.npmjs.com/search?q=ej2-vue) registry. Install the Vue Modern Rich Text Editor component with the following command:
+All Essential<sup style="font-size:70%">&reg;</sup> JS 2 packages are published in the public [npm registry](https://www.npmjs.com/~syncfusionorg). Run the following command to install the Modern Rich Text Editor.
 
 ```bash
 npm install @syncfusion/ej2-vue-richtexteditor-ui
 ```
 
-## Adding CSS reference
+The package installs the other Syncfusion packages the editor uses, such as `@syncfusion/ej2-headless-editor`.
 
-Syncfusion provides multiple themes for the Modern Rich Text Editor component. For a complete list of available themes, refer to the [themes packages](https://ej2.syncfusion.com/vue/documentation/appearance/theme#theme-packages). 
+## Add the CSS reference
 
-To apply the [Tailwind 3](https://www.npmjs.com/package/@syncfusion/ej2-tailwind3-theme) theme, install the corresponding theme package by using the following command:
+Syncfusion provides several themes for the Modern Rich Text Editor. For the full list, see [Theme packages](https://ej2.syncfusion.com/vue/documentation/appearance/theme#theme-packages).
+
+Run the following command to install the [Tailwind 3](https://www.npmjs.com/package/@syncfusion/ej2-tailwind3-theme) theme package.
 
 ```bash
 npm install @syncfusion/ej2-tailwind3-theme
 ```
 
-The installed theme package includes an `index.css` file that automatically imports all the required dependency styles. Import the following stylesheet into `src/style.css`.
+The theme package includes an `index.css` file for the editor that imports the styles of the controls the editor uses. Remove the default styles from **src/style.css**, and add the following import to the `<style>` block of **src/App.vue**.
 
 ```css
-@import '../node_modules/@syncfusion/ej2-tailwind3-theme/styles/rich-text-editor-ui/index.css';
+@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/richtexteditor-ui/index.css";
 ```
 
-I> To apply the application-specific styles correctly remove all the default styles from **src/style.css**. 
+## Add the Modern Rich Text Editor
 
-## Adding Modern Rich Text Editor component
-
-Now, you can start adding the Vue Modern Rich Text Editor component in the application. For getting started, add the Modern Rich Text Editor component in **src/App.vue** file using the following sample.
+Replace the contents of **src/App.vue** with the following code. The **src/App.vue** file imports `RichTextEditorUIComponent`, renders the editor with the `<ejs-richtexteditor-ui>` tag and imports the theme.
 
 {% tabs %}
 {% highlight html tabtitle="Composition API (~/src/App.vue)" %}
 {% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/getting-started/app-composition.vue %}
 {% endhighlight %}
-{% highlight css tabtitle="style.css" %}
-{% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/getting-started/index.css %}
+{% highlight html tabtitle="Options API (~/src/App.vue)" %}
+{% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/getting-started/app.vue %}
 {% endhighlight %}
 {% endtabs %}
 
-## Run the Application
+The editor is created with no options, so it loads `basicExtension`, the default set of features, and shows the default toolbar. To add features such as tables, images or comments, see [Extensions](./extensions).
 
-Use the following command to run the application in the browser.
+## Run the application
+
+Run the following command to start the development server.
 
 ```bash
 npm run dev
 ```
 
-The Syncfusion<sup style="font-size:70%">&reg;</sup> Vue Modern Rich Text Editor is displayed in the browser as shown below.
+Open the local URL that Vite shows in the terminal, such as `http://localhost:5173`. The Syncfusion<sup style="font-size:70%">&reg;</sup> Vue Modern Rich Text Editor is displayed in the browser as shown below.
 
 ![Syncfusion Vue Modern Rich Text Editor output](images/getting-started.png)
 
-{% endtabcontent %}
-{% endtabcontents %}
+## Troubleshoot getting started
+
+| Problem | Cause | Solution |
+| --- | --- | --- |
+| The editor appears without styles | The theme is not imported in the `<style>` block of **src/App.vue** | Add the theme import to the `<style>` block of **src/App.vue** |
+| Vite reports that it cannot resolve the theme `index.css` | The import path is wrong or the theme package is not installed | Run `npm install @syncfusion/ej2-tailwind3-theme` and check that the path ends with `styles/richtexteditor-ui/index.css` |
+| The editor does not render | `RichTextEditorUIComponent` is not imported or registered | Import `RichTextEditorUIComponent` in **src/App.vue**, and register it as `ejs-richtexteditor-ui` in the Options API |
+| `npm run dev` fails with a Node.js version error | The installed Node.js version is too old for Vite | Install the Node.js version listed in [Prerequisites](#prerequisites) |
+
+## See also
+
+* [Basic setup](./editor-configuration/basic-setup)
+* [Extensions](./extensions)
+* [Toolbar](./toolbar/toolbar)
+* [Editor value](./editor-value)
+* [Appearance](./appearance)
