@@ -1,301 +1,139 @@
 ---
 layout: post
 title: Quick Toolbar in TypeScript Modern Rich Text Editor | Syncfusion
-description: Configure the contextual Quick Toolbar in the TypeScript Modern Rich Text Editor — inline mode, append-to-body, and text/image/link/table sub-surfaces.
+description: Learn how to configure the contextual quick toolbars for text, links, images, tables, video and audio in the TypeScript Modern Rich Text Editor.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor
 documentation: ug
 domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
-appliesto: UI Component Suite, Rich Text Editor SDK
 ---
 
 # Quick Toolbar in TypeScript Modern Rich Text Editor
 
-The **Quick Toolbar** is a contextual popup toolbar that appears next to the current selection inside the editable area, giving fast access to the most relevant commands without moving focus to the top of the editor. It is wired through [`quickToolbarSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#quicktoolbarsettings) on `RichTextEditorUI`.
+A quick toolbar is a small toolbar that pops up next to the content the user is working on, such as selected text, a link, an image or a table. It shows the tools for that content without moving to the main toolbar. Configure it with `quickToolbarSettings`.
 
-The Modern Rich Text Editor exposes the Quick Toolbar through one configuration object with five sub-surfaces:
+N> The samples on this page assume the package, a theme and a host element are set up. See [Prerequisites](./editor-configuration/basic-setup#prerequisites).
 
-| Property | Type | Default | Purpose |
-| --- | --- | --- | --- |
-| `enable` | `boolean` | `true` | Master switch for all quick toolbars. |
-| `enableAppendToBody` | `boolean` | `false` | Mounts the popup to the document body to escape clipping inside narrow or scroll-constrained containers. |
-| `text` | `ToolbarItem[]` | `null` | Items shown when text is selected. |
-| `image` | `ImageQuickToolbarItem[]` | `['AltText', 'Caption', '`&#124;`', 'Align', 'Display', 'WrapText', '`&#124;`', 'Dimension', 'Replace', 'Remove']` | Items shown when an image is selected. |
-| `link` | `LinkQuickToolbarItem[]` | `['Open', 'Copy', 'Edit', 'Remove']` | Items shown when the caret is inside a link. |
-| `table` | `TableQuickToolbarItem[]` | `['Header', 'Remove', '`&#124;`', 'Row', 'Column', '`&#124;`', 'CellBackgroundColor', 'Align', 'VerticalAlign']` | Items shown when the caret is inside a table. |
-
-{% tabs %}
-
-{% highlight ts tabtitle="main.ts" %}
-
-{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/quick-toolbar/quicktoolbar-settings/index.ts %}
-
-{% endhighlight %}
-
-{% highlight html tabtitle="index.html" %}
-
-{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/quick-toolbar/quicktoolbar-settings/index.html %}
-
-{% endhighlight %}
-
-{% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/quick-toolbar/quicktoolbar-settings/" %}
-
-When [`quickToolbarSettings.enable`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#quicktoolbarsettings) is `true` and at least one of `text`, `image`, `link`, or `table` is non-empty, the corresponding popup is built and bound to the relevant editor surface. Any sub-surface whose array is empty (or `null`) is **not** instantiated — set `text` to `null` to disable the text quick toolbar while keeping the image / link / table ones.
-
-> **Note:** Inline mode can be achieved by disabling the main toolbar and
-> adding the text quick-toolbar items on the `quickToolbarSettings.text`
-> surface:
->
-> ```ts
-> const editor: RichTextEditorUI = new RichTextEditorUI({
->     toolbarSettings: { enable: false },
->     quickToolbarSettings: {
->         enable: true,
->         text: [
->             'Bold', 'Italic', 'Underline', '|',
->             'Formats', 'Alignment', '|',
->             'NumberedList', 'BulletList', '|',
->             'Undo', 'Redo'
->         ]
->     }
-> });
->
-> editor.appendTo('#editor');
-> ```
-
----
-
-## Enable Append To Body
-
-`enableAppendToBody` controls whether the quick toolbar popup is mounted on `document.body` or on the editor container.
-
-- When set to `true`, the popup is appended to the document body and remains visible over the editor area.
-- When set to `false` (default), the popup is appended to the editor area and always remains inside the editor area.
-
-{% tabs %}
-
-{% highlight ts tabtitle="main.ts" %}
-
-{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/quick-toolbar/quicktoolbar-settings-append-to-body/index.ts %}
-
-{% endhighlight %}
-
-{% highlight html tabtitle="index.html" %}
-
-{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/quick-toolbar/quicktoolbar-settings-append-to-body/index.html %}
-
-{% endhighlight %}
-
-{% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/quick-toolbar/quicktoolbar-settings-append-to-body/" %}
-
-> With `enableAppendToBody: true`, the popup is parented to `document.body` and its visibility is clamped to the editor's bounds — the popup hides itself off-screen when the target block scrolls out of the editor's visible region.
-
----
-
-## Text Quick Toolbar
-
-`text` is the array of items shown when a non-collapsed text selection exists inside the editor. The popup opens on `mouseup` and `keyup` (when a non-collapsed selection exists), and closes on `Escape`, on outside interaction, or on `selectionchange` that empties the selection.
-
-The default is `null`, which means the Text Quick Toolbar is **not** rendered unless you supply a non-empty `text` array. The Text Quick Toolbar is the only quick-toolbar surface that accepts the full [`ToolbarItem`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbaritem) union — built-in identifiers, built-in-with-config objects, custom items, and the `'|'` separator.
-
-{% tabs %}
-
-{% highlight ts tabtitle="main.ts" %}
-
-{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/quick-toolbar/quicktoolbar-settings-text/index.ts %}
-
-{% endhighlight %}
-
-{% highlight html tabtitle="index.html" %}
-
-{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/quick-toolbar/quicktoolbar-settings-text/index.html %}
-
-{% endhighlight %}
-
-{% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/quick-toolbar/quicktoolbar-settings-text/" %}
-
-### When the Text Quick Toolbar opens
-
-The Text Quick Toolbar opens under three triggers:
-
-- **Mouse selection (`mouseup`)** — after the user finishes a drag-select inside the editable area.
-- **Keyboard selection (`keyup`)** — when the user extends a selection with Shift + arrow keys.
-- **Triple-click (`trippleclick`)** — when the user triple-clicks a word or block; the toolbar opens centred above the block.
-
-The popup is dismissed on:
-
-- `Escape` key.
-- Editor blur (configurable).
-
-For customising the items that appear in the Text Quick Toolbar (built-in identifiers, built-in-with-config objects, custom items, separators), see [Custom Toolbar Item](#custom-toolbar-item) and [Available Items](#available-items).
-
----
-
-## Custom Toolbar Item
-
-A **Custom Toolbar Item** is a user-supplied toolbar entry that does not map to a built-in editor command. It is declared through the `CustomToolbarItem` interface and is dispatched through the editor's `toolbarSettings.itemClicked` event.
-
-The Text Quick Toolbar [`quickToolbarSettings.text`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/quicktoolbarsettings#text) accepts the full `ToolbarItem` union — built-in identifiers, built-in-with-config objects, custom items, and the `'|'` separator. The item shapes that can be mixed into any Text Quick Toolbar array are:
-
-| Item form | Example | Purpose |
-| --- | --- | --- |
-| Built-in identifier | `'Bold'` | Use the editor's built-in handler. |
-| Built-in with config | `{ item: 'Bold', align: 'Right' }` | Override the label of a built-in. |
-| Custom item | `{ actionId: 'save', id: 'save', text: 'Save' }` | Wire a user-defined action (this section). |
-| Separator | &#124; | Visual divider between groups. |
-
-Add `actionId` (and optional shortcut labels) to the toolbar item to make it route through [`toolbarSettings.itemClicked`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings#itemclicked):
-
-```ts
-export interface CustomToolbarItem extends ItemModel {
-    actionId: string;
-    windowsShortcutText?: string;
-    macShortcutText?: string;
-}
-```
-
-| Field | Type | Required | Purpose |
-| --- | --- | --- | --- |
-| `actionId` | `string` | Yes | Stable identifier — read off the clicked item in [`toolbarSettings.itemClicked`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings#itemclicked) to route the action. |
-| `windowsShortcutText` | `string` | No | Tooltip text for the Windows keyboard shortcut. |
-| `macShortcutText` | `string` | No | Tooltip text for the macOS keyboard shortcut. |
-
-Any other field inherited from `ItemModel` (`text`, `id`, `iconCss`, `prefixIcon`, `tooltipText`, `htmlAttributes`, etc.) is also accepted.
-
-A custom item can appear in any of the four quick-toolbar arrays — `text`, `image`, `link`, `table` — because each of those arrays is a union that includes `CustomToolbarItem`. See [Available Items](#available-items) for the full built-in catalog.
-
-The click is delivered through `toolbarSettings.itemClicked` with the following args shape:
-
-```ts
-interface ToolbarItemClickedEventArgs {
-    item?: ToolbarItemModel;   // the clicked item (custom `actionId` is preserved)
-    event?: Event;             // the originating DOM event
-    dataIndex?: number;
-}
-```
-
-[`ToolbarItemClickedEventArgs`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/ToolbarItemClickedEventArgs) is defined in `@syncfusion/ej2-richtexteditor-ui`'s toolbar settings model and is the declared type of the [`toolbarSettings.itemClicked`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings#itemclicked) event handler. If your import surface only re-exports it indirectly, declare the handler args shape inline (the type is structural).
-
-{% tabs %}
-
-{% highlight ts tabtitle="main.ts" %}
-
-{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/quick-toolbar/quicktoolbar-settings-custom-item/index.ts %}
-
-{% endhighlight %}
-
-{% highlight html tabtitle="index.html" %}
-
-{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/quick-toolbar/quicktoolbar-settings-custom-item/index.html %}
-
-{% endhighlight %}
-
-{% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/quick-toolbar/quicktoolbar-settings-custom-item/" %}
-
-> `actionId` is the routing key. `toolbarSettings.itemClicked` is fired for every toolbar item (main and quick) — branch on `args.item.actionId` to dispatch the right command or run your custom handler. The public top-level `itemClick` event you may see in older guides does not exist on `RichTextEditorUI`; the public surface is `toolbarSettings.itemClicked`.
-
-### Custom items in image / link / table quick toolbars
-
-Custom items are accepted by `image`, `link`, and `table` as well. The `link` and `image` arrays are unions that include `CustomToolbarItem`, so the same shape works in every quick-toolbar context.
-
----
-
-## Available Items
-
-The built-in quick-toolbar items are declared as typed unions. Each quick-toolbar surface accepts a different union — the union narrows the available identifiers per surface so the compiler flags unsupported items.
-
-### Link Quick Toolbar items
-
-```ts
-type LinkQuickToolbarItem = 'Open' | 'Copy' | 'Edit' | 'Remove' | '|' | CustomToolbarItem;
-```
-
-| Identifier | Behavior |
+| Property | Default |
 | --- | --- |
-| `Open` | Opens the link `href` in a new tab using the configured `target`. |
-| `Copy` | Copies the link `href` to the clipboard. |
-| `Edit` | Opens the Insert-Link dialog pre-filled with the current link. |
-| `Remove` | Removes the link while keeping the link text. |
-|  &#124; | Visual separator used to split action groups inside the popup. |
-| `CustomToolbarItem` | A user-defined item routed through `toolbarSettings.itemClicked`. |
+| `enable` | `true` |
+| `text` | `null` (no text quick toolbar) |
+| `link` | `['Open', 'Copy', 'Edit', 'Remove']` |
+| `image` | `['AltText', 'Caption', '\|', 'Align', 'Display', 'WrapText', '\|', 'Dimension', 'Replace', 'Remove']` |
+| `table` | `['Row', 'Column', '\|', 'CellBackgroundColor', 'Align', 'VerticalAlign', 'Styles', '\|', 'Remove']` |
+| `video` | `['Caption', '\|', 'Align', 'Display', 'WrapText', '\|', 'Dimension', 'Replace', 'PlaybackSettings', '\|', 'Remove']` |
+| `audio` | `['Caption', '\|', 'Align', 'Display', 'WrapText', '\|', 'Replace', 'PlaybackSettings', '\|', 'Remove']` |
+| `enableAppendToBody` | `false` |
 
-### Table Quick Toolbar items
+## Enable or disable the quick toolbar
 
-```ts
-type TableQuickToolbarItem = 'Row' | 'Column' | 'Header' | 'CellBackgroundColor' | 'VerticalAlign' | 'Align' | 'Remove' | '|' | CustomToolbarItem;
+Set `quickToolbarSettings.enable` to `false` to turn off every quick toolbar.
+
+```typescript
+import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+
+const editor: RichTextEditorUI = new RichTextEditorUI({
+    quickToolbarSettings: { enable: false }
+});
+editor.appendTo('#editor');
 ```
 
-| Identifier | Behavior |
-| --- | --- |
-| `Row` | Opens the row sub-popup (insert above / below, delete row). |
-| `Column` | Opens the column sub-popup (insert left / right, delete column). |
-| `Header` | Toggles the table header row. |
-| `CellBackgroundColor` | Opens the background-color picker for the active cell. |
-| `VerticalAlign` | Opens the vertical-align picker (top / middle / bottom). |
-| `Align` | Opens the horizontal-align picker (left / center / right). |
-| `Remove` | Deletes the table. |
-|  &#124; | Visual separator. |
-| `CustomToolbarItem` | A user-defined item routed through `toolbarSettings.itemClicked`. |
+## Text quick toolbar
 
-### Image Quick Toolbar items
+The text quick toolbar opens when the user selects text. It is off by default; set `text` to the items you want. It accepts any main toolbar item.
 
-```ts
-type ImageQuickToolbarItem = 'AltText' | 'Caption' | 'Align' | 'Display' | 'WrapText' | 'Dimension' | 'Replace' | 'Remove' | '|' | CustomToolbarItem;
+```typescript
+import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+
+const editor: RichTextEditorUI = new RichTextEditorUI({
+    quickToolbarSettings: {
+        text: ['Bold', 'Italic', 'Underline', '|', 'Formats', 'Link']
+    }
+});
+editor.appendTo('#editor');
 ```
 
-| Identifier | Behavior |
+## Link quick toolbar
+
+Opens when the cursor is in a link.
+
+| Item | Action |
 | --- | --- |
-| `AltText` | Opens the Alt-Text editor for the selected image. |
-| `Caption` | Toggles the image caption. |
-| `Align` | Opens the alignment picker (left / center / right). |
-| `Display` | Toggles the image display mode (`inline` / `block`). |
-| `WrapText` | Toggles text-wrap around the image. |
-| `Dimension` | Opens the dimension editor (width / height). |
-| `Replace` | Opens the file picker to replace the image source. |
-| `Remove` | Deletes the image. |
-|  &#124; | Visual separator. |
-| `CustomToolbarItem` | A user-defined item routed through `toolbarSettings.itemClicked`. |
+| `Open` | Opens the link |
+| `Copy` | Copies the link address |
+| `Edit` | Opens the link dialog |
+| `Remove` | Removes the link and keeps its text |
 
-### Text Quick Toolbar items
+## Image quick toolbar
 
-The Text Quick Toolbar accepts the full `ToolbarItem` union — every built-in toolbar identifier, built-in-with-config objects, custom items, and the `'|'` separator.
+Opens when the user selects an image.
 
-| Identifier | Behavior |
+| Item | Action |
 | --- | --- |
-| `Bold`, `Italic`, `Underline`, `Strikethrough` | Toggle inline marks. |
-| `Subscript`, `Superscript` | Toggle inline marks. |
-| `UpperCase`, `LowerCase` | Transform the selection. |
-| `InlineCode` | Toggle inline code mark. |
-| `HorizontalLine` | Insert a horizontal rule at the cursor. |
-| `Formats` | Open the paragraph / heading dropdown. |
-| `FontSize`, `FontColor`, `BackgroundColor`, `FontName` | Open the matching picker. |
-| `BulletList`, `NumberedList`, `NumberFormatList`, `BulletFormatList`, `Checklist` | List controls. |
-| `Alignment` | Open the alignment picker. |
-| `Quote`, `CodeBlock`, `Callout` | Block-format split buttons. |
-| `Link`, `Image`, `Table` | Insert-link / image / table popups. |
-| `ClearFormat` | Remove inline marks from the selection. |
-| `Paragraph`, `Heading 1`–`Heading 4` | Block-format converters. |
-| `Indent`, `Outdent` | Indent controls. |
-| `AlignLeft`, `AlignCenter`, `AlignRight`, `AlignJustify` | Direct alignment controls. |
-| `CalloutInfo`, `CalloutSuccess`, `CalloutWarning`, `CalloutError`, `CalloutNote` | Callout-variant children of the `Callout` split button. |
-| &#124; | Visual separator. |
+| `AltText` | Sets the alternative text |
+| `Caption` | Adds or removes a caption |
+| `Align` | Aligns the image left, center or right |
+| `Display` | Shows the image inline or as a block |
+| `WrapText` | Wraps text to the left or right of the image |
+| `Dimension` | Sets the width and height |
+| `Replace` | Replaces the image |
+| `Remove` | Deletes the image |
 
-> Built-in identifiers can also be wrapped in a `BuiltInToolbarItemConfig` to override the visible label: `{ item: 'Bold', align: 'Right' }`.
+## Table quick toolbar
 
----
+Opens when the cursor is in a table.
+
+| Item | Action |
+| --- | --- |
+| `Row` | Inserts or deletes rows, and turns the header row on or off |
+| `Column` | Inserts or deletes columns, and turns the header column on or off |
+| `CellBackgroundColor` | Sets the background color of the selected cells |
+| `Align` | Aligns cell content horizontally |
+| `VerticalAlign` | Aligns cell content to the top, middle or bottom |
+| `Styles` | Applies dashed borders or alternate row colors to the table |
+| `MergeCells` | Merges or splits cells |
+| `CellProperties` | Opens the cell properties dialog |
+| `TableProperties` | Opens the table properties dialog |
+| `Remove` | Deletes the table |
+
+`MergeCells`, `CellProperties` and `TableProperties` are not in the default list. Add them to `quickToolbarSettings.table` to show them.
+
+## Video and audio quick toolbars
+
+Open when the user selects a video or an audio element. Both offer `Caption`, `Align`, `Display`, `WrapText`, `Replace`, `PlaybackSettings` and `Remove`. The video quick toolbar also offers `Dimension`.
+
+## Customize quick toolbar items
+
+Set any quick toolbar list to the items you want, in order. Use `'|'` for separators and objects with an `actionId` for custom items.
+
+```typescript
+import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+
+const editor: RichTextEditorUI = new RichTextEditorUI({
+    quickToolbarSettings: {
+        image: ['AltText', 'Caption', '|', 'Replace', 'Remove'],
+        table: ['Row', 'Column', '|', 'MergeCells', 'CellProperties', 'TableProperties', '|', 'Remove']
+    }
+});
+editor.appendTo('#editor');
+```
+
+## Append the quick toolbar to the document body
+
+When the editor sits in a narrow or scrollable container, the quick toolbar can be clipped. Set `enableAppendToBody` to `true` to mount it on `document.body`.
+
+```typescript
+import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+
+const editor: RichTextEditorUI = new RichTextEditorUI({
+    quickToolbarSettings: { enableAppendToBody: true }
+});
+editor.appendTo('#editor');
+```
 
 ## See also
 
-* [Getting Started](getting-started) — set up the Modern Rich Text Editor in a TypeScript project and render the base `RichTextEditorUI` instance.
-* [Migration](migration) — map legacy `RichTextEditor` settings over to the Modern `RichTextEditorUI` surface and the new `commands()` builder.
-* [Inline Formats](inline-formats/configuration-options) — the `Bold`, `Italic`, `FontColor`, `BackgroundColor`, `Formats`, and other identifiers that the Text Quick Toolbar re-uses.
-* [Table](table) — the Table Quick Toolbar rides on top of the `Table` toolbar item; this page covers the matching insert / resize behavior.
-
+* [Toolbar](./toolbar/toolbar)
+* [Custom toolbar items](./toolbar/custom-toolbar-items)
+* [Images](./media/images)
+* [Tables](./table)

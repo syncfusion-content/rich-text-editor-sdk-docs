@@ -1,66 +1,78 @@
 ---
 layout: post
-title: Custom Toolbar Item in TypeScript Modern Rich Text Editor | Syncfusion
-description: Learn how to add custom toolbar items, handle itemClicked and updatedToolbarStatus events, and update them in the TypeScript Modern Rich Text Editor.
+title: Custom Toolbar Items in TypeScript Modern Rich Text Editor | Syncfusion
+description: Learn how to add custom buttons to the TypeScript Modern Rich Text Editor toolbar and quick toolbars and handle their clicks with itemClicked.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor
 documentation: ug
 domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
-appliesto: UI Component Suite, Rich Text Editor SDK
 ---
 
 # Custom Toolbar Items in TypeScript Modern Rich Text Editor
 
-Alongside the built-in strings, [`toolbarSettings.items`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings#items) also accepts item objects for tools of your own. Give each one an `actionId` — a unique identifier you'll check for in the `itemClicked` handler — plus the usual presentation properties (`prefixIcon`/`suffixIcon`, `tooltipText`, `align`, `cssClass`, `disabled`, and so on, the same set the underlying EJ2 Toolbar item model uses).
+You can add your own items to the toolbar next to the built-in ones. A custom item is a toolbar item object with an `actionId` that identifies it.
 
-{% tabs %}
+N> The samples on this page assume the package, a theme and a host element are set up. See [Prerequisites](../editor-configuration/basic-setup#prerequisites).
 
-{% highlight ts tabtitle="main.ts" %}
+## Add a custom toolbar item
 
-{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar/custom-item/index.ts %}
+Add an object to `toolbarSettings.items` with an `actionId` and the usual toolbar item fields, such as `tooltipText`, `prefixIcon` or `text`.
 
-{% endhighlight %}
+```typescript
+import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
 
-{% highlight html tabtitle="index.html" %}
+const editor: RichTextEditorUI = new RichTextEditorUI({
+    toolbarSettings: {
+        items: ['Bold', 'Italic', '|',
+            { actionId: 'insertSignature', tooltipText: 'Insert signature', prefixIcon: 'e-icons e-signature' }
+        ]
+    }
+});
+editor.appendTo('#editor');
+```
 
-{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar/custom-item/index.html %}
+## Handle custom toolbar item clicks
 
-{% endhighlight %}
+The `toolbarSettings.itemClicked` event fires when the user clicks any toolbar item. Check the item's `id` to run your action. The editor gives a custom item the `actionId` as its `id` when you don't set one.
 
-{% endtabs %}
+```typescript
+import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
 
-{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar/custom-item/" %}
+const editor: RichTextEditorUI = new RichTextEditorUI({
+    toolbarSettings: {
+        items: ['Bold', 'Italic', '|',
+            { actionId: 'insertSignature', tooltipText: 'Insert signature', prefixIcon: 'e-icons e-signature' }
+        ],
+        itemClicked: (args) => {
+            if (args.item && args.item.id && args.item.id.indexOf('insertSignature') > -1) {
+                editor.commands().insertContent().content('<p>Best regards,<br>The Support Team</p>').apply();
+            }
+        }
+    }
+});
+editor.appendTo('#editor');
+```
 
-## itemClicked Event
+N> `itemClicked` reports the click; it cannot cancel built-in items. To stop a built-in action, cancel its command in `beforeCommandExecute`.
 
-Listen for `itemClicked` to know whenever any toolbar button is clicked, before its command runs — this is also how you handle a custom item's action, since custom items don't have a built-in command of their own. The event args' `item` field is the toolbar item's model, so check `args.item.actionId` to identify which custom item was clicked.
+## Add custom items to quick toolbars
 
-Refer to the sample above: clicking the word-count button reads `args.item.actionId`, and if it matches `'wordCount'`, calls `editor.getText()` to count and display the words in the document.
+The quick toolbars accept custom items in the same way. Add an object with an `actionId` to `quickToolbarSettings.text`, `image`, `link`, `table`, `video` or `audio`.
 
-## updatedToolbarStatus Event
+```typescript
+import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
 
-The [`updatedToolbarStatus`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings#updatedtoolbarstatus) event is raised after the toolbar synchronizes its visual state with the current editor selection or cursor formatting. Its event arguments provide the active inline marks, block-level formats, and resolved font and color styles.
+const editor: RichTextEditorUI = new RichTextEditorUI({
+    quickToolbarSettings: {
+        link: ['Open', 'Edit', 'Remove', '|',
+            { actionId: 'shareLink', tooltipText: 'Share link', prefixIcon: 'e-icons e-share' }]
+    }
+});
+editor.appendTo('#editor');
+```
 
-The following example demonstrates how to handle the `updatedToolbarStatus` event and display which text formatting styles (bold, italic, underline, strikethrough) are currently active at the cursor position.
+## See also
 
-{% tabs %}
-
-{% highlight ts tabtitle="index.ts" %}
-
-{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar/updateToolbarStatus/index.ts %}
-
-{% endhighlight %}
-
-{% highlight html tabtitle="index.html" %}
-
-{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar/updateToolbarStatus/index.html %}
-
-{% endhighlight %}
-
-{% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/toolbar/updateToolbarStatus/" %}
-
-## Updating toolbar items at runtime
-
-If your toolbar needs to change based on application state — for example, showing a different set of tools depending on the user's permissions — call `editor.updateToolbarItems(updates)` with a batch of add/remove/reorder operations. The editor reconciles only what actually changed rather than re-rendering the whole toolbar, so things like an open dropdown or current focus aren't disrupted.
+* [Toolbar](./toolbar)
+* [Quick toolbar](../quick-toolbar)
+* [Methods](../methods)
