@@ -1,5 +1,9 @@
 
 public ActionResult Index()
 {
-    return View();
+    EditorExtension[] extensions = new EditorExtension[]
+    {
+        EditorExtension.Standard,
+    };
+    return View(extensions);
 }

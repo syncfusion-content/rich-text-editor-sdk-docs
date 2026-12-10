@@ -91,7 +91,7 @@ Open the **~/Views/Shared/_Layout.cshtml** file and register the script manager 
 
 ## Add ASP.NET MVC Modern Rich Text Editor control
 
-Add the ASP.NET MVC Modern Rich Text Editor control in the **~/Views/Home/Index.cshtml** file.
+Add the ASP.NET MVC Modern Rich Text Editor control in the **~/Views/Home/Index.cshtml** file. The `Extensions` method on the helper passes the `Standard` extension set that the controller action returns as the view model.
 
 {% tabs %}
 {% highlight cshtml tabtitle="Index.cshtml" %}

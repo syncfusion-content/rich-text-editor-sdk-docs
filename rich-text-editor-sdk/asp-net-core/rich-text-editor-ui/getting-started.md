@@ -132,11 +132,14 @@ Open the **~/Pages/Shared/_Layout.cshtml** file and register the script manager 
 
 ## Add ASP.NET Core Modern Rich Text Editor control
 
-Add the Modern Rich Text Editor control in the **~/Pages/Index.cshtml** file.
+Add the Modern Rich Text Editor control in the **~/Pages/Index.cshtml** file. The `extensions` attribute binds the editor features to the page model. The example below loads the `Standard` extension set.
 
 {% tabs %}
 {% highlight cshtml tabtitle="Index.cshtml" %}
 {% include code-snippet/rich-text-editor-sdk/asp-net-core/rich-text-editor-ui/getting-started/tagHelper %}
+{% endhighlight %}
+{% highlight C# tabtitle="Index.cshtml.cs" %}
+{% include code-snippet/rich-text-editor-sdk/asp-net-core/rich-text-editor-ui/getting-started/gettingstarted.cs %}
 {% endhighlight %}
 {% endtabs %}
 

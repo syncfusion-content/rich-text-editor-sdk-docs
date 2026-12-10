@@ -1,7 +1,8 @@
 @using Syncfusion.EJ2.RichTextEditorUI
 
 <div id='richtexteditorui-container'>
-    <ejs-richtexteditorui id="editor"></ejs-richtexteditorui>
+    <ejs-richtexteditorui id="editor" extensions="@Model.Extensions">
+    </ejs-richtexteditorui>
 </div>
 
 <style>

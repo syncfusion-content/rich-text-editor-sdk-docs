@@ -1,7 +1,8 @@
 @using Syncfusion.EJ2.RichTextEditorUI
+@model EditorExtension[]
 
 <div id='richtexteditorui-container'>
-    @Html.EJS().RichTextEditorUI("editor").Render()
+    @Html.EJS().RichTextEditorUI("editor").Extensions(Model).Render()
 </div>
 
 <style>
