@@ -45,6 +45,45 @@ richTextEditor.EnableWordWrap = true;
 
 ![.NET MAUI Customizing Rich Text Editor](images/richtexteditor-custom-editor.png)
 
+### Customizing Content Element Colors
+
+The editor lets you change the colors of four content elements: the horizontal line, the blockquote border, inline code text, and the task list checkbox. Each color has its own property, and the editor updates the content right away when a property changes.
+
+*   [HorizontalLineColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_HorizontalLineColor): Sets the color of the line that the `HorizontalLine` toolbar item inserts. The line is a 4 pixel thick border. Default value is `#CFD8DC` (Color).
+*   [BlockQuoteBorderColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_BlockQuoteBorderColor): Sets the color of the 3 pixel wide left border of a blockquote. The quote text is not changed. Default value is `#6B7280` (Color).
+*   [InlineCodeTextColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_InlineCodeTextColor): Sets the text color of inline code. Default value is `#FF0000` (Color).
+*   [TaskListFillColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_TaskListFillColor): Sets the fill color of the task list checkboxes in the checked state. Default value is `#5A4EF5` (Color).
+
+{% tabs %}
+{% highlight xaml %}
+xmlns:richTextEditor="clr-namespace:Syncfusion.Maui.RichTextEditor;assembly=Syncfusion.Maui.RichTextEditor"
+
+<richTextEditor:SfRichTextEditor ShowToolbar="True"
+                                 HorizontalLineColor="#1E88E5"
+                                 BlockQuoteBorderColor="#43A047"
+                                 InlineCodeTextColor="#D81B60"
+                                 TaskListFillColor="#FB8C00" />
+
+{% endhighlight %}
+{% highlight c# %}
+using Syncfusion.Maui.RichTextEditor;
+
+SfRichTextEditor richTextEditor = new SfRichTextEditor
+{
+    ShowToolbar = true,
+    HorizontalLineColor = Color.FromArgb("#1E88E5"),
+    BlockQuoteBorderColor = Color.FromArgb("#43A047"),
+    InlineCodeTextColor = Color.FromArgb("#D81B60"),
+    TaskListFillColor = Color.FromArgb("#FB8C00")
+};
+
+{% endhighlight %}
+{% endtabs %}
+
+> **Note:** The colors apply to every element of that type, and they are not saved in the HTML or Markdown output. Transparency (alpha) is kept.
+
+![.NET MAUI Rich Text Editor custom block colors](images/color-customization-block-elements.png)
+
 ## Enable Grouped Toolbar Items
 
 The Overlay Toolbar enhances the mobile editing experience by displaying context-aware formatting options directly near the selected content. When the [IsGrouped](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_IsGrouped) property is enabled, related toolbar items are organized into grouped overlay menus, providing a cleaner and more intuitive interface while optimizing screen space on mobile platforms. This allows users to quickly access formatting commands without interrupting their editing workflow.
@@ -166,6 +205,39 @@ richTextEditor.AlignRight();
 
 {% endhighlight %}
 {% endtabs %}
+
+### Applying Line Height
+
+Line height sets the vertical space of each line in a block, such as a paragraph or a heading (`H1` to `H6`).
+
+*   **LineHeightItems**: Gets or sets the values shown in the **Line Height** toolbar item. Type: `IList<string>`. Default value is `1`, `1.15`, `1.5`, `2`, `2.5`, `3`. A value is a positive number without a unit, such as `1.5`, and is a multiple of the font size. Values with units, such as `24px`, are not written to the HTML output.
+*   **ApplyLineHeight(string? lineHeight)**: Applies the value to the blocks in the current selection. Pass `null` or an empty string to clear it. The method does nothing until the editor finishes loading.
+
+To show the **Line Height** item in the toolbar, add `RichTextToolbarOptions.LineHeight` to `ToolbarItems`.
+
+{% tabs %}
+{% highlight c# %}
+using Syncfusion.Maui.RichTextEditor;
+
+SfRichTextEditor richTextEditor = new SfRichTextEditor
+{
+    ShowToolbar = true,
+    LineHeightItems = new List<string> { "1", "1.5", "2" }
+};
+richTextEditor.ToolbarItems.Add(new RichTextToolbarItem { Type = RichTextToolbarOptions.LineHeight });
+
+// Apply a line height to the selected blocks
+richTextEditor.ApplyLineHeight("1.5");
+
+// Clear the line height
+richTextEditor.ApplyLineHeight(null);
+
+{% endhighlight %}
+{% endtabs %}
+
+> **Note:** Populating `ToolbarItems` replaces the default toolbar items. Add every item that you want to show.
+
+![.NET MAUI Rich Text Editor line height applied](images/line-height-applied.png)
 
 ### Applying Specific Styles
 
