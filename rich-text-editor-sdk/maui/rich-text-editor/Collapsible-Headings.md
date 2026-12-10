@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Collapsible headings and paragraphs in .NET MAUI Rich Text Editor | Syncfusion®
+title: Collapsible in .NET MAUI RichTextEditor | Syncfusion
 description: Learn here how to create collapsible headings and paragraphs in the .NET MAUI Rich Text Editor (SfRichTextEditor).
 platform: rich-text-editor-sdk
 control: SfRichTextEditor

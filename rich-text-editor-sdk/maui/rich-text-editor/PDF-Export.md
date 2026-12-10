@@ -1,7 +1,7 @@
 ---
 layout: post
 title: PDF export in .NET MAUI Rich Text Editor control | Syncfusion
-description: Learn how to export editor content from the .NET MAUI Rich Text Editor (SfRichTextEditor) control.
+description: Learn how to export editor content as PDF from the .NET MAUI Rich Text Editor (SfRichTextEditor) control.
 platform: rich-text-editor-sdk
 control: SfRichTextEditor
 documentation: ug
