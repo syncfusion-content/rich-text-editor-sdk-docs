@@ -136,9 +136,7 @@ Add the Modern Rich Text Editor control in the **~/Pages/Index.cshtml** file.
 
 {% tabs %}
 {% highlight cshtml tabtitle="Index.cshtml" %}
-
-<ejs-richtexteditorui id="editor"></ejs-richtexteditorui>
-
+{% include code-snippet/rich-text-editor-sdk/asp-net-core/rich-text-editor-ui/getting-started/tagHelper %}
 {% endhighlight %}
 {% endtabs %}
 

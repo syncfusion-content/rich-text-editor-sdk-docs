@@ -95,9 +95,11 @@ Add the ASP.NET MVC Modern Rich Text Editor control in the **~/Views/Home/Index.
 
 {% tabs %}
 {% highlight cshtml tabtitle="Index.cshtml" %}
+{% include code-snippet/rich-text-editor-sdk/asp-net-mvc/rich-text-editor-ui/getting-started/razor %}
+{% endhighlight %}
 
-@Html.EJS().RichTextEditorUI("editor").Render()
-
+{% highlight C# tabtitle="HomeController.cs" %}
+{% include code-snippet/rich-text-editor-sdk/asp-net-mvc/rich-text-editor-ui/getting-started/gettingstarted.cs %}
 {% endhighlight %}
 {% endtabs %}
 

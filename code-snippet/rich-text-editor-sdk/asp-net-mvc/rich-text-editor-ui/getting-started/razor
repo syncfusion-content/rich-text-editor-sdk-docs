@@ -1,0 +1,11 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<div id='richtexteditorui-container'>
+    @Html.EJS().RichTextEditorUI("editor").Render()
+</div>
+
+<style>
+    #richtexteditorui-container {
+        margin: 20px auto;
+    }
+</style>
