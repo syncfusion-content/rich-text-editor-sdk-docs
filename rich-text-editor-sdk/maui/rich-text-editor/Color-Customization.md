@@ -50,33 +50,3 @@ SfRichTextEditor richTextEditor = new SfRichTextEditor
 * **TaskListFillColor** Type: `Color` Default: `#5A4EF5` Fill color of the task list checkboxes in the checked state.
 
 N> The colors apply to every element of that type, and they are not saved in the HTML or Markdown output. Transparency (alpha) is kept.
-
-## Light and dark themes
-
-The four colors do not change when the application theme changes. Use `AppThemeBinding` to set a color for each theme. The default `EditorBackgroundColor` is white, so set a dark value for it as well.
-
-{% tabs %}
-{% highlight xaml %}
-xmlns:richTextEditor="clr-namespace:Syncfusion.Maui.RichTextEditor;assembly=Syncfusion.Maui.RichTextEditor"
-
-<richTextEditor:SfRichTextEditor ShowToolbar="True"
-    EditorBackgroundColor="{AppThemeBinding Light=White, Dark=#1C1B1F}"
-    HorizontalLineColor="{AppThemeBinding Light=#CFD8DC, Dark=#49454F}"
-    BlockQuoteBorderColor="{AppThemeBinding Light=#6B7280, Dark=#9CA3AF}"
-    InlineCodeTextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}"
-    TaskListFillColor="{AppThemeBinding Light=#5A4EF5, Dark=#CFBCFF}" />
-
-{% endhighlight %}
-{% highlight c# %}
-using Syncfusion.Maui.RichTextEditor;
-
-SfRichTextEditor richTextEditor = new SfRichTextEditor { ShowToolbar = true };
-
-richTextEditor.SetAppThemeColor(SfRichTextEditor.EditorBackgroundColorProperty, Colors.White, Color.FromArgb("#1C1B1F"));
-richTextEditor.SetAppThemeColor(SfRichTextEditor.HorizontalLineColorProperty, Color.FromArgb("#CFD8DC"), Color.FromArgb("#49454F"));
-richTextEditor.SetAppThemeColor(SfRichTextEditor.BlockQuoteBorderColorProperty, Color.FromArgb("#6B7280"), Color.FromArgb("#9CA3AF"));
-richTextEditor.SetAppThemeColor(SfRichTextEditor.InlineCodeTextColorProperty, Color.FromArgb("#B3261E"), Color.FromArgb("#F2B8B5"));
-richTextEditor.SetAppThemeColor(SfRichTextEditor.TaskListFillColorProperty, Color.FromArgb("#5A4EF5"), Color.FromArgb("#CFBCFF"));
-
-{% endhighlight %}
-{% endtabs %}

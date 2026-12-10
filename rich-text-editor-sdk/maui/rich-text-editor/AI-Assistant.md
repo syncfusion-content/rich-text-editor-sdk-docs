@@ -52,7 +52,7 @@ richTextEditor.ToolbarItems.Add(new RichTextToolbarItem { Type = RichTextToolbar
 
 Set the `AIAssistantSettings` property of `SfRichTextEditor` to a `RichTextEditorAIAssistantSettings` object. All its properties are bindable.
 
-* **AssistItems** `ObservableCollection<IAssistItem>?` Default: `null`. The conversation. The editor adds the request items and your application adds the response items. If it is `null` when a request is sent, the editor uses the collection of the assistant view.
+* **AssistItems** `ObservableCollection<IAssistItem>?` Default: `null`. Represents the conversation items displayed in the AI assistant. The editor adds request items, and your application adds response items. If it is `null` when a request is sent, the editor uses the assistant view's collection.
 * **RequestCommand** `ICommand?` Default: `null`. Runs when a request is sent. The parameter is the request item.
 * **ItemRetryCommand** `ICommand?` Default: `null`. Runs when the user taps Retry. The parameter is the response item. Use its `RequestItem` to find the original request.
 * **StopRespondingCommand** `ICommand?` Default: `null`. Passed to the assistant view as the command that stops an in-flight request.
@@ -115,7 +115,6 @@ public class AIAssistantViewModel
     private Task<string> GetAIResponseAsync(string prompt)
     {
         // Call your AI service and return the text.
-        throw new NotImplementedException();
     }
 }
 {% endhighlight %}
