@@ -172,7 +172,3 @@ dotnet run
 
 1. [Getting Started with ASP.NET Core using Razor Pages](https://ej2.syncfusion.com/aspnetcore/documentation/getting-started/razor-pages)
 2. [Getting Started with ASP.NET Core MVC using Tag Helper](https://ej2.syncfusion.com/aspnetcore/documentation/getting-started/aspnet-core-mvc-taghelper)
-3. [How to change the editor type](https://help.syncfusion.com/rich-text-editor-sdk/asp-net-core/rich-text-editor/editor-types/editor-mode)
-4. [Accessibility in Rich text editor](https://help.syncfusion.com/rich-text-editor-sdk/asp-net-core/rich-text-editor/accessibility)
-5. [Keyboard support in Rich text editor](https://help.syncfusion.com/rich-text-editor-sdk/asp-net-core/rich-text-editor/keyboard-support)
-6. [Globalization in Rich text editor](https://help.syncfusion.com/rich-text-editor-sdk/asp-net-core/rich-text-editor/globalization)
