@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Basic Setup in JavaScript Modern Rich Text Editor | Syncfusion
+title: Core Properties in JavaScript Modern Rich Text Editor | Syncfusion
 description: Learn the four properties you'll typically configure first in the JavaScript Modern Rich Text Editor — value, valueFormat, toolbarSettings, and imageSettings.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor
