@@ -1,0 +1,14 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editor"
+    extensions="@(new EditorExtension[] { EditorExtension.Basic, EditorExtension.ImportExport })"
+    beforeCommandExecute="onBeforeCommandExecute">
+</ejs-richtexteditorui>
+
+<script>
+    function onBeforeCommandExecute(args) {
+        if (args.command === 'exportHtml') {
+            args.value.fileName = 'Article-' + new Date().toISOString().slice(0, 10) + '.html';
+        }
+    }
+</script>

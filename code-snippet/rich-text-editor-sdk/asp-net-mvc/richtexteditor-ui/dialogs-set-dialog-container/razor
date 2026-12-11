@@ -1,0 +1,6 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editor")
+    .Extensions(new EditorExtension[] { EditorExtension.Standard })
+    .DialogSettings(e => { e.Target("body"); e.ModalMode(ModalMode.Modal); e.ZIndex(2000); })
+    .Render()

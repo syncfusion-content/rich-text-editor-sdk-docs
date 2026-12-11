@@ -1,0 +1,3 @@
+@Html.EJS().RichTextEditorUI("editor")
+    .QuickToolbarSettings(e => e.EnableAppendToBody(true))
+    .Render()

@@ -1,0 +1,6 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editor")
+    .Extensions(new EditorExtension[] { EditorExtension.Basic, EditorExtension.Mention })
+    .MentionSettings(e => { e.DataSource(ViewBag.mentionSettingsDataSource); e.Fields(ViewBag.mentionSettingsFields); })
+    .Render()

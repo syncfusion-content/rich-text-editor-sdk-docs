@@ -1,0 +1,16 @@
+@Html.EJS().RichTextEditorUI("editor")
+    .BeforeCommandExecute("onBeforeCommandExecute")
+    .CommandExecuted("onCommandExecuted")
+    .Render()
+
+<script>
+    function onBeforeCommandExecute(args) {
+        if (args.command === 'bold' && args.source === 'keyboard') {
+            args.cancel = true;
+        }
+    }
+
+    function onCommandExecuted(args) {
+        console.log("".concat(args.command, ": ").concat(args.status));
+    }
+</script>

@@ -1,0 +1,4 @@
+<ejs-richtexteditorui id="editor">
+    <e-richtexteditorui-linksettings defaultTarget="_self" linkOnPaste="false" allowedProtocols="@ViewBag.linkSettingsAllowedProtocols"></e-richtexteditorui-linksettings>
+    <e-richtexteditorui-toolbarsettings items="@ViewBag.toolbarSettingsItems"></e-richtexteditorui-toolbarsettings>
+</ejs-richtexteditorui>

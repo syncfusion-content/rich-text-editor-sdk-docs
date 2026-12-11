@@ -1,0 +1,17 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editor"
+    extensions="@(new EditorExtension[] { EditorExtension.Standard, EditorExtension.TrackChanges })"
+    created="onCreated">
+    <e-richtexteditorui-trackchangessettings user="@ViewBag.trackChangesSettingsUser"></e-richtexteditorui-trackchangessettings>
+</ejs-richtexteditorui>
+
+<script>
+    var isReviewer = false;
+
+    function onCreated() {
+        var editor = document.getElementById('editor').ej2_instances[0];
+        editor.trackChangesSettings.canResolve = function (change, action) { return action === 'accept' || isReviewer; };
+        editor.dataBind();
+    }
+</script>

@@ -1,0 +1,14 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editor")
+    .Extensions(new EditorExtension[] { EditorExtension.Basic, EditorExtension.ImportExport })
+    .BeforeCommandExecute("onBeforeCommandExecute")
+    .Render()
+
+<script>
+    function onBeforeCommandExecute(args) {
+        if (args.command === 'exportHtml') {
+            args.value.fileName = 'Article-' + new Date().toISOString().slice(0, 10) + '.html';
+        }
+    }
+</script>

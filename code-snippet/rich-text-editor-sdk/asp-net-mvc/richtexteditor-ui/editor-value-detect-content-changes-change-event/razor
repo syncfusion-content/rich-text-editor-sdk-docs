@@ -1,0 +1,13 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editor")
+    .ValueFormat(ValueFormat.Html)
+    .SaveInterval(2000)
+    .Change("onChange")
+    .Render()
+
+<script>
+    function onChange(args) {
+        console.log(args.action, args.value);
+    }
+</script>

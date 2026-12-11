@@ -1,0 +1,7 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editor")
+    .ReadOnly(true)
+    .ValueFormat(ValueFormat.Html)
+    .Value(ViewBag.value)
+    .Render()

@@ -1,0 +1,7 @@
+<style>
+    .e-article-editor {
+        border-radius: 8px;
+    }
+</style>
+
+@Html.EJS().RichTextEditorUI("editor").CssClass("e-article-editor").Render()

@@ -1,0 +1,4 @@
+<ejs-richtexteditorui id="editor">
+    <e-richtexteditorui-format width="140px" items="@ViewBag.formatItems"></e-richtexteditorui-format>
+    <e-richtexteditorui-toolbarsettings items="@ViewBag.toolbarSettingsItems"></e-richtexteditorui-toolbarsettings>
+</ejs-richtexteditorui>

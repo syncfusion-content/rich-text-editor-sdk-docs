@@ -1,0 +1,9 @@
+@Html.EJS().RichTextEditorUI("editor")
+    .ToolbarSettings(e => e.UpdatedToolbarStatus("onToolbarSettingsUpdatedToolbarStatus"))
+    .Render()
+
+<script>
+    function onToolbarSettingsUpdatedToolbarStatus(args) {
+        console.log(args.activeMarks, args.blockFormats, args.styles);
+    }
+</script>
