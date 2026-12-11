@@ -1,0 +1,3 @@
+@Html.EJS().RichTextEditorUI("editor")
+    .ToolbarSettings(e => { e.EnableFloating(true); e.FloatingOffset(64); })
+    .Render()

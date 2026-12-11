@@ -1,0 +1,8 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editor")
+    .Extensions(new EditorExtension[] { EditorExtension.Basic, EditorExtension.FontColor, EditorExtension.BackgroundColor })
+    .FontColor(e => { e.Default("#1D4ED8"); e.Columns(4); e.ModeSwitcher(true); e.Preset(ViewBag.fontColorPreset); })
+    .BackgroundColor(e => { e.Mode(ColorModeType.Picker); e.ShowRecentColors(false); })
+    .ToolbarSettings(e => e.Items(ViewBag.toolbarSettingsItems))
+    .Render()

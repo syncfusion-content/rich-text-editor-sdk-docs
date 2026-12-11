@@ -1,0 +1,1 @@
+@Html.EJS().RichTextEditorUI("editor").Placeholder("Start typing your release notes...").Render()

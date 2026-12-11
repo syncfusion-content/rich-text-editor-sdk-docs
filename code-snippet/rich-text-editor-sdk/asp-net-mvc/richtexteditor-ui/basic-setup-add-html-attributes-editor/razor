@@ -1,0 +1,1 @@
+@Html.EJS().RichTextEditorUI("editor").HtmlAttributes(ViewBag.htmlAttributes).Render()
