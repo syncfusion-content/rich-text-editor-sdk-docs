@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Headless Editor Integration in TypeScript Modern Rich Text Editor | Syncfusion
+title: Headless Editor in TypeScript Modern Rich Text Editor | Syncfusion
 description: Learn how the TypeScript Modern Rich Text Editor is built on the Syncfusion Headless Editor and when to use the Headless Editor directly.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor
