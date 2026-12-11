@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Basic Setup in TypeScript Modern Rich Text Editor | Syncfusion
+title: Basic Configuration in TypeScript Modern Rich Text Editor | Syncfusion
 description: Learn how to set the size of the TypeScript Modern Rich Text Editor, enable or disable it, make it read-only and add CSS classes and HTML attributes.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor
@@ -8,7 +8,7 @@ documentation: ug
 domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 ---
 
-# Basic Setup in TypeScript Modern Rich Text Editor
+# Basic Configuration in TypeScript Modern Rich Text Editor
 
 This page covers the setup the samples in this guide rely on, and the properties that control the editor's size, state and host element.
 

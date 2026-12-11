@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Custom Toolbar Items in TypeScript Modern Rich Text Editor | Syncfusion
+title: Custom Toolbar in TypeScript Modern Rich Text Editor | Syncfusion
 description: Learn how to add custom buttons to the TypeScript Modern Rich Text Editor toolbar and quick toolbars and handle their clicks with itemClicked.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor
