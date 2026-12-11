@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Toolbar Types in JavaScript Modern Rich Text Editor | Syncfusion
+title: Toolbar Modes in JavaScript Modern Rich Text Editor | Syncfusion
 description: Learn about the Auto, Expanded, MultiRow and Scrollable toolbar types in the JavaScript Modern Rich Text Editor and how each handles overflow items.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor
@@ -8,7 +8,7 @@ documentation: ug
 domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 ---
 
-# Toolbar Types in JavaScript Modern Rich Text Editor
+# Toolbar Modes in JavaScript Modern Rich Text Editor
 
 The `toolbarSettings.type` property sets how the toolbar shows items that don't fit in one row.
 

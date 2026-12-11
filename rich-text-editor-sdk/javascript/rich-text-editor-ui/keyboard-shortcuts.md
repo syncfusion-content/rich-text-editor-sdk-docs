@@ -8,7 +8,7 @@ documentation: ug
 domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 ---
 
-# Keyboard Shortcuts in JavaScript Modern Rich Text Editor
+# Keyboard Navigation in JavaScript Modern Rich Text Editor
 
 The Modern Rich Text Editor supports keyboard shortcuts for formatting, inserting content and opening tools. A shortcut works only when its extension is loaded. For macOS, see [Keyboard shortcuts on macOS](#keyboard-shortcuts-on-macos).
 

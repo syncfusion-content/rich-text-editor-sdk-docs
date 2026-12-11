@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Interaction Settings in JavaScript Modern Rich Text Editor | Syncfusion
+title: Interaction Setup in JavaScript Modern Rich Text Editor | Syncfusion
 description: Learn how to turn Markdown-style auto-format and Tab key indentation on or off in the JavaScript Modern Rich Text Editor with interactionSettings.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor

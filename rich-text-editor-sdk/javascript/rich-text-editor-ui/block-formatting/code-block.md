@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Code Block in JavaScript Modern Rich Text Editor | Syncfusion
+title: Code Blocks in JavaScript Modern Rich Text Editor | Syncfusion
 description: Learn how to insert code blocks, set their languages, copy code and add syntax highlighting in the JavaScript Modern Rich Text Editor.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor
@@ -8,7 +8,7 @@ documentation: ug
 domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 ---
 
-# Code Block in JavaScript Modern Rich Text Editor
+# Code Blocks in JavaScript Modern Rich Text Editor
 
 A code block shows multi-line code in a monospace font, with a header that holds a language picker and a copy button. Load `codeBlockExtension`, which is also part of `standardExtension`.
 

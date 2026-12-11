@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Security in JavaScript Modern Rich Text Editor | Syncfusion
-description: Learn how the JavaScript Modern Rich Text Editor keeps content safe with a strict schema, link protocol rules and paste cleanup, and what to check on your server.
+description: Learn how the JavaScript Modern Rich Text Editor keeps content safe with a strict schema, link protocol rules and paste cleanup, and Check your server too.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor
 documentation: ug

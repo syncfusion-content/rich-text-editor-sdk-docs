@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Word and Character Count in JavaScript Modern Rich Text Editor | Syncfusion
+title: Word Count in JavaScript Modern Rich Text Editor | Syncfusion
 description: Learn how to show live word and character counts, set limits and read counts from code in the JavaScript Modern Rich Text Editor.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor
