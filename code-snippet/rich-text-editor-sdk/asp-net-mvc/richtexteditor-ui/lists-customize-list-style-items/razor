@@ -1,0 +1,4 @@
+@Html.EJS().RichTextEditorUI("editor")
+    .ListSettings(e => { e.NumberFormatListItems(ViewBag.listSettingsNumberFormatListItems); e.BulletFormatListItems(ViewBag.listSettingsBulletFormatListItems); })
+    .ToolbarSettings(e => e.Items(ViewBag.toolbarSettingsItems))
+    .Render()

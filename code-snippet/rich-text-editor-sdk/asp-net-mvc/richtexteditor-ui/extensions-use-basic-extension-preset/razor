@@ -1,0 +1,7 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editorA").Render()
+<br />
+@Html.EJS().RichTextEditorUI("editorB")
+    .Extensions(new EditorExtension[] { EditorExtension.Basic })
+    .Render()

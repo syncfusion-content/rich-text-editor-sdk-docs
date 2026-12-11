@@ -1,0 +1,6 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editor")
+    .Extensions(new EditorExtension[] { EditorExtension.Basic, EditorExtension.PasteCleanup })
+    .PasteCleanupSettings(e => { e.DeniedTags(ViewBag.pasteCleanupSettingsDeniedTags); e.DeniedAttrs(ViewBag.pasteCleanupSettingsDeniedAttrs); })
+    .Render()

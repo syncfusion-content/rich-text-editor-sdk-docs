@@ -1,0 +1,7 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editor"
+    extensions="@(new EditorExtension[] { EditorExtension.Basic, EditorExtension.LineHeight })">
+    <e-richtexteditorui-lineheight items="@ViewBag.lineHeightItems"></e-richtexteditorui-lineheight>
+    <e-richtexteditorui-toolbarsettings items="@ViewBag.toolbarSettingsItems"></e-richtexteditorui-toolbarsettings>
+</ejs-richtexteditorui>

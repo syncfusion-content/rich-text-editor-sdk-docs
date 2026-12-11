@@ -1,0 +1,1 @@
+@Html.EJS().RichTextEditorUI("editor").EnableRtl(true).Locale("ar").Render()

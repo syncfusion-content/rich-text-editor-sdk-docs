@@ -1,0 +1,3 @@
+@Html.EJS().RichTextEditorUI("editor")
+    .ToolbarSettings(e => e.Items(ViewBag.toolbarSettingsItems))
+    .Render()

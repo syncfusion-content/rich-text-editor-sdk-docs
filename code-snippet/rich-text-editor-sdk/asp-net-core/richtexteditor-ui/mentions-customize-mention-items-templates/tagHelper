@@ -1,0 +1,6 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editor"
+    extensions="@(new EditorExtension[] { EditorExtension.Basic, EditorExtension.Mention })">
+    <e-richtexteditorui-mentionsettings dataSource="@ViewBag.mentionSettingsDataSource" fields="@ViewBag.mentionSettingsFields" itemTemplate="@ViewBag.mentionSettingsItemTemplate" noRecordsTemplate="@ViewBag.mentionSettingsNoRecordsTemplate"></e-richtexteditorui-mentionsettings>
+</ejs-richtexteditorui>

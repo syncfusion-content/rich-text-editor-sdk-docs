@@ -1,0 +1,6 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editor"
+    extensions="@(new EditorExtension[] { EditorExtension.Basic, EditorExtension.CodeBlock })">
+    <e-richtexteditorui-codeblocksettings defaultLanguage="typescript" languages="@ViewBag.codeBlockSettingsLanguages"></e-richtexteditorui-codeblocksettings>
+</ejs-richtexteditorui>

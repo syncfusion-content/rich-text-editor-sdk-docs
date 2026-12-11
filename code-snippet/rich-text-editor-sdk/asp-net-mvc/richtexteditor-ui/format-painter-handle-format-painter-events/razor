@@ -1,0 +1,12 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editor")
+    .Extensions(new EditorExtension[] { EditorExtension.Standard })
+    .FormatPainterStateChange("onFormatPainterStateChange")
+    .Render()
+
+<script>
+    function onFormatPainterStateChange(args) {
+        console.log("Format painter: ".concat(args.previousMode, " -> ").concat(args.mode));
+    }
+</script>

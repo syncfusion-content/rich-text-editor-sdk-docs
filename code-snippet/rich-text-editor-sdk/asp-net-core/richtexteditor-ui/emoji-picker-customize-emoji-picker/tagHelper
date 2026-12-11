@@ -1,0 +1,7 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editor"
+    extensions="@(new EditorExtension[] { EditorExtension.Basic, EditorExtension.Emoji })">
+    <e-richtexteditorui-emojisettings items="@ViewBag.emojiSettingsItems" showRecent="false" popupWidth="320px"></e-richtexteditorui-emojisettings>
+    <e-richtexteditorui-toolbarsettings items="@ViewBag.toolbarSettingsItems"></e-richtexteditorui-toolbarsettings>
+</ejs-richtexteditorui>

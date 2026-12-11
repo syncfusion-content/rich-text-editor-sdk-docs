@@ -1,0 +1,192 @@
+---
+layout: post
+title: Extensions in TypeScript Modern Rich Text Editor | Syncfusion
+description: Learn how to load features in the TypeScript Modern Rich Text Editor with the extensions property, the basic and standard presets and optional extensions.
+platform: rich-text-editor-sdk
+control: Modern Rich Text Editor
+documentation: ug
+domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
+---
+
+# Extensions in TypeScript Modern Rich Text Editor
+
+In the Modern Rich Text Editor, each feature, such as tables, images or the emoji picker, ships as an extension. You choose the features an editor has by listing their extensions in the `extensions` property. Features you don't list are not loaded, and their toolbar and slash command items are not shown.
+
+N> The samples on this page assume the package, a theme and a host element are set up. See [Prerequisites](./editor-configuration/basic-setup#prerequisites).
+
+## Load extensions with the extensions property
+
+Import the extensions you need from `@syncfusion/ej2-richtexteditor-ui` and pass them to the `extensions` property. Then add their items to the toolbar.
+
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-load-extensions-extensions-property/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-load-extensions-extensions-property/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-load-extensions-extensions-property" %}
+
+N> Set `extensions` when you create the editor. Changing it after the editor is rendered has no effect.
+
+If the same extension appears more than once, for example on its own and inside a preset, the editor loads it once.
+
+## Use the basic extension preset
+
+`basicExtension` loads the extensions for everyday text editing. The editor loads it when `extensions` is not set or is an empty array, so the following two editors are the same.
+
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-use-basic-extension-preset/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-use-basic-extension-preset/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-use-basic-extension-preset" %}
+
+The basic preset contains bold, italic, underline, strikethrough, headings and paragraph formats, blockquote, links, numbered and bulleted lists, inline code and horizontal line. Its default toolbar is:
+
+```typescript
+['Undo', 'Redo', '|', 'Bold', 'Italic', 'Underline', 'Strikethrough', '|', 'Formats', 'Quote', '|',
+ 'NumberFormatList', 'BulletFormatList', '|', 'Link', '|', 'HorizontalLine', 'InlineCode']
+```
+
+## Use the standard extension preset
+
+`standardExtension` loads everything in the basic preset plus the full set of built-in editing features, such as tables, images, video, audio, font and color tools, code blocks, callouts, find and replace, import and export, and AI Assist. Use it when you want a full-featured editor without listing each extension.
+
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-use-standard-extension-preset/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-use-standard-extension-preset/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-use-standard-extension-preset" %}
+
+N> A preset loads features, but it does not change the toolbar. Add the items you want with `toolbarSettings.items`.
+
+## Combine a preset with individual extensions
+
+List a preset and individual extensions together to start from the preset and add only what you need.
+
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-combine-preset-individual-extensions/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-combine-preset-individual-extensions/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-combine-preset-individual-extensions" %}
+
+When you list extensions without a preset, the editor loads only those extensions. For example, `extensions: [boldExtension]` gives an editor with bold formatting only.
+
+## Features available in every editor
+
+Some features are part of the editor core and load whatever you put in `extensions`:
+
+* Paragraphs and line breaks
+* Undo and redo, configured with `undoRedoSteps` and `undoRedoTimer`
+* Placeholder text, configured with `placeholder`
+* Inline styles kept from loaded or pasted content
+
+## Load optional extensions
+
+The following extensions are not part of either preset. Add them to `extensions` when you need them.
+
+| Extension | Feature | Settings property |
+| --- | --- | --- |
+| `commentsExtension` | Comments and comment threads | `commentSettings` |
+| `trackChangesExtension` | Track changes with accept and reject | `trackChangesSettings` |
+| `versionHistoryExtension` | Saved versions with view and restore | `versionHistorySettings` |
+| `collaborationExtension` | Real-time collaboration with Yjs | `collaborationSettings` |
+
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-load-optional-extensions/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-load-optional-extensions/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-load-optional-extensions" %}
+
+## Built-in extensions reference
+
+| Extension | Feature | Preset |
+| --- | --- | --- |
+| `boldExtension`, `italicExtension`, `underlineExtension`, `strikeThroughExtension` | Basic text styles | Basic |
+| `formatsExtension` | Paragraph and Heading 1–4 formats | Basic |
+| `quoteExtension` | Blockquote | Basic |
+| `linkExtension` | Hyperlinks | Basic |
+| `listExtension` | Numbered and bulleted lists | Basic |
+| `inlineCodeExtension` | Inline code | Basic |
+| `horizontalRuleExtension` | Horizontal line | Basic |
+| `subscriptExtension`, `superscriptExtension` | Subscript and superscript | Standard |
+| `toUpperCaseExtension`, `toLowerCaseExtension` | Change text case | Standard |
+| `fontFamilyExtension`, `fontSizeExtension` | Font family and font size | Standard |
+| `fontColorExtension`, `backgroundColorExtension` | Font color and background color | Standard |
+| `lineHeightExtension` | Line height | Standard |
+| `alignmentExtension` | Text alignment | Standard |
+| `indentOutdentExtension` | Indent and outdent | Standard |
+| `checklistExtension` | Checklists | Standard |
+| `calloutExtension` | Callout blocks | Standard |
+| `codeBlockExtension` | Code blocks | Standard |
+| `collapsibleExtension` | Collapsible headings and paragraphs | Standard |
+| `clearFormatExtension` | Clear formatting | Standard |
+| `formatPainterExtension` | Format painter | Standard |
+| `imageExtension` | Images | Standard |
+| `videoExtension` | Video | Standard |
+| `audioExtension` | Audio | Standard |
+| `tableExtension` | Tables | Standard |
+| `slashCommandExtension` | Slash commands | Standard |
+| `emojiExtension` | Emoji picker and special characters | Standard |
+| `mentionExtension` | Mentions | Standard |
+| `pasteCleanupExtension` | Paste cleanup | Standard |
+| `markdownExtension` | Markdown value format | Standard |
+| `findReplaceExtension` | Find and replace | Standard |
+| `sourceCodeExtension` | Source code view | Standard |
+| `counterExtension` | Word and character count | Standard |
+| `resizeExtension` | Resizable editor | Standard |
+| `fullScreenExtension` | Full-screen mode | Standard |
+| `printExtension` | Print | Standard |
+| `importExportExtension` | Import and export (Word, PDF, HTML, Markdown) | Standard |
+| `aiAssistExtension` | AI Assist | Standard |
+| `commentsExtension` | Comments | Optional |
+| `trackChangesExtension` | Track changes | Optional |
+| `versionHistoryExtension` | Version history | Optional |
+| `collaborationExtension` | Real-time collaboration | Optional |
+
+## Toolbar and slash command items need their extension
+
+Each toolbar, quick toolbar and slash command item belongs to an extension. If an item's extension is not loaded, the editor leaves the item out and logs a warning in the browser console that names the missing extension. Undo, Redo, separators and custom items don't need an extension and are always shown.
+
+For example, `'Table'` in `toolbarSettings.items` is shown only when `tableExtension` or `standardExtension` is loaded.
+
+## Load only the extensions you need
+
+An editor initializes only the features of the extensions it loads. To keep the editor light, start from `basicExtension` and add individual extensions instead of loading `standardExtension` when you need only a few features.
+
+## Troubleshoot extensions
+
+| Problem | Cause and fix |
+| --- | --- |
+| A toolbar, quick toolbar or slash command item doesn't appear | Its extension is not loaded. Check the browser console for the warning that names the extension, and add it to `extensions` |
+| A command from `commands()` or a feature API does nothing | The extension that owns the command is not loaded. Load it |
+| A feature's settings, such as `tableSettings`, have no effect | Settings are used only when their extension is loaded |
+| The console warns that `extensions` is empty and `basicExtension` is not loaded | No extensions are loaded and the default preset is not available. Set `extensions` to `basicExtension`, a preset or the extensions you need |
+
+## See also
+
+* [Toolbar](./toolbar/toolbar)
+* [Slash commands](./slash-command)
+* [Create custom extensions](./custom-extensions)

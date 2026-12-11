@@ -1,0 +1,15 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editor"
+    extensions="@(new EditorExtension[] { EditorExtension.Basic, EditorExtension.Emoji })">
+    <e-richtexteditorui-emojisettings itemSelect="onEmojiSettingsItemSelect"></e-richtexteditorui-emojisettings>
+    <e-richtexteditorui-toolbarsettings items="@ViewBag.toolbarSettingsItems"></e-richtexteditorui-toolbarsettings>
+</ejs-richtexteditorui>
+
+<script>
+    function onEmojiSettingsItemSelect(args) {
+        if (args.item.value === '👎') {
+            args.cancel = true;
+        }
+    }
+</script>
