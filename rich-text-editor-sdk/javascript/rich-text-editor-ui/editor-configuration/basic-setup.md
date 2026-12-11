@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Basic Configuration  in JavaScript Modern Rich Text Editor | Syncfusion
+title: Basic Setup in JavaScript Modern Rich Text Editor | Syncfusion
 description: Learn how to set the size of the JavaScript Modern Rich Text Editor, enable or disable it, make it read-only and add CSS classes and HTML attributes.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor
