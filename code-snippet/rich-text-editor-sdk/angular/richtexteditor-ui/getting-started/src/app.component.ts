@@ -3,9 +3,9 @@ import { RichTextEditorUIModule } from '@syncfusion/ej2-angular-richtexteditor-u
 
 @Component({
     imports: [RichTextEditorUIModule],
-    selector: 'app-root',
     standalone: true,
-    templateUrl: './app.component.html'
+    selector: 'app-root',
+    template: `<ejs-richtexteditor-ui></ejs-richtexteditor-ui>`
 })
 export class App {
 }
