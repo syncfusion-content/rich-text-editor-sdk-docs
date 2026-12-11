@@ -76,7 +76,7 @@ editor.commands().setTextAlign().align('center').apply();
 
 ## Increase and decrease indentation
 
-Load `indentOutdentExtension`, which is also part of `standardExtension`, and add the `Indent` and `Outdent` items. In lists, Tab indents and Shift + Tab outdents the current item.
+Load `indentOutdentExtension`, which is also part of `standardExtension`, and add the `Indent` and `Outdent` items. In lists, press Tab to increase the indentation of the current item and Shift + Tab to decrease it.
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}

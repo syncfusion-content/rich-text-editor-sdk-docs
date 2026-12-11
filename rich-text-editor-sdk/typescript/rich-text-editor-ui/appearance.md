@@ -51,7 +51,7 @@ Add your own classes with `cssClass` and style the editor through them.
 
 ## Use the editor with Tailwind CSS
 
-Tailwind's base styles (Preflight) reset list markers, headings and other elements that the editor content relies on. If lists or headings look unstyled in the editor, exclude the editor content from Preflight or restore those styles inside the editor.
+Tailwind's base styles (Preflight) reset list markers, headings, and other elements that the editor content relies on. If lists or headings appear without their expected styles in the editor, exclude the editor content from Preflight or restore those styles inside the editor.
 
 ## See also
 
