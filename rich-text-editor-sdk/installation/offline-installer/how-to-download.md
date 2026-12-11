@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Downloading Rich Text Editor SDK Offline Installer - Syncfusion
+title: Downloading Syncfusion Rich Text Editor SDK Offline Installer - Syncfusion
 description: Learn here about how to download the Syncfusion Rich Text Editor SDK offline installer from the Syncfusion website with your license.
 platform: rich-text-editor-sdk
 control: Installation and Deployment
