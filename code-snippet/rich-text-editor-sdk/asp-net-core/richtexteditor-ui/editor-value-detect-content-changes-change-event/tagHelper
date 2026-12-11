@@ -1,0 +1,8 @@
+<ejs-richtexteditorui id="editor" valueFormat="Html" saveInterval="2000" change="onChange">
+</ejs-richtexteditorui>
+
+<script>
+    function onChange(args) {
+        console.log(args.action, args.value);
+    }
+</script>

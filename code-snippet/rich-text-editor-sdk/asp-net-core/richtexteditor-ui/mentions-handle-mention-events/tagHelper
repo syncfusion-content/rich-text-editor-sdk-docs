@@ -1,0 +1,12 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editor"
+    extensions="@(new EditorExtension[] { EditorExtension.Basic, EditorExtension.Mention })">
+    <e-richtexteditorui-mentionsettings dataSource="@ViewBag.mentionSettingsDataSource" fields="@ViewBag.mentionSettingsFields" mentionClick="onMentionSettingsMentionClick"></e-richtexteditorui-mentionsettings>
+</ejs-richtexteditorui>
+
+<script>
+    function onMentionSettingsMentionClick(args) {
+        console.log("Show the profile card of ".concat(args.label, " (").concat(args.id, ")"));
+    }
+</script>
