@@ -2,6 +2,7 @@ import { RichTextEditorUI, basicExtension, codeBlockExtension, codeBlockList } f
 
 const editor: RichTextEditorUI = new RichTextEditorUI({
     extensions: [basicExtension, codeBlockExtension],
-    codeBlockSettings: { defaultLanguage: 'typescript', languages: codeBlockList }
+    codeBlockSettings: { defaultLanguage: 'typescript', languages: codeBlockList },
+    toolbarSettings: { items: ['CodeBlock'] }
 });
 editor.appendTo('#editor');
