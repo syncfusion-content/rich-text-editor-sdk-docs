@@ -21,7 +21,7 @@ Create an **ASP.NET MVC Web App** using Visual Studio via [Microsoft Templates](
 
 ## Install the required ASP.NET MVC package
 
-To add the ASP.NET MVC Modern Rich Text Editor control to the app, open the NuGet package manager in Visual Studio (*Tools → NuGet Package Manager → Manage NuGet Packages for Solution*), then search for and install the [Syncfusion.AspNetMvc.RichTextEditorUI](https://www.nuget.org/packages/Syncfusion.AspNetMvc.RichTextEditorUI/) package. All Syncfusion<sup style="font-size:70%">&reg;</sup> ASP.NET MVC packages are available in [nuget.org](https://www.nuget.org/packages?q=syncfusion.EJ2). See the [NuGet packages](https://ej2.syncfusion.com/aspnetmvc/documentation/nuget-packages) topic for details.
+To add the ASP.NET MVC Modern Rich Text Editor control to the app, open the NuGet package manager in Visual Studio (*Tools → NuGet Package Manager → Manage NuGet Packages for Solution*), then search for and install the `Syncfusion.AspNetMvc.RichTextEditorUI` package. All Syncfusion<sup style="font-size:70%">&reg;</sup> ASP.NET MVC packages are available in [nuget.org](https://www.nuget.org/packages?q=syncfusion.EJ2). See the [NuGet packages](https://ej2.syncfusion.com/aspnetmvc/documentation/nuget-packages) topic for details.
 
 Alternatively, install the same package using the Package Manager Console with the following command.
 

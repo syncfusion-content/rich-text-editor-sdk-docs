@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Real-Time Collaboration in ASP.NET MVC Modern Rich Text Editor | Syncfusion
-description: Learn how to let several users edit the same document at once with Yjs, remote cursors and an active collaborators bar in the ASP.NET MVC Modern Rich Text Editor.
+title: Collaboration in ASP.NET MVC Modern Rich Text Editor | Syncfusion
+description: Learn how to let several users edit the same document at once with Yjs, remote cursors and a collaborators bar in the ASP.NET MVC Modern Rich Text Editor.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor
 documentation: ug

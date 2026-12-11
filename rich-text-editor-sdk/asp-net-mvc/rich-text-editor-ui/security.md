@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Security in ASP.NET MVC Modern Rich Text Editor | Syncfusion
-description: Learn how the ASP.NET MVC Modern Rich Text Editor keeps content safe with a strict schema, link protocol rules and paste cleanup, and what to check on your server.
+description: Learn how the ASP.NET MVC Modern Rich Text Editor keeps content safe with a strict schema, link protocol rules and paste cleanup, and server checks.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor
 documentation: ug

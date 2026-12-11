@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Tables in ASP.NET MVC Modern Rich Text Editor | Syncfusion
-description: Learn how to insert tables, add and delete rows and columns, merge cells, set table and cell properties and apply table styles in the ASP.NET MVC Modern Rich Text Editor.
+description: Learn how to insert tables, add and delete rows and columns, merge cells and set table and cell properties in the ASP.NET MVC Modern Rich Text Editor.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor
 documentation: ug
