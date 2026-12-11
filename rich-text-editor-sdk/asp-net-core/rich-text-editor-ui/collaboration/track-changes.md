@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Track Changes in ASP.NET Core Modern Rich Text Editor | Syncfusion
-description: Learn how to record edits as tracked changes and accept or reject them, use the Changes panel and control permissions in the ASP.NET Core Modern Rich Text Editor.
+description: Learn how to record edits as tracked changes and accept or reject them, use the Changes panel and control permissions in ASP.NET Core Modern Rich Text Editor.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor
 documentation: ug

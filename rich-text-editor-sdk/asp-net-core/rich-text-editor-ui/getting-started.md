@@ -46,7 +46,7 @@ Alternatively, create an **ASP.NET Core Web App** using Visual Studio Code via [
 
 ## Install the required ASP.NET Core packages
 
-Install the [Syncfusion.AspNetCore.RichTextEditorUI](https://www.nuget.org/packages/Syncfusion.AspNetCore.RichTextEditorUI/) and [Syncfusion.AspNetCore.Themes](https://www.nuget.org/packages/Syncfusion.AspNetCore.Themes/) NuGet packages. All Syncfusion<sup style="font-size:70%">&reg;</sup> ASP.NET Core packages are available in [nuget.org](https://www.nuget.org/packages?q=syncfusion.EJ2). See the [NuGet packages](https://ej2.syncfusion.com/aspnetcore/documentation/nuget-packages) topic for details.
+Install the `Syncfusion.AspNetCore.RichTextEditorUI` and [Syncfusion.AspNetCore.Themes](https://www.nuget.org/packages/Syncfusion.AspNetCore.Themes/) NuGet packages. All Syncfusion<sup style="font-size:70%">&reg;</sup> ASP.NET Core packages are available in [nuget.org](https://www.nuget.org/packages?q=syncfusion.EJ2). See the [NuGet packages](https://ej2.syncfusion.com/aspnetcore/documentation/nuget-packages) topic for details.
 
 {% tabcontents %}
 
@@ -173,8 +173,6 @@ dotnet run
 {% endtabcontent %}
 
 {% endtabcontents %}
-
-![Syncfusion ASP.NET Core Modern Rich Text Editor output](images/getting-started.png)
 
 ## Troubleshoot getting started
 

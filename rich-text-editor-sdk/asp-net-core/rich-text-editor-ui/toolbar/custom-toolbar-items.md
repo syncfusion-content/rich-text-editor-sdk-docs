@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Custom Toolbar Items in ASP.NET Core Modern Rich Text Editor | Syncfusion
+title: Custom Toolbar Items in ASP.NET Core Modern Rich Text Editor
 description: Learn how to add custom buttons to the ASP.NET Core Modern Rich Text Editor toolbar and quick toolbars and handle their clicks with itemClicked.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor

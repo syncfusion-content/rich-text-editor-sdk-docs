@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Word and Character Count in ASP.NET Core Modern Rich Text Editor | Syncfusion
+title: Word Count in ASP.NET Core Modern Rich Text Editor | Syncfusion
 description: Learn how to show live word and character counts, set limits and read counts from code in the ASP.NET Core Modern Rich Text Editor.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor

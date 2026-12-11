@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Events in ASP.NET Core Modern Rich Text Editor | Syncfusion
-description: Learn about the lifecycle, command, content, focus, dialog, file, paste and feature events of the ASP.NET Core Modern Rich Text Editor and how to cancel actions.
+description: Learn about the lifecycle, command, content, focus, dialog, file, paste and feature events of ASP.NET Core Modern Rich Text Editor and how to cancel actions.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor
 documentation: ug

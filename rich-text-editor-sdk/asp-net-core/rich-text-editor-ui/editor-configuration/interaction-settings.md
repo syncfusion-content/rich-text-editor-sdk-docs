@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Interaction Settings in ASP.NET Core Modern Rich Text Editor | Syncfusion
+title: Interaction in ASP.NET Core Modern Rich Text Editor | Syncfusion
 description: Learn how to turn Markdown-style auto-format and Tab key indentation on or off in the ASP.NET Core Modern Rich Text Editor with interactionSettings.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor

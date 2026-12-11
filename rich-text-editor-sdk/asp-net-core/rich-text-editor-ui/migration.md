@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Migrate to ASP.NET Core Modern Rich Text Editor | Syncfusion
-description: Learn how to migrate from the Essential JS 2 Rich Text Editor to the ASP.NET Core Modern Rich Text Editor, including package, module, property, toolbar and event changes.
+description: Learn how to migrate from Essential JS 2 to the ASP.NET Core Modern Rich Text Editor, including package, module, property, toolbar and event changes.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor
 documentation: ug

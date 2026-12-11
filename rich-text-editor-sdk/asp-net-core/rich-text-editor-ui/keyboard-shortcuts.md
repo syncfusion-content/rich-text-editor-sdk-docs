@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Keyboard Shortcuts in ASP.NET Core Modern Rich Text Editor | Syncfusion
+title: Keyboard Shortcuts in ASP.NET Core Modern Rich Text Editor
 description: Learn the default keyboard shortcuts of the ASP.NET Core Modern Rich Text Editor and how to change or remove them with the keyBindings property.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor

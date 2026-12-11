@@ -1,6 +1,6 @@
 ---
 layout: post
-title: File Upload Events in ASP.NET Core Modern Rich Text Editor | Syncfusion
+title: File Upload Events in ASP.NET Core Modern Rich Text Editor
 description: Learn how to handle image, video and audio upload events in the ASP.NET Core Modern Rich Text Editor to cancel uploads, add headers and handle errors.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor
