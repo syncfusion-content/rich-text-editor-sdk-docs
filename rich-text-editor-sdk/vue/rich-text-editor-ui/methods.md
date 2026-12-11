@@ -1,89 +1,105 @@
 ---
 layout: post
 title: Methods in Vue Modern Rich Text Editor | Syncfusion
-description: Learn how to use Methods in the Vue Modern Rich Text Editor to read content, manage focus, save editor values, and update toolbar states.
+description: Learn how to control the Vue Modern Rich Text Editor from code with the commands API, feature APIs, content methods, focus and selection methods.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor
 documentation: ug
 domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
-appliesto: UI Component Suite, Rich Text Editor SDK
 ---
 
 # Methods in Vue Modern Rich Text Editor
 
-The Syncfusion Essential JS 2 Rich Text Editor exposes a set of public methods
-on the component instance that let you programmatically interact with the
-editor from your application code. Use these methods to read content, control
-focus, persist the editor value, and update the toolbar state.
+This page lists the methods you can call on the editor instance. In the samples, `editor` is a `RichTextEditorUI` instance (`this.$refs.editor.ej2Instances`) created as shown in [Basic setup](./editor-configuration/basic-setup).
 
-In Vue, every method is invoked on the editor component instance obtained
-through a template ref. The standard pattern is to declare a ref named
-`editor` on the editor and access it through `this.$refs.editor`:
+N> The samples on this page assume the package, a theme and the component are set up. See [Prerequisites](./editor-configuration/basic-setup#prerequisites).
 
-```html
-<ejs-richtexteditor-ui ref="editor"></ejs-richtexteditor-ui>
+## Run editor commands with commands()
+
+`commands()` returns a command builder. Choose a command, set its options and call `apply()`. `apply()` returns a promise that resolves with the result of the command and never rejects.
+
+```javascript
+editor.commands().bold().apply();
+editor.commands().fontColor().color('#1D4ED8').apply();
+editor.commands().link().url('https://www.syncfusion.com').text('Syncfusion').apply();
+editor.commands().table().insertTable({ rows: 2, columns: 3 }).apply();
+
+editor.commands().heading2().apply().then((result) => {
+    console.log(result.status, result.documentChanged);
+});
 ```
 
+| Area | Commands |
+| --- | --- |
+| Text styles | `bold`, `italic`, `underline`, `strikethrough`, `subscript`, `superscript`, `inlineCode`, `uppercase`, `lowercase` |
+| Fonts and colors | `fontName().family()`, `fontSize().size()`, `fontColor().color()`, `backgroundColor().color()`, `lineHeight().lineHeight()` |
+| Blocks | `paragraph`, `heading1`–`heading4`, `blockQuote`, `codeBlock().language()`, `callout().callout()`, `collapsible().triggerType().level()`, `horizontalRule`, `setTextAlign().align()`, `indent`, `outdent` |
+| Lists | `numberedList`, `bulletList`, `setListStyle().listType()`, `toggleTaskList` |
+| Insert | `link()`, `image()`, `video()`, `audio()`, `table()`, `insertContent().content()` |
+| Formatting tools | `clearFormat`, `copyFormat`, `pasteFormat`, `stopFormatPainter`, `clearCopiedFormat` |
+| History | `undo`, `redo` |
 
-## 1. save
+The `result` has `command`, `status` (`success`, `noop`, `cancelled`, `aborted` or `failed`), `documentChanged` and, for some failures, `reason`.
 
-Persists the current editor content into the component's `value` property.
+## Use feature APIs with editor.ui
 
-```typescript
-this.$refs.editor.save();
+Features that are not single commands have their own API on `editor.ui`. Each is `undefined` when its extension is not loaded.
+
+| API | Methods |
+| --- | --- |
+| `editor.ui.fullScreen` | `enter()`, `exit()`, `toggle()` |
+| `editor.ui.sourceCode` | `show()`, `hide()`, `toggle()` |
+| `editor.ui.importExport` | `exportPdf()`, `exportWord()`, `exportHtml()`, `exportMarkdown()` |
+| `editor.ui.counter` | `getCharacterCount()`, `getWordCount()` |
+| `editor.ui.print()` | Prints the content |
+| `editor.ui.comment` | See [Comments](./collaboration/comments) |
+| `editor.ui.trackChanges` | See [Track changes](./collaboration/track-changes) |
+| `editor.ui.versionHistory` | See [Version history](./collaboration/version-history) |
+
+## Get and set content
+
+| Method | Description |
+| --- | --- |
+| `getDocument()` | Returns the content as an `EditorDocument` object |
+| `getHtml()` | Returns the content as HTML |
+| `getText()` | Returns the plain text |
+| `getMarkdown()` | Returns the content as Markdown. Requires `markdownExtension` |
+| `save()` | Writes the current content to `value` without raising `change` |
+| `reset()` | Restores the initial value |
+
+See [Editor value](./editor-value).
+
+## Manage focus and selection
+
+Use these methods to move focus into or out of the editor and to select content from code.
+
+| Method | Description |
+| --- | --- |
+| `focusIn()` | Moves focus into the editor and raises `focus` |
+| `focusOut()` | Removes focus from the editor, raises any pending `change` and raises `blur` |
+| `selectRange(range)` | Selects a DOM `Range` in the editor |
+
+```javascript
+const paragraph = editor.element.querySelector('p');
+if (paragraph) {
+    const range = document.createRange();
+    range.selectNodeContents(paragraph);
+    editor.selectRange(range);
+}
 ```
 
-## 2. focusIn
+## Other methods
 
-Moves focus into the editor's editable area and triggers the editor's focus-in
-handling.
+| Method | Description |
+| --- | --- |
+| `updateToolbarItems(updates)` | Adds, removes, shows, hides, enables or disables toolbar items. See [Toolbar](./toolbar/toolbar) |
+| `closeDialog(type)` | Closes an insert dialog. See [Dialogs](./dialogs) |
+| `executeAIPrompt(prompt, context?)` | Sends a prompt to AI Assist. See [AI Assist](./ai-assist) |
+| `destroy()` | Removes the editor and frees its resources |
 
-```typescript
-this.$refs.editor.focusIn();
-```
+The editor also has the common Syncfusion component methods, such as `dataBind()` and `refresh()`.
 
-## 3. focusOut
+## See also
 
-Removes focus from the editor's editable area and triggers the editor's
-focus-out handling.
-
-```typescript
-this.$refs.editor.focusOut();
-```
-
-## 4. getDocument
-
-Returns the current editor document.
-
-```typescript
-let document = this.$refs.editor.getDocument();
-```
-
-## 5. getHtml
-
-Returns the current editor content as an HTML string.
-
-```typescript
-let html: string = this.$refs.editor.getHtml();
-console.log('Rich Text Editor HTML: ', html);
-```
-
-## 6. getText
-
-Returns the current editor content as plain text.
-
-```typescript
-let text: string = this.$refs.editor.getText();
-console.log('Rich Text Editor text: ', text);
-```
-
-
-## 7. updateToolbarItems
-
-Applies a batch of toolbar item updates (add, remove) to the editor's toolbar.
-
-```typescript
-this.$refs.editor.updateToolbarItems([
-    { action: 'add', item: 'Italic', index: 1 }
-]);
-```
+* [Events](./events)
+* [Editor value](./editor-value)
