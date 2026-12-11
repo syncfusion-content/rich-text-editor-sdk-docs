@@ -1,0 +1,2 @@
+<ejs-richtexteditorui id="editor" htmlAttributes="@ViewBag.htmlAttributes">
+</ejs-richtexteditorui>

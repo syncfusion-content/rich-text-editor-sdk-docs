@@ -1,0 +1,7 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editor"
+    extensions="@(new EditorExtension[] { EditorExtension.Standard, EditorExtension.Comments })">
+    <e-richtexteditorui-commentsettings user="@ViewBag.commentSettingsUser" documentId="article-42"></e-richtexteditorui-commentsettings>
+    <e-richtexteditorui-toolbarsettings items="@ViewBag.toolbarSettingsItems"></e-richtexteditorui-toolbarsettings>
+</ejs-richtexteditorui>

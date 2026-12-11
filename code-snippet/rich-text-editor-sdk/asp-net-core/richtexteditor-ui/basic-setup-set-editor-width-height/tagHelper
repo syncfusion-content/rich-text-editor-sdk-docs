@@ -1,0 +1,2 @@
+<ejs-richtexteditorui id="editor" width="800px" height="@ViewBag.height">
+</ejs-richtexteditorui>

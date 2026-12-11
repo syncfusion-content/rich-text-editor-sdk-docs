@@ -1,0 +1,6 @@
+<form id="articleForm" action="/save" method="post">
+    <ejs-richtexteditorui id="editor" enableFormSupport="true" valueFormat="Html" value="@ViewBag.value" htmlAttributes="@ViewBag.htmlAttributes">
+    </ejs-richtexteditorui>
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+</form>

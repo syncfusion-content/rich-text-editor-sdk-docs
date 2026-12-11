@@ -1,0 +1,16 @@
+<ejs-richtexteditorui id="editor"
+    beforeCommandExecute="onBeforeCommandExecute"
+    commandExecuted="onCommandExecuted">
+</ejs-richtexteditorui>
+
+<script>
+    function onBeforeCommandExecute(args) {
+        if (args.command === 'bold' && args.source === 'keyboard') {
+            args.cancel = true;
+        }
+    }
+
+    function onCommandExecuted(args) {
+        console.log("".concat(args.command, ": ").concat(args.status));
+    }
+</script>

@@ -1,0 +1,13 @@
+<ejs-richtexteditorui id="editor" beforeKeyAction="onBeforeKeyAction">
+</ejs-richtexteditorui>
+
+<script>
+    function submitMessage() { }
+
+    function onBeforeKeyAction(args) {
+        if (args.key === 'Enter' && args.originalEvent.ctrlKey) {
+            args.cancel = true;
+            submitMessage();
+        }
+    }
+</script>

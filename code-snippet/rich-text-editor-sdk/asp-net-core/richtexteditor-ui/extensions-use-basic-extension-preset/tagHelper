@@ -1,0 +1,7 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editorA">
+</ejs-richtexteditorui>
+<br />
+<ejs-richtexteditorui id="editorB" extensions="@(new EditorExtension[] { EditorExtension.Basic })">
+</ejs-richtexteditorui>
