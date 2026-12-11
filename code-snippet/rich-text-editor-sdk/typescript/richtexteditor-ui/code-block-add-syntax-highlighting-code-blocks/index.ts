@@ -7,6 +7,7 @@ const editor: RichTextEditorUI = new RichTextEditorUI({
         languageChange: (args: CodeBlockLanguageChangeEventArgs) => {
             console.log(`Code block changed from ${args.previousLanguage} to ${args.language}`);
         }
-    }
+    },
+    toolbarSettings: { items: ['CodeBlock'] }
 });
 editor.appendTo('#editor');
