@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Real-Time Collaboration in Angular Modern Rich Text Editor | Syncfusion
+title: Collaboration in Angular Modern Rich Text Editor | Syncfusion
 description: Learn how to let several users edit the same document at once with Yjs, remote cursors and an active collaborators bar in the Angular Modern Rich Text Editor.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor

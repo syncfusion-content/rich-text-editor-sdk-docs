@@ -57,7 +57,7 @@ The package installs the other Syncfusion packages the editor uses, such as `@sy
 
 ## Add the CSS reference
 
-Syncfusion provides several themes for the Modern Rich Text Editor. For the full list, see [Theme packages](https://ej2.syncfusion.com/angular/documentation/appearance/theme#theme-packages).
+Syncfusion provides several themes for the Modern Rich Text Editor. For the full list, see [Theme packages](https://ej2.syncfusion.com/angular/documentation/appearance/overview).
 
 Run the following command to install the [Tailwind 3](https://www.npmjs.com/package/@syncfusion/ej2-tailwind3-theme) theme package.
 
