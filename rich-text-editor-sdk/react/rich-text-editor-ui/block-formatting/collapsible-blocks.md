@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Collapsible Headings and Paragraphs in React Modern Rich Text Editor | Syncfusion
+title: Collapsible Blocks in React Modern Rich Text Editor | Syncfusion
 description: Learn how to insert collapsible headings and paragraphs that expand and collapse their content in the React Modern Rich Text Editor.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor
