@@ -1,9 +1,10 @@
 import Vue from 'vue';
-import { RichTextEditorUIComponent } from '@syncfusion/ej2-vue-richtexteditor-ui';
+import { RichTextEditorUIPlugin } from '@syncfusion/ej2-vue-richtexteditor-ui';
 
-Vue.component('ejs-richtexteditor-ui', RichTextEditorUIComponent);
+Vue.use(RichTextEditorUIPlugin);
 
 new Vue({
-  el: '#app',
-  template: `<ejs-richtexteditor-ui placeholder="Type something ..."></ejs-richtexteditor-ui>`
+    el: '#app',
+    template: `
+        <ejs-richtexteditor-ui></ejs-richtexteditor-ui>`
 });
