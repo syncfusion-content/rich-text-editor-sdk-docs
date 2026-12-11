@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Methods in TypeScript Modern Rich Text Editor | Syncfusion
-description: Learn how to use Methods in the TypeScript Modern Rich Text Editor to read content, manage focus, save editor values, and update toolbar states.
+description: Learn how to control the TypeScript Modern Rich Text Editor from code with the commands API, feature APIs, content methods, focus and selection methods.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor
 documentation: ug
@@ -10,94 +10,96 @@ domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 
 # Methods in TypeScript Modern Rich Text Editor
 
-The Syncfusion Essential JS 2 Rich Text Editor exposes a set of public methods
-on the component instance that let you programmatically interact with the
-editor from your application code. Use these methods to read content, control
-focus, persist the editor value, and update the toolbar state.
+This page lists the methods you can call on the editor instance. In the samples, `editor` is a `RichTextEditorUI` instance created as shown in [Basic setup](./editor-configuration/basic-setup).
 
-All methods are invoked on the editor instance after the component has been
-initialized and rendered. The standard EJ2 instance pattern is used in the
-examples below:
+N> The samples on this page assume the package, a theme and a host element are set up. See [Prerequisites](./editor-configuration/basic-setup#prerequisites).
+
+## Run editor commands with commands()
+
+`commands()` returns a command builder. Choose a command, set its options and call `apply()`. `apply()` returns a promise that resolves with the result of the command and never rejects.
 
 ```typescript
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui'
+editor.commands().bold().apply();
+editor.commands().fontColor().color('#1D4ED8').apply();
+editor.commands().link().url('https://www.syncfusion.com').text('Syncfusion').apply();
+editor.commands().table().insertTable({ rows: 2, columns: 3 }).apply();
 
-let editor: RichTextEditorUI = new RichTextEditorUI({
-    // editor configuration
+editor.commands().heading2().apply().then((result) => {
+    console.log(result.status, result.documentChanged);
 });
-editor.appendTo('#default');
 ```
 
-## save
+| Area | Commands |
+| --- | --- |
+| Text styles | `bold`, `italic`, `underline`, `strikethrough`, `subscript`, `superscript`, `inlineCode`, `uppercase`, `lowercase` |
+| Fonts and colors | `fontName().family()`, `fontSize().size()`, `fontColor().color()`, `backgroundColor().color()`, `lineHeight().lineHeight()` |
+| Blocks | `paragraph`, `heading1`–`heading4`, `blockQuote`, `codeBlock().language()`, `callout().callout()`, `collapsible().triggerType().level()`, `horizontalRule`, `setTextAlign().align()`, `indent`, `outdent` |
+| Lists | `numberedList`, `bulletList`, `setListStyle().listType()`, `toggleTaskList` |
+| Insert | `link()`, `image()`, `video()`, `audio()`, `table()`, `insertContent().content()` |
+| Formatting tools | `clearFormat`, `copyFormat`, `pasteFormat`, `stopFormatPainter`, `clearCopiedFormat` |
+| History | `undo`, `redo` |
+
+The `result` has `command`, `status` (`success`, `noop`, `cancelled`, `aborted` or `failed`), `documentChanged` and, for some failures, `reason`.
+
+## Use feature APIs with editor.ui
+
+Features that are not single commands have their own API on `editor.ui`. Each is `undefined` when its extension is not loaded.
+
+| API | Methods |
+| --- | --- |
+| `editor.ui.fullScreen` | `enter()`, `exit()`, `toggle()` |
+| `editor.ui.sourceCode` | `show()`, `hide()`, `toggle()` |
+| `editor.ui.importExport` | `exportPdf()`, `exportWord()`, `exportHtml()`, `exportMarkdown()` |
+| `editor.ui.counter` | `getCharacterCount()`, `getWordCount()` |
+| `editor.ui.print()` | Prints the content |
+| `editor.ui.comment` | See [Comments](./collaboration/comments) |
+| `editor.ui.trackChanges` | See [Track changes](./collaboration/track-changes) |
+| `editor.ui.versionHistory` | See [Version history](./collaboration/version-history) |
+
+## Get and set content
 
 | Method | Description |
-|----------|------|
-| [`save`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#save) | Persists the current editor content into the component's [`value`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#value) property. |
+| --- | --- |
+| `getDocument()` | Returns the content as an `EditorDocument` object |
+| `getHtml()` | Returns the content as HTML |
+| `getText()` | Returns the plain text |
+| `getMarkdown()` | Returns the content as Markdown. Requires `markdownExtension` |
+| `save()` | Writes the current content to `value` without raising `change` |
+| `reset()` | Restores the initial value |
 
-```typescript
-editor.save();
-```
+See [Editor value](./editor-value).
 
-## focusIn
+## Manage focus and selection
 
-| Method | Description |
-|----------|------|
-| [`focusIn`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#focusIn) | Moves focus into the editor's editable area and triggers the editor's focus-in handling. |
-
-```typescript
-editor.focusIn();
-```
-
-## focusOut
+Use these methods to move focus into or out of the editor and to select content from code.
 
 | Method | Description |
-|----------|------|
-| [`focusOut`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#focusOut) | Removes focus from the editor's editable area and triggers the editor's focus-out handling. |
+| --- | --- |
+| `focusIn()` | Moves focus into the editor and raises `focus` |
+| `focusOut()` | Removes focus from the editor, raises any pending `change` and raises `blur` |
+| `selectRange(range)` | Selects a DOM `Range` in the editor |
 
 ```typescript
-editor.focusOut();
+const paragraph: HTMLElement | null = editor.element.querySelector('p');
+if (paragraph) {
+    const range: Range = document.createRange();
+    range.selectNodeContents(paragraph);
+    editor.selectRange(range);
+}
 ```
 
-## getDocument
+## Other methods
 
 | Method | Description |
-|----------|------|
-| [`getDocument`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#getDocument) | Returns the current editor document. |
+| --- | --- |
+| `updateToolbarItems(updates)` | Adds, removes, shows, hides, enables or disables toolbar items. See [Toolbar](./toolbar/toolbar) |
+| `closeDialog(type)` | Closes an insert dialog. See [Dialogs](./dialogs) |
+| `executeAIPrompt(prompt, context?)` | Sends a prompt to AI Assist. See [AI Assist](./ai-assist) |
+| `destroy()` | Removes the editor and frees its resources |
 
-```typescript
-let document = editor.getDocument();
-```
+The editor also has the common Syncfusion component methods, such as `appendTo()`, `dataBind()` and `refresh()`.
 
-## getHtml
+## See also
 
-| Method | Description |
-|----------|------|
-| [`getHtml`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#getHtml) | Returns the current editor content as an HTML string. |
-
-```typescript
-let html: string = editor.getHtml();
-console.log('Rich Text Editor HTML: ', html);
-```
-
-## getText
-
-| Method | Description |
-|----------|------|
-| [`getText`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#getText) | Returns the current editor content as plain text. |
-
-```typescript
-let text: string = editor.getText();
-console.log('Rich Text Editor text: ', text);
-```
-
-## updateToolbarItems
-
-| Method | Description |
-|----------|------|
-| [`updateToolbarItems`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#updateToolbarItems) | Applies a batch of toolbar item updates (add, remove) to the editor's toolbar. |
-
-```typescript
-editor.updateToolbarItems([
-    { action: 'add', item: 'Italic', index: 1 }
-]);
-```
+* [Events](./events)
+* [Editor value](./editor-value)
