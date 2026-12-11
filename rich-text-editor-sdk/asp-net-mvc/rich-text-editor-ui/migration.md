@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Migrate from Rich Text Editor to ASP.NET MVC Modern Rich Text Editor | Syncfusion
-description: Learn how to migrate from the Essential JS 2 Rich Text Editor to the ASP.NET MVC Modern Rich Text Editor, including package, module, property, toolbar and event changes.
+title: Migrate to ASP.NET MVC Modern Rich Text Editor | Syncfusion
+description: Learn how to migrate from the Essential JS 2 Rich Text Editor to the ASP.NET MVC Modern Rich Text Editor, with package, property and event changes.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor
 documentation: ug

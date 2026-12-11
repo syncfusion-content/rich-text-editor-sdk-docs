@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Inline Text Formatting in ASP.NET MVC Modern Rich Text Editor | Syncfusion
+title: Inline Formatting in ASP.NET MVC Modern Rich Text Editor | Syncfusion
 description: Learn how to apply bold, italic, underline, strikethrough, subscript, superscript, inline code and text case in the ASP.NET MVC Modern Rich Text Editor.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor

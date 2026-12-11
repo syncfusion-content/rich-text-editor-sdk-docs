@@ -70,7 +70,7 @@ editor.commands().setTextAlign().align('center').apply();
 
 ## Increase and decrease indentation
 
-Load `EditorExtension.IndentOutdent`, which is also part of `EditorExtension.Standard`, and add the `Indent` and `Outdent` items. In lists, Tab indents and Shift + Tab outdents the current item.
+Load `EditorExtension.IndentOutdent`, which is also part of `EditorExtension.Standard`, and add the `Indent` and `Outdent` items. In lists, Tab indents and Shift + Tab decreases the indent of the current item.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
