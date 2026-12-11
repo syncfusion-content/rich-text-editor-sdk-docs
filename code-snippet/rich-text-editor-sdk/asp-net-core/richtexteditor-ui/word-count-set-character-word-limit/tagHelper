@@ -1,0 +1,6 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editor"
+    extensions="@(new EditorExtension[] { EditorExtension.Basic, EditorExtension.Counter })">
+    <e-richtexteditorui-countersettings characters="@ViewBag.counterSettingsCharacters" words="@ViewBag.counterSettingsWords"></e-richtexteditorui-countersettings>
+</ejs-richtexteditorui>

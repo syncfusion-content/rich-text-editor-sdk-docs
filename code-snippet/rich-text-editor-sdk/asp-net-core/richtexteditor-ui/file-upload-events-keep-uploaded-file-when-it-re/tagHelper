@@ -1,0 +1,12 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editor"
+    extensions="@(new EditorExtension[] { EditorExtension.Standard })"
+    fileRemoving="onFileRemoving">
+</ejs-richtexteditorui>
+
+<script>
+    function onFileRemoving(args) {
+        args.cancel = true;
+    }
+</script>

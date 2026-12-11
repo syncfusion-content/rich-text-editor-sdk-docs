@@ -1,0 +1,18 @@
+<ejs-richtexteditorui id="editor" locale="de-DE">
+    <e-richtexteditorui-toolbarsettings items="@ViewBag.toolbarSettingsItems"></e-richtexteditorui-toolbarsettings>
+</ejs-richtexteditorui>
+
+<script>
+    ej.base.L10n.load({
+        'de-DE': {
+            'richtexteditor-ui': {
+                undo: 'Rückgängig',
+                redo: 'Wiederholen',
+                bold: 'Fett',
+                italic: 'Kursiv',
+                underline: 'Unterstrichen',
+                strikethrough: 'Durchgestrichen'
+            }
+        }
+    });
+</script>
