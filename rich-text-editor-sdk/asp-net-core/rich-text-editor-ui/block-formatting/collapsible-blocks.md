@@ -8,7 +8,7 @@ documentation: ug
 domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 ---
 
-# Collapsible Headings and Paragraphs in ASP.NET Core Modern Rich Text Editor
+# Collapsible in ASP.NET Core Modern Rich Text Editor
 
 A collapsible block has a heading or paragraph that acts as a toggle, and a body that the reader can expand or collapse. Use it for FAQs, long sections or optional details. Load `EditorExtension.Collapsible`, which is also part of `EditorExtension.Standard`.
 
