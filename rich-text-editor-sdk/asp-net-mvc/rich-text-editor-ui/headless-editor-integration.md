@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Headless Editor in ASP.NET MVC Rich Text Editor | Syncfusion
+title: Headless Editor in ASP.NET MVC Modern Rich Text Editor | Syncfusion
 description: Learn how the ASP.NET MVC Modern Rich Text Editor is built on the Syncfusion Headless Editor and when to use the Headless Editor directly.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor
