@@ -19,6 +19,7 @@ public class HomeController : Controller
             new { language = "typescript", label = "TypeScript" },
             new { language = "xml", label = "XML" }
         };
+        ViewBag.toolbarSettingsItems = new string[] { "CodeBlock" };
         return View();
     }
 }
