@@ -1,0 +1,12 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editor")
+    .Extensions(new EditorExtension[] { EditorExtension.Standard })
+    .FileRemoving("onFileRemoving")
+    .Render()
+
+<script>
+    function onFileRemoving(args) {
+        args.cancel = true;
+    }
+</script>

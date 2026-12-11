@@ -1,0 +1,12 @@
+@Html.EJS().RichTextEditorUI("editor")
+    .ToolbarSettings(e => { e.Items(ViewBag.toolbarSettingsItems); e.ItemClicked("onToolbarSettingsItemClicked"); })
+    .Render()
+
+<script>
+    function onToolbarSettingsItemClicked(args) {
+        var editor = document.getElementById('editor').ej2_instances[0];
+        if (args.item && args.item.id && args.item.id.indexOf('insertSignature') > -1) {
+            editor.commands().insertContent().content('<p>Best regards,<br>The Support Team</p>').apply();
+        }
+    }
+</script>

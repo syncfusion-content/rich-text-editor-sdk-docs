@@ -1,0 +1,14 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editor")
+    .Extensions(new EditorExtension[] { EditorExtension.Basic, EditorExtension.FullScreen })
+    .BeforeCommandExecute("onBeforeCommandExecute")
+    .Render()
+
+<script>
+    function onBeforeCommandExecute(args) {
+        if (args.command === 'enterFullScreen' && window.innerWidth < 600) {
+            args.cancel = true;
+        }
+    }
+</script>

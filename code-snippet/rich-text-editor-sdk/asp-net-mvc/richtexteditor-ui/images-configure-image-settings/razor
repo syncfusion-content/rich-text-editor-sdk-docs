@@ -1,0 +1,7 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editor")
+    .Extensions(new EditorExtension[] { EditorExtension.Basic, EditorExtension.Image })
+    .ImageSettings(e => { e.AllowedTypes(ViewBag.imageSettingsAllowedTypes); e.MaxFileSize(5000000); e.SaveFormat(ImageSaveFormat.Base64); e.Display(ImageDisplayMode.Break); e.Dimension(ViewBag.imageSettingsDimension); })
+    .ToolbarSettings(e => e.Items(ViewBag.toolbarSettingsItems))
+    .Render()
