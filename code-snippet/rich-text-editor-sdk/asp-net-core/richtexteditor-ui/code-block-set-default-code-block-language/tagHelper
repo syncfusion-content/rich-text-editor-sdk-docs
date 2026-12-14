@@ -3,4 +3,5 @@
 <ejs-richtexteditorui id="editor"
     extensions="@(new EditorExtension[] { EditorExtension.Basic, EditorExtension.CodeBlock })">
     <e-richtexteditorui-codeblocksettings defaultLanguage="typescript" languages="@ViewBag.codeBlockSettingsLanguages"></e-richtexteditorui-codeblocksettings>
+    <e-richtexteditorui-toolbarsettings items="@ViewBag.toolbarSettingsItems"></e-richtexteditorui-toolbarsettings>
 </ejs-richtexteditorui>
