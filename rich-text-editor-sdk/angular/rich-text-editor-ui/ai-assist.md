@@ -16,7 +16,7 @@ N> The samples on this page assume the package, a theme and the component are se
 
 ## Connect an AI provider
 
-Set `aiAssistSettings.provider` to a provider from `@syncfusion/ej2-interactive-chat`, such as `AgentOpenAIProvider`, that points to your AI endpoint. Without a provider, prompts fail.
+Set `aiAssistSettings.provider` to a provider from `@syncfusion/ej2-interactive-chat`, such as `OpenAIProvider`, that points to your AI endpoint. Without a provider, prompts fail.
 
 ```typescript
 import { Component } from '@angular/core';
@@ -24,7 +24,7 @@ import {
     RichTextEditorUIModule, basicExtension, aiAssistExtension, RichTextEditorUIModel,
     AIAssistSettingsModel, ToolbarSettingsModel
 } from '@syncfusion/ej2-angular-richtexteditor-ui';
-import { AgentOpenAIProvider } from '@syncfusion/ej2-interactive-chat';
+import { OpenAIProvider } from '@syncfusion/ej2-interactive-chat';
 
 @Component({
     imports: [RichTextEditorUIModule],
@@ -41,7 +41,7 @@ export class AppComponent {
     public extensions: RichTextEditorUIModel['extensions'] = [basicExtension, aiAssistExtension];
 
     public aiAssistSettings: AIAssistSettingsModel = {
-        provider: new AgentOpenAIProvider({ url: 'https://example.com/api/chat' }),
+        provider: new OpenAIProvider({ url: 'https://example.com/api/chat' }),
         selectedModel: 'gpt-4o'
     };
 
@@ -87,7 +87,7 @@ import {
     RichTextEditorUIModule, aiAssistExtension, basicExtension, RichTextEditorUIModel,
     AIAssistSettingsModel, ToolbarSettingsModel
 } from '@syncfusion/ej2-angular-richtexteditor-ui';
-import { AgentOpenAIProvider } from '@syncfusion/ej2-interactive-chat';
+import { OpenAIProvider } from '@syncfusion/ej2-interactive-chat';
 
 @Component({
     imports: [RichTextEditorUIModule],
@@ -104,7 +104,7 @@ export class AppComponent {
     public extensions: RichTextEditorUIModel['extensions'] = [basicExtension, aiAssistExtension];
 
     public aiAssistSettings: AIAssistSettingsModel = {
-        provider: new AgentOpenAIProvider({ url: 'https://example.com/api/chat' }),
+        provider: new OpenAIProvider({ url: 'https://example.com/api/chat' }),
         quickActions: [
             { id: 'summarize', text: 'Summarize', prompt: 'Summarize the text', context: 'Selection' },
             { id: 'tone', text: 'Change tone', items: [
@@ -149,7 +149,7 @@ import {
     RichTextEditorUIModule, aiAssistExtension, basicExtension, AIPromptSendEventArgs,
     BeforeCommandExecuteEventArgs, RichTextEditorUIModel, AIAssistSettingsModel
 } from '@syncfusion/ej2-angular-richtexteditor-ui';
-import { AgentOpenAIProvider } from '@syncfusion/ej2-interactive-chat';
+import { OpenAIProvider } from '@syncfusion/ej2-interactive-chat';
 
 @Component({
     imports: [RichTextEditorUIModule],
@@ -166,7 +166,7 @@ import { AgentOpenAIProvider } from '@syncfusion/ej2-interactive-chat';
 export class AppComponent {
     public extensions: RichTextEditorUIModel['extensions'] = [basicExtension, aiAssistExtension];
 
-    public aiAssistSettings: AIAssistSettingsModel = { provider: new AgentOpenAIProvider({ url: 'https://example.com/api/chat' }) };
+    public aiAssistSettings: AIAssistSettingsModel = { provider: new OpenAIProvider({ url: 'https://example.com/api/chat' }) };
 
     public onBeforeAIPromptSend = (args: AIPromptSendEventArgs) => {
         if (args.context.content.length > 20000) {

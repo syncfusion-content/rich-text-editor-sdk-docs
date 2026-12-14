@@ -16,7 +16,7 @@ N> The samples on this page assume the package, a theme and the component are se
 
 ## Connect an AI provider
 
-Set `aiAssistSettings.provider` to a provider from `@syncfusion/ej2-interactive-chat`, such as `AgentOpenAIProvider`, that points to your AI endpoint. Without a provider, prompts fail.
+Set `aiAssistSettings.provider` to a provider from `@syncfusion/ej2-interactive-chat`, such as `OpenAIProvider`, that points to your AI endpoint. Without a provider, prompts fail.
 
 ```tsx
 import * as React from 'react';
@@ -24,10 +24,10 @@ import {
     RichTextEditorUIComponent, basicExtension, aiAssistExtension, AIAssistSettingsModel,
     ToolbarSettingsModel
 } from '@syncfusion/ej2-react-richtexteditor-ui';
-import { AgentOpenAIProvider } from '@syncfusion/ej2-interactive-chat';
+import { OpenAIProvider } from '@syncfusion/ej2-interactive-chat';
 
 const aiAssistSettings: AIAssistSettingsModel = {
-    provider: new AgentOpenAIProvider({ url: 'https://example.com/api/chat' }),
+    provider: new OpenAIProvider({ url: 'https://example.com/api/chat' }),
     selectedModel: 'gpt-4o'
 };
 
@@ -84,10 +84,10 @@ import {
     RichTextEditorUIComponent, aiAssistExtension, basicExtension, AIAssistSettingsModel,
     ToolbarSettingsModel
 } from '@syncfusion/ej2-react-richtexteditor-ui';
-import { AgentOpenAIProvider } from '@syncfusion/ej2-interactive-chat';
+import { OpenAIProvider } from '@syncfusion/ej2-interactive-chat';
 
 const aiAssistSettings: AIAssistSettingsModel = {
-    provider: new AgentOpenAIProvider({ url: 'https://example.com/api/chat' }),
+    provider: new OpenAIProvider({ url: 'https://example.com/api/chat' }),
     quickActions: [
         { id: 'summarize', text: 'Summarize', prompt: 'Summarize the text', context: 'Selection' },
         { id: 'tone', text: 'Change tone', items: [
@@ -143,9 +143,9 @@ import {
     RichTextEditorUIComponent, aiAssistExtension, basicExtension, AIPromptSendEventArgs,
     BeforeCommandExecuteEventArgs, AIAssistSettingsModel
 } from '@syncfusion/ej2-react-richtexteditor-ui';
-import { AgentOpenAIProvider } from '@syncfusion/ej2-interactive-chat';
+import { OpenAIProvider } from '@syncfusion/ej2-interactive-chat';
 
-const aiAssistSettings: AIAssistSettingsModel = { provider: new AgentOpenAIProvider({ url: 'https://example.com/api/chat' }) };
+const aiAssistSettings: AIAssistSettingsModel = { provider: new OpenAIProvider({ url: 'https://example.com/api/chat' }) };
 
 const beforeAIPromptSend = (args: AIPromptSendEventArgs) => {
     if (args.context.content.length > 20000) {
