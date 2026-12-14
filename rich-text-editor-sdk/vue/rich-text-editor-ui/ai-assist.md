@@ -16,7 +16,7 @@ N> The samples on this page assume the package, a theme and the component are se
 
 ## Connect an AI provider
 
-Set `aiAssistSettings.provider` to a provider from `@syncfusion/ej2-interactive-chat`, such as `AgentOpenAIProvider`, that points to your AI endpoint. Without a provider, prompts fail.
+Set `aiAssistSettings.provider` to a provider from `@syncfusion/ej2-interactive-chat`, such as `OpenAIProvider`, that points to your AI endpoint. Without a provider, prompts fail.
 
 ```html
 <template>
@@ -31,12 +31,12 @@ Set `aiAssistSettings.provider` to a provider from `@syncfusion/ej2-interactive-
 import {
     RichTextEditorUIComponent as EjsRichtexteditorUi, basicExtension, aiAssistExtension
 } from '@syncfusion/ej2-vue-richtexteditor-ui';
-import { AgentOpenAIProvider } from '@syncfusion/ej2-interactive-chat';
+import { OpenAIProvider } from '@syncfusion/ej2-interactive-chat';
 
 const extensions = [basicExtension, aiAssistExtension];
 
 const aiAssistSettings = {
-    provider: new AgentOpenAIProvider({ url: 'https://example.com/api/chat' }),
+    provider: new OpenAIProvider({ url: 'https://example.com/api/chat' }),
     selectedModel: 'gpt-4o'
 };
 
@@ -93,12 +93,12 @@ Each quick action has an `id`, `text`, optional `iconCss`, the `prompt` sent, an
 import {
     RichTextEditorUIComponent as EjsRichtexteditorUi, aiAssistExtension, basicExtension
 } from '@syncfusion/ej2-vue-richtexteditor-ui';
-import { AgentOpenAIProvider } from '@syncfusion/ej2-interactive-chat';
+import { OpenAIProvider } from '@syncfusion/ej2-interactive-chat';
 
 const extensions = [basicExtension, aiAssistExtension];
 
 const aiAssistSettings = {
-    provider: new AgentOpenAIProvider({ url: 'https://example.com/api/chat' }),
+    provider: new OpenAIProvider({ url: 'https://example.com/api/chat' }),
     quickActions: [
         { id: 'summarize', text: 'Summarize', prompt: 'Summarize the text', context: 'Selection' },
         { id: 'tone', text: 'Change tone', items: [
@@ -155,11 +155,11 @@ Use the AI Assist events to check prompts before they are sent, handle failed re
 import {
     RichTextEditorUIComponent as EjsRichtexteditorUi, aiAssistExtension, basicExtension
 } from '@syncfusion/ej2-vue-richtexteditor-ui';
-import { AgentOpenAIProvider } from '@syncfusion/ej2-interactive-chat';
+import { OpenAIProvider } from '@syncfusion/ej2-interactive-chat';
 
 const extensions = [basicExtension, aiAssistExtension];
 
-const aiAssistSettings = { provider: new AgentOpenAIProvider({ url: 'https://example.com/api/chat' }) };
+const aiAssistSettings = { provider: new OpenAIProvider({ url: 'https://example.com/api/chat' }) };
 
 const onBeforeAIPromptSend = (args) => {
     if (args.context.content.length > 20000) {

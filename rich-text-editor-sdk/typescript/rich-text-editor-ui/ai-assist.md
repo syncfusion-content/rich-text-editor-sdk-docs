@@ -16,16 +16,16 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 ## Connect an AI provider
 
-Set `aiAssistSettings.provider` to a provider from `@syncfusion/ej2-interactive-chat`, such as `AgentOpenAIProvider`, that points to your AI endpoint. Without a provider, prompts fail.
+Set `aiAssistSettings.provider` to a provider from `@syncfusion/ej2-interactive-chat`, such as `OpenAIProvider`, that points to your AI endpoint. Without a provider, prompts fail.
 
 ```typescript
 import { RichTextEditorUI, basicExtension, aiAssistExtension } from '@syncfusion/ej2-richtexteditor-ui';
-import { AgentOpenAIProvider } from '@syncfusion/ej2-interactive-chat';
+import { OpenAIProvider } from '@syncfusion/ej2-interactive-chat';
 
 const editor: RichTextEditorUI = new RichTextEditorUI({
     extensions: [basicExtension, aiAssistExtension],
     aiAssistSettings: {
-        provider: new AgentOpenAIProvider({ url: 'https://example.com/api/chat' }),
+        provider: new OpenAIProvider({ url: 'https://example.com/api/chat' }),
         selectedModel: 'gpt-4o'
     },
     toolbarSettings: { items: ['Bold', 'Italic', '|', 'AIAssist', 'AIQuickActions'] }
@@ -67,12 +67,12 @@ Each quick action has an `id`, `text`, optional `iconCss`, the `prompt` sent, an
 
 ```typescript
 import { RichTextEditorUI, aiAssistExtension, basicExtension } from '@syncfusion/ej2-richtexteditor-ui';
-import { AgentOpenAIProvider } from '@syncfusion/ej2-interactive-chat';
+import { OpenAIProvider } from '@syncfusion/ej2-interactive-chat';
 
 const editor: RichTextEditorUI = new RichTextEditorUI({
     extensions: [basicExtension, aiAssistExtension],
     aiAssistSettings: {
-        provider: new AgentOpenAIProvider({ url: 'https://example.com/api/chat' }),
+        provider: new OpenAIProvider({ url: 'https://example.com/api/chat' }),
         quickActions: [
             { id: 'summarize', text: 'Summarize', prompt: 'Summarize the text', context: 'Selection' },
             { id: 'tone', text: 'Change tone', items: [
@@ -115,11 +115,11 @@ Use the AI Assist events to check prompts before they are sent, handle failed re
 import {
     RichTextEditorUI, aiAssistExtension, basicExtension, AIPromptSendEventArgs, BeforeCommandExecuteEventArgs
 } from '@syncfusion/ej2-richtexteditor-ui';
-import { AgentOpenAIProvider } from '@syncfusion/ej2-interactive-chat';
+import { OpenAIProvider } from '@syncfusion/ej2-interactive-chat';
 
 const editor: RichTextEditorUI = new RichTextEditorUI({
     extensions: [basicExtension, aiAssistExtension],
-    aiAssistSettings: { provider: new AgentOpenAIProvider({ url: 'https://example.com/api/chat' }) },
+    aiAssistSettings: { provider: new OpenAIProvider({ url: 'https://example.com/api/chat' }) },
     beforeAIPromptSend: (args: AIPromptSendEventArgs) => {
         if (args.context.content.length > 20000) {
             args.cancel = true;

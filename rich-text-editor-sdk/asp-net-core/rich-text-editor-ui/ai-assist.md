@@ -16,7 +16,7 @@ N> The samples on this page assume the package, a theme and the component are se
 
 ## Connect an AI provider
 
-Set `AiAssistSettings.Provider` to a provider from `@syncfusion/ej2-interactive-chat`, such as `AgentOpenAIProvider`, that points to your AI endpoint. Without a provider, prompts fail.
+Set `AiAssistSettings.Provider` to a provider from `@syncfusion/ej2-interactive-chat`, such as `OpenAIProvider`, that points to your AI endpoint. Without a provider, prompts fail.
 
 ```cshtml
 @using Syncfusion.EJ2.RichTextEditorUI
@@ -31,7 +31,7 @@ Set `AiAssistSettings.Provider` to a provider from `@syncfusion/ej2-interactive-
 <script>
     function onCreated() {
         var editor = document.getElementById('editor').ej2_instances[0];
-        editor.aiAssistSettings.provider = new ej.interactivechat.AgentOpenAIProvider({ url: 'https://example.com/api/chat' });
+        editor.aiAssistSettings.provider = new ej.interactivechat.OpenAIProvider({ url: 'https://example.com/api/chat' });
         editor.dataBind();
     }
 </script>
@@ -114,7 +114,7 @@ Each quick action has an `id`, `text`, optional `iconCss`, the `prompt` sent, an
 <script>
     function onCreated() {
         var editor = document.getElementById('editor').ej2_instances[0];
-        editor.aiAssistSettings.provider = new ej.interactivechat.AgentOpenAIProvider({ url: 'https://example.com/api/chat' });
+        editor.aiAssistSettings.provider = new ej.interactivechat.OpenAIProvider({ url: 'https://example.com/api/chat' });
         editor.dataBind();
     }
 </script>
@@ -168,7 +168,7 @@ Use the AI Assist events to check prompts before they are sent, handle failed re
 
     function onCreated() {
         var editor = document.getElementById('editor').ej2_instances[0];
-        editor.aiAssistSettings.provider = new ej.interactivechat.AgentOpenAIProvider({ url: 'https://example.com/api/chat' });
+        editor.aiAssistSettings.provider = new ej.interactivechat.OpenAIProvider({ url: 'https://example.com/api/chat' });
         editor.dataBind();
     }
 </script>
