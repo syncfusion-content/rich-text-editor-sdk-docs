@@ -106,6 +106,11 @@ The HTML returned by `getHtml()` is serialized according to the same schema and 
 
 `editor.getHtmlWithInlineStyles()` returns the document as HTML with the CSS written into each element's `style` attribute. Use it for emails, content management systems, and other places that do not load your stylesheet. The method returns a `Promise<string>` that resolves to the styled HTML.
 
+You can set the export styles in two ways:
+
+- **Method-level configuration:** pass an options object to each call, with `editor.getHtmlWithInlineStyles(options)`.
+- **Extension-level configuration:** set the options once when you register the extension, with `inlineStylesExportExtension.configure(options)`. Every call then uses them.
+
 ### Registering the Extension
 
 The method needs `inlineStylesExportExtension`, which is not part of `basicExtensions`. Register it when you create the editor:
@@ -132,12 +137,12 @@ const html: string = await editor.getHtmlWithInlineStyles();
 
 ### Options
 
-`getHtmlWithInlineStyles()` takes one optional object, the payload, with these properties. Both properties are optional, and the object can be left out entirely.
+The options object, `HtmlWithInlineStylesOptions`, is the payload that sets the export styles. Both properties are optional, and you can leave out the whole object. The same object works with both configuration approaches: pass it to `getHtmlWithInlineStyles()` for one call, or to `configure()` for every call.
 
 | Option | Type | Description |
 |--------|------|-------------|
-| `stylesheets` | `string[]` | CSS file paths or CDN stylesheet URLs, applied in order. When omitted, the bundled Tailwind 3 content styles are used. |
-| `inlineCss` | `string` | CSS rules as a string, applied after the stylesheets. |
+| `stylesheets` | `string[]` | CSS file paths or CDN stylesheet URLs. The styles are applied in the order listed. When omitted, the bundled Tailwind 3 content styles are used. |
+| `inlineCss` | `string` | CSS rules as a string. Applied after the stylesheets, so its rules override them. |
 
 ### Using a Local CSS File
 
