@@ -59,10 +59,13 @@ editor.mount(document.getElementById('editor') as HTMLElement);
 
 | Command | Description |
 |---------|-------------|
-| `toggleSuperscript()` | Toggles superscript formatting on the current selection. |
+| `toggleSuperscript({ removeWhenPresent }?)` | Toggles superscript formatting on the current selection. By default (`removeWhenPresent: true`), superscript is removed if any part of the selection is superscript. Set `removeWhenPresent` to `false` to remove superscript only when the whole selection is superscript. Otherwise, superscript is applied to the whole selection. |
 
 ```ts
 editor.commands.toggleSuperscript();
+
+// Apply superscript to the whole selection when only part of it is superscript
+editor.commands.toggleSuperscript({ removeWhenPresent: false });
 ```
 
 ## Keyboard shortcut
