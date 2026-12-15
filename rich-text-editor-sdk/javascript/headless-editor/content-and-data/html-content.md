@@ -86,7 +86,7 @@ The HTML returned by `getHtml()` is serialized according to the same schema and 
 
 ## Exporting HTML with Inline Styles
 
-`editor.getHtmlWithInlineStyles()` returns the document as HTML with the CSS written into each element's `style` attribute. Use it for emails, CMS fields, and other places that do not load your stylesheet. The method returns a `Promise<string>`.
+`editor.getHtmlWithInlineStyles()` returns the document as HTML with the CSS written into each element's `style` attribute. Use it for emails, content management systems, and other places that do not load your stylesheet. The method returns a `Promise<string>` that resolves to the styled HTML.
 
 ### Registering the Extension
 
@@ -117,7 +117,7 @@ editor.getHtmlWithInlineStyles().then(function (html) {
 
 ### Options
 
-`getHtmlWithInlineStyles({ stylesheets, inlineCss })` accepts these options. Both are optional.
+`getHtmlWithInlineStyles()` takes one optional object, the payload, with these properties. Both properties are optional, and the object can be left out entirely.
 
 | Option | Type | Description |
 |--------|------|-------------|
@@ -136,12 +136,15 @@ editor.getHtmlWithInlineStyles({
 });
 ```
 
-In a Vite project, place the file in the `public/` directory. Vite serves it as a static asset at its public URL.
+Place the file in the folder your project serves as static assets, so that it is available at a public URL. The folder depends on your project setup:
 
 | Platform | CSS file location | Example stylesheet path |
 |----------|-------------------|-------------------------|
-| JavaScript (Vite) | `public/` directory | `/content-styles.css` |
-| TypeScript (Vite) | `public/` directory | `/content-styles.css` |
+| JavaScript | `public/` directory | `/content-styles.css` |
+| TypeScript | `public/` directory | `/content-styles.css` |
+| React | `public/` directory | `/content-styles.css` |
+| Vue | `public/` directory | `/content-styles.css` |
+| Angular (version 18 and later) | `public/` directory | `/content-styles.css` |
 
 ### Using a CDN Stylesheet
 
@@ -191,11 +194,6 @@ var editor = ej.headlesseditor.HeadlessEditor.create({
   ]
 });
 ```
-
-Options passed to a call are combined with these defaults:
-
-- `stylesheets` passed to a call replace the default list.
-- `inlineCss` passed to a call is applied after the default `inlineCss`.
 
 ### Failure Handling
 
