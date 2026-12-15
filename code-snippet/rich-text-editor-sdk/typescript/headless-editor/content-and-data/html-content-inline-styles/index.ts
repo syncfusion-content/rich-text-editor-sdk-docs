@@ -2,7 +2,8 @@ import { HeadlessEditor, basicExtensions, inlineStylesExportExtension } from '@s
 
 const editor = HeadlessEditor.create({
     extensions: [basicExtensions, inlineStylesExportExtension],
-    content: '<h2>Inline Styles</h2><p>This content is exported with <strong>inline styles</strong>.</p>'
+    content: '<h2>Inline Styles</h2><p>This content is exported with <strong>inline styles</strong>.</p>',
+    contentFormat: 'html'
 });
 
 const container = document.getElementById('headless-editor');

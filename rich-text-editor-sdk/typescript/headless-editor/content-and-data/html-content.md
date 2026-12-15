@@ -117,9 +117,12 @@ import { HeadlessEditor, basicExtensions, inlineStylesExportExtension } from '@s
 
 const editor = HeadlessEditor.create({
   extensions: [basicExtensions, inlineStylesExportExtension],
-  content: '<h2>Report</h2><p>Quarterly <strong>summary</strong>.</p>'
+  content: '<h2>Report</h2><p>Quarterly <strong>summary</strong>.</p>',
+  contentFormat: 'html'
 });
 ```
+
+N> `contentFormat` defaults to `'json'`. Set it to `'html'` when `content` is an HTML string, or the content is not loaded.
 
 N> The CSS inliner and the bundled content styles are loaded only when you import this extension. Applications that do not import it do not include them.
 
