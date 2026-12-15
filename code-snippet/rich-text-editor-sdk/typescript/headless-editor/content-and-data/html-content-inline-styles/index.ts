@@ -33,7 +33,7 @@ if (defaultButton) {
     });
 }
 
-/* Custom styles: stylesheets are applied in order, then inlineCss overrides them */
+/* Custom inline CSS: applied after the bundled default styles */
 
 const customButton = document.getElementById('get-custom');
 
@@ -41,8 +41,7 @@ if (customButton) {
     customButton.addEventListener('click', async () => {
         try {
             const html: string = await editor.getHtmlWithInlineStyles({
-                stylesheets: ['.e-headless-editor h2 { color: #b91c1c; }'],
-                inlineCss: '.e-headless-editor h2 { color: #15803d; }'
+                inlineCss: 'h2 { color: green; }'
             });
             showOutput(html === '' ? 'Nothing was exported.' : html);
         } catch (error) {

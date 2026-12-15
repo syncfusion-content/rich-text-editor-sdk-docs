@@ -121,34 +121,57 @@ editor.getHtmlWithInlineStyles().then(function (html) {
 });
 ```
 
-The output is wrapped in `.e-headless-editor` and `.ProseMirror` containers, because the content styles are scoped to them. Tables are wrapped in a `div` with the class `tableWrapper`, which the content styles also target.
-
 ### Options
 
 `getHtmlWithInlineStyles({ stylesheets, inlineCss })` accepts these options. Both are optional.
 
 | Option | Type | Description |
 |--------|------|-------------|
-| `stylesheets` | `string[]` | Stylesheets applied in order. A later entry overrides an earlier one. Each entry is CSS text or a URL or path to a stylesheet. When omitted, the bundled Tailwind 3 content styles are used. |
-| `inlineCss` | `string` | CSS text applied after every stylesheet, so it overrides them. |
+| `stylesheets` | `string[]` | CSS file paths or CDN stylesheet URLs, applied in order. A later entry overrides an earlier one. Do not pass CSS rules in this array. When omitted, the bundled Tailwind 3 content styles are used. |
+| `inlineCss` | `string` | CSS rules written directly as a string, applied after every stylesheet so they override it. |
 
-An entry in `stylesheets` is treated as a location to fetch when it has no braces or whitespace and is one of the following:
+Use `stylesheets` when your styles are in a CSS file, either hosted with your application or on a CDN. Use `inlineCss` when you want to write a few CSS rules in your code without creating or referencing a CSS file.
 
-- An `http://` or `https://` URL.
-- A path that starts with `/`, `./` or `../`.
-- A file name that ends in `.css`.
+### Using a Locally Hosted CSS File
 
-Anything else is used as CSS text. Relative paths are resolved against the page address. Fetched stylesheets are cached by URL, and a failed request is not cached, so it can be retried.
-
-Write selectors under `.e-headless-editor`, because that is the wrapper the exported HTML carries:
+Pass the public path of a CSS file that your application serves. The path `/content-styles.css` in this example stands for a file in the `public` directory of a Vite project:
 
 ```js
 editor.getHtmlWithInlineStyles({
-  stylesheets: [
-    '.e-headless-editor h2 { color: #b91c1c; }',
-    'https://cdn.example.com/content.css'
-  ],
-  inlineCss: '.e-headless-editor h2 { color: #15803d; }'
+  stylesheets: ['/content-styles.css']
+}).then(function (html) {
+  console.log(html);
+});
+```
+
+Where you place the file depends on how your project is built. In a Vite project, put it in the `public/` directory. Vite serves the files in this directory as static assets, and you can reach them through their public URLs, starting from the root of the site:
+
+| Platform | CSS file location | Example stylesheet path |
+|----------|-------------------|-------------------------|
+| JavaScript (Vite) | `public/` directory | `/content-styles.css` |
+| TypeScript (Vite) | `public/` directory | `/content-styles.css` |
+
+For example, a file saved as `public/content-styles.css` is available at `/content-styles.css`. The path is only an example. Use the name and location of your own CSS file.
+
+### Using a CDN Stylesheet
+
+Pass the URL of an externally hosted stylesheet in `stylesheets`:
+
+```js
+editor.getHtmlWithInlineStyles({
+  stylesheets: ['https://cdn.example.com/styles/content-styles.css']
+}).then(function (html) {
+  console.log(html);
+});
+```
+
+### Using Custom Inline CSS
+
+Pass CSS rules as a string in `inlineCss`. No CSS file is needed:
+
+```js
+editor.getHtmlWithInlineStyles({
+  inlineCss: 'h2 { color: green; }'
 }).then(function (html) {
   console.log(html);
 });
@@ -176,8 +199,8 @@ var editor = ej.headlesseditor.HeadlessEditor.create({
   extensions: [
     ej.headlesseditor.basicExtensions,
     ej.headlesseditor.inlineStylesExportExtension.configure({
-      stylesheets: ['https://cdn.example.com/content.css'],
-      inlineCss: '.e-headless-editor p { margin: 0; }'
+      stylesheets: ['/content-styles.css'],
+      inlineCss: 'p { margin: 0; }'
     })
   ]
 });
@@ -203,13 +226,13 @@ This method does not fail the way `getHtml()` does. Some problems resolve an emp
 | An error occurs while applying the styles | Resolves `''`. |
 | A stylesheet URL cannot be loaded | Rejects with an `Error`. |
 
-A stylesheet URL cannot be loaded when the scheme is not `http` or `https`, the request fails, the HTTP status is not successful, the response is not `text/css`, or the file is larger than 2 MB.
+A stylesheet cannot be loaded when the path or URL is wrong, the server cannot be reached, or the file is not served as CSS.
 
 Handle the rejection with `catch()` and check for an empty string:
 
 ```js
 editor.getHtmlWithInlineStyles({
-  stylesheets: ['https://cdn.example.com/content.css']
+  stylesheets: ['/content-styles.css']
 }).then(function (html) {
   if (html === '') {
     console.warn('Nothing was exported. Check that the extension is registered.');
