@@ -86,9 +86,7 @@ The HTML returned by `getHtml()` is serialized according to the same schema and 
 
 ## Exporting HTML with Inline Styles
 
-`editor.getHtmlWithInlineStyles()` returns the document as HTML in which the matching CSS declarations are written into each element's `style` attribute. The result renders the same without the editor stylesheet, which makes it suitable for emails, CMS fields, and other places that do not load your CSS.
-
-The method is asynchronous and returns a `Promise<string>`. It does not change the editor state or the live DOM.
+`editor.getHtmlWithInlineStyles()` returns the document as HTML with the CSS written into each element's `style` attribute. Use it for emails, CMS fields, and other places that do not load your stylesheet. The method returns a `Promise<string>`.
 
 ### Registering the Extension
 
@@ -107,10 +105,6 @@ var editor = ej.headlesseditor.HeadlessEditor.create({
 
 N> `contentFormat` defaults to `'json'`. Set it to `'html'` when `content` is an HTML string, or the content is not loaded.
 
-N> The CSS inliner and the bundled content styles are loaded only when you import this extension. Applications that do not import it do not include them.
-
-Without the extension, `getHtmlWithInlineStyles()` logs a diagnostic warning and resolves an empty string.
-
 ### Getting HTML with Inline Styles
 
 Call the method with no arguments to use the default styles:
@@ -127,14 +121,12 @@ editor.getHtmlWithInlineStyles().then(function (html) {
 
 | Option | Type | Description |
 |--------|------|-------------|
-| `stylesheets` | `string[]` | CSS file paths or CDN stylesheet URLs, applied in order. A later entry overrides an earlier one. Do not pass CSS rules in this array. When omitted, the bundled Tailwind 3 content styles are used. |
-| `inlineCss` | `string` | CSS rules written directly as a string, applied after every stylesheet so they override it. |
+| `stylesheets` | `string[]` | CSS file paths or CDN stylesheet URLs, applied in order. When omitted, the bundled Tailwind 3 content styles are used. |
+| `inlineCss` | `string` | CSS rules as a string, applied after the stylesheets. |
 
-Use `stylesheets` when your styles are in a CSS file, either hosted with your application or on a CDN. Use `inlineCss` when you want to write a few CSS rules in your code without creating or referencing a CSS file.
+### Using a Local CSS File
 
-### Using a Locally Hosted CSS File
-
-Pass the public path of a CSS file that your application serves. The path `/content-styles.css` in this example stands for a file in the `public` directory of a Vite project:
+Pass the public path of a CSS file that your application serves:
 
 ```js
 editor.getHtmlWithInlineStyles({
@@ -144,18 +136,16 @@ editor.getHtmlWithInlineStyles({
 });
 ```
 
-Where you place the file depends on how your project is built. In a Vite project, put it in the `public/` directory. Vite serves the files in this directory as static assets, and you can reach them through their public URLs, starting from the root of the site:
+In a Vite project, place the file in the `public/` directory. Vite serves it as a static asset at its public URL.
 
 | Platform | CSS file location | Example stylesheet path |
 |----------|-------------------|-------------------------|
 | JavaScript (Vite) | `public/` directory | `/content-styles.css` |
 | TypeScript (Vite) | `public/` directory | `/content-styles.css` |
 
-For example, a file saved as `public/content-styles.css` is available at `/content-styles.css`. The path is only an example. Use the name and location of your own CSS file.
-
 ### Using a CDN Stylesheet
 
-Pass the URL of an externally hosted stylesheet in `stylesheets`:
+Pass the URL of a stylesheet hosted on a CDN:
 
 ```js
 editor.getHtmlWithInlineStyles({
@@ -167,7 +157,7 @@ editor.getHtmlWithInlineStyles({
 
 ### Using Custom Inline CSS
 
-Pass CSS rules as a string in `inlineCss`. No CSS file is needed:
+Pass CSS rules as a string in `inlineCss`:
 
 ```js
 editor.getHtmlWithInlineStyles({
@@ -179,20 +169,16 @@ editor.getHtmlWithInlineStyles({
 
 ### Default Stylesheet Behavior
 
-The styles applied depend on which options you pass:
-
 | Call | Styles applied |
 |------|----------------|
-| `getHtmlWithInlineStyles()` or `getHtmlWithInlineStyles({})` | Bundled Tailwind 3 content styles. |
+| No options | Bundled Tailwind 3 content styles. |
 | `{ inlineCss }` only | Bundled Tailwind 3 content styles, then `inlineCss`. |
-| `{ stylesheets }` | Only your stylesheets. The bundled styles are not applied. |
+| `{ stylesheets }` | Only your stylesheets. |
 | `{ stylesheets, inlineCss }` | Your stylesheets, then `inlineCss`. |
-
-Passing `stylesheets` replaces the defaults instead of adding to them. Passing `stylesheets: []` applies no stylesheet. To keep the bundled styles and add your own rules, pass only `inlineCss`.
 
 ### Setting Defaults on the Extension
 
-You can set `stylesheets` and `inlineCss` once as options of the extension, so every call uses them. Use `configure()` on the extension when you register it:
+Set `stylesheets` and `inlineCss` once with `configure()` so every call uses them:
 
 ```js
 var editor = ej.headlesseditor.HeadlessEditor.create({
@@ -206,29 +192,20 @@ var editor = ej.headlesseditor.HeadlessEditor.create({
 });
 ```
 
-Options passed to a call are merged with these defaults:
+Options passed to a call are combined with these defaults:
 
-| Option | Extension default | Call-time option | Result |
-|--------|-------------------|------------------|--------|
-| `stylesheets` | Set | Set | The call-time list replaces the default list. |
-| `stylesheets` | Set | Not set | The default list is used. |
-| `stylesheets` | Not set | Not set | Bundled Tailwind 3 content styles. |
-| `inlineCss` | Set | Set | The default `inlineCss` is applied first, then the call-time `inlineCss`. |
+- `stylesheets` passed to a call replace the default list.
+- `inlineCss` passed to a call is applied after the default `inlineCss`.
 
 ### Failure Handling
 
-This method does not fail the way `getHtml()` does. Some problems resolve an empty string, and an unreachable stylesheet rejects the promise.
-
 | Situation | Result |
 |-----------|--------|
-| The extension is not registered | Resolves `''` and logs a diagnostic warning. |
-| `options` is not an object, for example a string, a number or an array | Resolves `''`. |
-| An error occurs while applying the styles | Resolves `''`. |
-| A stylesheet URL cannot be loaded | Rejects with an `Error`. |
+| The extension is not registered | Resolves `''` and logs a warning. |
+| The options are invalid, or applying the styles fails | Resolves `''`. |
+| A stylesheet cannot be loaded | Rejects with an `Error`. |
 
-A stylesheet cannot be loaded when the path or URL is wrong, the server cannot be reached, or the file is not served as CSS.
-
-Handle the rejection with `catch()` and check for an empty string:
+Handle the rejection with `catch()`:
 
 ```js
 editor.getHtmlWithInlineStyles({
