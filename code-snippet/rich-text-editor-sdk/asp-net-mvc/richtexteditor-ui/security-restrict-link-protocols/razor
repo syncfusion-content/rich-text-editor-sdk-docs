@@ -1,0 +1,3 @@
+@Html.EJS().RichTextEditorUI("editor")
+    .LinkSettings(e => e.AllowedProtocols(ViewBag.linkSettingsAllowedProtocols))
+    .Render()

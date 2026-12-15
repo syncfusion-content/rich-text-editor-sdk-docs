@@ -1,0 +1,15 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editor"
+    extensions="@(new EditorExtension[] { EditorExtension.Basic, EditorExtension.Print })"
+    beforeCommandExecute="onBeforeCommandExecute">
+</ejs-richtexteditorui>
+
+<script>
+    function onBeforeCommandExecute(args) {
+        var editor = document.getElementById('editor').ej2_instances[0];
+        if (args.command === 'print' && editor.getText().trim() === '') {
+            args.cancel = true;
+        }
+    }
+</script>

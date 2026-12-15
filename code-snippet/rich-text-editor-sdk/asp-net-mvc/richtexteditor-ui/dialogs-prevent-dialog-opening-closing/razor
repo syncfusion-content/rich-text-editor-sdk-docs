@@ -1,0 +1,16 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editor")
+    .Extensions(new EditorExtension[] { EditorExtension.Standard })
+    .BeforeDialogOpen("onBeforeDialogOpen")
+    .Render()
+
+<script>
+    var userCanUpload = false;
+
+    function onBeforeDialogOpen(args) {
+        if (args.source === 'Image' && !userCanUpload) {
+            args.cancel = true;
+        }
+    }
+</script>

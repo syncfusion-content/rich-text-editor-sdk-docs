@@ -1,249 +1,136 @@
 ---
 layout: post
-title: Migrating to JavaScript Modern Rich Text Editor | Syncfusion
-description: Learn how to migrate from the JavaScript Rich Text Editor to the Modern Rich Text Editor by mapping APIs, toolbar items, and configuration settings.
-control: Modern Rich Text Editor
+title: Migrate to JavaScript Modern Rich Text Editor | Syncfusion
+description: Learn how to migrate from the Essential JS 2 Rich Text Editor to the JavaScript Modern Rich Text Editor, including package, module, property and event changes.
 platform: rich-text-editor-sdk
+control: Modern Rich Text Editor
 documentation: ug
 domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
-appliesto: UI Component Suite, Rich Text Editor SDK
 ---
 
-# JavaScript Rich Text Editor to Modern Rich Text Editor Migration
+# Migrate from Rich Text Editor to JavaScript Modern Rich Text Editor
 
-This article describes the API migration process from the Essential<sup style="font-size:70%">&reg;</sup> JS 2 Rich Text Editor (`@syncfusion/ej2-richtexteditor`) to the Modern Rich Text Editor (`@syncfusion/ej2-richtexteditor-ui`).
+This page lists the changes you make when you move from the Essential<sup style="font-size:70%">&reg;</sup> JS 2 Rich Text Editor (`@syncfusion/ej2-richtexteditor`) to the Modern Rich Text Editor (`@syncfusion/ej2-richtexteditor-ui`).
 
-## Component Initialization Changes
+N> The samples on this page assume the package, a theme and a host element are set up. See [Prerequisites](./editor-configuration/basic-setup#prerequisites).
 
-### Previous Initialization
+## Package and component name
 
-```javascript
-var editor = new ej.richtexteditor.RichTextEditor({});
-```
+The Modern Rich Text Editor is published in its own package, and its class has a new name. Update the package and the imports in your code.
 
-### Updated Initialization
-
-```javascript
-var editor = new ej.richtexteditor.RichTextEditorUI({});
-```
-
----
-
-## Component Name Changes
-
-| Previous | Updated |
-|-----------|-----------|
-| RichTextEditor | RichTextEditorUI |
-
----
-
-## Toolbar Item Name Changes
-
-The following toolbar item names have been renamed:
-
-| Previous Item | Updated Item |
-|---------------|-------------|
-| StrikeThrough | Strikethrough |
-| CreateLink | Link |
-| CreateTable | Table |
-| Blockquote | Quote |
-| Alignments | Alignment |
-| SuperScript | Superscript |
-| SubScript | Subscript |
-| UnorderedList | BulletList |
-| OrderedList | NumberedList |
-
----
-
-## Current Limitations
-
-The following toolbar items are currently not supported in RichTextEditorUI:
+| Rich Text Editor | Modern Rich Text Editor |
+| --- | --- |
+| `@syncfusion/ej2-richtexteditor` | `@syncfusion/ej2-richtexteditor-ui` |
+| `ej.richtexteditor.RichTextEditor` | `ej.richtexteditorui.RichTextEditorUI` |
 
 ```javascript
-[
-  'ImportWord',
-  'ExportWord',
-  'ExportPdf',
-  'LineHeight',
-  'EmojiPicker',
-  'FileManager',
-  'Video',
-  'Audio',
-  'Print',
-  'FullScreen',
-  'SourceCode',
-  'FormatPainter'
-]
+// Before
+var oldEditor = new ej.richtexteditor.RichTextEditor({});
+
+// After
+var editor = new ej.richtexteditorui.RichTextEditorUI({});
 ```
 
----
+## Module injection is replaced by extensions
 
-## Slash Command Changes
-
-### Property Changes
-
-| Previous Property | Updated Property |
-|-------------------|------------------|
-| slashMenuSettings | slashCommandSettings |
-
-### Known Limitation
+The Modern Rich Text Editor does not use `ej.richtexteditor.RichTextEditor.Inject()`. Features are loaded with the `extensions` property instead. With no `extensions`, the editor loads the basic preset; use `standardExtension` for the full feature set. See [Extensions](./extensions).
 
 ```javascript
-"CodeBlock"
+// Before
+ej.richtexteditor.RichTextEditor.Inject(ej.richtexteditor.Toolbar, ej.richtexteditor.Link, ej.richtexteditor.Image, ej.richtexteditor.HtmlEditor, ej.richtexteditor.QuickToolbar, ej.richtexteditor.Table);
+var oldEditor = new ej.richtexteditor.RichTextEditor({});
+
+// After
+var editor = new ej.richtexteditorui.RichTextEditorUI({ extensions: [ej.richtexteditorui.standardExtension] });
 ```
 
-is currently not assignable to:
+## Content loading
+
+Content is set with the `value` property in the format named by `valueFormat`: `'json'` (default), `'html'` or `'markdown'`. Content placed inside the host element is not loaded. See [Editor value](./editor-value).
+
+{% tabs %}
+{% highlight js tabtitle="index.js" %}
+{% include code-snippet/rich-text-editor-sdk/javascript/richtexteditor-ui/migration-content-loading/index.js %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/javascript/richtexteditor-ui/migration-content-loading/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/javascript/richtexteditor-ui/migration-content-loading" %}
+
+## Toolbar item name changes
+
+| Rich Text Editor | Modern Rich Text Editor |
+| --- | --- |
+| `StrikeThrough` | `Strikethrough` |
+| `SuperScript` | `Superscript` |
+| `SubScript` | `Subscript` |
+| `CreateLink` | `Link` |
+| `CreateTable` | `Table` |
+| `Blockquote` | `Quote` |
+| `Alignments` | `Alignment` |
+| `OrderedList` | `NumberedList` |
+| `UnorderedList` | `BulletList` |
+
+## Table quick toolbar item changes
+
+| Rich Text Editor | Modern Rich Text Editor |
+| --- | --- |
+| `TableRows` | `Row` |
+| `TableColumns` | `Column` |
+| `TableHeader` | Header Row and Header Column switches in the `Row` and `Column` dropdowns |
+| `BackgroundColor` | `CellBackgroundColor` |
+| `Alignments` | `Align` |
+| `TableCellVerticalAlign` | `VerticalAlign` |
+| `TableRemove` | `Remove` |
+| `TableEditProperties` | `TableProperties` |
+| `TableCellProperties` | `CellProperties` |
+
+## Property changes
+
+| Rich Text Editor | Modern Rich Text Editor |
+| --- | --- |
+| `insertImageSettings` | `imageSettings` |
+| `insertImageSettings.saveUrl` | `imageSettings.uploadUrl` |
+| `insertImageSettings.path` | `imageSettings.imageUrl` |
+| `slashMenuSettings` | `slashCommandSettings` |
+| `enableTabKey` | `interactionSettings.enableTabKeyIndent` |
+| `showCharCount`, `maxLength` | `counterExtension` with `counterSettings` |
+| `importWord`, `exportWord`, `exportPdf` | `importExportExtension` with `importExportSettings` |
+| `quickToolbarSettings.showOnRightClick` | Not available |
+
+## Event changes
+
+| Rich Text Editor | Modern Rich Text Editor |
+| --- | --- |
+| `actionBegin` | `beforeCommandExecute` |
+| `actionComplete` | `commandExecuted` |
+| `change` | `change`, raised after `saveInterval` or on blur, with `value`, `action` and `affectedNodes` |
+
+See [Events](./events).
+
+## Running commands from code
+
+Use `commands()` instead of `executeCommand()`:
 
 ```javascript
-SlashCommandItems
+// `editor` is the RichTextEditorUI instance created earlier on this page.
+// Before
+oldEditor.executeCommand('bold');
+
+// After
+editor.commands().bold().apply();
 ```
 
----
+## Features that work differently
 
-## Image Configuration Changes
+* Each formatting tool, media type and tool is an extension. Add its extension and its toolbar item.
+* Content is stored as a structured document, so HTML that the loaded extensions don't support is not kept.
+* Iframe mode, inline (toolbar-less) editing mode, the Markdown editor mode and the File Manager are not part of the Modern Rich Text Editor. Use `valueFormat: 'markdown'` to work with Markdown content.
 
-### Property Changes
+## See also
 
-| Previous Property | Updated Property |
-|-------------------|------------------|
-| insertImageSettings | imageSettings |
-| saveUrl | uploadUrl |
-| path | imageUrl |
-
-### Limitations
- 
-The following properties are currently not supported in `RichTextEditorUI`:
- 
-- importWord
-- exportWord
-- exportPdf
-- fileManagerSettings
-- enableXhtml
-- showCharCount
-
----
-
-## Tab Key Configuration Changes
-
-### Previous Configuration
-
-```javascript
-enableTabKey: true
-```
-
-### Updated Configuration
-
-```javascript
-interactionSettings: {
-    enableTabKeyIndent: true
-}
-```
-
----
-
-## Quick Toolbar Changes
-
-### Deprecated Property
-
-The following property has been deprecated and is no longer available:
-
-```javascript
-quickToolbarSettings.showOnRightClick
-```
-
-### Table Quick Toolbar Item Changes
-
-#### Previous Configuration
-
-```javascript
-[
-  'Tableheader',
-  'TableRemove',
-  '|',
-  'TableRows',
-  'TableColumns',
-  'BackgroundColor',
-  'Alignments',
-  'TableCellVerticalAlign'
-]
-```
-
-#### Updated Configuration
-
-```javascript
-[
-  'Header',
-  'Remove',
-  '|',
-  'Row',
-  'Column',
-  '|',
-  'CellBackgroundColor',
-  'Align',
-  'VerticalAlign'
-]
-```
-
-### Missing Table Quick Toolbar Items
-
-The following table quick toolbar items are currently unavailable:
-
-```javascript
-[
-  'TableCell',
-  'TableEditProperties',
-  'TableCellProperties',
-  'Styles'
-]
-```
-
----
-
-## Content Loading Changes
-
-HTML content cannot be loaded directly into the appended `RichTextEditorUI` DOM element.
-
-To load content into the editor, configure the content using the [`value`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#value) property along with the [`valueFormat`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#valueFormat) setting.
-
-### Supported Value Formats
-
-- HTML
-- JSON
-
-### HTML Example
-
-```javascript
-valueFormat: 'html',
-value: '<p>Sample Content</p>'
-```
-
-### JSON Example
-
-```javascript
-valueFormat: 'json',
-value: jsonData
-```
-
-The [`value`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#value) property can be configured with either an HTML string or JSON data to load content into the Rich Text Editor UI.
-
----
-
-## Summary of API Changes
-
-| Previous API | Updated API |
-|-------------|-------------|
-| RichTextEditor | RichTextEditorUI |
-| slashMenuSettings | slashCommandSettings |
-| insertImageSettings | imageSettings |
-| saveUrl | uploadUrl |
-| path | imageUrl |
-| enableTabKey | interactionSettings.enableTabKeyIndent |
-| StrikeThrough | Strikethrough |
-| CreateLink | Link |
-| CreateTable | Table |
-| Blockquote | Quote |
-| Alignments | Alignment |
-| SuperScript | Superscript |
-| SubScript | Subscript |
-| UnorderedList | BulletList |
-| OrderedList | NumberedList |
+* [Extensions](./extensions)
+* [Editor value](./editor-value)
+* [Toolbar](./toolbar/toolbar)

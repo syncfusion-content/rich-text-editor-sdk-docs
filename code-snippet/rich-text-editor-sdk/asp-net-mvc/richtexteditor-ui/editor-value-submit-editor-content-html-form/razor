@@ -1,0 +1,12 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<form id="articleForm" action="/save" method="post">
+    @Html.EJS().RichTextEditorUI("editor")
+        .EnableFormSupport(true)
+        .ValueFormat(ValueFormat.Html)
+        .Value(ViewBag.value)
+        .HtmlAttributes(ViewBag.htmlAttributes)
+        .Render()
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+</form>

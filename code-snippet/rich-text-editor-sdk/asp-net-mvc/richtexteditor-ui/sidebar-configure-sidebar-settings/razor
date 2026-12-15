@@ -1,0 +1,8 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editor")
+    .Extensions(new EditorExtension[] { EditorExtension.Standard, EditorExtension.Comments })
+    .CommentSettings(e => e.User(ViewBag.commentSettingsUser))
+    .SidebarSettings(e => { e.Position("Right"); e.Type(SidebarMode.Auto); e.Width("320px"); })
+    .ToolbarSettings(e => e.Items(ViewBag.toolbarSettingsItems))
+    .Render()

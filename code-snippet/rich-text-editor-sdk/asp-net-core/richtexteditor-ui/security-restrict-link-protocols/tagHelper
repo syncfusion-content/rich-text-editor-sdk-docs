@@ -1,0 +1,3 @@
+<ejs-richtexteditorui id="editor">
+    <e-richtexteditorui-linksettings allowedProtocols="@ViewBag.linkSettingsAllowedProtocols"></e-richtexteditorui-linksettings>
+</ejs-richtexteditorui>

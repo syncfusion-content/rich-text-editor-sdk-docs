@@ -1,0 +1,6 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editor")
+    .Extensions(new EditorExtension[] { EditorExtension.Basic, EditorExtension.Resize })
+    .ResizeSettings(e => { e.Direction(ResizeDirection.Both); e.MinHeight(ViewBag.resizeSettingsMinHeight); e.MaxHeight(ViewBag.resizeSettingsMaxHeight); e.MinWidth(ViewBag.resizeSettingsMinWidth); e.MaxWidth("100%"); })
+    .Render()

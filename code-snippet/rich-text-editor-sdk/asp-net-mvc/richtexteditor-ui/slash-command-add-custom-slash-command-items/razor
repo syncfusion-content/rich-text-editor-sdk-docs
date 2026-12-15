@@ -1,0 +1,15 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editor")
+    .Extensions(new EditorExtension[] { EditorExtension.Standard })
+    .SlashCommandSettings(e => { e.Items(ViewBag.slashCommandSettingsItems); e.ItemSelect("onSlashCommandSettingsItemSelect"); })
+    .Render()
+
+<script>
+    function onSlashCommandSettingsItemSelect(args) {
+        var editor = document.getElementById('editor').ej2_instances[0];
+        if (args.itemData.command === 'signature') {
+            editor.commands().insertContent().content('<p>Best regards,<br>Alex</p>').apply();
+        }
+    }
+</script>

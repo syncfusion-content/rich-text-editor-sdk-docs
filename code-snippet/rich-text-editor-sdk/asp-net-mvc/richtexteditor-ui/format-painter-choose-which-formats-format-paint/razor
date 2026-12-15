@@ -1,0 +1,7 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editor")
+    .Extensions(new EditorExtension[] { EditorExtension.Standard })
+    .FormatPainterSettings(e => e.Exclude(ViewBag.formatPainterSettingsExclude))
+    .ToolbarSettings(e => e.Items(ViewBag.toolbarSettingsItems))
+    .Render()

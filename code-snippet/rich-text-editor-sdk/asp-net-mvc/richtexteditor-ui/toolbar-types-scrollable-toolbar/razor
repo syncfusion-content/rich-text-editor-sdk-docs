@@ -1,0 +1,6 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editor")
+    .Extensions(new EditorExtension[] { EditorExtension.Standard })
+    .ToolbarSettings(e => e.Type(ToolbarType.Scrollable))
+    .Render()

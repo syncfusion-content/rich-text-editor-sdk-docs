@@ -1,0 +1,5 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editor" extensions="@(new EditorExtension[] { EditorExtension.Standard })">
+    <e-richtexteditorui-slashcommandsettings popupWidth="360px" popupHeight="@ViewBag.slashCommandSettingsPopupHeight"></e-richtexteditorui-slashcommandsettings>
+</ejs-richtexteditorui>

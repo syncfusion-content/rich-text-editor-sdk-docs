@@ -1,0 +1,8 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editor"
+    extensions="@(new EditorExtension[] { EditorExtension.Basic, EditorExtension.FontColor, EditorExtension.BackgroundColor })">
+    <e-richtexteditorui-fontcolor default="#1D4ED8" columns="4" modeSwitcher="true" preset="@ViewBag.fontColorPreset"></e-richtexteditorui-fontcolor>
+    <e-richtexteditorui-backgroundcolor mode="Picker" showRecentColors="false"></e-richtexteditorui-backgroundcolor>
+    <e-richtexteditorui-toolbarsettings items="@ViewBag.toolbarSettingsItems"></e-richtexteditorui-toolbarsettings>
+</ejs-richtexteditorui>

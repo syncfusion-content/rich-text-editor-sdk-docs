@@ -1,0 +1,7 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editor"
+    extensions="@(new EditorExtension[] { EditorExtension.Standard, EditorExtension.TrackChanges })">
+    <e-richtexteditorui-trackchangessettings user="@ViewBag.trackChangesSettingsUser"></e-richtexteditorui-trackchangessettings>
+    <e-richtexteditorui-toolbarsettings items="@ViewBag.toolbarSettingsItems"></e-richtexteditorui-toolbarsettings>
+</ejs-richtexteditorui>

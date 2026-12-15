@@ -1,0 +1,6 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editor"
+    extensions="@(new EditorExtension[] { EditorExtension.Basic, EditorExtension.FindReplace })"
+    keyBindings="@ViewBag.keyBindings">
+</ejs-richtexteditorui>

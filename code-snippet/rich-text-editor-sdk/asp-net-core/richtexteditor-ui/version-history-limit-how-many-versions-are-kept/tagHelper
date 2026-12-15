@@ -1,0 +1,15 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editor"
+    extensions="@(new EditorExtension[] { EditorExtension.Standard, EditorExtension.VersionHistory })"
+    created="onCreated">
+    <e-richtexteditorui-versionhistorysettings autoSnapshot="@ViewBag.versionHistorySettingsAutoSnapshot" retention="@ViewBag.versionHistorySettingsRetention"></e-richtexteditorui-versionhistorysettings>
+</ejs-richtexteditorui>
+
+<script>
+    function onCreated() {
+        var editor = document.getElementById('editor').ej2_instances[0];
+        editor.versionHistorySettings.storage = new ej.richtexteditorui.IndexedDbVersionHistoryStorage('my-app');
+        editor.dataBind();
+    }
+</script>

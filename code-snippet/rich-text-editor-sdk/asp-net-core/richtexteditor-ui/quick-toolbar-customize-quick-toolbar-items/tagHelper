@@ -1,0 +1,3 @@
+<ejs-richtexteditorui id="editor">
+    <e-richtexteditorui-quicktoolbarsettings image="@ViewBag.quickToolbarSettingsImage" table="@ViewBag.quickToolbarSettingsTable"></e-richtexteditorui-quicktoolbarsettings>
+</ejs-richtexteditorui>

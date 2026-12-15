@@ -1,0 +1,3 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editor").ValueFormat(ValueFormat.Json).Value(ViewBag.value).Render()

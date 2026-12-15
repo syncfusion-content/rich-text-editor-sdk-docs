@@ -1,0 +1,9 @@
+<ejs-richtexteditorui id="editor">
+    <e-richtexteditorui-toolbarsettings updatedToolbarStatus="onToolbarSettingsUpdatedToolbarStatus"></e-richtexteditorui-toolbarsettings>
+</ejs-richtexteditorui>
+
+<script>
+    function onToolbarSettingsUpdatedToolbarStatus(args) {
+        console.log(args.activeMarks, args.blockFormats, args.styles);
+    }
+</script>

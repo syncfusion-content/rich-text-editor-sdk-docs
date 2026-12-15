@@ -1,0 +1,1 @@
+@Html.EJS().RichTextEditorUI("editor").InteractionSettings(e => e.EnableAutoFormat(false)).Render()

@@ -1,0 +1,7 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editor"
+    extensions="@(new EditorExtension[] { EditorExtension.Basic, EditorExtension.Image })">
+    <e-richtexteditorui-imagesettings allowedTypes="@ViewBag.imageSettingsAllowedTypes" maxFileSize="5000000" saveFormat="Base64" display="Break" dimension="@ViewBag.imageSettingsDimension"></e-richtexteditorui-imagesettings>
+    <e-richtexteditorui-toolbarsettings items="@ViewBag.toolbarSettingsItems"></e-richtexteditorui-toolbarsettings>
+</ejs-richtexteditorui>

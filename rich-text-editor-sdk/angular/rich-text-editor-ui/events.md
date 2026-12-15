@@ -1,196 +1,97 @@
 ---
 layout: post
 title: Events in Angular Modern Rich Text Editor | Syncfusion
-description: Learn about the events available in the Angular Modern Rich Text Editor, including content changes, focus, toolbar updates, and editor actions.
-control: Modern Rich Text Editor
+description: Learn about the lifecycle, command, content, focus, dialog, file, paste and feature events of the Angular Modern Rich Text Editor and how to cancel actions.
 platform: rich-text-editor-sdk
+control: Modern Rich Text Editor
 documentation: ug
-domainurl: https://help.syncfusion.com/rich-text-editor-sdk
-appliesto: UI Component Suite, Rich Text Editor SDK
+domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 ---
 
 # Events in Angular Modern Rich Text Editor
 
-The Modern Rich Text Editor component emits various events to notify your application about user interactions, state changes, and content modifications. This guide covers all available events and how to handle them.
+This page lists the events of the Modern Rich Text Editor. Set an event as an event binding of the component, or with `addEventListener`.
 
----
+N> The samples on this page assume the package, a theme and the component are set up. See [Prerequisites](./editor-configuration/basic-setup#prerequisites).
 
-## change
+## Cancel or track editor commands
 
-The [`change`](https://ej2.syncfusion.com/angular/documentation/api/richtexteditor-ui/index-default#change) event is raised whenever the editor content changes, such as when text is inserted, deleted, moved, replaced, or formatted. Its event arguments provide the updated document and selection states, the type of action performed, and the nodes affected by the change.
+Every editor action, whether it starts from the toolbar, a shortcut, a slash command, a dialog or code, runs as a command and raises two events:
 
-The following example demonstrates how to handle the `change` event and display the action performed along with the primary affected element.
+| Event | Raised | Key arguments |
+| --- | --- | --- |
+| `beforeCommandExecute` | Before the command runs. Set `cancel` to `true` to stop it | `command`, `value`, `source`, `isInteracted`, `originalEvent`, `cancel` |
+| `commandExecuted` | After the command runs. Not raised for canceled commands | `command`, `value`, `source`, `status`, `documentChanged`, `reason` |
 
-{% tabs %}
+`source` is one of `toolbar`, `quickToolbar`, `keyboard`, `slashCommand`, `contextMenu`, `sidebar`, `dialog`, `api` or `inputRule`. `isInteracted` is `false` only for `api`.
 
-{% highlight ts tabtitle="app.component.ts" %}
-
-{% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/events/change/src/app.component.ts %}
-
-{% endhighlight %}
-
-{% highlight html tabtitle="app.component.html" %}
-
-{% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/events/change/src/app.component.html %}
-
-{% endhighlight %}
-
-{% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/events/change/" %}
-
----
-
-## created
-
-The [`created`](https://ej2.syncfusion.com/angular/documentation/api/richtexteditor-ui/index-default#created) event is raised after the Rich Text Editor UI component has been successfully initialized and rendered. Use this event to perform setup tasks that depend on the editor instance or its rendered DOM elements.
-
-The following example demonstrates how to handle the `created` event and display a notification confirming that the editor is ready for interaction.
+Stop bold only when it comes from a keyboard shortcut:
 
 {% tabs %}
-
 {% highlight ts tabtitle="app.component.ts" %}
-
-{% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/events/created/src/app.component.ts %}
-
+{% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/events-cancel-track-editor-commands/src/app.component.ts %}
 {% endhighlight %}
 
-{% highlight html tabtitle="app.component.html" %}
-
-{% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/events/created/src/app.component.html %}
-
+{% highlight ts tabtitle="main.ts" %}
+{% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/events-cancel-track-editor-commands/src/main.ts %}
 {% endhighlight %}
-
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/events/created/" %}
+{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/events-cancel-track-editor-commands" %}
 
----
+Commands that are handled by the editor itself, such as `print`, `exportPdf`, `exportHtml`, `showSourceCode`, `enterFullScreen` and `insertAIContent`, also let you change `args.value` in `beforeCommandExecute`.
 
-## destroyed
+## Intercept Enter, Backspace and Delete
 
-The [`destroyed`](https://ej2.syncfusion.com/angular/documentation/api/richtexteditor-ui/index-default#destroyed) event is raised when the Rich Text Editor component is destroyed and removed from the application. It can be used to perform cleanup tasks, such as releasing resources, removing event handlers, or resetting related state.
-
-The following example demonstrates how to handle the `destroyed` event and log the destruction notification to confirm cleanup and resource release.
+`beforeKeyAction` fires before the editor handles Enter, Backspace or Delete. Set `args.cancel` to `true` to skip the editor's handling.
 
 {% tabs %}
-
 {% highlight ts tabtitle="app.component.ts" %}
-
-{% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/events/destroyed/src/app.component.ts %}
-
+{% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/events-intercept-enter-backspace-delete/src/app.component.ts %}
 {% endhighlight %}
 
-{% highlight html tabtitle="app.component.html" %}
-
-{% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/events/destroyed/src/app.component.html %}
-
+{% highlight ts tabtitle="main.ts" %}
+{% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/events-intercept-enter-backspace-delete/src/main.ts %}
 {% endhighlight %}
-
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/events/destroyed/" %}
+{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/events-intercept-enter-backspace-delete" %}
 
----
+## Events reference
 
-## focus
+| Group | Event | Raised |
+| --- | --- | --- |
+| Lifecycle | `created` | After the editor is rendered |
+| | `destroyed` | After the editor is destroyed |
+| Focus | `focus` | When focus enters the editor or its toolbar |
+| | `blur` | When focus leaves the editor |
+| Commands | `beforeCommandExecute`, `commandExecuted` | Before and after every command |
+| | `beforeKeyAction` | Before Enter, Backspace or Delete is handled |
+| Content | `change` | After edits, once the `saveInterval` passes, or on blur |
+| | `selectionChanged` | Each time the selection moves |
+| Dialogs | `beforeDialogOpen`, `beforeDialogClose` | Before a dialog opens or closes |
+| Files | `fileSelected`, `beforeFileUpload`, `fileUploading`, `fileUploadSuccess`, `fileUploadFailed`, `fileRemoving` | During image, video and audio uploads |
+| Paste | `beforePasteCleanup`, `afterPasteCleanup` | Before and after pasted content is cleaned |
+| Import and export | `wordImporting`, `documentExporting` | During Word import and Word or PDF export |
+| Resize | `resizeStart`, `resizing`, `resizeStop` | While the editor, an image or a video is resized |
+| Sidebar | `beforeSidebarOpen`, `beforeSidebarClose` | Before the sidebar opens or closes |
+| AI Assist | `beforeAIPromptSend`, `aiResponseError` | Before a prompt is sent and when a response fails |
+| Format painter | `formatPainterStateChange`, `formatPainted` | When the format painter mode changes and after formatting is applied |
 
-The [`focus`](https://ej2.syncfusion.com/angular/documentation/api/richtexteditor-ui/index-default#focus) event is raised when the editor receives focus, either through user interaction or a method call. Its event arguments identify the event name, indicate whether the focus was user-initiated, and specify the focus source.
+Some features raise events from their settings object:
 
-The following example demonstrates how to handle the `focus` event and log a notification indicating that the editor has received focus and is ready for user input.
+| Settings | Events |
+| --- | --- |
+| `toolbarSettings` | `itemClicked`, `updatedToolbarStatus` |
+| `slashCommandSettings` | `itemSelect` |
+| `emojiSettings` | `itemSelect` |
+| `codeBlockSettings` | `languageChange` |
+| `mentionSettings` | `filtering`, `mentionSelecting`, `mentionInserted`, `mentionClick` |
+| `commentSettings` | `commentChange`, `beforeCommentDelete`, `commentSyncStateChange` |
+| `trackChangesSettings` | `changeRecorded`, `changeResolving`, `changeResolved` |
+| `versionHistorySettings` | `created`, `restoring`, `restored`, `updated`, `deleted`, `operationFailed` |
 
-{% tabs %}
+## See also
 
-{% highlight ts tabtitle="app.component.ts" %}
-
-{% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/events/focus/src/app.component.ts %}
-
-{% endhighlight %}
-
-{% highlight html tabtitle="app.component.html" %}
-
-{% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/events/focus/src/app.component.html %}
-
-{% endhighlight %}
-
-{% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/events/focus/" %}
-
----
-
-## blur
-
-The [`blur`](https://ej2.syncfusion.com/angular/documentation/api/richtexteditor-ui/index-default#blur) event is raised when the editor loses focus, either through user interaction or a method call. Its event arguments identify the event name, indicate whether the blur was caused by user interaction, provide the focus event, and specify the source.
-
-The following example demonstrates how to handle the `blur` event and log a notification indicating that the editor has lost focus and user input has ceased.
-
-{% tabs %}
-
-{% highlight ts tabtitle="app.component.ts" %}
-
-{% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/events/blur/src/app.component.ts %}
-
-{% endhighlight %}
-
-{% highlight html tabtitle="app.component.html" %}
-
-{% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/events/blur/src/app.component.html %}
-
-{% endhighlight %}
-
-{% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/events/blur/" %}
-
----
-
-## actionBegin
-
-The [`actionBegin`](https://ej2.syncfusion.com/angular/documentation/api/richtexteditor-ui/index-default#actionbegin) event is raised before an editor action is executed, such as inserting, deleting, formatting, or modifying content. It provides details about the pending action and allows applications to monitor or customize the editor behavior before the operation begins.
-
-The following example demonstrates how to handle the `actionBegin` event and log pre-action events with timestamps to track when operations are initiated before they complete.
-
-{% tabs %}
-
-{% highlight ts tabtitle="app.component.ts" %}
-
-{% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/events/actionBegin/src/app.component.ts %}
-
-{% endhighlight %}
-
-{% highlight html tabtitle="app.component.html" %}
-
-{% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/events/actionBegin/src/app.component.html %}
-
-{% endhighlight %}
-
-{% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/events/actionBegin/" %}
-
----
-
-## actionComplete
-
-The [`actionComplete`](https://ej2.syncfusion.com/angular/documentation/api/richtexteditor-ui/index-default#actioncomplete) event is raised after an editor action, such as inserting, deleting, formatting, or modifying content, has been completed. It provides details about the completed action so applications can respond, update related state, or perform follow-up processing.
-
-The following example demonstrates how to handle the `actionComplete` event and log post-action events with timestamps to track when operations have successfully finished and are ready for follow-up processing.
-
-{% tabs %}
-
-{% highlight ts tabtitle="app.component.ts" %}
-
-{% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/events/actionComplete/src/app.component.ts %}
-
-{% endhighlight %}
-
-{% highlight html tabtitle="app.component.html" %}
-
-{% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/events/actionComplete/src/app.component.html %}
-
-{% endhighlight %}
-
-{% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/events/actionComplete/" %}
+* [Methods](./methods)
+* [Editor value](./editor-value)

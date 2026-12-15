@@ -1,0 +1,3 @@
+<ejs-richtexteditorui id="editor">
+    <e-richtexteditorui-interactionsettings enableTabKeyIndent="false"></e-richtexteditorui-interactionsettings>
+</ejs-richtexteditorui>

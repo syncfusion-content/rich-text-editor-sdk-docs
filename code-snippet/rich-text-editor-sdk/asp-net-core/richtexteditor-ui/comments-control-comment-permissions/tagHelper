@@ -1,0 +1,17 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editor"
+    extensions="@(new EditorExtension[] { EditorExtension.Standard, EditorExtension.Comments })"
+    created="onCreated">
+    <e-richtexteditorui-commentsettings user="@ViewBag.commentSettingsUser"></e-richtexteditorui-commentsettings>
+</ejs-richtexteditorui>
+
+<script>
+    var currentUser = { id: 'u1', name: 'Alex Morgan' };
+
+    function onCreated() {
+        var editor = document.getElementById('editor').ej2_instances[0];
+        editor.commentSettings.canPerform = function (action, actor) { return action === 'create' || actor.id === currentUser.id; };
+        editor.dataBind();
+    }
+</script>

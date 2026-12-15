@@ -1,0 +1,3 @@
+<ejs-richtexteditorui id="editor">
+    <e-richtexteditorui-quicktoolbarsettings enableAppendToBody="true"></e-richtexteditorui-quicktoolbarsettings>
+</ejs-richtexteditorui>

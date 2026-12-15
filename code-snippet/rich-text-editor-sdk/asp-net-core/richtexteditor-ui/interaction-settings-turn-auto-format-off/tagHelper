@@ -1,0 +1,3 @@
+<ejs-richtexteditorui id="editor">
+    <e-richtexteditorui-interactionsettings enableAutoFormat="false"></e-richtexteditorui-interactionsettings>
+</ejs-richtexteditorui>

@@ -1,0 +1,12 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editor")
+    .Extensions(new EditorExtension[] { EditorExtension.Standard, EditorExtension.Comments })
+    .BeforeSidebarOpen("onBeforeSidebarOpen")
+    .Render()
+
+<script>
+    function onBeforeSidebarOpen(args) {
+        console.log("Opening ".concat(args.panelId, " in ").concat(args.mode, " layout"));
+    }
+</script>

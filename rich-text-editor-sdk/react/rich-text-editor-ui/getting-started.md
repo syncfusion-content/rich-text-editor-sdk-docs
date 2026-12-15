@@ -2,168 +2,78 @@
 layout: post
 title: Getting Started with React Modern Rich Text Editor | Syncfusion
 description: Learn how to get started with the React Modern Rich Text Editor and explore setup, configuration, and core feature examples.
-control: Modern Rich Text Editor
 platform: rich-text-editor-sdk
+control: Modern Rich Text Editor
 documentation: ug
-domainurl: https://help.syncfusion.com/rich-text-editor-sdk
+domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 appliesto: UI Component Suite, Rich Text Editor SDK
 ---
 
-# Getting started in React Modern Rich Text Editor
+# Getting Started with React Modern Rich Text Editor
 
-The React Modern Rich Text Editor is a WYSIWYG editor that provides a modern editing experience for creating, editing, and formatting rich text content. This section explains how to create a simple Modern Rich Text Editor using a Vite-based React project.
-
-> **Ready to streamline your Syncfusion<sup style="font-size:70%">&reg;</sup> React development?** Discover the full potential of Syncfusion<sup style="font-size:70%">&reg;</sup> React components with Syncfusion<sup style="font-size:70%">&reg;</sup> AI Coding Assistant. Effortlessly integrate, configure, and enhance your projects with intelligent, context-aware code suggestions, streamlined setups, and real-time insights—all seamlessly integrated into your preferred AI-powered IDEs like VS Code, Cursor, Syncfusion<sup style="font-size:70%">&reg;</sup> CodeStudio and more. [Explore Syncfusion<sup style="font-size:70%">&reg;</sup> AI Coding Assistant](https://ej2.syncfusion.com/react/documentation/mcp-server/ai-coding-assistant/getting-started)
-
-{% tabcontents %}
-
-{% tabcontent Syncfusion CLI %}
+The React Modern Rich Text Editor is a WYSIWYG control for creating, editing and formatting rich text content. This page explains how to add the Modern Rich Text Editor to a Vite-based React project and run it.
 
 ## Prerequisites
 
-- [Node.js 24+](https://nodejs.org/en) (LTS recommended).
-- Syncfusion CLI.
+* Node.js `24.13.0` or later, which includes npm.
+* A terminal to run the commands on this page.
 
-## Install the Syncfusion CLI 
+This guide uses Vite as the bundler and development server. For more information about Vite, see the [Vite documentation](https://vite.dev).
 
-Install the Syncfusion CLI globally using the following command:
+N> This guide applies to version `36.1.1` and later of `@syncfusion/ej2-react-richtexteditor-ui`. Earlier versions do not support the `extensions` property used in this guide.
 
-{% tabs %}
-{% highlight bash tabtitle="npm" %}
-npm install -g @syncfusion/syncfusion-cli
-{% endhighlight %}
-{% endtabs %}
+## Create a React application
 
-## Set up the Vite project using Syncfusion CLI
-
-You can create a React Vite application using the Syncfusion CLI. The CLI provides two ways to create a project:
-
-### Non-interactive mode
-
-Non-interactive mode allows you to create a project directly using a single command with the required command-line arguments.
-
-{% tabs %}
-{% highlight bash tabtitle="CMD" %}
-sf new my-app --framework react --type ts --template rich-text-editor-ui --theme tailwind3
-{% endhighlight %}
-{% endtabs %}
-
-In this mode, the project configuration is passed directly in the command. The above command creates a React Vite application configured with the Syncfusion<sup style="font-size:70%">&reg;</sup> ` Modern Rich Text Editor` component.
-
-### Interactive mode
-
-Interactive mode guides you through the project creation process with step-by-step prompts.
-
-{% tabs %}
-{% highlight bash tabtitle="CMD" %}
-sf
-{% endhighlight %}
-{% endtabs %}
-
-When you run the `sf` command, the CLI prompts you to select the required project configuration. To create a React Vite application with the Syncfusion<sup style="font-size:70%">&reg;</sup> `Modern Rich Text Editor` component, select the following options:
-
-{% tabs %}
-{% highlight bash tabtitle="CMD" %}
-
-√ Project name? ... my-app
-√ Choose Framework: » React
-√ Choose Build Tool: » Vite
-√ Choose Language: » Typescript
-√ Choose Template: » Rich Text Editor UI
-√ Choose Theme: » Tailwind3
-√ Choose Style Format: » CSS
-√ Would you like to integrate the Syncfusion MCP Server (AI Assistant) into this project? ... no
-√ Would you like to install Syncfusion Component Skills for AI-powered development? ... no      
-√ Install dependencies and start app now? ... no
-
-{% endhighlight %}
-{% endtabs %}
-
-The above selections generate a React Vite application configured with the Syncfusion<sup style="font-size:70%">&reg;</sup> `Modern Rich Text Editor` component. You can choose different values for language, theme, style format, MCP setup, and skills installation based on your project requirements.
-
-The Syncfusion<sup style="font-size:70%">&reg;</sup> CLI creates the project with a predefined template. After the project is generated, you can customize or replace the component code based on your application requirements.
-
-## Run the project
-
-Once the project is created, navigate to the project directory and run the following commands in your terminal.
-
-{% tabs %}
-{% highlight bash tabtitle="CMD" %}
-cd my-app
-npm install
-npm run dev
-{% endhighlight %}
-{% endtabs %}
-
-The output will appear as follows:
-
-![Modern Rich Text Editor Component](images/cli-rte.png)
-
-{% endtabcontent %}
-
-{% tabcontent Vite CLI %}
-
-## Prerequisites
-
-This guide uses Vite as the bundler and development environment. Install Node.js `24.13.0` or `higher` before proceeding. For detailed information about Vite’s capabilities and configuration options, refer to the [Vite documentation](https://vitejs.dev/).
-
-N> For information about supported React versions and Syncfusion package compatibility, refer to the [Version Compatibility](https://ej2.syncfusion.com/react/documentation/upgrade/version-compatibility) documentation.
-
-## Create a React Application
-
-Run the following commands to set up a React application:
+Run the following command to create a React application with the Vite `react-ts` template.
 
 ```bash
 npm create vite@latest my-app -- --template react-ts
 ```
 
-This command prompts you to configure the React application. When prompted to choose a linter, select either Oxlint or ESLint based on your preference.
+The command asks you to choose a linter. Select Oxlint or ESLint.
 
-![Modern Rich Text Editor Linter configuration](images/linter-config.png)
+![Vite prompt to choose a linter](images/linter-config.png)
 
-Continue with the project setup and select the options as shown below.
+The command then asks whether to install the dependencies and start the application now. Select **No**, because the Syncfusion packages are not installed yet.
 
-![Modern Rich Text Editor Initial setup](images/initial_setup.png)
+![Vite prompt to install dependencies and start the application](images/initial_setup.png)
 
-As Syncfusion packages are not installed yet, currently, the `No` option will be selected. Then, navigate to the project directory and install the dependencies using the following commands:
+Go to the project folder and install the dependencies.
 
 ```bash
 cd my-app
 npm install
 ```
 
-N> To set up a React application with Nextjs or Remix, refer to this [documentation](https://ej2.syncfusion.com/react/documentation/getting-started/quick-start) for more details.
+## Install the Modern Rich Text Editor package
 
-## Adding Syncfusion<sup style="font-size:70%">&reg;</sup> Modern Rich Text Editor package
-
-All the available Essential<sup style="font-size:70%">&reg;</sup> JS 2 packages are published in the [`npmjs.com`](https://www.npmjs.com/~syncfusionorg) public registry.
-To install Modern Rich Text Editor component, use the following command
+All Essential<sup style="font-size:70%">&reg;</sup> JS 2 packages are published in the public [npm registry](https://www.npmjs.com/~syncfusionorg). Run the following command to install the Modern Rich Text Editor.
 
 ```bash
 npm install @syncfusion/ej2-react-richtexteditor-ui
 ```
 
-## Adding CSS reference
+The package installs the other Syncfusion packages the editor uses, such as `@syncfusion/ej2-headless-editor`.
 
-Syncfusion provides multiple themes for the Modern Rich Text Editor component. For a complete list of available themes, refer to the [themes packages](https://ej2.syncfusion.com/react/documentation/appearance/theme#theme-packages). 
+## Add the CSS reference
 
-To apply the [Tailwind 3](https://www.npmjs.com/package/@syncfusion/ej2-tailwind3-theme) theme, install the corresponding theme package by using the following command:
+Syncfusion provides several themes for the Modern Rich Text Editor. For the full list, see [Theme packages](https://ej2.syncfusion.com/react/documentation/appearance/theme#theme-packages).
+
+Run the following command to install the [Tailwind 3](https://www.npmjs.com/package/@syncfusion/ej2-tailwind3-theme) theme package.
 
 ```bash
 npm install @syncfusion/ej2-tailwind3-theme
 ```
 
-The installed theme package includes an `index.css` file that automatically imports all the required dependency styles. Import the following stylesheet into **src/App.css**:
+The theme package includes an `index.css` file for the editor that imports the styles of the controls the editor uses. Remove the default styles from **src/App.css** and **src/index.css**, and add the following import to **src/App.css**.
 
 ```css
-@import '../node_modules/@syncfusion/ej2-tailwind3-theme/styles/rich-text-editor-ui/index.css';
+@import '../node_modules/@syncfusion/ej2-tailwind3-theme/styles/richtexteditor-ui/index.css';
 ```
 
-I> To apply the application-specific styles correctly, import **App.css** into **src/App.tsx** and remove all the default styles from **src/index.css**.
+## Add the Modern Rich Text Editor
 
-## Adding Modern Rich Text Editor component
-
-Now, you can start adding the React Modern Rich Text Editor component in the application. For getting started, replace the default Vite template content in **src/App.tsx** with the following sample.
+Replace the contents of **src/App.tsx** with the following code. The **src/App.tsx** file imports **App.css** and renders the editor with `RichTextEditorUIComponent`.
 
 {% tabs %}
 {% highlight ts tabtitle="App.tsx" %}
@@ -174,21 +84,38 @@ Now, you can start adding the React Modern Rich Text Editor component in the app
 {% endhighlight %}
 {% highlight css tabtitle="App.css" %}
 
-@import '../node_modules/@syncfusion/ej2-tailwind3-theme/styles/rich-text-editor-ui/index.css';
+@import '../node_modules/@syncfusion/ej2-tailwind3-theme/styles/richtexteditor-ui/index.css';
 
 {% endhighlight %}
 {% endtabs %}
 
-## Run the Application
+The editor is created with no options, so it loads `basicExtension`, the default set of features, and shows the default toolbar. To add features such as tables, images or comments, see [Extensions](./extensions).
 
-Now run the `npm run dev` command in the console to start the development server. This command compiles your code and serves the application locally, opening it in the browser.
+## Run the application
+
+Run the following command to start the development server.
 
 ```bash
 npm run dev
 ```
-The Syncfusion<sup style="font-size:70%">&reg;</sup> React Modern Rich Text Editor is displayed in the browser as shown below.
+
+Open the local URL that Vite shows in the terminal, such as `http://localhost:5173`. The Syncfusion<sup style="font-size:70%">&reg;</sup> React Modern Rich Text Editor is displayed in the browser as shown below.
 
 ![Syncfusion React Modern Rich Text Editor output](images/cli-rte.png)
 
-{% endtabcontent %}
-{% endtabcontents %}
+## Troubleshoot getting started
+
+| Problem | Cause | Solution |
+| --- | --- | --- |
+| The editor appears without styles | The theme is not imported, or **App.css** is not imported in **src/App.tsx** | Import the theme in **src/App.css** and add `import './App.css';` to **src/App.tsx** |
+| Vite reports that it cannot resolve the theme `index.css` | The import path is wrong or the theme package is not installed | Run `npm install @syncfusion/ej2-tailwind3-theme` and check that the path ends with `styles/richtexteditor-ui/index.css` |
+| The editor does not render | **src/App.tsx** does not return `RichTextEditorUIComponent`, or **src/main.tsx** does not render `App` | Return `<RichTextEditorUIComponent />` from **src/App.tsx** and keep the default **src/main.tsx** |
+| `npm run dev` fails with a Node.js version error | The installed Node.js version is too old for Vite | Install the Node.js version listed in [Prerequisites](#prerequisites) |
+
+## See also
+
+* [Basic setup](./editor-configuration/basic-setup)
+* [Extensions](./extensions)
+* [Toolbar](./toolbar/toolbar)
+* [Editor value](./editor-value)
+* [Appearance](./appearance)

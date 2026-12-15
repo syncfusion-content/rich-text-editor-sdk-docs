@@ -1,0 +1,1 @@
+@Html.EJS().RichTextEditorUI("editor").Enabled(false).Render()

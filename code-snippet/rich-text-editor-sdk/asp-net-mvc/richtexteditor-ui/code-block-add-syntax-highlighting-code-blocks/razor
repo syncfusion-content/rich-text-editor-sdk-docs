@@ -1,0 +1,12 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editor")
+    .Extensions(new EditorExtension[] { EditorExtension.Basic, EditorExtension.CodeBlock })
+    .CodeBlockSettings(e => { e.Languages(ViewBag.codeBlockSettingsLanguages); e.LanguageChange("onCodeBlockSettingsLanguageChange"); })
+    .Render()
+
+<script>
+    function onCodeBlockSettingsLanguageChange(args) {
+        console.log("Code block changed from ".concat(args.previousLanguage, " to ").concat(args.language));
+    }
+</script>

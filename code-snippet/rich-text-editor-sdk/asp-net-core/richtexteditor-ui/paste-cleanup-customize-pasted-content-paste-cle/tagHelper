@@ -1,0 +1,13 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editor"
+    extensions="@(new EditorExtension[] { EditorExtension.Basic, EditorExtension.PasteCleanup })"
+    afterPasteCleanup="onAfterPasteCleanup">
+</ejs-richtexteditorui>
+
+<script>
+    function onAfterPasteCleanup(args) {
+        console.log("Pasted from ".concat(args.pasteSource));
+        args.value = args.value.replace(/Confidential/g, '');
+    }
+</script>

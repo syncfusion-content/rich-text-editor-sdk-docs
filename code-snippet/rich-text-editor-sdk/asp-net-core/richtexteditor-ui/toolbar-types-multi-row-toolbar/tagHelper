@@ -1,0 +1,5 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editor" extensions="@(new EditorExtension[] { EditorExtension.Standard })">
+    <e-richtexteditorui-toolbarsettings type="MultiRow"></e-richtexteditorui-toolbarsettings>
+</ejs-richtexteditorui>

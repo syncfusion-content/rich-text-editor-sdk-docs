@@ -1,0 +1,12 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editor")
+    .Extensions(new EditorExtension[] { EditorExtension.Basic, EditorExtension.Resize })
+    .ResizeStop("onResizeStop")
+    .Render()
+
+<script>
+    function onResizeStop(args) {
+        localStorage.setItem('editorHeight', String(args.height));
+    }
+</script>

@@ -1,0 +1,4 @@
+@Html.EJS().RichTextEditorUI("editor")
+    .Format(e => { e.Width("140px"); e.Items(ViewBag.formatItems); })
+    .ToolbarSettings(e => e.Items(ViewBag.toolbarSettingsItems))
+    .Render()

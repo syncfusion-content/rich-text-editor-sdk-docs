@@ -1,0 +1,16 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editor")
+    .Extensions(new EditorExtension[] { EditorExtension.Standard, EditorExtension.VersionHistory })
+    .VersionHistorySettings(e => { e.DocumentId("article-42"); e.User(ViewBag.versionHistorySettingsUser); })
+    .ToolbarSettings(e => e.Items(ViewBag.toolbarSettingsItems))
+    .Created("onCreated")
+    .Render()
+
+<script>
+    function onCreated() {
+        var editor = document.getElementById('editor').ej2_instances[0];
+        editor.versionHistorySettings.storage = new ej.richtexteditorui.IndexedDbVersionHistoryStorage('my-app');
+        editor.dataBind();
+    }
+</script>

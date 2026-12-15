@@ -1,0 +1,12 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editor"
+    extensions="@(new EditorExtension[] { EditorExtension.Standard, EditorExtension.Comments })">
+    <e-richtexteditorui-commentsettings user="@ViewBag.commentSettingsUser" commentChange="onCommentSettingsCommentChange"></e-richtexteditorui-commentsettings>
+</ejs-richtexteditorui>
+
+<script>
+    function onCommentSettingsCommentChange(args) {
+        console.log(args.action, args.threadId);
+    }
+</script>

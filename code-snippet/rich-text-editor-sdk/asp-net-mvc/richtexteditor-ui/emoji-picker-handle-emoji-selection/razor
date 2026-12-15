@@ -1,0 +1,15 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editor")
+    .Extensions(new EditorExtension[] { EditorExtension.Basic, EditorExtension.Emoji })
+    .EmojiSettings(e => e.ItemSelect("onEmojiSettingsItemSelect"))
+    .ToolbarSettings(e => e.Items(ViewBag.toolbarSettingsItems))
+    .Render()
+
+<script>
+    function onEmojiSettingsItemSelect(args) {
+        if (args.item.value === '👎') {
+            args.cancel = true;
+        }
+    }
+</script>

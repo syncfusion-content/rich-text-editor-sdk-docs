@@ -1,0 +1,8 @@
+<style>
+    .e-article-editor {
+        border-radius: 8px;
+    }
+</style>
+
+<ejs-richtexteditorui id="editor" cssClass="e-article-editor">
+</ejs-richtexteditorui>

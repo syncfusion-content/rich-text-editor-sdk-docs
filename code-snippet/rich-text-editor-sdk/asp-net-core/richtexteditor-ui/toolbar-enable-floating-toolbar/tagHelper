@@ -1,0 +1,3 @@
+<ejs-richtexteditorui id="editor">
+    <e-richtexteditorui-toolbarsettings enableFloating="true" floatingOffset="64"></e-richtexteditorui-toolbarsettings>
+</ejs-richtexteditorui>

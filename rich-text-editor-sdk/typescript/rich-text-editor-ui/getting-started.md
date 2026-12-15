@@ -9,67 +9,72 @@ domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 appliesto: UI Component Suite, Rich Text Editor SDK
 ---
 
-# Getting started in TypeScript Modern Rich Text Editor
+# Getting Started with TypeScript Modern Rich Text Editor
 
-The TypeScript Modern Rich Text Editor is a WYSIWYG control for creating, editing, and formatting rich text content. This section explains how to set up and use the Modern Rich Text Editor in a Vite-based TypeScript project.
+The TypeScript Modern Rich Text Editor is a WYSIWYG control for creating, editing and formatting rich text content. This page explains how to add the Modern Rich Text Editor to a Vite-based TypeScript project and run it.
 
 ## Prerequisites
 
-This guide uses Vite as the bundler and development environment. Install Node.js `24.13.0` or `higher` before proceeding. For detailed information about Vite’s capabilities and configuration options, refer to the [Vite documentation](https://vite.dev).
+* Node.js `24.13.0` or later, which includes npm.
+* A terminal to run the commands on this page.
+
+This guide uses Vite as the bundler and development server. For more information about Vite, see the [Vite documentation](https://vite.dev).
+
+N> This guide applies to version `36.1.1` and later of `@syncfusion/ej2-richtexteditor-ui`. Earlier versions do not support the `extensions` property used in this guide.
 
 ## Create a TypeScript application
 
-To set up a TypeScript application, run the following command.
+Run the following command to create a TypeScript application with the Vite `vanilla-ts` template.
 
 ```bash
 npm create vite@latest my-app -- --template vanilla-ts
 ```
 
-This command will prompt you to install the required packages and start the application. Select the options as shown below.
+The command asks whether to install the dependencies and start the application now. Select **No**, because the Syncfusion packages are not installed yet.
 
-![Modern Rich Text Editor Initial setup](images/npm_setup.png)
+![Vite prompt to install dependencies and start the application](images/npm_setup.png)
 
-As Syncfusion packages are not installed yet, currently, the `No` option will be selected. Then, navigate to the project directory and install the dependencies using the following commands:
+Go to the project folder and install the dependencies.
 
 ```bash
 cd my-app
 npm install
 ```
 
-## Adding Modern Rich Text Editor package
+## Install the Modern Rich Text Editor package
 
-All the available Essential<sup style="font-size:70%">&reg;</sup> JS 2 packages are published in the [`npmjs.com`](https://www.npmjs.com/~syncfusionorg) public registry.
-To install the Modern Rich Text Editor control, use the following command:
+All Essential<sup style="font-size:70%">&reg;</sup> JS 2 packages are published in the public [npm registry](https://www.npmjs.com/~syncfusionorg). Run the following command to install the Modern Rich Text Editor.
 
 ```bash
 npm install @syncfusion/ej2-richtexteditor-ui
 ```
 
-## Adding CSS reference
+The package installs the other Syncfusion packages the editor uses, such as `@syncfusion/ej2-headless-editor`.
 
-Syncfusion provides multiple themes for the Modern Rich Text Editor control. For a complete list of available themes, refer to the [themes packages](https://ej2.syncfusion.com/documentation/appearance/theme#theme-packages).
+## Add the CSS reference
 
-To apply the [Tailwind 3](https://www.npmjs.com/package/@syncfusion/ej2-tailwind3-theme) theme, install the corresponding theme package using the following command:
+Syncfusion provides several themes for the Modern Rich Text Editor. For the full list, see [Theme packages](https://ej2.syncfusion.com/documentation/appearance/theme#theme-packages).
+
+Run the following command to install the [Tailwind 3](https://www.npmjs.com/package/@syncfusion/ej2-tailwind3-theme) theme package.
 
 ```bash
 npm install @syncfusion/ej2-tailwind3-theme
 ```
 
-The installed theme package includes an `index.css` file that automatically imports all the required dependency styles. Import the following stylesheet into `src/style.css`.
+The theme package includes an `index.css` file for the editor that imports the styles of the controls the editor uses. Remove the default styles from **src/style.css** and add the following import.
 
 ```css
-@import '../node_modules/@syncfusion/ej2-tailwind3-theme/styles/rich-text-editor-ui/index.css';
+@import '../node_modules/@syncfusion/ej2-tailwind3-theme/styles/richtexteditor-ui/index.css';
 ```
 
-I> To apply the application-specific styles correctly, import **style.css** into **src/main.ts** and remove all the default styles from **src/style.css** and use the Modern Rich Text Editor styles provided above.
+## Add the Modern Rich Text Editor
 
-## Adding Modern Rich Text Editor control
-
-Now, you can start adding the Modern Rich Text Editor control to the application. For getting started, add the Modern Rich Text Editor initialization code in the **src/main.ts** file and add the target element in the **index.html** file using the following sample.
+Replace the contents of **src/main.ts** and **index.html** with the following code. The **src/main.ts** file imports **style.css** and renders the editor into the `#editor` element of **index.html**.
 
 {% tabs %}
 {% highlight ts tabtitle="main.ts" %}
 
+import './style.css';
 import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
 
 const editor: RichTextEditorUI = new RichTextEditorUI({});
@@ -80,7 +85,7 @@ editor.appendTo('#editor');
 
 {% highlight css tabtitle="style.css" %}
 
-@import '../node_modules/@syncfusion/ej2-tailwind3-theme/styles/rich-text-editor-ui/index.css';
+@import '../node_modules/@syncfusion/ej2-tailwind3-theme/styles/richtexteditor-ui/index.css';
 
 {% endhighlight %}
 
@@ -90,7 +95,7 @@ editor.appendTo('#editor');
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Syncfusion TypeScript Modern Rich Text Editor</title>
 </head>
@@ -104,15 +109,34 @@ editor.appendTo('#editor');
 
 {% endhighlight %}
 {% endtabs %}
-          
-## Run the Application
 
-Use the following command to run the application in the browser.
+The editor is created with no options, so it loads `basicExtension`, the default set of features, and shows the default toolbar. To add features such as tables, images or comments, see [Extensions](./extensions).
+
+## Run the application
+
+Run the following command to start the development server.
 
 ```bash
 npm run dev
 ```
 
-The Syncfusion<sup style="font-size:70%">&reg;</sup> TypeScript Modern Rich Text Editor is displayed in the browser as shown below.
+Open the local URL that Vite shows in the terminal, such as `http://localhost:5173`. The Syncfusion<sup style="font-size:70%">&reg;</sup> TypeScript Modern Rich Text Editor is displayed in the browser as shown below.
 
 ![Syncfusion TypeScript Modern Rich Text Editor output](images/getting-started.png)
+
+## Troubleshoot getting started
+
+| Problem | Cause | Solution |
+| --- | --- | --- |
+| The editor appears without styles | The theme is not imported, or **style.css** is not imported in **src/main.ts** | Import the theme in **src/style.css** and add `import './style.css';` to **src/main.ts** |
+| Vite reports that it cannot resolve the theme `index.css` | The import path is wrong or the theme package is not installed | Run `npm install @syncfusion/ej2-tailwind3-theme` and check that the path ends with `styles/richtexteditor-ui/index.css` |
+| The editor does not render | No element with the ID `editor` exists in **index.html** | Add `<div id="editor"></div>` to the body of **index.html** |
+| `npm run dev` fails with a Node.js version error | The installed Node.js version is too old for Vite | Install the Node.js version listed in [Prerequisites](#prerequisites) |
+
+## See also
+
+* [Basic setup](./editor-configuration/basic-setup)
+* [Extensions](./extensions)
+* [Toolbar](./toolbar/toolbar)
+* [Editor value](./editor-value)
+* [Appearance](./appearance)

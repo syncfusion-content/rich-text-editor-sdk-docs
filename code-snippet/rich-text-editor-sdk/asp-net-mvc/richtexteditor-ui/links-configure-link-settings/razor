@@ -1,0 +1,4 @@
+@Html.EJS().RichTextEditorUI("editor")
+    .LinkSettings(e => { e.DefaultTarget("_self"); e.LinkOnPaste(false); e.AllowedProtocols(ViewBag.linkSettingsAllowedProtocols); })
+    .ToolbarSettings(e => e.Items(ViewBag.toolbarSettingsItems))
+    .Render()

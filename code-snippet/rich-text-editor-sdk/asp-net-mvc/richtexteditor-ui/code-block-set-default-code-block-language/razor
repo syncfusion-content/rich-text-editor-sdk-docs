@@ -1,0 +1,6 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editor")
+    .Extensions(new EditorExtension[] { EditorExtension.Basic, EditorExtension.CodeBlock })
+    .CodeBlockSettings(e => { e.DefaultLanguage("typescript"); e.Languages(ViewBag.codeBlockSettingsLanguages); })
+    .Render()

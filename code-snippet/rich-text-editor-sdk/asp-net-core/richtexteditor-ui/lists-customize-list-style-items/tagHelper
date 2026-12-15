@@ -1,0 +1,4 @@
+<ejs-richtexteditorui id="editor">
+    <e-richtexteditorui-listsettings numberFormatListItems="@ViewBag.listSettingsNumberFormatListItems" bulletFormatListItems="@ViewBag.listSettingsBulletFormatListItems"></e-richtexteditorui-listsettings>
+    <e-richtexteditorui-toolbarsettings items="@ViewBag.toolbarSettingsItems"></e-richtexteditorui-toolbarsettings>
+</ejs-richtexteditorui>

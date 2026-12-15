@@ -1,0 +1,3 @@
+@Html.EJS().RichTextEditorUI("editor")
+    .InteractionSettings(e => e.EnableTabKeyIndent(false))
+    .Render()

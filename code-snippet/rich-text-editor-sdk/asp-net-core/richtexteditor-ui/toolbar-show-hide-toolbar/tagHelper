@@ -1,0 +1,3 @@
+<ejs-richtexteditorui id="editor">
+    <e-richtexteditorui-toolbarsettings enable="false"></e-richtexteditorui-toolbarsettings>
+</ejs-richtexteditorui>

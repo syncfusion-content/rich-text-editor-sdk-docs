@@ -1,0 +1,1 @@
+@Html.EJS().RichTextEditorUI("editor").QuickToolbarSettings(e => e.Enable(false)).Render()

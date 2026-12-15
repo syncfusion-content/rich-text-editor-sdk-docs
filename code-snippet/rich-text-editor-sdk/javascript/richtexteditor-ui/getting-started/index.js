@@ -1,5 +1,2 @@
-
-var editor = new ej.richtexteditorui.RichTextEditorUI({
-    placeholder: 'Type something ...'
-});
+var editor = new ej.richtexteditorui.RichTextEditorUI({});
 editor.appendTo('#editor');

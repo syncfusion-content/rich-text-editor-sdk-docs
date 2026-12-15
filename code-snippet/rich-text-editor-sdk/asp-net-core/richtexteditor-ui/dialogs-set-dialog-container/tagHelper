@@ -1,0 +1,5 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editor" extensions="@(new EditorExtension[] { EditorExtension.Standard })">
+    <e-richtexteditorui-dialogsettings target="body" modalMode="Modal" zIndex="2000"></e-richtexteditorui-dialogsettings>
+</ejs-richtexteditorui>

@@ -1,0 +1,12 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editor")
+    .Extensions(new EditorExtension[] { EditorExtension.Standard, EditorExtension.Comments })
+    .CommentSettings(e => { e.User(ViewBag.commentSettingsUser); e.CommentChange("onCommentSettingsCommentChange"); })
+    .Render()
+
+<script>
+    function onCommentSettingsCommentChange(args) {
+        console.log(args.action, args.threadId);
+    }
+</script>

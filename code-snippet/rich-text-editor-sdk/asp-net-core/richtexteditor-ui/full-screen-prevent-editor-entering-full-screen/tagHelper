@@ -1,0 +1,14 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editor"
+    extensions="@(new EditorExtension[] { EditorExtension.Basic, EditorExtension.FullScreen })"
+    beforeCommandExecute="onBeforeCommandExecute">
+</ejs-richtexteditorui>
+
+<script>
+    function onBeforeCommandExecute(args) {
+        if (args.command === 'enterFullScreen' && window.innerWidth < 600) {
+            args.cancel = true;
+        }
+    }
+</script>

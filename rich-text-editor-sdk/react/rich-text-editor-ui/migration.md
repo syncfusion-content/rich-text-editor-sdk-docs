@@ -1,274 +1,139 @@
 ---
 layout: post
-title: Migrating to React Modern Rich Text Editor | Syncfusion
-description: Learn how to migrate from the Essential JS 2 Rich Text Editor to the Modern Rich Text Editor in React by mapping APIs, toolbar items, and settings.
-control: Modern Rich Text Editor
+title: Migrate to React Modern Rich Text Editor | Syncfusion
+description: Learn how to migrate from the Essential JS 2 Rich Text Editor to the React Modern Rich Text Editor, including package, module, property and event changes.
 platform: rich-text-editor-sdk
+control: Modern Rich Text Editor
 documentation: ug
 domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
-appliesto: UI Component Suite, Rich Text Editor SDK
 ---
 
-# Migrating from Rich Text Editor to Modern Rich Text Editor in React
+# Migrate from Rich Text Editor to React Modern Rich Text Editor
 
-This article describes the API migration process from the Essential<sup style="font-size:70%">&reg;</sup> JS 2 Rich Text Editor (`@syncfusion/ej2-richtexteditor`) to the Modern Rich Text Editor (`@syncfusion/ej2-richtexteditor-ui`) in React applications.
+This page lists the changes you make when you move from the Essential<sup style="font-size:70%">&reg;</sup> JS 2 Rich Text Editor (`@syncfusion/ej2-react-richtexteditor`) to the Modern Rich Text Editor (`@syncfusion/ej2-react-richtexteditor-ui`).
 
-## Package Import Changes
+N> The samples on this page assume the package, a theme and the component are set up. See [Prerequisites](./editor-configuration/basic-setup#prerequisites).
 
-### Previous Import
+## Package and component name
 
-```ts
+The Modern Rich Text Editor is published in its own package, and its component has a new name. Update the package and the imports in your code.
+
+| Rich Text Editor | Modern Rich Text Editor |
+| --- | --- |
+| `@syncfusion/ej2-react-richtexteditor` | `@syncfusion/ej2-react-richtexteditor-ui` |
+| `RichTextEditorComponent` | `RichTextEditorUIComponent` |
+
+```tsx
+// Before
 import { RichTextEditorComponent } from '@syncfusion/ej2-react-richtexteditor';
-```
 
-### Updated Import
-
-```ts
+// After
 import { RichTextEditorUIComponent } from '@syncfusion/ej2-react-richtexteditor-ui';
 ```
 
-### Additional Changes
+## Module injection is replaced by extensions
 
-- No need to import the following modules separately:
-  - Toolbar
-  - Link
-  - Image
-  - Table
-  - QuickToolbar
-  - AutoFormat
+The Modern Rich Text Editor does not use the `Inject` component. Features are loaded with the `extensions` property instead. With no `extensions`, the editor loads the basic preset; use `standardExtension` for the full feature set. See [Extensions](./extensions).
 
-- No need to inject these modules into `RichTextEditorUIComponent`.
+```tsx
+// Before
+import { RichTextEditorComponent, Inject, Toolbar, Link, Image, HtmlEditor, QuickToolbar, Table } from '@syncfusion/ej2-react-richtexteditor';
+<RichTextEditorComponent>
+    <Inject services={[Toolbar, Link, Image, HtmlEditor, QuickToolbar, Table]} />
+</RichTextEditorComponent>
 
----
-
-## Component Name Changes
-
-| Previous | Updated |
-|-----------|-----------|
-| RichTextEditorComponent | RichTextEditorUIComponent |
-
----
-
-## Toolbar Item Name Changes
-
-The following toolbar item names have been renamed:
-
-| Previous Item | Updated Item |
-|---------------|-------------|
-| StrikeThrough | Strikethrough |
-| CreateLink | Link |
-| CreateTable | Table |
-| Blockquote | Quote |
-| Alignments | Alignment |
-| SuperScript | Superscript |
-| SubScript | Subscript |
-| UnorderedList | BulletList |
-| OrderedList | NumberedList |
-
----
-
-## Current Limitations
-
-The following toolbar items are currently not supported in RichTextEditorUIComponent:
-
-```ts
-[
-  'ImportWord',
-  'ExportWord',
-  'ExportPdf',
-  'LineHeight',
-  'EmojiPicker',
-  'FileManager',
-  'Video',
-  'Audio',
-  'Print',
-  'FullScreen',
-  'SourceCode',
-  'FormatPainter'
-]
+// After
+import { RichTextEditorUIComponent, standardExtension } from '@syncfusion/ej2-react-richtexteditor-ui';
+<RichTextEditorUIComponent extensions={[standardExtension]} />
 ```
 
----
+## Content loading
 
-## Slash Command Changes
+Content is set with the `value` property in the format named by `valueFormat`: `'json'` (default), `'html'` or `'markdown'`. Content placed inside the host element is not loaded. See [Editor value](./editor-value).
 
-### Module Registration
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
+{% include code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/migration-content-loading/app/App.tsx %}
+{% endhighlight %}
+{% highlight js tabtitle="App.jsx" %}
+{% include code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/migration-content-loading/app/App.jsx %}
+{% endhighlight %}
+{% endtabs %}
 
-`SlashCommand` must be imported and injected into the `RichTextEditorUIComponent`.
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/migration-content-loading" %}
 
-### Property Changes
+## Toolbar item name changes
 
-| Previous Property | Updated Property |
-|-------------------|------------------|
-| slashMenuSettings | slashCommandSettings |
+| Rich Text Editor | Modern Rich Text Editor |
+| --- | --- |
+| `StrikeThrough` | `Strikethrough` |
+| `SuperScript` | `Superscript` |
+| `SubScript` | `Subscript` |
+| `CreateLink` | `Link` |
+| `CreateTable` | `Table` |
+| `Blockquote` | `Quote` |
+| `Alignments` | `Alignment` |
+| `OrderedList` | `NumberedList` |
+| `UnorderedList` | `BulletList` |
 
-### Known Limitation
+## Table quick toolbar item changes
 
-```ts
-"CodeBlock"
+| Rich Text Editor | Modern Rich Text Editor |
+| --- | --- |
+| `TableRows` | `Row` |
+| `TableColumns` | `Column` |
+| `TableHeader` | Header Row and Header Column switches in the `Row` and `Column` dropdowns |
+| `BackgroundColor` | `CellBackgroundColor` |
+| `Alignments` | `Align` |
+| `TableCellVerticalAlign` | `VerticalAlign` |
+| `TableRemove` | `Remove` |
+| `TableEditProperties` | `TableProperties` |
+| `TableCellProperties` | `CellProperties` |
+
+## Property changes
+
+| Rich Text Editor | Modern Rich Text Editor |
+| --- | --- |
+| `insertImageSettings` | `imageSettings` |
+| `insertImageSettings.saveUrl` | `imageSettings.uploadUrl` |
+| `insertImageSettings.path` | `imageSettings.imageUrl` |
+| `slashMenuSettings` | `slashCommandSettings` |
+| `enableTabKey` | `interactionSettings.enableTabKeyIndent` |
+| `showCharCount`, `maxLength` | `counterExtension` with `counterSettings` |
+| `importWord`, `exportWord`, `exportPdf` | `importExportExtension` with `importExportSettings` |
+| `quickToolbarSettings.showOnRightClick` | Not available |
+
+## Event changes
+
+| Rich Text Editor | Modern Rich Text Editor |
+| --- | --- |
+| `actionBegin` | `beforeCommandExecute` |
+| `actionComplete` | `commandExecuted` |
+| `change` | `change`, raised after `saveInterval` or on blur, with `value`, `action` and `affectedNodes` |
+
+See [Events](./events).
+
+## Running commands from code
+
+Use `commands()` instead of `executeCommand()`:
+
+```typescript
+// `editor` is the RichTextEditorUIComponent instance (`editorRef.current`) created earlier on this page.
+// Before
+oldEditor.executeCommand('bold');
+
+// After
+editor.commands().bold().apply();
 ```
 
-is currently not assignable to:
+## Features that work differently
 
-```ts
-SlashCommandItems
-```
+* Each formatting tool, media type and tool is an extension. Add its extension and its toolbar item.
+* Content is stored as a structured document, so HTML that the loaded extensions don't support is not kept.
+* Iframe mode, inline (toolbar-less) editing mode, the Markdown editor mode and the File Manager are not part of the Modern Rich Text Editor. Use `valueFormat: 'markdown'` to work with Markdown content.
 
----
+## See also
 
-## Image Configuration Changes
-
-### Property Changes
-
-| Previous Property | Updated Property |
-|-------------------|------------------|
-| insertImageSettings | imageSettings |
-| saveUrl | saveUrl (simplified) |
-| path | path (simplified) |
-
-### Limitations
- 
-The following properties are currently not supported in `RichTextEditorUIComponent`:
- 
-- importWord
-- exportWord
-- exportPdf
-- fileManagerSettings
-- enableXhtml
-- showCharCount
-
----
-
-## Tab Key Configuration Changes
-
-### Previous Configuration
-
-```ts
-<RichTextEditorComponent
-  enableTabKey={true}
-/>
-```
-
-### Updated Configuration
-
-{% raw %}
-```ts
-<RichTextEditorUIComponent
-  interactionSettings={{
-    enableTabKeyIndent: true
-  }}
-/>
-```
-{% endraw %}
-
----
-
-## Quick Toolbar Changes
-
-### Deprecated Property
-
-The following property has been deprecated and is no longer available:
-
-```ts
-quickToolbarSettings.showOnRightClick
-```
-
-### Table Quick Toolbar Item Changes
-
-#### Previous Configuration
-
-```ts
-[
-  'Tableheader',
-  'TableRemove',
-  '|',
-  'TableRows',
-  'TableColumns',
-  'BackgroundColor',
-  'Alignments',
-  'TableCellVerticalAlign'
-]
-```
-
-#### Updated Configuration
-
-```ts
-[
-  'Header',
-  'Remove',
-  '|',
-  'Row',
-  'Column',
-  '|',
-  'CellBackgroundColor',
-  'Align',
-  'VerticalAlign'
-]
-```
-
-### Missing Table Quick Toolbar Items
-
-The following table quick toolbar items are currently unavailable:
-
-```ts
-[
-  'TableCell',
-  'TableEditProperties',
-  'TableCellProperties',
-  'Styles'
-]
-```
-
----
-
-## Content Loading Changes
-
-HTML content cannot be loaded directly into the appended `RichTextEditorUIComponent` DOM element.
-
-To load content into the editor, configure the content using the `value` property along with the `valueFormat` setting.
-
-### Supported Value Formats
-
-- HTML
-- JSON
-
-### HTML Example
-
-```ts
-<RichTextEditorUIComponent
-  valueFormat="html"
-  value="<p>Sample Content</p>"
-/>
-```
-
-### JSON Example
-
-```ts
-<RichTextEditorUIComponent
-  valueFormat="json"
-  value={jsonData}
-/>
-```
-
-The `value` property can be configured with either an HTML string or JSON data to load content into the Rich Text Editor UI.
-
----
-
-## Summary of API Changes
-
-| Previous API | Updated API |
-|-------------|-------------|
-| RichTextEditorComponent | RichTextEditorUIComponent |
-| slashMenuSettings | slashCommandSettings |
-| insertImageSettings | imageSettings |
-| enableTabKey | interactionSettings.enableTabKeyIndent |
-| StrikeThrough | Strikethrough |
-| CreateLink | Link |
-| CreateTable | Table |
-| Blockquote | Quote |
-| Alignments | Alignment |
-| SuperScript | Superscript |
-| SubScript | Subscript |
-| UnorderedList | BulletList |
-| OrderedList | NumberedList |
-| showOnRightClick | (deprecated) |
+* [Extensions](./extensions)
+* [Editor value](./editor-value)
+* [Toolbar](./toolbar/toolbar)
