@@ -158,11 +158,7 @@ Place the file in the folder your project serves as static assets, so that it is
 
 | Platform | CSS file location | Example stylesheet path |
 |----------|-------------------|-------------------------|
-| JavaScript | `public/` directory | `/content-styles.css` |
 | TypeScript | `public/` directory | `/content-styles.css` |
-| React | `public/` directory | `/content-styles.css` |
-| Vue | `public/` directory | `/content-styles.css` |
-| Angular (version 18 and later) | `public/` directory | `/content-styles.css` |
 
 ### Using a CDN Stylesheet
 
