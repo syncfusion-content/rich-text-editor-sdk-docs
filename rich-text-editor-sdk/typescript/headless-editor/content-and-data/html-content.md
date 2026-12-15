@@ -83,6 +83,41 @@ Serialization is driven by the same schema and extensions that govern parsing. E
 
 The HTML returned by `getHtml()` is serialized according to the same schema and extensions used when loading HTML content.
 
+### Exporting HTML with Inline Styles
+
+`editor.getHtmlWithInlineStyles()` returns the document as HTML with the matching CSS rules written into each element's `style` attribute. Use it when the HTML is displayed outside the editor, such as in an email or a page without the editor stylesheet. The method does not change the document.
+
+Register `inlineStylesExportExtension` to enable it:
+
+```ts
+import { HeadlessEditor, basicExtensions, inlineStylesExportExtension } from '@syncfusion/ej2-headless-editor';
+
+const editor = HeadlessEditor.create({
+    content: '<h1>Welcome</h1><p>Hello <strong>world</strong></p>',
+    extensions: [basicExtensions, inlineStylesExportExtension]
+});
+
+const html: string = await editor.getHtmlWithInlineStyles();
+```
+
+By default, the method uses the bundled Tailwind 3 content styles. Pass options to use your own styles:
+
+| Option | Description |
+|--------|-------------|
+| `stylesheets` | An array of stylesheets. Each entry is either CSS text or a URL or path to a `.css` file. URLs must use `http` or `https`, return `text/css`, and be no larger than 2 MB. When set, it replaces the bundled styles. |
+| `inlineCss` | CSS text applied after all stylesheets, so its rules override them. |
+
+```ts
+const html: string = await editor.getHtmlWithInlineStyles({
+    stylesheets: ['https://example.com/content.css'],
+    inlineCss: '.e-headless-editor h1 { color: teal; }'
+});
+```
+
+You can also set default options with `inlineStylesExportExtension.configure({ stylesheets, inlineCss })`. A `stylesheets` array passed to the method replaces the one set on the extension. The `inlineCss` from the extension and from the method are both applied.
+
+The method returns a promise. It resolves to an empty string when the extension is not registered or the options are not an object. It rejects when a stylesheet URL cannot be loaded. It needs a browser `document`.
+
 {% tabs %}
 {% highlight ts tabtitle="main.ts" %}
 {% include code-snippet/rich-text-editor-sdk/typescript/headless-editor/content-and-data/html-content/index.ts%}
