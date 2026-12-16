@@ -84,34 +84,32 @@ The `table` extension exposes options that control table behavior:
 | `gripperSelect` | Callback that runs when a gripper click selects, or clears the selection of, a row, column, or table. | - |
 | `gripperHover` | Callback that runs when the hovered row, column, or table changes. | - |
 
+The following sample configures `resize`, `enableGrippers`, `enableQuickInsert`, `withHeaderRow`, `freezeRowMode`, and `showRowNumbers` together. To test each option in the preview:
+
+- **Resize:** drag a column separator handle in the header row to change the column width.
+- **Grippers:** hover over the table, then click a row, column, or corner gripper to select it. The output panel shows the `gripperSelect` event.
+- **Quick insert:** hover over a row or column boundary and click the insert button to add a row or column.
+- **Header row:** the first row of the inserted table is a header row. Click **Insert Table** to create another table with a header row.
+- **Freeze rows:** scroll the editor. The header row stays at the top. Click **Toggle Freeze Rows** to turn this off and on.
+- **Row numbers:** the body rows are numbered. Click **Toggle Row Numbers** to turn the numbers off and on.
+
 {% tabs %}
 {% highlight js tabtitle="app.jsx" %}
-{% include code-snippet/rich-text-editor-sdk/react/headless-editor/extensions/nodes/table/configure.jsx %}
+{% include code-snippet/rich-text-editor-sdk/react/headless-editor/extensions/nodes/table/app/app.jsx %}
 {% endhighlight %}
-{% highlight ts tabtitle="app.tsx" %}
-{% include code-snippet/rich-text-editor-sdk/react/headless-editor/extensions/nodes/table/configure.tsx %}
+{% highlight css tabtitle="styles.css" %}
+
+@import '../node_modules/@syncfusion/ej2-tailwind3-theme/styles/headless-editor/index.css';
+
 {% endhighlight %}
 {% endtabs %}
 
-## Table layout
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/react/headless-editor/extensions/nodes/table/" %}
 
-### Header row and header column
-
-Set `withHeaderRow` or `withHeaderColumn` to create new tables with a header row or header column. The options apply only to tables created with `insertTable`. Use `toggleHeaderRow` and `toggleHeaderColumn` to change an existing table.
-
-### Row numbers
-
-Set `showRowNumbers` to number the body rows of every table, or call `toggleRowNumbers` to change a single table. Header rows are not numbered, and numbering starts at 1 on the first body row.
-
-### Freeze rows
-
-Set `freezeRowMode` to `'pushOff'` to keep the active header row visible at the top of the scrollable container while the table scrolls. The next header row replaces it, and the bottom edge of the table pushes it out. Body rows never freeze. Use `setFreezeRowMode` to change a single table. Freezing requires a mounted view.
-
-## Table grippers
-
-When `enableGrippers` is `true`, grippers appear beside the hovered row and column and at the top-left corner of the table. Clicking a gripper selects that row, column, or the whole table as a cell selection. Clicking the same gripper again returns the selection to a caret.
+## Table gripper events
 
 The `gripperSelect` and `gripperHover` callbacks report gripper activity. You can also subscribe with `editor.on`.
+Set `enableGrippers` to `true` to enable the table gripper events.
 
 | Event | Payload |
 |-------|---------|
@@ -130,6 +128,7 @@ function App() {
         const editor = HeadlessEditor.create({
             extensions: [
                 tableExtension.configure({
+                    enableGrippers: true,
                     gripperSelect: (args) => console.log(args.gripper, args.selected),
                     gripperHover: (args) => console.log(args.row, args.col)
                 })
@@ -220,24 +219,6 @@ editor.commands.setFreezeRowMode({ freezeMode: 'pushOff' });
 
 // Move to the next cell
 editor.commands.moveToNextCell();
-```
-
-### Custom cell attributes
-
-`setCellAttributes` also accepts attributes that another extension adds to `tableCell` or `tableHeader`. The attribute is stored in the document. It reaches the HTML output only when the extension that adds it also provides `renderHTML` and `parseHTML`. The table's own style mapping covers only the built-in attributes. Without those hooks, the attribute stays in the document model and is not serialized to HTML.
-
-An unknown attribute name, an invalid value, or a value outside an allowed set makes `canExecute` return `false`, and `execute` throws an error.
-
-### Migrate from `setCellAttribute`
-
-`setCellAttributes` replaces `setCellAttribute({ attribute, value })`. Pass the attribute names as keys of one object.
-
-```ts
-// Before
-editor.commands.setCellAttribute({ attribute: 'backgroundColor', value: '#f0f8ff' });
-
-// After
-editor.commands.setCellAttributes({ backgroundColor: '#f0f8ff' });
 ```
 
 ## Keyboard shortcuts

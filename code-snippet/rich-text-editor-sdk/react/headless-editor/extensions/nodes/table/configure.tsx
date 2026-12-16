@@ -10,12 +10,7 @@ function App() {
         const editor = HeadlessEditor.create({
             extensions: [
                 tableExtension.configure({
-                    resize: true,
-                    enableGrippers: true,
-                    enableQuickInsert: true,
-                    withHeaderRow: true,
-                    freezeRowMode: 'pushOff',
-                    showRowNumbers: true
+                    resize: true
                 })
             ],
         });
