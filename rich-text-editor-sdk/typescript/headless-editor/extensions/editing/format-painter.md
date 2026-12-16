@@ -185,23 +185,6 @@ Subscribe with `editor.on()`. Import the event names as constants.
 | `formatPainterModeChange` | `FORMAT_PAINTER_MODE_CHANGE` | `FormatPainterModeChangeEventArgs` | The mode changes. |
 | `formatPainted` | `FORMAT_PAINTED` | `FormatPaintedEventArgs` | `pasteFormat` applies a format. |
 
-`FormatPainterModeChangeEventArgs`:
-
-| Property | Type | Description |
-|----------|------|-------------|
-| `previousMode` | `FormatPainterMode` | Mode before the change. |
-| `mode` | `FormatPainterMode` | Mode after the change. |
-| `hasCopiedFormat` | `boolean` | Whether a copied format is retained. |
-
-`FormatPaintedEventArgs`:
-
-| Property | Type | Description |
-|----------|------|-------------|
-| `ranges` | `Array<{ from: number; to: number }>` | Document ranges that received inline formatting. |
-| `marks` | `string[]` | Mark names applied. |
-| `blockApplied` | `boolean` | Whether block formatting was applied. |
-| `mode` | `FormatPainterMode` | Mode after applying. |
-
 ```ts
 import {
     FORMAT_PAINTER_MODE_CHANGE,
@@ -218,25 +201,3 @@ editor.on<FormatPaintedEventArgs>(FORMAT_PAINTED, (args) => {
     console.log('Painted marks:', args.marks);
 });
 ```
-
-## Build a toolbar button
-
-The extension has no toolbar. Wire a button to the commands and use the mode event to show its state. This sketch copies once on a click and resets the button when painting ends:
-
-```ts
-const button = document.getElementById('painter') as HTMLButtonElement;
-
-button.addEventListener('click', () => {
-    if (editor.storage.formatPainter.mode === 'idle') {
-        editor.commands.copyFormat({ mode: 'once' });
-    } else {
-        editor.commands.stopFormatPainter();
-    }
-});
-
-editor.on<FormatPainterModeChangeEventArgs>(FORMAT_PAINTER_MODE_CHANGE, (args) => {
-    button.classList.toggle('active', args.mode !== 'idle');
-});
-```
-
-Set `autoApplyOn: 'pointerup'` so the format is applied as soon as the user finishes selecting the target text. The `data-format-painter` attribute on the editor root lets you style the cursor while painting, for example with the selector `[data-format-painter]`.

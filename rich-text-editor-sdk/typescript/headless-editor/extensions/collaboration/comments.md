@@ -20,10 +20,10 @@ The `commentsExtension` lets users attach comment threads to a range of text or 
 ```
 
 ```ts
-import { HeadlessEditor, commentsExtension } from '@syncfusion/ej2-headless-editor';
+import { HeadlessEditor, basicExtensions, commentsExtension } from '@syncfusion/ej2-headless-editor';
 
 const editor = HeadlessEditor.create({
-    extensions: [commentsExtension]
+    extensions: [basicExtensions, commentsExtension]
 });
 
 editor.mount(document.getElementById('editor') as HTMLElement);
@@ -49,10 +49,11 @@ Without a `provider`, threads live in memory for the session and are not saved.
 A read-only editor does not block comment commands. Map your own permission model to `canPerform`.
 
 ```ts
-import { HeadlessEditor, commentsExtension } from '@syncfusion/ej2-headless-editor';
+import { HeadlessEditor, basicExtensions, commentsExtension } from '@syncfusion/ej2-headless-editor';
 
 const editor = HeadlessEditor.create({
     extensions: [
+        basicExtensions,
         commentsExtension.configure({
             documentId: 'project-plan',
             user: { id: 'user-1', name: 'Alice' },
@@ -132,10 +133,11 @@ A provider stores threads outside the editor. The package includes three:
 | `OfflineQueueProvider` | Wraps a provider and replays changes in order when the connection returns. Options: `remote` (required) and `onSync`. |
 
 ```ts
-import { HeadlessEditor, commentsExtension, IndexedDbCommentProvider } from '@syncfusion/ej2-headless-editor';
+import { HeadlessEditor, basicExtensions, commentsExtension, IndexedDbCommentProvider } from '@syncfusion/ej2-headless-editor';
 
 const editor = HeadlessEditor.create({
     extensions: [
+        basicExtensions,
         commentsExtension.configure({
             documentId: 'project-plan',
             user: { id: 'user-1', name: 'Alice' },
@@ -174,7 +176,6 @@ Rules for this mode:
 * A `provider` set in `commentsExtension` always wins over `comments: true`. The editor then logs a warning.
 * If `commentsExtension` is not registered, the editor logs a warning and collaborative comments stay off.
 * Comment commands refuse to run until the collaboration provider is ready. When you pass `synced` to `collaborationExtension`, that is after it resolves.
-* Creating comments needs cryptographic random numbers in the browser (`crypto`).
 
 ## Events
 
@@ -182,12 +183,12 @@ Use the option callbacks, or subscribe with `editor.on()` and the exported const
 
 | Event name | Constant | Option callback | Payload |
 |------------|----------|-----------------|---------|
-| `commentThreadsChanged` | `COMMENT_THREADS_CHANGED` | `onThreadsChanged` | `threads`, `activeThreadId`, `action`, `threadId?`, `messageId?`, `changes` |
-| `commentSyncStateChanged` | `COMMENT_SYNC_STATE_CHANGED` | `onSyncStateChanged` | `status`, `previousState`, `currentState`, `reason`, `threadId?`, `error?` |
-| `commentShortcutPressed` | `COMMENT_SHORTCUT_PRESSED` | `onShortcutPressed` | `source` (`'shortcut'`), `shortcut`, `selection` (`from`, `to`, `empty`), `activeThreadId` |
-| `beforeCommentThreadDelete` | `BEFORE_COMMENT_THREAD_DELETE` | `onBeforeThreadDelete` | `threadId`, `thread?`, `deleteReason` (`'user'` or `'orphanPolicy'`) |
+| `commentThreadsChanged` | `COMMENT_THREADS_CHANGED` | `onThreadsChanged` | `CommentThreadsChangedPayload` |
+| `commentSyncStateChanged` | `COMMENT_SYNC_STATE_CHANGED` | `onSyncStateChanged` | `CommentSyncStatePayload` |
+| `commentShortcutPressed` | `COMMENT_SHORTCUT_PRESSED` | `onShortcutPressed` | `CommentShortcutPayload` |
+| `beforeCommentThreadDelete` | `BEFORE_COMMENT_THREAD_DELETE` | `onBeforeThreadDelete` | `CommentBeforeDeletePayload` |
 
-`commentThreadsChanged` fires at most once for each committed change. The `action` is one of `threadCreated`, `threadUpdated`, `threadDeleted`, `threadRestored`, `threadResolved`, `threadReopened`, `threadSelected`, `threadsLoaded`, `replyCreated`, `replyUpdated`, or `replyDeleted`. When one commit carries several changes, `action` describes the first and `changes` lists all of them. Read the current threads from `editor.storage.comments` instead of relying on the payload alone.
+`commentThreadsChanged` fires at most once for each committed change. The `action` is one of the `CommentAction` type. When one commit carries several changes, `action` describes the first and `changes` lists all of them. Read the current threads from `editor.storage.comments` instead of relying on the payload alone.
 
 The `status` in `commentSyncStateChanged` is `'idle'`, `'loading'`, `'ready'`, or `'error'`. The `reason` is `'load'`, `'loadFailed'`, `'providerError'`, or `'providerRecovered'`.
 
@@ -210,29 +211,3 @@ The extension has no default shortcut. When you set the `shortcut` option, press
 | Action | Option | Example value |
 |--------|--------|---------------|
 | Fire `commentShortcutPressed` | `shortcut` | `'Mod-Alt-m'` |
-
-## Build a comments panel
-
-The demo panel uses only the public API. A minimal flow:
-
-```ts
-import { HeadlessEditor, commentsExtension } from '@syncfusion/ej2-headless-editor';
-import type { CommentsStorage } from '@syncfusion/ej2-headless-editor';
-
-const editor = HeadlessEditor.create({
-    extensions: [
-        commentsExtension.configure({
-            user: { id: 'user-1', name: 'Alice' },
-            shortcut: 'Mod-Alt-m',
-            onShortcutPressed: () => openComposer(),
-            onThreadsChanged: () => renderPanel((editor.storage['comments'] as CommentsStorage).getThreads())
-        })
-    ]
-});
-
-function submitComposer(text: string): void {
-    editor.commands.createThread({ content: { format: 'text', value: text } });
-}
-```
-
-`openComposer` and `renderPanel` are your own functions.

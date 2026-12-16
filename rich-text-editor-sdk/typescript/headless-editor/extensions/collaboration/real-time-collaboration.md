@@ -26,7 +26,7 @@ Create the Yjs document, fragment, and provider first. Then pass them to `collab
 ```ts
 import * as Y from 'yjs';
 import { WebsocketProvider } from 'y-websocket';
-import { HeadlessEditor, collaborationExtension } from '@syncfusion/ej2-headless-editor';
+import { HeadlessEditor, basicExtensions, collaborationExtension } from '@syncfusion/ej2-headless-editor';
 
 const ydoc = new Y.Doc();
 const fragment = ydoc.getXmlFragment('prosemirror');
@@ -34,6 +34,7 @@ const provider = new WebsocketProvider('wss://your-server.example.com', 'shared-
 
 const editor = HeadlessEditor.create({
     extensions: [
+        basicExtensions,
         collaborationExtension.configure({
             yjs: Y,
             fragment,
@@ -46,9 +47,7 @@ const editor = HeadlessEditor.create({
 editor.mount(document.getElementById('editor') as HTMLElement);
 ```
 
-Add the collaboration extension beside your node and mark extensions, for example `basicExtension` or the set your application uses.
-
-I> The `fragment` is the source of truth. If it already has content, that content becomes the editor document. The `document` setting passed to `HeadlessEditor.create()` is ignored while collaboration is active. To start a new shared document with content, fill the fragment first, or call `editor.setContent()` after the editor is created.
+I> The `fragment` is the source of truth. If it already has content, that content becomes the editor document. The `document` property passed to `HeadlessEditor.create()` is ignored while collaboration is active. To start a new shared document with content, fill the fragment first, or call `editor.setContent()` after the editor is created.
 
 ## Configure the extension
 
@@ -63,17 +62,13 @@ I> The `fragment` is the source of truth. If it already has content, that conten
 | `schemaGuard` | `boolean` | Enabled | Set to `false` to turn off the schema compatibility check. |
 | `onSchemaIncompatible` | `(mismatch) => void` | Not set | Called when the editor schema cannot represent the shared document. |
 
-`configure()` throws an `Error` when `fragment` is missing or was not created from the `yjs` instance you passed. The message names the likely cause: a second copy of the `yjs` package.
-
 ### Cursor options
 
 | Option | Type | Description |
 |--------|------|-------------|
-| `user` | `CollaborationUser` | Identity sent to peers. Fields: `id`, `name`, `color` (`#RRGGBB`), and any extra fields you add. Without `name`, y-prosemirror generates `User: {clientId}`. Without `color`, it uses `#ffa500`. |
-| `render` | `(user) => HTMLElement` | Declared as a custom renderer for the remote caret. See the note below. |
-| `selectionRender` | `(user) => Record<string, string>` | Declared as a custom renderer for the remote selection. See the note below. |
-
-W> `render` and `selectionRender` are declared on `CollaborationCursorOptions`, but the extension passes only the default cursor and selection builders to the cursor plugin. It does not read these two functions, so do not rely on them.
+| `user` | `CollaborationUser` | Identity sent to peers. Fields: `id`, `name`, `color` (`#RRGGBB`), and any extra fields you add.|
+| `render` | `(user) => HTMLElement` | Declared as a custom renderer for the remote caret.|
+| `selectionRender` | `(user) => Record<string, string>` | Declared as a custom renderer for the remote selection.|
 
 When `awareness` and `cursor.user` are both set, the extension publishes `cursor.user` as the `user` field of the local awareness state when the editor becomes ready.
 
@@ -130,18 +125,3 @@ collaborationExtension.configure({ yjs: Y, fragment, awareness: provider.awarene
 * **Version history**: when `versionHistoryExtension` is registered, collaboration supplies it with a shared version list. See [Version History](./version-history.md).
 * **Track changes**: tracked changes are stored in the document, so they synchronize with the content. See [Track Changes](./track-changes.md).
 
-## Storage
-
-Not documented. The extension defines no `editor.storage` entry.
-
-## Commands
-
-Not documented. The extension registers no commands. It changes how `undo` and `redo` behave.
-
-## Keyboard shortcuts
-
-Not documented. The extension defines no keyboard shortcuts.
-
-## Events
-
-Not documented. The extension publishes no editor events. Use `onSchemaIncompatible` for schema problems and the awareness object for presence changes.

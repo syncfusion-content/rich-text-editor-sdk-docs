@@ -13,7 +13,7 @@ appliesto: UI Component Suite, Rich Text Editor SDK
 
 The `lineHeightExtension` sets the line height of text blocks. It contributes the `setLineHeight` and `unsetLineHeight` commands.
 
-The extension does not define the `lineHeight` attribute itself. The `paragraph` and `heading` nodes define that attribute and render it as an inline `line-height` style. The extension only supplies the commands that write it, so register the `paragraph` or `heading` extension (or [basic extensions](../basic-extensions.md)) alongside it.
+The extension does not define the `lineHeight` attribute itself. The `paragraph` and `heading` nodes define that attribute and render it as an inline `line-height` style.
 
 ## Register the extension
 
@@ -78,12 +78,8 @@ if (editor.can().setLineHeight({ lineHeight: '2' })) {
 
 ### Read the current value
 
-The value is stored in the `lineHeight` attribute of the block node. It is `null` when no line height is set, and the attribute is left out of the document JSON in that case. In the demo, a toolbar dropdown reads `attrs.lineHeight` from the selected block and calls `unsetLineHeight()` when the user picks the default entry.
+The value is stored in the `lineHeight` attribute of the block node. It is `null` when no line height is set, and the attribute is left out of the document JSON in that case.
 
 ## Rendering
 
 The block renders the value as an inline style, for example `<p style="line-height: 1.5">`. Any existing `line-height` declaration in the block's style is replaced.
-
-## Keyboard shortcuts
-
-Not documented. The extension defines no keyboard shortcuts.

@@ -22,10 +22,10 @@ Pending changes are part of the document. Text carries the `trackedInsertion`, `
 ```
 
 ```ts
-import { HeadlessEditor, trackChangesExtension } from '@syncfusion/ej2-headless-editor';
+import { HeadlessEditor, basicExtensions, trackChangesExtension } from '@syncfusion/ej2-headless-editor';
 
 const editor = HeadlessEditor.create({
-    extensions: [trackChangesExtension]
+    extensions: [basicExtensions, trackChangesExtension]
 });
 
 editor.mount(document.getElementById('editor') as HTMLElement);
@@ -51,10 +51,11 @@ All options are optional.
 The default `trackedAttributes` list is `align`, `indent`, `lineHeight`, `level`, `listStyleType`, `order`, `start`, `checked`, `collapsed`, `language`, `variant`, `width`, `height`, `alt`, `title`, `caption`, `display`, `wrap`, `backgroundColor`, `color`, `fontSize`, `fontFamily`, `colspan`, and `rowspan`. Extend the list for attributes on custom nodes.
 
 ```ts
-import { HeadlessEditor, trackChangesExtension } from '@syncfusion/ej2-headless-editor';
+import { HeadlessEditor, basicExtensions, trackChangesExtension } from '@syncfusion/ej2-headless-editor';
 
 const editor = HeadlessEditor.create({
     extensions: [
+        basicExtensions,
         trackChangesExtension.configure({
             author: 'user-1',
             enabled: true,
@@ -128,10 +129,10 @@ Use the option callbacks, or subscribe with `editor.on()` and the exported const
 
 | Event name | Constant | Option callback | Payload |
 |------------|----------|-----------------|---------|
-| `trackingChangeRecorded` | `TRACKING_CHANGE_RECORDED` | `onTrackingChangeRecorded` | `{ operations, author?, capturedAt }` |
-| `trackingChangeResolved` | `TRACKING_CHANGE_RESOLVED` | `onTrackingChangeResolved` | `{ action, applied, resolvedChangeIds, failures, droppedChangeIds }` |
-| `trackingUnsupported` | `TRACKING_UNSUPPORTED` | None | `{ kind }` |
-| `trackingConflict` | `TRACKING_CONFLICT` | None | `{ changeId, reason }` |
+| `trackingChangeRecorded` | `TRACKING_CHANGE_RECORDED` | `onTrackingChangeRecorded` | `TrackingChangeRecordedPayload` |
+| `trackingChangeResolved` | `TRACKING_CHANGE_RESOLVED` | `onTrackingChangeResolved` | `TrackingResolutionResult` |
+| `trackingUnsupported` | `TRACKING_UNSUPPORTED` | None | `TrackingUnsupportedPayload` |
+| `trackingConflict` | `TRACKING_CONFLICT` | None | `TrackingConflictPayload` |
 
 * `trackingChangeResolved` fires for every accept or reject, including a refused one. `applied` is `true` when every requested change was resolved. `failures` lists `{ changeId, reason }` for changes that were not.
 * `trackingUnsupported` fires when an edit is of a kind the extension cannot track (`split`, `merge`, `move`, or `structure`). The edit is applied without tracking.
@@ -144,13 +145,3 @@ editor.on<{ kind: string }>(TRACKING_UNSUPPORTED, (payload) => {
     console.warn('Edit applied without tracking:', payload.kind);
 });
 ```
-
-Remote edits and remote accepts or rejects change the document without firing `trackingChangeRecorded`. To keep a review panel current in a collaborative editor, also listen to `documentChanged`, as the demo does.
-
-## Keyboard shortcuts
-
-Not documented. The extension defines no keyboard shortcuts.
-
-## Build a review panel
-
-The demo panel reads `editor.storage.trackChanges.pending`, groups the operations by `groupId`, and calls `editor.execute('acceptTrackedChanges', { ids })` or `editor.execute('rejectTrackedChanges', { ids })` from its buttons. Its enable switch calls `enableTrackChanges` or `disableTrackChanges` based on `storage.enabled`. It re-renders from the two option callbacks.

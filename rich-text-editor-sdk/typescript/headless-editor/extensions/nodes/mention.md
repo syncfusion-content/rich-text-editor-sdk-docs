@@ -57,7 +57,7 @@ const editor = HeadlessEditor.create({
     extensions: [
         basicExtensions,
         mentionExtension.configure({
-            char: '#',
+            char: '@',
             maxLabelLength: 64,
             validateId: (id: string) => /^user-\d+$/.test(id),
             ariaLabel: (label: string) => `Erwähnung: ${label}`
@@ -80,14 +80,14 @@ The payload has these properties:
 | `label` | `string` | Yes | Display label without the trigger character. |
 | `kind` | `string` | No | Mention kind. Defaults to `'user'`. |
 | `range` | `{ from: number; to: number }` | No | Range to replace. `from` is inclusive and `to` is exclusive. When omitted, the current selection is replaced. |
-| `expectedText` | `string` | No | Text the range must still contain, such as `'@mani'`. If the live text differs, the command does nothing. |
+| `expectedText` | `string` | No | Text the range must still contain, such as `'@John'`. If the live text differs, the command does nothing. |
 
 ```ts
 const inserted = editor.commands.insertMention({
     id: 'user-123',
-    label: 'Manikandan',
+    label: 'John',
     range: { from: 7, to: 12 },
-    expectedText: '@mani'
+    expectedText: '@john'
 });
 ```
 
@@ -111,31 +111,6 @@ if (editor.can().insertMention(payload)) {
     editor.commands.insertMention(payload);
 }
 ```
-
-## Connect a suggestion list
-
-The demo uses the Syncfusion `Mention` control for the list. It finds the `@query` before the caret, then calls `insertMention` from the control's `select` event. It sets `args.cancel = true` so the control does not insert text itself.
-
-```ts
-import { HeadlessEditor, InsertMentionPayload } from '@syncfusion/ej2-headless-editor';
-
-// `query` holds the range and text captured from the current selection,
-// for example { range: { from: 7, to: 12 }, expectedText: '@mani' }.
-function onMentionSelect(args: { cancel: boolean; itemData: { id: string; label: string } }): void {
-    args.cancel = true;
-    const payload: InsertMentionPayload = {
-        id: args.itemData.id,
-        label: args.itemData.label,
-        range: query.range,
-        expectedText: query.expectedText
-    };
-    if (!editor.commands.insertMention(payload)) {
-        console.warn('Mention insertion was rejected; the query may have changed.');
-    }
-}
-```
-
-The demo finds the query by matching the text before the caret against `/(?:^|[\s({])(@[a-zA-Z0-9._-]*)$/`, then uses `editor.getSelection()` to compute `from` as the caret position minus the query length. Adjust the pattern if you change `char`.
 
 ## Keyboard shortcuts
 
