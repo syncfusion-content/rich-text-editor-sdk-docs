@@ -13,7 +13,7 @@ appliesto: UI Component Suite, Rich Text Editor SDK
 
 The `videoExtension` registers the `video` block node and the `videoInline` inline node. A block video renders as a `<figure>` that holds a `<video>` or `<iframe>` element and an optional `<figcaption>`. An inline video renders the `<video>` or `<iframe>` element directly in the text flow.
 
-The extension plays local or remote files with an HTML5 `<video>` element. It embeds YouTube videos in an `<iframe>`. Two more embedded source types are supported, but they are not enabled by default. See [Source types and URL validation](#source-types-and-url-validation).
+The extension plays local or remote files with an HTML5 `<video>` element. It embeds YouTube videos in an `<iframe>`. The `vimeo` and `twitch` source types are also supported, but they are not enabled by default.
 
 ## Register the extension
 
@@ -63,11 +63,10 @@ Use `.configure()` to set options:
 | `display` | `'block' \| 'inline'` | `'block'` | Default display mode for newly inserted videos. |
 | `align` | `'left' \| 'center' \| 'right' \| 'none'` | `'none'` | Default horizontal alignment for newly inserted videos. |
 | `wrap` | `'left' \| 'right' \| 'none'` | `'none'` | Default text wrapping for newly inserted videos. |
+| `preload` | `'none' \| 'metadata' \| 'auto'` | `'metadata'` | Default buffering behavior for HTML5 videos. |
 | `sourceTypes` | `ReadonlyArray<string>` | `['html5', 'youtube']` | Source types that can be inserted or switched to. Videos already in a document keep rendering their stored source type. |
 | `resize` | `VideoResizeOptions \| false` | `{ enabled: true, alwaysPreserveAspectRatio: true }` | Resize handle behavior. Set to `false` to turn resizing off. |
 | `addNodeView` | `() => Record<string, VideoUINodeViewFactory>` | Not set | Supplies custom UI, such as an upload progress badge, for rendered videos. |
-
-One more option sets the default buffering behavior (`none`, `metadata`, or `auto`, default `metadata`) for HTML5 videos. It has the same name as the matching node attribute. The example sets it to `none`.
 
 ```ts
 import { HeadlessEditor, basicExtensions, videoExtension } from '@syncfusion/ej2-headless-editor';
@@ -118,8 +117,8 @@ The extension reads the source type from the URL. A pasted URL decides whether t
 |-------------|---------------|
 | `html5` | `http:`, `https:`, and `blob:` URLs, and relative paths. A URL that starts with `//` is rejected. |
 | `youtube` | Only the hosts listed below. The video ID must be 11 characters. |
-
-The other two embedded source types follow the same rule. They accept only the hosts in the list below, and the video ID must be numeric.
+| `vimeo` | Only the hosts listed below, with a numeric ID. |
+| `twitch` | Only the hosts listed below, with a numeric video ID. |
 
 The embedded source types accept these hosts:
 
