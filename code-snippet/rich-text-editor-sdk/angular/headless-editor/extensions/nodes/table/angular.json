@@ -20,7 +20,9 @@
               "zone.js"
             ],
             "tsConfig": "tsconfig.json",
-            "styles": [],
+            "styles": [
+              "src/style.css"
+            ],
             "assets": []
           },
           "configurations": {
