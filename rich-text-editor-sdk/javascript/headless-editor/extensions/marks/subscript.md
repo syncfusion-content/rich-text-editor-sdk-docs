@@ -55,13 +55,10 @@ editor.mount(document.getElementById('editor'));
 
 | Command | Description |
 |---------|-------------|
-| `toggleSubscript({ removeWhenPresent }?)` | Toggles subscript formatting on the current selection. By default (`removeWhenPresent: true`), subscript is removed if any part of the selection is subscript. Set `removeWhenPresent` to `false` to remove subscript only when the whole selection is subscript. Otherwise, subscript is applied to the whole selection. |
+| `toggleSubscript()` | Toggles subscript formatting on the current selection. |
 
 ```js
 editor.commands.toggleSubscript();
-
-// Apply subscript to the whole selection when only part of it is subscript
-editor.commands.toggleSubscript({ removeWhenPresent: false });
 ```
 
 ## Keyboard shortcut

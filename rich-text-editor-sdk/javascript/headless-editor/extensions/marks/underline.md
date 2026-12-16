@@ -55,13 +55,10 @@ editor.mount(document.getElementById('editor'));
 
 | Command | Description |
 |---------|-------------|
-| `toggleUnderline({ removeWhenPresent }?)` | Toggles underline formatting on the current selection. By default (`removeWhenPresent: true`), underline is removed if any part of the selection is underlined. Set `removeWhenPresent` to `false` to remove underline only when the whole selection is underlined. Otherwise, underline is applied to the whole selection. |
+| `toggleUnderline()` | Toggles underline formatting on the current selection. |
 
 ```js
 editor.commands.toggleUnderline();
-
-// Apply underline to the whole selection when only part of it is underlined
-editor.commands.toggleUnderline({ removeWhenPresent: false });
 ```
 
 ## Keyboard shortcut

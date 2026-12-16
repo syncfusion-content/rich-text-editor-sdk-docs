@@ -26,9 +26,6 @@ The example uses the following extensions:
 | `subscriptExtension`   | Adds the subscript mark.                          |
 | `superscriptExtension` | Adds the superscript mark.                        |
 | `linkExtension`        | Adds the link mark.                               |
-| `mentionExtension`     | Adds the mention node.                            |
-| `videoExtension`       | Adds the video node.                              |
-| `audioExtension`       | Adds the audio node.                              |
 
 ## Nodes
 
@@ -49,11 +46,8 @@ The example demonstrates the following nodes:
 | `table`          | Adds tables with rows and cells.         |
 | `callout`        | Adds a highlighted info box.             |
 | `collapsible`    | Adds expandable and collapsible content. |
-| `mention`        | Adds an inline mention.                  |
-| `video`          | Adds a video from a URL.                 |
-| `audio`          | Adds audio from a URL.                   |
 
-The `text` node is also included for text content. Use the buttons above the editor to insert a mention, a video, and an audio clip at the cursor. See [Mention](nodes/mention), [Video](nodes/video), and [Audio](nodes/audio) for the options and commands.
+The `text` node is also included for text content.
 
 ## Marks
 

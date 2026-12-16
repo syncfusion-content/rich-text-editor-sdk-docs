@@ -120,45 +120,6 @@ if (result.success) {
 | `{ success: false; reason: 'aborted'; failedStep }` | A step's availability check failed; the chain aborted and no change was made. |
 | `{ success: false; reason: 'empty' }` | The chain had no steps. |
 
-## Command events
-
-The editor raises two events around every command it runs, including each step of a chain:
-
-| Event | Payload | When it runs |
-|-------|---------|--------------|
-| `beforeCommandExecute` | `{ name, payload, cancel }` | Before the command runs. Set `cancel` to `true` to stop the command. |
-| `commandExecuted` | `{ name, payload }` | After the command runs. |
-
-When a handler sets `cancel` to `true`, no transaction is created, `editor.execute(...)` and `editor.commands.<name>(...)` return `false`, and `commandExecuted` does not run. In a chain, a cancelled step aborts the chain with `{ success: false, reason: 'aborted', failedStep }`.
-
-Subscribe with the `beforeCommandExecute` and `commandExecuted` callbacks in the editor configuration:
-
-```js
-var editor = ej.headlesseditor.HeadlessEditor.create({
-  extensions: [ej.headlesseditor.basicExtensions],
-  beforeCommandExecute: function (args) {
-    // Block formatting commands while a review is in progress.
-    if (args.name === 'toggleBold') {
-      args.cancel = true;
-    }
-  },
-  commandExecuted: function (args) {
-    console.log('Command executed: ' + args.name, args.payload);
-  }
-});
-```
-
-You can also subscribe on a live editor with `editor.on(eventName, handler)`. It returns a disposable. Call `dispose()` on it to unsubscribe.
-
-```js
-var subscription = editor.on('commandExecuted', function (args) {
-  console.log(args.name);
-});
-
-// Later, stop listening.
-subscription.dispose();
-```
-
 ## Default injectable commands
 
 The following generic built-in commands are always available. Each entry lists the command name, what it does, and the payload shape. Detailed payload field descriptions live in the API reference.
@@ -174,8 +135,6 @@ The following generic built-in commands are always available. Each entry lists t
 | `deleteText` | `DeleteTextPayload` | Delete text in a from-to-to range. |
 | `replaceText` | `ReplaceTextPayload` | Replace text in a range with a new string. |
 | `deleteRange` | `DeleteRangePayload` | Delete content in a document-position range and place the cursor at the result. |
-| `insertContent` | `InsertContentPayload` | Insert HTML, Markdown, plain text, or JSON content at the current selection. An expanded selection is replaced. |
-| `insertContentAt` | `InsertContentAtPayload` | Insert the same kinds of content at a given position or range, regardless of the current selection. |
 
 ### Formatting commands
 
@@ -184,18 +143,6 @@ The following generic built-in commands are always available. Each entry lists t
 | `toggleMark` | `ToggleMarkPayload` | Toggle an inline mark on the current selection. |
 | `setMark` | `SetMarkPayload` | Apply or update an inline mark on the current selection. |
 | `removeMark` | `RemoveMarkPayload` | Remove an inline mark from the current selection. |
-
-The mark toggle commands of the extensions (`toggleBold`, `toggleItalic`, `toggleUnderline`, `toggleStrikethrough`, `toggleSubscript`, `toggleSuperscript`, and `toggleCodeMark`) accept an optional `removeWhenPresent` property. It controls what happens when only part of the selection has the mark:
-
-| `removeWhenPresent` | Behavior |
-|---------------------|----------|
-| `true` (default) | Removes the mark if any part of the selection has it. |
-| `false` | Removes the mark only if every part of the selection has it. Otherwise, applies the mark across the whole selection. |
-
-```js
-// Apply bold to the whole selection when only part of it is bold
-editor.commands.toggleBold({ removeWhenPresent: false });
-```
 
 ### Structure commands
 

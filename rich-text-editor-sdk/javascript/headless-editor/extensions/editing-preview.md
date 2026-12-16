@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Editing Extensions in JavaScript Headless Editor | Syncfusion
-description: Learn about the editing extensions in the JavaScript Headless Editor, such as undo and redo, find and replace, format painter, line height, and word count.
+description: Learn about the editing extensions available in the JavaScript Headless Editor, including undo and redo, placeholder, text alignment, and indent and outdent.
 platform: rich-text-editor-sdk
 control: Headless Editor
 documentation: ug
@@ -11,7 +11,7 @@ appliesto: UI Component Suite, Rich Text Editor SDK
 
 # Editing Extensions in JavaScript Headless Editor
 
-Editing extensions add the commands, keyboard shortcuts, and runtime behavior that make the editor interactive: history navigation, hint text, alignment, indentation, search, counting, format copying, formatting removal, and line spacing.
+Editing extensions add the commands, keyboard shortcuts, and runtime behavior that make the editor interactive: history navigation, hint text, alignment, and indentation.
 
 ## Editing extension list
 
@@ -21,13 +21,8 @@ Editing extensions add the commands, keyboard shortcuts, and runtime behavior th
 | [Placeholder](editing/placeholder) | Hint text in empty nodes with configurable visibility and styling. |
 | [Text Alignment](editing/text-align) | `setTextAlign` and `unsetTextAlign` commands, `Ctrl/Cmd+Shift+L/E/R/J` shortcuts. |
 | [Indent and Outdent](editing/indent-outdent) | `indent` and `outdent` commands, shape-aware <kbd>Tab</kbd> and <kbd>Shift</kbd>+<kbd>Tab</kbd> handling. |
-| [Find and Replace](editing/find-and-replace) | `setSearchTerm`, `findNext`, `findPrevious`, `replace`, and `replaceAll` commands, and match highlighting. |
-| [Character and Word Count](editing/character-and-word-count) | `characters()` and `words()` in `editor.storage.counter`, and optional limits. |
-| [Format Painter](editing/format-painter) | `copyFormat` and `pasteFormat` commands, and the `once` and `sticky` modes. |
-| [Clear Formatting](editing/clear-formatting) | `clearFormatting` command and the <kbd>Ctrl</kbd>+<kbd>\\</kbd> shortcut. |
-| [Line Height](editing/line-height) | `setLineHeight` and `unsetLineHeight` commands. |
 
-The example below mounts an editor with the editing extensions enabled. A toolbar above the editor calls the find and replace, format painter, clear formatting, and line height commands. A status line below the editor shows the word and character count.
+The example below mounts an editor with the editing extensions enabled.
 
 {% tabs %}
 {% highlight javascript tabtitle="index.js" %}

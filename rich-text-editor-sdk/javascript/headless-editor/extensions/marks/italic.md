@@ -55,13 +55,10 @@ editor.mount(document.getElementById('editor'));
 
 | Command | Description |
 |---------|-------------|
-| `toggleItalic({ removeWhenPresent }?)` | Toggles italic formatting on the current selection. By default (`removeWhenPresent: true`), italic is removed if any part of the selection is italic. Set `removeWhenPresent` to `false` to remove italic only when the whole selection is italic. Otherwise, italic is applied to the whole selection. |
+| `toggleItalic()` | Toggles italic formatting on the current selection. |
 
 ```js
 editor.commands.toggleItalic();
-
-// Apply italic to the whole selection when only part of it is italic
-editor.commands.toggleItalic({ removeWhenPresent: false });
 ```
 
 ## Keyboard shortcut

@@ -227,10 +227,7 @@ var headlessEditor = new ej.headlesseditor.HeadlessEditor.create({
         ej.headlesseditor.calloutExtension,
         ej.headlesseditor.subscriptExtension,
         ej.headlesseditor.superscriptExtension,
-        ej.headlesseditor.linkExtension,
-        ej.headlesseditor.mentionExtension,
-        ej.headlesseditor.videoExtension,
-        ej.headlesseditor.audioExtension
+        ej.headlesseditor.linkExtension
     ]
 });
 
@@ -239,24 +236,3 @@ var container = document.getElementById('headless-editor');
 if (container) {
     headlessEditor.mount(container);
 }
-
-document.getElementById('insert-mention').addEventListener('click', function () {
-    headlessEditor.commands.insertMention({ id: 'user-1', label: 'Alice' });
-});
-
-document.getElementById('insert-video').addEventListener('click', function () {
-    headlessEditor.commands.insertVideo({
-        src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
-        sourceType: 'html5',
-        title: 'Flower',
-        controls: true
-    });
-});
-
-document.getElementById('insert-audio').addEventListener('click', function () {
-    headlessEditor.commands.insertAudio({
-        src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3',
-        title: 'Roar',
-        controls: true
-    });
-});
