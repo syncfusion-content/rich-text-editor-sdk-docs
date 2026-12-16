@@ -12,12 +12,7 @@
     margin-bottom: 8px;
 }
 
-#toolbar > div {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
+/* Lineheight input */
 #toolbar .e-input-group {
     max-width: 220px;
 }
