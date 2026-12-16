@@ -176,10 +176,6 @@ export class App implements AfterViewInit, OnDestroy {
 }
 ```
 
-## Quick insert
-
-When `enableQuickInsert` is `true`, hovering a row or column boundary shows a preview line and an insert button. Clicking the button inserts a row or column at that boundary. The controls use `insertRowBefore`, `insertRowAfter`, `insertColumnBefore`, and `insertColumnAfter` with a `cellPath` payload.
-
 ## Commands
 
 ### Table structure
