@@ -134,40 +134,20 @@ When a handler sets `cancel` to `true`, no transaction is created, `editor.execu
 Subscribe with the `beforeCommandExecute` and `commandExecuted` callbacks in the editor configuration:
 
 ```ts
-import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
 import { HeadlessEditor, basicExtensions } from '@syncfusion/ej2-headless-editor';
 
-@Component({
-  selector: 'app-root',
-  standalone: true,
-  template: `<div #editor></div>`
-})
-export class App implements AfterViewInit, OnDestroy {
-  @ViewChild('editor') editorRef!: ElementRef<HTMLDivElement>;
-  private editor!: HeadlessEditor;
-
-  ngAfterViewInit(): void {
-    this.editor = HeadlessEditor.create({
-      extensions: [basicExtensions],
-      beforeCommandExecute: (args) => {
-        // Block formatting commands while a review is in progress.
-        if (args.name === 'toggleBold') {
-          args.cancel = true;
-        }
-      },
-      commandExecuted: (args) => {
-        console.log(`Command executed: ${args.name}`, args.payload);
-      }
-    });
-    this.editor.mount(this.editorRef.nativeElement);
-  }
-
-  ngOnDestroy(): void {
-    if (this.editor) {
-      this.editor.destroy();
+this.editor = HeadlessEditor.create({
+  extensions: [basicExtensions],
+  beforeCommandExecute: (args) => {
+    // Block formatting commands while a review is in progress.
+    if (args.name === 'toggleBold') {
+      args.cancel = true;
     }
+  },
+  commandExecuted: (args) => {
+    console.log(`Command executed: ${args.name}`, args.payload);
   }
-}
+});
 ```
 
 You can also subscribe on a live editor with `this.editor.on(eventName, handler)`. It returns a disposable. Call `dispose()` on it to unsubscribe.

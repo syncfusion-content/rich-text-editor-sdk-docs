@@ -80,34 +80,14 @@ The detected source is available to the customization hooks described in the nex
 When `markdownExtension` is registered, pasted plain text that looks like Markdown, such as `# Heading`, `- item`, or `**bold**`, is converted to rich content instead of being inserted as literal text. If the clipboard also carries rich HTML, the HTML is used. Set `enablePasteConversion` to `false` in the `markdownExtension` options to insert the text literally:
 
 ```ts
-import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
 import { HeadlessEditor, basicExtensions, markdownExtension } from '@syncfusion/ej2-headless-editor';
 
-@Component({
-  selector: 'app-root',
-  standalone: true,
-  template: `<div #editor></div>`
-})
-export class App implements AfterViewInit, OnDestroy {
-  @ViewChild('editor') editorRef!: ElementRef<HTMLDivElement>;
-  private editor!: HeadlessEditor;
-
-  ngAfterViewInit(): void {
-    this.editor = HeadlessEditor.create({
-      extensions: [
-        basicExtensions,
-        markdownExtension.configure({ enablePasteConversion: false })
-      ]
-    });
-    this.editor.mount(this.editorRef.nativeElement);
-  }
-
-  ngOnDestroy(): void {
-    if (this.editor) {
-      this.editor.destroy();
-    }
-  }
-}
+this.editor = HeadlessEditor.create({
+  extensions: [
+    basicExtensions,
+    markdownExtension.configure({ enablePasteConversion: false })
+  ]
+});
 ```
 
 ## Customizing Paste

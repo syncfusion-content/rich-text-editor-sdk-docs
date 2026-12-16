@@ -88,35 +88,16 @@ Serialization is driven by the same schema and extensions that govern parsing. E
 Register `inlineStylesExportExtension` to enable it:
 
 ```ts
-import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
 import { HeadlessEditor, basicExtensions, inlineStylesExportExtension } from '@syncfusion/ej2-headless-editor';
 
-@Component({
-  selector: 'app-root',
-  standalone: true,
-  template: `<div #editor></div>`
-})
-export class App implements AfterViewInit, OnDestroy {
-  @ViewChild('editor') editorRef!: ElementRef<HTMLDivElement>;
-  private editor!: HeadlessEditor;
+this.editor = HeadlessEditor.create({
+  content: '<h1>Welcome</h1><p>Hello <strong>world</strong></p>',
+  extensions: [basicExtensions, inlineStylesExportExtension]
+});
 
-  async ngAfterViewInit(): Promise<void> {
-    this.editor = HeadlessEditor.create({
-      content: '<h1>Welcome</h1><p>Hello <strong>world</strong></p>',
-      extensions: [basicExtensions, inlineStylesExportExtension]
-    });
-    this.editor.mount(this.editorRef.nativeElement);
-
-    const html: string = await this.editor.getHtmlWithInlineStyles();
-    console.log(html);
-  }
-
-  ngOnDestroy(): void {
-    if (this.editor) {
-      this.editor.destroy();
-    }
-  }
-}
+this.editor.getHtmlWithInlineStyles().then((html: string) => {
+  console.log(html);
+});
 ```
 
 By default, the method uses the bundled Tailwind 3 content styles. Pass options to use your own styles:
