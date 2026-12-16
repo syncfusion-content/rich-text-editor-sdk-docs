@@ -311,15 +311,17 @@ console.log(node?.parent?.parent?.type);    // 'bulletList'
 console.log(node?.parent?.parent?.listDepth); // 0
 ```
 
-To walk every ancestor, follow the `parent` chain:
+### Migrate from the `nodes` array
+
+`SelectionContext` now returns a single `node` instead of a `nodes` array. Read the focused node from `node`, and walk the `parent` chain to reach its ancestors. Each `SelectionNode` in the chain also carries its own `state`, and list nodes carry `listDepth`, which now starts at `0` for the outermost list.
 
 ```ts
+// Before
+const { nodes } = this.editor.getSelectionContext();
+
+// After
 const { node } = this.editor.getSelectionContext();
 for (let current = node; current; current = current.parent) {
     console.log(current.type);
 }
 ```
-
-### Migrate from the `nodes` array
-
-`SelectionContext` now returns a single `node` instead of a `nodes` array. Read the focused node from `node`, and walk the `parent` chain to reach its ancestors. Each `SelectionNode` in the chain also carries its own `state`, and list nodes carry `listDepth`, which now starts at `0` for the outermost list.

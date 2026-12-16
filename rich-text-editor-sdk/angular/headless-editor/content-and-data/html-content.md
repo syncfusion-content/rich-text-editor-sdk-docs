@@ -95,9 +95,7 @@ this.editor = HeadlessEditor.create({
   extensions: [basicExtensions, inlineStylesExportExtension]
 });
 
-this.editor.getHtmlWithInlineStyles().then((html: string) => {
-  console.log(html);
-});
+const html: string = await editor.getHtmlWithInlineStyles();
 ```
 
 By default, the method uses the bundled Tailwind 3 content styles. Pass options to use your own styles:
