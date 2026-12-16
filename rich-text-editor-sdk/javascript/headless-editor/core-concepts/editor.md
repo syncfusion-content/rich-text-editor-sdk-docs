@@ -49,7 +49,7 @@ var editor = ej.headlesseditor.HeadlessEditor.create({
 | `enableInputRules` | Enable markdown-style autoformatting (default `true`). |
 | `enableTabKey` | Enable Tab and Shift+Tab behavior (default `true`). |
 | `autoSaveSelectionOnBlur` | Save the selection when the editor loses focus. |
-| `textDirection` | Set the text direction of the editor to `'ltr'` or `'rtl'` (default `'ltr'`). |
+| `textDirection` | Switches the editor between `'left to right'` and `'right to left'`. |
 
 ```js
 var editor = ej.headlesseditor.HeadlessEditor.create({
