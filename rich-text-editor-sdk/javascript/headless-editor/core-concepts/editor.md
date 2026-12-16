@@ -49,7 +49,7 @@ var editor = ej.headlesseditor.HeadlessEditor.create({
 | `enableInputRules` | Enable markdown-style autoformatting (default `true`). |
 | `enableTabKey` | Enable Tab and Shift+Tab behavior (default `true`). |
 | `autoSaveSelectionOnBlur` | Save the selection when the editor loses focus. |
-| `textDirection` | Switches the editor between `'left to right'` and `'right to left'`. |
+| `textDirection` | Set the text direction of the editor to `'ltr'` or `'rtl'` (default `'ltr'`). |
 
 ```js
 var editor = ej.headlesseditor.HeadlessEditor.create({
@@ -127,7 +127,7 @@ The properties supported by `setOptions()` are:
 | `autoSaveSelectionOnBlur` | Enables or disables selection auto-save. |
 | `enableInputRules` | Enables or disables markdown-style input rules. |
 | `enableTabKey` | Enables or disables Tab and Shift+Tab behavior. |
-| `textDirection` | Switches the editor between `'ltr'` and `'rtl'`. |
+| `textDirection` | Switches the editor between `'left to right'` and `'right to left'`. |
 
 ## Getting the selection context
 
