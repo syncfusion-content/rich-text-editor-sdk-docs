@@ -24,10 +24,11 @@ The `storage` option is required.
 ```
 
 ```ts
-import { HeadlessEditor, versionHistoryExtension, IndexedDbVersionHistoryStorage } from '@syncfusion/ej2-headless-editor';
+import { HeadlessEditor, basicExtensions, versionHistoryExtension, IndexedDbVersionHistoryStorage } from '@syncfusion/ej2-headless-editor';
 
 const editor = HeadlessEditor.create({
     extensions: [
+        basicExtensions,
         versionHistoryExtension.configure({
             storage: new IndexedDbVersionHistoryStorage('my-app-version-history'),
             documentId: 'project-plan'
@@ -201,13 +202,15 @@ When `collaborationExtension` is registered, it replaces the document provider o
 ```ts
 import * as Y from 'yjs';
 import {
-    HeadlessEditor, collaborationExtension, versionHistoryExtension, RemoteVersionHistoryStorage
+    HeadlessEditor, basicExtensions, 
+    collaborationExtension, versionHistoryExtension, RemoteVersionHistoryStorage
 } from '@syncfusion/ej2-headless-editor';
 
 const ydoc = new Y.Doc();
 
 const editor = HeadlessEditor.create({
     extensions: [
+        basicExtensions,
         versionHistoryExtension.configure({
             storage: new RemoteVersionHistoryStorage({ baseUrl: 'https://api.example.com/history' }),
             documentId: 'project-plan'
@@ -228,23 +231,15 @@ Use the option callbacks, or subscribe with `editor.on()` and the exported const
 
 | Event name | Constant | Option callback | Payload |
 |------------|----------|-----------------|---------|
-| `versionSnapshotCreated` | `VERSION_SNAPSHOT_CREATED` | `onSnapshotCreated` | `{ snapshot }` (metadata only) |
-| `versionSnapshotRestored` | `VERSION_SNAPSHOT_RESTORED` | `onSnapshotRestored` | `{ restored, backup? }` |
-| `versionSnapshotDeleted` | `VERSION_SNAPSHOT_DELETED` | `onSnapshotDeleted` | `{ id }` |
-| `versionSnapshotUpdated` | `VERSION_SNAPSHOT_UPDATED` | `onSnapshotUpdated` | `{ snapshot, changes }` where `changes` lists `'label'` and `'protected'` |
-| `versionHistoryPruned` | `VERSION_HISTORY_PRUNED` | `onPruned` | `{ deletedIds, failedId? }` |
-| `versionHistoryError` | `VERSION_HISTORY_ERROR` | `onError` | `{ operation, error, willRetry }`, where `operation` is `'init'`, `'autoSnapshot'`, `'prune'`, or `'publish'` |
-| `versionHistoryChanged` | `VERSION_HISTORY_CHANGED` | `onHistoryChanged` | `{ origin, changes, gap? }` |
+| `versionSnapshotCreated` | `VERSION_SNAPSHOT_CREATED` | `onSnapshotCreated` | `VersionSnapshotCreatedPayload` (metadata only) |
+| `versionSnapshotRestored` | `VERSION_SNAPSHOT_RESTORED` | `onSnapshotRestored` | `VersionSnapshotRestoredPayload` |
+| `versionSnapshotDeleted` | `VERSION_SNAPSHOT_DELETED` | `onSnapshotDeleted` | `VersionSnapshotDeletedPayload` |
+| `versionSnapshotUpdated` | `VERSION_SNAPSHOT_UPDATED` | `onSnapshotUpdated` | `VersionSnapshotUpdatedPayload` |
+| `versionHistoryPruned` | `VERSION_HISTORY_PRUNED` | `onPruned` | `VersionHistoryPrunedPayload` |
+| `versionHistoryError` | `VERSION_HISTORY_ERROR` | `onError` | `VersionHistoryErrorPayload` |
+| `versionHistoryChanged` | `VERSION_HISTORY_CHANGED` | `onHistoryChanged` | `VersionHistoryChangedPayload` |
 
 * `versionSnapshotUpdated` does not fire when a call changes nothing.
 * `versionHistoryPruned` fires after every prune pass, including one that deleted nothing.
 * In `versionHistoryChanged`, `origin` is `'local'` (this editor), `'peer'` (a collaborator), or `'storage'` (server push through the storage `watch()`). Each change has `type` (`'created'`, `'updated'`, or `'deleted'`), `id`, and `snapshot` metadata for created and updated. When `gap` is `true`, reload the list instead of patching it.
 * `'publish'` errors are reported only while the history is shared through collaboration.
-
-## Commands
-
-Not documented. The extension registers no commands. Use the snapshot API.
-
-## Keyboard shortcuts
-
-Not documented. The extension defines no keyboard shortcuts.

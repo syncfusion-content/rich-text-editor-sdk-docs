@@ -155,11 +155,11 @@ Subscribe with `editor.on()`. The event names are also exported as constants.
 
 | Event | Constant | Payload | Fires when |
 |-------|----------|---------|------------|
-| `findStart` | `FIND_START` | `{ searchText, options }` | A search is about to run. |
-| `findUpdate` | `FIND_UPDATE` | `{ searchText, totalMatches, activeMatchIndex, activeMatch, valid, error? }` | Results change, including after navigation and replacement. |
-| `activeMatchChange` | `ACTIVE_MATCH_CHANGE` | `{ previousIndex, currentIndex, activeMatch, totalMatches }` | The active match changes. |
-| `replace` | `REPLACE` | `{ replacementText, replacedCount, replaceAll }` | A replace or replace-all changes the document. |
-| `findClear` | `FIND_CLEAR` | `{ searchText }` | The search is cleared. |
+| `findStart` | `FIND_START` | `FindStartEventArgs` | A search is about to run. |
+| `findUpdate` | `FIND_UPDATE` | `FindUpdateEventArgs` | Results change, including after navigation and replacement. |
+| `activeMatchChange` | `ACTIVE_MATCH_CHANGE` | `ActiveMatchChangeEventArgs` | The active match changes. |
+| `replace` | `REPLACE` | `ReplaceEventArgs` | A replace or replace-all changes the document. |
+| `findClear` | `FIND_CLEAR` | `FindClearEventArgs` | The search is cleared. |
 
 ```ts
 import { FIND_UPDATE } from '@syncfusion/ej2-headless-editor';
@@ -168,34 +168,6 @@ import type { FindUpdateEventArgs } from '@syncfusion/ej2-headless-editor';
 editor.on<FindUpdateEventArgs>(FIND_UPDATE, (payload) => {
     const position = payload.activeMatchIndex + 1;
     console.log(`${position} of ${payload.totalMatches}`);
-});
-```
-
-## Build a search panel
-
-The extension provides the search engine. Your application provides the panel. A typical panel calls the commands from its controls and updates a match counter from `findUpdate`:
-
-```ts
-const findInput = document.getElementById('find') as HTMLInputElement;
-const replaceInput = document.getElementById('replace') as HTMLInputElement;
-
-document.getElementById('find-button')?.addEventListener('click', () => {
-    editor.commands.setSearchTerm({ term: findInput.value });
-});
-document.getElementById('next-button')?.addEventListener('click', () => {
-    editor.commands.findNext();
-});
-document.getElementById('previous-button')?.addEventListener('click', () => {
-    editor.commands.findPrevious();
-});
-document.getElementById('replace-button')?.addEventListener('click', () => {
-    editor.commands.replace(replaceInput.value);
-});
-document.getElementById('replace-all-button')?.addEventListener('click', () => {
-    editor.commands.replaceAll(replaceInput.value);
-});
-document.getElementById('close-button')?.addEventListener('click', () => {
-    editor.commands.clearSearch();
 });
 ```
 
@@ -214,7 +186,7 @@ To add shortcuts to your own application, see [Custom keyboard shortcuts](../cus
 
 ## Style the matches
 
-The extension's own code adds the class `ProseMirror-search-match` to matches on inline atoms, and `ProseMirror-active-search-match` to the active one. The demo application styles the same two classes to highlight matches, so define them in your CSS. How text matches are decorated comes from the underlying search library and is not documented here.
+The extension's own code adds the class `ProseMirror-search-match` to matches on inline atoms, and `ProseMirror-active-search-match` to the active one. The demo application styles the same two classes to highlight matches, so define them in your CSS. How text matches are decorated comes from the underlying search library.
 
 ```css
 .ProseMirror .ProseMirror-search-match {
@@ -225,8 +197,3 @@ The extension's own code adds the class `ProseMirror-search-match` to matches on
     background-color: #ffb347;
 }
 ```
-
-## Related topics
-
-* [Undo and redo](./undo-redo.md)
-* [Custom keyboard shortcuts](../custom-extensions/custom-keyboard-shortcuts.md)

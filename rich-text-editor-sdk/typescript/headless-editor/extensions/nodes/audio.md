@@ -223,9 +223,3 @@ const editor = HeadlessEditor.create({
     ]
 });
 ```
-
-## Related topics
-
-* [Video](./video.md)
-* [Image](./image.md)
-* [File operations](../../file-handler.md)

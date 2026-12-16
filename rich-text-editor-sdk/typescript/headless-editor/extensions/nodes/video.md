@@ -144,22 +144,6 @@ All commands act on the selected video, except `insertVideo`. A command returns 
 | `removeVideo()` | Removes the selected video. |
 | `updateVideo(payload)` | Changes `src`, `title`, or `attributes` of the selected video. Only the properties you pass change. When you pass `src`, the source type is derived from it again. |
 
-The `insertVideo` payload has these properties:
-
-| Property | Type | Description |
-|----------|------|-------------|
-| `src` | `string` | Required. Video URL. |
-| `sourceType` | `string` | Required. Must match the type detected from `src`. |
-| `title` | `string` | Accessible name. |
-| `display` | `'block' \| 'inline'` | Display mode. Defaults to `'block'`. |
-| `align` | `'left' \| 'center' \| 'right' \| 'none'` | Alignment. Defaults to `'none'`. |
-| `wrap` | `'left' \| 'right' \| 'none'` | Text wrapping. Defaults to `'none'`. |
-| `width`, `height` | `number` | Initial size in pixels. |
-| `caption` | `string \| boolean` | Caption text. A non-empty string turns the caption on. Block videos only. |
-| `controls`, `autoplay`, `loop`, `muted` | `boolean` | Playback flags. |
-| `start` | `number` | Start time in seconds for sources that support it. |
-| `attributes` | `Record<string, string>` | Custom attributes. Only `data-*`, `aria-*`, and `class` are kept. |
-
 ```ts
 // Insert an HTML5 video with a caption
 editor.commands.insertVideo({
@@ -234,9 +218,9 @@ When `resize.enabled` is `true`, the extension publishes these events while the 
 
 | Event | Payload |
 |-------|---------|
-| `resizeStart` | `element`, `nodeType`, `currentWidth`, `currentHeight`, `cancel`. Set `cancel` to `true` to stop the resize. |
-| `resizing` | `element`, `nodeType`, `originalWidth`, `originalHeight`, `currentWidth`, `currentHeight`. |
-| `resizeStop` | `element`, `nodeType`, `originalWidth`, `originalHeight`, `currentWidth`, `currentHeight`. |
+| `resizeStart` | `ResizeStartEventArgs`. Set `cancel` to `true` to stop the resize. |
+| `resizing` | `ResizingEventArgs` |
+| `resizeStop` | `ResizeStopEventArgs` |
 
 `nodeType` is `video` or `videoInline`. When the drag ends, the extension calls `setVideoDimension` with the rounded size. The resize does not start when the editor is read-only.
 
@@ -284,9 +268,3 @@ const editor = HeadlessEditor.create({
 ```
 
 The factory is called only for block videos (the `video` key). The extension sets `contenteditable="false"` on the returned element.
-
-## Related topics
-
-* [Image](./image.md)
-* [Audio](./audio.md)
-* [File operations](../../file-handler.md)

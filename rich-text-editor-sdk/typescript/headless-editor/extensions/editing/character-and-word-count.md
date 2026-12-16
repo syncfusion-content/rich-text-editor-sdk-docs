@@ -137,9 +137,4 @@ When you set a limit, the extension checks each transaction that changes the doc
 * **Typing, paste, and other insertions** that would push the document past a limit are rejected. A change that does not increase the count is allowed, so the user can still delete text when the document is at its limit.
 * **Replacing the whole document** in a single step is kept even if it exceeds the limit. After that, `autoTrim` decides what happens. When `autoTrim` is `true` for every configured limit, the extension cuts the document to the longest start that fits all limits and puts the cursor at the start. For a word limit, the cut falls on a word boundary. When `autoTrim` is `false` for any configured limit, the document is left unchanged so your application can handle the excess.
 
-The extension does not publish an event when it rejects or trims content. Not documented: which `HeadlessEditor` call produces a whole-document replacement transaction.
-
-## Related topics
-
-* [Placeholder](./placeholder.md)
-* [Undo and redo](./undo-redo.md)
+The extension does not publish an event when it rejects or trims content.

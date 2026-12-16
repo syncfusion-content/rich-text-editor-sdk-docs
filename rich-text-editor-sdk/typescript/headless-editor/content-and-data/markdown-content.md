@@ -13,13 +13,6 @@ appliesto: UI Component Suite, Rich Text Editor SDK
 
 The Headless Editor imports and exports Markdown through the `markdownExtension`. The extension builds a parser and a serializer that are bound to the editor's schema. Markdown is parsed directly into the document. It is not converted to HTML first.
 
-This page covers:
-
-- [Register the Markdown extension](#register-the-markdown-extension) – required for every Markdown feature.
-- [Loading Markdown Content](#loading-markdown-content) – at creation and on a live editor.
-- [Exporting Markdown Content](#exporting-markdown-content) – reading the document as Markdown.
-- [Markdown paste conversion](#markdown-paste-conversion) – turning pasted Markdown into formatted content.
-
 ## Register the Markdown extension
 
 `getMarkdown()`, `setMarkdown()`, the `'markdown'` content format, and paste conversion all need `markdownExtension`. Without it, `getMarkdown()` returns an empty string, `setMarkdown()` returns `false`, and the editor logs a diagnostic warning.
@@ -81,16 +74,6 @@ The default `contentFormat` is `'json'`. If you also pass `document`, `document`
 const replaced: boolean = editor.setMarkdown('# Getting Started\n\nThis is **bold** text.\n');
 ```
 
-`setMarkdown()` works like `setContent()`: the view, plugins, and undo history stay in place, `contentChanged` and `documentChanged` fire once, the replacement is a single undo step, and the selection moves to the start of the new document.
-
-| Case | Result |
-|------|--------|
-| Parsing succeeds | Returns `true`. |
-| Empty or whitespace-only string | Resets the document to one empty paragraph. |
-| Argument is not a string | Returns `false` and logs a warning. |
-| Markdown extension is not registered | Returns `false` and logs a warning. |
-| Parsing fails | Returns `false`, keeps the existing content, and logs a warning. |
-
 When an HTML block in the Markdown matches no schema node, the block is dropped and a diagnostic warning names the first 80 characters of it.
 
 ### Supported Markdown
@@ -151,21 +134,3 @@ When `enablePasteConversion` is `true`, the editor checks the clipboard text on 
 Paste conversion applies to clipboard paste only. It does not affect `insertContent` or `insertContentAt`. Raw HTML blocks in pasted Markdown follow the `allowHtml` option.
 
 See [Copy and Paste](./copy-and-paste.md) for the rest of the paste flow.
-
-## Import and export in an application
-
-The demo wires these methods to a toolbar:
-
-- **Export**: it calls `editor.getMarkdown()` and downloads the string as a `document.md` file with the `text/markdown` type.
-- **Import**: a dialog accepts pasted Markdown or a `.md`, `.markdown`, or `.txt` file, then calls `editor.setMarkdown()`. If the call fails, the dialog shows an error and stays open.
-
-```ts
-function exportMarkdown(editor: HeadlessEditor, filename: string = 'document.md'): void {
-    const blob = new Blob([editor.getMarkdown()], { type: 'text/markdown' });
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = filename;
-    link.click();
-    URL.revokeObjectURL(link.href);
-}
-```
