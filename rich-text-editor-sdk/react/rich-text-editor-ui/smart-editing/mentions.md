@@ -74,7 +74,7 @@ The template is for display only; it is not stored in the content.
 
 For a large directory, handle `filtering` and pass the results to `args.updateData`. `args.signal` cancels a request that is no longer needed.
 
-```tsx
+```ts
 import * as React from 'react';
 import {
     RichTextEditorUIComponent, basicExtension, mentionExtension, MentionFilteringEventArgs,

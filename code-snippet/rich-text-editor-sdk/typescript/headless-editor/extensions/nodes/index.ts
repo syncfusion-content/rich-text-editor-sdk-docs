@@ -7,6 +7,9 @@ import {
     subscriptExtension,
     superscriptExtension,
     linkExtension,
+    mentionExtension,
+    videoExtension,
+    audioExtension,
     DocumentRoot,
     TextNode
 } from '@syncfusion/ej2-headless-editor';
@@ -236,7 +239,10 @@ const headlessEditor: HeadlessEditor = HeadlessEditor.create({
         calloutExtension,
         subscriptExtension,
         superscriptExtension,
-        linkExtension
+        linkExtension,
+        mentionExtension,
+        videoExtension,
+        audioExtension
     ]
 });
 
@@ -245,3 +251,24 @@ const container: HTMLElement | null = document.getElementById('headless-editor')
 if (container) {
     headlessEditor.mount(container);
 }
+
+document.getElementById('insert-mention')?.addEventListener('click', (): void => {
+    headlessEditor.commands.insertMention({ id: 'user-1', label: 'Alice' });
+});
+
+document.getElementById('insert-video')?.addEventListener('click', (): void => {
+    headlessEditor.commands.insertVideo({
+        src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+        sourceType: 'html5',
+        title: 'Flower',
+        controls: true
+    });
+});
+
+document.getElementById('insert-audio')?.addEventListener('click', (): void => {
+    headlessEditor.commands.insertAudio({
+        src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3',
+        title: 'Roar',
+        controls: true
+    });
+});

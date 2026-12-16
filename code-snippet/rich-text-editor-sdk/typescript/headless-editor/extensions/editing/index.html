@@ -10,14 +10,34 @@
     <link href="index.css" rel="stylesheet" />
     <!--system js reference and configuration-->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/systemjs/0.19.38/system.js"></script>
+    <script src="https://cdn.syncfusion.com/ej2/syncfusion-helper.js" type="text/javascript"></script>
     <script src="systemjs.config.js"></script>
 </head>
 
 <body>
-    <div id='loader'>LOADING....</div>
     <div id="container">
-    </div>
+        <div id="toolbar">
+            <div>
+                <input id="find-input" class="e-input" style="width: 200px;" type="text" placeholder="Find" />
+                <button class="e-btn e-small" id="find-previous" type="button">Previous</button>
+                <button class="e-btn e-small" id="find-next" type="button">Next</button>
+            </div>
+            <div>
+                <input id="replace-input" class="e-input" style="width: 200px;" type="text" placeholder="Replace with" />
+                <button class="e-btn e-small" id="replace" type="button">Replace</button>
+                <button class="e-btn e-small" id="replace-all" type="button">Replace all</button>
+            </div>
+            <div>
+                <button class="e-btn e-small" id="copy-format" type="button">Copy format</button>
+                <button class="e-btn e-small" id="paste-format" type="button">Paste format</button>
+                <button class="e-btn e-small" id="clear-formatting" type="button">Clear formatting</button>
+            </div>
+            <div>
+                <input id="line-height" type="text" />
+            </div>
+        </div>
         <div id="headless-editor"></div>
+        <div id="status" aria-live="polite"></div>
     </div>
     <script type="module" src="index.ts"></script>
 </body>

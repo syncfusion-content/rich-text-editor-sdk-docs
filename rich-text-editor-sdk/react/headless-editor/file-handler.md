@@ -21,7 +21,7 @@ The following example uses a file input to select a file and demonstrates upload
 
 {% tabs %}
 {% highlight ts tabtitle="App.tsx" %}
-{% include code-snippet/rich-text-editor-sdk/react/headless-editor/files-operation/app/App.tsx %}
+{% include code-snippet/rich-text-editor-sdk/react/headless-editor/files-operation/app/app.tsx %}
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
 {% include code-snippet/rich-text-editor-sdk/react/headless-editor/files-operation/index.html %}
@@ -40,6 +40,12 @@ Files received through supported editor operations such as paste and drop are pr
 Before a received file is processed, the editor publishes the `beforeFileUpload` event. Applications can use this event to cancel the file operation.
 
 After the file is accepted, the editor publishes the `fileReceived` event. Receiving a file and starting an upload are separate operations, allowing extensions to determine how the received file should be handled.
+
+### Image, video, and audio files
+
+Image, video, and audio files that are pasted or dropped into the editor share one upload pipeline. When the Image, Video, or Audio extension is registered, the editor creates the matching node with a temporary preview source. It then calls the registered `FileUploadHandler` and replaces the preview with the `url` that the handler returns. Video and audio nodes use the file name as their `title`.
+
+If no upload handler is registered, the temporary preview remains the final source of the node.
 
 ## File upload
 

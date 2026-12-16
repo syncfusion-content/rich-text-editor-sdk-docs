@@ -69,7 +69,7 @@ N> When you change `dimension` at runtime, assign the whole object.
 
 Set `uploadUrl` to the endpoint that receives image files by POST request. Set `imageUrl` to the base address the editor uses to build the image source from the file name the server returns. Set `removeUrl` to the endpoint that deletes an uploaded image when the user removes or replaces it.
 
-```tsx
+```ts
 import * as React from 'react';
 import {
     RichTextEditorUIComponent, basicExtension, imageExtension, ImageSettingsModel, ToolbarSettingsModel

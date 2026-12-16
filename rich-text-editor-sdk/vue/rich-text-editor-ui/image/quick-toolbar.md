@@ -211,11 +211,11 @@ The default image quick toolbar includes:
 
 {% tabs %}
 {% highlight html tabtitle="app.vue" %}
-{% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/image/quick-toolbar-customize-cs1/app.vue %}
+{% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/quick-toolbar-customize-cs1/app.vue %}
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
-{% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/image/quick-toolbar-customize-cs1/index.html %}
+{% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/quick-toolbar-customize-cs1/index.html %}
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/image/quick-toolbar-customize-cs1" %}
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/quick-toolbar-customize-cs1" %}

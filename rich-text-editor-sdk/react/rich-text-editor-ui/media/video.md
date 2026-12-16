@@ -49,7 +49,7 @@ Use `videoSettings` to control which videos users can insert, how they are store
 | `playback` | `controls: true`, others `false` | Default playback options |
 | `uploadUrl`, `removeUrl`, `videoUrl` | `null` | Server endpoints, as for images |
 
-```tsx
+```ts
 import * as React from 'react';
 import {
     RichTextEditorUIComponent, basicExtension, videoExtension, VideoSettingsModel, ToolbarSettingsModel

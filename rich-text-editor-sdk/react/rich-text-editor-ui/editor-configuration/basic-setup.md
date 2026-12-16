@@ -26,7 +26,7 @@ Every sample in this guide assumes the following setup. To create a new project 
 
 3. Add the component to your application. The samples render the editor with `RichTextEditorUIComponent`.
 
-    ```tsx
+    ```ts
     <RichTextEditorUIComponent />
     ```
 

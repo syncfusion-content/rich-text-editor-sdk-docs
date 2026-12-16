@@ -72,7 +72,7 @@ To store comments on your server, implement the `CommentProvider` interface. Eve
 | `connect(context)`, `disconnect()` | No | Open and close the connection. `context` has the `documentId` and the `user` |
 | `createComment`, `updateComment`, `deleteComment` | No | Save a single reply. Without them, the editor saves replies by calling `updateThread` with the whole thread |
 
-```tsx
+```ts
 import * as React from 'react';
 import {
     RichTextEditorUIComponent, commentsExtension, standardExtension, CommentProvider, CommentThread,
@@ -184,7 +184,7 @@ These events are set inside `commentSettings`.
 
 With [real-time collaboration](./real-time-collaboration), set `comments` to `true` in `collaborationSettings` to share comments with every collaborator. Each user still needs `commentsExtension` and their own `commentSettings.user`.
 
-```tsx
+```ts
 import * as React from 'react';
 import {
     RichTextEditorUIComponent, standardExtension, collaborationExtension, commentsExtension,

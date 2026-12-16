@@ -102,7 +102,7 @@ These events are set inside `trackChangesSettings`.
 
 Track changes works with [real-time collaboration](./real-time-collaboration) without extra configuration. Load `trackChangesExtension` next to `collaborationExtension` and give each user their own `trackChangesSettings.user`.
 
-```tsx
+```ts
 import * as React from 'react';
 import {
     RichTextEditorUIComponent, standardExtension, collaborationExtension, trackChangesExtension,
