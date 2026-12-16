@@ -45,10 +45,13 @@ The `subscript` extension exposes an `htmlAttributes` option that adds custom HT
 
 | Command | Description |
 |---------|-------------|
-| `toggleSubscript()` | Toggles subscript formatting on the current selection. |
+| `toggleSubscript({ removeWhenPresent }?)` | Toggles subscript formatting on the current selection. By default (`removeWhenPresent: true`), subscript is removed if any part of the selection is subscript. Set `removeWhenPresent` to `false` to remove subscript only when the whole selection is subscript. Otherwise, subscript is applied to the whole selection. |
 
 ```ts
 editor.commands.toggleSubscript();
+
+// Apply subscript to the whole selection when only part of it is subscript
+editor.commands.toggleSubscript({ removeWhenPresent: false });
 ```
 
 ## Keyboard shortcut

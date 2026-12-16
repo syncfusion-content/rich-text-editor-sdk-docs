@@ -49,13 +49,15 @@ var editor = ej.headlesseditor.HeadlessEditor.create({
 | `enableInputRules` | Enable markdown-style autoformatting (default `true`). |
 | `enableTabKey` | Enable Tab and Shift+Tab behavior (default `true`). |
 | `autoSaveSelectionOnBlur` | Save the selection when the editor loses focus. |
+| `textDirection` | Set the text direction of the editor to `'ltr'` or `'rtl'` (default `'ltr'`). |
 
 ```js
 var editor = ej.headlesseditor.HeadlessEditor.create({
   extensions: [ej.headlesseditor.basicExtensions],
   autofocus: 'start',
   readOnly: false,
-  enableInputRules: true
+  enableInputRules: true,
+  textDirection: 'rtl'
 });
 ```
 
@@ -74,6 +76,8 @@ var editor = ej.headlesseditor.HeadlessEditor.create({
   }
 });
 ```
+
+`EditorConfig` also exposes the `beforeCommandExecute` and `commandExecuted` callbacks, which run around every command. For details, see [Command events](commands#command-events).
 
 For the full list of events and their payloads, see the `Events` api.
 
@@ -122,5 +126,43 @@ The properties supported by `setOptions()` are:
 | `autofocus` | Updates the autofocus behavior for the next mount. |
 | `autoSaveSelectionOnBlur` | Enables or disables selection auto-save. |
 | `enableInputRules` | Enables or disables markdown-style input rules. |
+| `enableTabKey` | Enables or disables Tab and Shift+Tab behavior. |
+| `textDirection` | Switches the editor between `'left to right'` and `'right to left'`. |
 
-Structural properties such as `document`, `content`, `extensions`, and `clipboard` cannot be changed after creation. To change them, destroy the editor and create a new one.
+## Getting the selection context
+
+Use `getSelectionContext()` to read the formatting marks and the structural node at the current selection. This is useful for keeping a toolbar in sync with the cursor.
+
+```js
+var context = editor.getSelectionContext();
+```
+
+`getSelectionContext()` returns a `SelectionContext` object with two properties:
+
+| Property | Description |
+|----------|-------------|
+| `marks` | The marks at the start of the selection. Each entry has a `type`, its `attrs`, and a `state`. |
+| `node` | The focused structural node, or `null` when the selection does not focus one (for example, after a select-all). |
+
+A `state` is `'active'` when the mark or node applies across the whole selection. A mark's state is `'mixed'` when its attributes differ, or it is missing, in part of the selection. A node's state is `'mixed'` when the selection starts in the focused node and ends in a different structural node.
+
+The `node` property is a `SelectionNode` with these properties:
+
+| Property | Description |
+|----------|-------------|
+| `type` | The node type name, such as `paragraph` or `bulletList`. |
+| `attrs` | The attributes of the node. |
+| `state` | `'active'` or `'mixed'`. |
+| `listDepth` | The nesting level of a list node. It is set only for `bulletList`, `orderedList`, and `taskList`. The outermost list is `0`, and a list nested directly inside it is `1`. |
+| `parent` | The nearest structural ancestor, as another `SelectionNode`. Following `parent` walks outward through the hierarchy. Wrapper nodes such as `listItem`, `taskItem`, `tableCell`, `tableRow`, `collapsibleHeader`, and `collapsibleBody` are skipped. |
+
+```js
+// Cursor in a paragraph inside a bullet list nested in another bullet list
+var node = editor.getSelectionContext().node;
+
+console.log(node.type);                     // 'paragraph'
+console.log(node.parent.type);              // 'bulletList'
+console.log(node.parent.listDepth);         // 1
+console.log(node.parent.parent.type);       // 'bulletList'
+console.log(node.parent.parent.listDepth);  // 0
+```

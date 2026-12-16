@@ -55,10 +55,13 @@ editor.mount(document.getElementById('editor'));
 
 | Command | Description |
 |---------|-------------|
-| `toggleBold()` | Toggles bold formatting on the current selection. |
+| `toggleBold({ removeWhenPresent }?)` | Toggles bold formatting on the current selection. By default (`removeWhenPresent: true`), bold is removed if any part of the selection is bold. Set `removeWhenPresent` to `false` to remove bold only when the whole selection is bold. Otherwise, bold is applied to the whole selection. |
 
 ```js
 editor.commands.toggleBold();
+
+// Apply bold to the whole selection when only part of it is bold
+editor.commands.toggleBold({ removeWhenPresent: false });
 ```
 
 ## Keyboard shortcut
