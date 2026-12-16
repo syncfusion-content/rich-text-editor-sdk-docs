@@ -119,14 +119,32 @@ The `gripperSelect` and `gripperHover` callbacks report gripper activity. You ca
 | `gripperHover` | `tablePath`, `row`, and `col`. All three are `null` when the pointer leaves the table. |
 
 ```ts
-const editor = HeadlessEditor.create({
-    extensions: [
-        tableExtension.configure({
-            gripperSelect: (args) => console.log(args.gripper, args.selected),
-            gripperHover: (args) => console.log(args.row, args.col)
-        })
-    ]
-});
+import * as React from 'react';
+import { useRef, useEffect } from 'react';
+import { HeadlessEditor, tableExtension } from '@syncfusion/ej2-headless-editor';
+
+function App() {
+    const editorRef = useRef(null);
+
+    useEffect(() => {
+        const editor = HeadlessEditor.create({
+            extensions: [
+                tableExtension.configure({
+                    gripperSelect: (args) => console.log(args.gripper, args.selected),
+                    gripperHover: (args) => console.log(args.row, args.col)
+                })
+            ]
+        });
+        if (editorRef.current) {
+            editor.mount(editorRef.current);
+        }
+        return () => editor.destroy();
+    }, []);
+
+    return <div ref={editorRef}></div>;
+}
+
+export default App;
 ```
 
 ## Quick insert

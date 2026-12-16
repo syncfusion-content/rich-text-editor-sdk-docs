@@ -134,18 +134,36 @@ When a handler sets `cancel` to `true`, no transaction is created, `editor.execu
 Subscribe with the `beforeCommandExecute` and `commandExecuted` callbacks in the editor configuration:
 
 ```ts
-const editor = HeadlessEditor.create({
-    extensions: [basicExtensions],
-    beforeCommandExecute: (args) => {
-        // Block formatting commands while a review is in progress.
-        if (args.name === 'toggleBold') {
-            args.cancel = true;
+import * as React from 'react';
+import { useRef, useEffect } from 'react';
+import { HeadlessEditor, basicExtensions } from '@syncfusion/ej2-headless-editor';
+
+function App() {
+    const editorRef = useRef(null);
+
+    useEffect(() => {
+        const editor = HeadlessEditor.create({
+            extensions: [basicExtensions],
+            beforeCommandExecute: (args) => {
+                // Block formatting commands while a review is in progress.
+                if (args.name === 'toggleBold') {
+                    args.cancel = true;
+                }
+            },
+            commandExecuted: (args) => {
+                console.log(`Command executed: ${args.name}`, args.payload);
+            }
+        });
+        if (editorRef.current) {
+            editor.mount(editorRef.current);
         }
-    },
-    commandExecuted: (args) => {
-        console.log(`Command executed: ${args.name}`, args.payload);
-    }
-});
+        return () => editor.destroy();
+    }, []);
+
+    return <div ref={editorRef}></div>;
+}
+
+export default App;
 ```
 
 You can also subscribe on a live editor with `editor.on(eventName, handler)`. It returns a disposable. Call `dispose()` on it to unsubscribe.

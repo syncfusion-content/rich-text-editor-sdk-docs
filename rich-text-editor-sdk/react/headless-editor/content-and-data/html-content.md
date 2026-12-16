@@ -90,14 +90,31 @@ The HTML returned by `getHtml()` is serialized according to the same schema and 
 Register `inlineStylesExportExtension` to enable it:
 
 ```ts
+import * as React from 'react';
+import { useRef, useEffect } from 'react';
 import { HeadlessEditor, basicExtensions, inlineStylesExportExtension } from '@syncfusion/ej2-headless-editor';
 
-const editor = HeadlessEditor.create({
-    content: '<h1>Welcome</h1><p>Hello <strong>world</strong></p>',
-    extensions: [basicExtensions, inlineStylesExportExtension]
-});
+function App() {
+    const editorRef = useRef(null);
 
-const html: string = await editor.getHtmlWithInlineStyles();
+    useEffect(() => {
+        const editor = HeadlessEditor.create({
+            content: '<h1>Welcome</h1><p>Hello <strong>world</strong></p>',
+            extensions: [basicExtensions, inlineStylesExportExtension]
+        });
+        if (editorRef.current) {
+            editor.mount(editorRef.current);
+        }
+        editor.getHtmlWithInlineStyles().then((html) => {
+            console.log(html);
+        });
+        return () => editor.destroy();
+    }, []);
+
+    return <div ref={editorRef}></div>;
+}
+
+export default App;
 ```
 
 By default, the method uses the bundled Tailwind 3 content styles. Pass options to use your own styles:
@@ -108,9 +125,11 @@ By default, the method uses the bundled Tailwind 3 content styles. Pass options 
 | `inlineCss` | CSS text applied after all stylesheets, so its rules override them. |
 
 ```ts
-const html: string = await editor.getHtmlWithInlineStyles({
+editor.getHtmlWithInlineStyles({
     stylesheets: ['https://example.com/content.css'],
     inlineCss: '.e-headless-editor h1 { color: teal; }'
+}).then((html) => {
+    console.log(html);
 });
 ```
 

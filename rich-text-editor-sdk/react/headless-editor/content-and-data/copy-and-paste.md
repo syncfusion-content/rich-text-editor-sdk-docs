@@ -80,14 +80,30 @@ The detected source is available to the customization hooks described in the nex
 When `markdownExtension` is registered, pasted plain text that looks like Markdown, such as `# Heading`, `- item`, or `**bold**`, is converted to rich content instead of being inserted as literal text. If the clipboard also carries rich HTML, the HTML is used. Set `enablePasteConversion` to `false` in the `markdownExtension` options to insert the text literally:
 
 ```ts
+import * as React from 'react';
+import { useRef, useEffect } from 'react';
 import { HeadlessEditor, basicExtensions, markdownExtension } from '@syncfusion/ej2-headless-editor';
 
-const editor = HeadlessEditor.create({
-    extensions: [
-        basicExtensions,
-        markdownExtension.configure({ enablePasteConversion: false })
-    ]
-});
+function App() {
+    const editorRef = useRef(null);
+
+    useEffect(() => {
+        const editor = HeadlessEditor.create({
+            extensions: [
+                basicExtensions,
+                markdownExtension.configure({ enablePasteConversion: false })
+            ]
+        });
+        if (editorRef.current) {
+            editor.mount(editorRef.current);
+        }
+        return () => editor.destroy();
+    }, []);
+
+    return <div ref={editorRef}></div>;
+}
+
+export default App;
 ```
 
 ## Customizing Paste
