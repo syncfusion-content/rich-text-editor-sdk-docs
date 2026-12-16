@@ -125,16 +125,14 @@ export default {
 
 ### Step 3: Register component tools
 
-Set the `enableWebMcp` property to `true` to register the component's available tools with the WebMCP runtime.
-
-When `enableWebMcp` is enabled, the WebMCP module registers the Rich Text Editor's supported tools with the WebMCP runtime (`document.modelContext`) and they become discoverable by authorized WebMCP clients.
+The WebMCP module registers the Rich Text Editor's supported tools with the WebMCP runtime (`document.modelContext`) and they become discoverable by authorized WebMCP clients.
 
 An AI assistant can discover these tools and invoke them based on user prompts.
 
 {% tabs %}
 {% highlight html hl_lines="6 7 8 9 10 11 12" tabtitle="Composition API (~/src/App.vue)" %}
 <template>
-  <ejs-richtexteditor ref="defaultRTE" :enableWebMcp="enableWebMcp" :webMcpSettings="webMcpSettings"
+  <ejs-richtexteditor ref="defaultRTE" :webMcpSettings="webMcpSettings"
       :toolbarSettings="toolbarSettings">
   </ejs-richtexteditor>
 </template>
@@ -143,8 +141,6 @@ An AI assistant can discover these tools and invoke them based on user prompts.
 import { provide } from "vue";
 import { RichTextEditorComponent as EjsRichtexteditor, Toolbar, Link, Image, Table,
          QuickToolbar, HtmlEditor, WebMcpRichTextEditor } from '@syncfusion/ej2-vue-richtexteditor';
-
-const enableWebMcp = true;
 
 const webMcpSettings = {
     name: 'editor',
@@ -169,7 +165,7 @@ provide('richtexteditor', [Toolbar, Link, Image, Table, QuickToolbar, HtmlEditor
 {% endhighlight %}
 {% highlight html tabtitle="Options API (~/src/App.vue)" %}
 <template>
-  <ejs-richtexteditor ref="defaultRTE" :enableWebMcp="enableWebMcp" :webMcpSettings="webMcpSettings"
+  <ejs-richtexteditor ref="defaultRTE" :webMcpSettings="webMcpSettings"
       :toolbarSettings="toolbarSettings">
   </ejs-richtexteditor>
 </template>
@@ -182,7 +178,6 @@ export default {
     components: { 'ejs-richtexteditor': RichTextEditorComponent },
     data: function () {
         return {
-            enableWebMcp: true,
             webMcpSettings: {
                 name: 'editor',
                 tools: ['getContent', 'getSelectedHtml', 'selectAllContent', 'insertContent',
@@ -233,7 +228,7 @@ The `beforeWebMcpToolExecute` event is triggered before a tool is executed. This
 {% tabs %}
 {% highlight html hl_lines="15 16 17 18 19 20 21 22 23 24 25" tabtitle="Composition API (~/src/App.vue)" %}
 <template>
-  <ejs-richtexteditor ref="defaultRTE" :enableWebMcp="enableWebMcp" :webMcpSettings="webMcpSettings"
+  <ejs-richtexteditor ref="defaultRTE" :webMcpSettings="webMcpSettings"
       :toolbarSettings="toolbarSettings" :beforeWebMcpToolExecute="onBeforeWebMcpToolExecute">
   </ejs-richtexteditor>
 </template>
@@ -242,8 +237,6 @@ The `beforeWebMcpToolExecute` event is triggered before a tool is executed. This
 import { provide } from "vue";
 import { RichTextEditorComponent as EjsRichtexteditor, Toolbar, Link, Image, Table,
          QuickToolbar, HtmlEditor, WebMcpRichTextEditor } from '@syncfusion/ej2-vue-richtexteditor';
-
-const enableWebMcp = true;
 
 const webMcpSettings = {
     name: 'editor',
@@ -280,7 +273,7 @@ provide('richtexteditor', [Toolbar, Link, Image, Table, QuickToolbar, HtmlEditor
 {% endhighlight %}
 {% highlight html tabtitle="Options API (~/src/App.vue)" %}
 <template>
-  <ejs-richtexteditor ref="defaultRTE" :enableWebMcp="enableWebMcp" :webMcpSettings="webMcpSettings"
+  <ejs-richtexteditor ref="defaultRTE" :webMcpSettings="webMcpSettings"
       :toolbarSettings="toolbarSettings" :beforeWebMcpToolExecute="onBeforeWebMcpToolExecute">
   </ejs-richtexteditor>
 </template>
@@ -293,7 +286,6 @@ export default {
     components: { 'ejs-richtexteditor': RichTextEditorComponent },
     data: function () {
         return {
-            enableWebMcp: true,
             webMcpSettings: {
                 name: 'editor',
                 tools: ['getContent', 'getSelectedHtml', 'selectAllContent', 'insertContent',

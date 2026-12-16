@@ -103,9 +103,7 @@ richtexteditor.appendTo('#richtexteditor');
 
 ### Step 3: Register control tools
 
-Set the `enableWebMcp` property to `true` to register the control's available tools with the WebMCP runtime.
-
-When `enableWebMcp` is enabled, the WebMCP module registers the Rich Text Editor's supported tools with the WebMCP runtime (`document.modelContext`) and they become discoverable by authorized WebMCP clients.
+The WebMCP module registers the Rich Text Editor's supported tools with the WebMCP runtime (`document.modelContext`) and they become discoverable by authorized WebMCP clients.
 
 An AI assistant can discover these tools and invoke them based on user prompts.
 
@@ -116,7 +114,6 @@ ej.richtexteditor.RichTextEditor.Inject(ej.richtexteditor.Toolbar, ej.richtexted
     ej.richtexteditor.WebMcpRichTextEditor);
 
 var richtexteditor = new ej.richtexteditor.RichTextEditor({
-    enableWebMcp: true,
     webMcpSettings: {
         name: 'editor',
         tools: ['getContent', 'getSelectedHtml', 'selectAllContent', 'insertContent',
@@ -152,7 +149,6 @@ ej.richtexteditor.RichTextEditor.Inject(ej.richtexteditor.Toolbar, ej.richtexted
     ej.richtexteditor.WebMcpRichTextEditor);
 
 var richtexteditor = new ej.richtexteditor.RichTextEditor({
-    enableWebMcp: true,
     webMcpSettings: {
         name: 'editor',
         tools: ['getContent', 'getSelectedHtml', 'selectAllContent', 'insertContent',
@@ -191,7 +187,6 @@ ej.richtexteditor.RichTextEditor.Inject(ej.richtexteditor.Toolbar, ej.richtexted
     ej.richtexteditor.WebMcpRichTextEditor);
 
 var richtexteditor = new ej.richtexteditor.RichTextEditor({
-    enableWebMcp: true,
     webMcpSettings: {
         name: 'editor',
         tools: ['getContent', 'getSelectedHtml', 'selectAllContent', 'insertContent',

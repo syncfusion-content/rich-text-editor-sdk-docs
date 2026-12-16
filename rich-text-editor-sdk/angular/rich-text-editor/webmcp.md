@@ -94,9 +94,7 @@ export class AppComponent {
 
 ### Step 3: Register component tools
 
-Set the `enableWebMcp` property to `true` to register the component's available tools with the WebMCP runtime.
-
-When `enableWebMcp` is enabled, the WebMCP module registers the Rich Text Editor's supported tools with the WebMCP runtime (`document.modelContext`) and they become discoverable by authorized WebMCP clients.
+The WebMCP module registers the Rich Text Editor's supported tools with the WebMCP runtime (`document.modelContext`) and they become discoverable by authorized WebMCP clients.
 
 An AI assistant can discover these tools and invoke them based on user prompts.
 
@@ -112,7 +110,7 @@ import { RichTextEditorModule, ToolbarService, LinkService, ImageService, TableS
     ],
     standalone: true,
     selector: 'app-root',
-    template: `<ejs-richtexteditor id="editor" [enableWebMcp]="true" [webMcpSettings]="webMcpSettings"
+    template: `<ejs-richtexteditor id="editor" [webMcpSettings]="webMcpSettings"
         [toolbarSettings]="tools"></ejs-richtexteditor>`,
     providers: [ToolbarService, LinkService, ImageService, TableService,
                  QuickToolbarService, HtmlEditorService, WebMcpRichTextEditorService]
@@ -155,7 +153,7 @@ import { RichTextEditorModule, ToolbarService, LinkService, ImageService, TableS
     ],
     standalone: true,
     selector: 'app-root',
-    template: `<ejs-richtexteditor id="editor" [enableWebMcp]="true" [webMcpSettings]="webMcpSettings"
+    template: `<ejs-richtexteditor id="editor" [webMcpSettings]="webMcpSettings"
         [toolbarSettings]="tools"></ejs-richtexteditor>`,
     providers: [ToolbarService, LinkService, ImageService, TableService,
                  QuickToolbarService, HtmlEditorService, WebMcpRichTextEditorService]
@@ -201,7 +199,7 @@ import { RichTextEditorModule, ToolbarService, LinkService, ImageService, TableS
     ],
     standalone: true,
     selector: 'app-root',
-    template: `<ejs-richtexteditor id="editor" [enableWebMcp]="true" [webMcpSettings]="webMcpSettings"
+    template: `<ejs-richtexteditor id="editor" [webMcpSettings]="webMcpSettings"
         [toolbarSettings]="tools" (beforeWebMcpToolExecute)="onBeforeWebMcpToolExecute($event)"></ejs-richtexteditor>`,
     providers: [ToolbarService, LinkService, ImageService, TableService,
                  QuickToolbarService, HtmlEditorService, WebMcpRichTextEditorService]

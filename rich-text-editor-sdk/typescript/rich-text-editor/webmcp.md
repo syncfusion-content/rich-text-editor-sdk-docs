@@ -86,9 +86,7 @@ editor.appendTo('#editor');
 
 ### Step 3: Register control tools
 
-Set the `enableWebMcp` property to `true` to register the control's available tools with the WebMCP runtime.
-
-When `enableWebMcp` is enabled, the WebMCP module registers the Rich Text Editor's supported tools with the WebMCP runtime (`document.modelContext`) and they become discoverable by authorized WebMCP clients.
+The WebMCP module registers the Rich Text Editor's supported tools with the WebMCP runtime (`document.modelContext`) and they become discoverable by authorized WebMCP clients.
 
 An AI assistant can discover these tools and invoke them based on user prompts.
 
@@ -108,7 +106,6 @@ const webMcpSettings: RichTextEditorWebMcpSettingsModel = {
 };
 
 const editor: RichTextEditor = new RichTextEditor({
-    enableWebMcp: true,
     webMcpSettings: webMcpSettings,
     toolbarSettings: {
         items: ['Bold', 'Italic', 'Underline', '|', 'Formats', 'Alignments', '|',
@@ -144,7 +141,6 @@ const webMcpSettings: RichTextEditorWebMcpSettingsModel = {
 };
 
 const editor: RichTextEditor = new RichTextEditor({
-    enableWebMcp: true,
     webMcpSettings: webMcpSettings,
     toolbarSettings: {
         items: ['Bold', 'Italic', 'Underline', '|', 'Formats', 'Alignments', '|',
@@ -197,7 +193,6 @@ const onBeforeWebMcpToolExecute = (args: WebMcpToolExecuteEventArgs): void => {
 };
 
 const editor: RichTextEditor = new RichTextEditor({
-    enableWebMcp: true,
     webMcpSettings: webMcpSettings,
     beforeWebMcpToolExecute: onBeforeWebMcpToolExecute,
     toolbarSettings: {

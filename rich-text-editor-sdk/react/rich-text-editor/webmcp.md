@@ -91,9 +91,7 @@ export default App;
 
 ### Step 3: Register component tools
 
-Set the `enableWebMcp` property to `true` to register the component's available tools with the WebMCP runtime.
-
-When `enableWebMcp` is enabled, the WebMCP module registers the Rich Text Editor's supported tools with the WebMCP runtime (`document.modelContext`) and they become discoverable by authorized WebMCP clients.
+The WebMCP module registers the Rich Text Editor's supported tools with the WebMCP runtime (`document.modelContext`) and they become discoverable by authorized WebMCP clients.
 
 An AI assistant can discover these tools and invoke them based on user prompts.
 
@@ -102,8 +100,6 @@ import { HtmlEditor, Image, Inject, Link, QuickToolbar, RichTextEditorComponent,
 import * as React from 'react';
 
 class App extends React.Component<{}, {}> {
-    public enableWebMcp: boolean = true;
-
     public webMcpSettings: RichTextEditorWebMcpSettingsModel = {
         name: 'editor',
         tools: ['getContent', 'getSelectedHtml', 'selectAllContent', 'insertContent',
@@ -120,7 +116,7 @@ class App extends React.Component<{}, {}> {
 
     public render() {
         return (
-            <RichTextEditorComponent enableWebMcp={this.enableWebMcp} webMcpSettings={this.webMcpSettings}
+            <RichTextEditorComponent webMcpSettings={this.webMcpSettings}
                 toolbarSettings={this.toolbarSettings}>
                 <Inject services={[Toolbar, Link, Image, Table, QuickToolbar, HtmlEditor, WebMcpRichTextEditor]} />
             </RichTextEditorComponent>
@@ -145,8 +141,6 @@ import { HtmlEditor, Image, Inject, Link, QuickToolbar, RichTextEditorComponent,
 import * as React from 'react';
 
 class App extends React.Component<{}, {}> {
-    public enableWebMcp: boolean = true;
-
     public webMcpSettings: RichTextEditorWebMcpSettingsModel = {
         name: 'editor',
         tools: ['getContent', 'getSelectedHtml', 'selectAllContent', 'insertContent',
@@ -163,7 +157,7 @@ class App extends React.Component<{}, {}> {
 
     public render() {
         return (
-            <RichTextEditorComponent enableWebMcp={this.enableWebMcp} webMcpSettings={this.webMcpSettings}
+            <RichTextEditorComponent webMcpSettings={this.webMcpSettings}
                 toolbarSettings={this.toolbarSettings}>
                 <Inject services={[Toolbar, Link, Image, Table, QuickToolbar, HtmlEditor, WebMcpRichTextEditor]} />
             </RichTextEditorComponent>
@@ -191,8 +185,6 @@ import { HtmlEditor, Image, Inject, Link, QuickToolbar, RichTextEditorComponent,
 import * as React from 'react';
 
 class App extends React.Component<{}, {}> {
-    public enableWebMcp: boolean = true;
-
     public webMcpSettings: RichTextEditorWebMcpSettingsModel = {
         name: 'editor',
         tools: ['getContent', 'getSelectedHtml', 'selectAllContent', 'insertContent',
@@ -222,7 +214,7 @@ class App extends React.Component<{}, {}> {
 
     public render() {
         return (
-            <RichTextEditorComponent ref={(rte) => { this.rteObj = rte; }} enableWebMcp={this.enableWebMcp}
+            <RichTextEditorComponent ref={(rte) => { this.rteObj = rte; }}
                 webMcpSettings={this.webMcpSettings} toolbarSettings={this.toolbarSettings}
                 beforeWebMcpToolExecute={this.onBeforeWebMcpToolExecute}>
                 <Inject services={[Toolbar, Link, Image, Table, QuickToolbar, HtmlEditor, WebMcpRichTextEditor]} />
