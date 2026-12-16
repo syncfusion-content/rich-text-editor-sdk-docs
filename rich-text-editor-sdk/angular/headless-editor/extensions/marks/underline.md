@@ -93,10 +93,13 @@ export class App implements AfterViewInit, OnDestroy {
 
 | Command | Description |
 |---------|-------------|
-| `toggleUnderline()` | Toggles underline formatting on the current selection. |
+| `toggleUnderline({ removeWhenPresent }?)` | Toggles underline formatting on the current selection. By default (`removeWhenPresent: true`), underline is removed if any part of the selection is underlined. Set `removeWhenPresent` to `false` to remove underline only when the whole selection is underlined. Otherwise, underline is applied to the whole selection. |
 
 ```ts
 this.editor.commands.toggleUnderline();
+
+// Apply underline to the whole selection when only part of it is underlined
+this.editor.commands.toggleUnderline({ removeWhenPresent: false });
 ```
 
 ## Keyboard shortcut
@@ -112,4 +115,4 @@ The Underline mark supports `++text++` syntax for inline conversion.
 ```text
 Type:    ++draft++
 Result:  <u>draft</u>
-```
+```
