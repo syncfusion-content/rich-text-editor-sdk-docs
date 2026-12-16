@@ -15,13 +15,13 @@ appliesto: UI Component Suite, Rich Text Editor SDK
 
 ## Register the preset
 
-```jsx
+```ts
 import * as React from 'react';
 import { useRef, useEffect } from 'react';
 import { HeadlessEditor, basicExtensions } from '@syncfusion/ej2-headless-editor';
 
 function App() {
-    const editorRef = useRef(null);
+    const editorRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         const editor = HeadlessEditor.create({
@@ -41,7 +41,7 @@ export default App;
 
 All commands, keyboard shortcuts, and input rules contributed by the composed extensions become available immediately:
 
-```js
+```ts
 editor.commands.toggleBold();
 editor.commands.setHeading({ level: 2 });
 editor.commands.undo();
@@ -64,13 +64,13 @@ I> `basicExtensions` does not include every available node extension, such as `t
 
 You can combine `basicExtensions` with additional individual extensions:
 
-```jsx
+```ts
 import * as React from 'react';
 import { useRef, useEffect } from 'react';
 import { HeadlessEditor, basicExtensions, tableExtension, imageExtension } from '@syncfusion/ej2-headless-editor';
 
 function App() {
-    const editorRef = useRef(null);
+    const editorRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         const editor = HeadlessEditor.create({
@@ -92,13 +92,13 @@ export default App;
 
 If you need full control over which node types and behavior are available, register the required extensions individually instead of using the preset:
 
-```jsx
+```ts
 import * as React from 'react';
 import { useRef, useEffect } from 'react';
 import { HeadlessEditor, documentExtension, paragraphExtension, textExtension } from '@syncfusion/ej2-headless-editor';
 
 function App() {
-    const editorRef = useRef(null);
+    const editorRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         const editor = HeadlessEditor.create({

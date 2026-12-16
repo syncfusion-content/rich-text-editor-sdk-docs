@@ -60,7 +60,7 @@ The `list` extension supports custom HTML attributes for both the list container
 | `outdentListItem()` | Outdents the active list item to the parent list level or converts it back to a standard block. |
 
 
-```js
+```ts
 // Toggle default bullet list (disc)
 editor.commands.toggleBulletList();
 

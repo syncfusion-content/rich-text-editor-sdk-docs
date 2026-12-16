@@ -24,9 +24,11 @@ A node is one element in the document tree. Every node has:
 
 A text node has a `text` string and no `children`.
 
-```js
+```ts
+import { EditorNode, TextNode } from '@syncfusion/ej2-headless-editor';
+
 // A block node — has children.
-const heading = {
+const heading: EditorNode = {
     type: 'heading',
     attrs: { level: 2 },
     marks: [],
@@ -36,12 +38,12 @@ const heading = {
             attrs: {},
             marks: [],
             text: 'Section title'
-        }
+        } as TextNode
     ]
 };
 
 // A text node — has a text string, no children.
-const text = {
+const text: TextNode = {
     type: 'text',
     attrs: {},
     marks: [],
@@ -64,8 +66,8 @@ The `group` field on a node's `NodeDefinition` (`'block'`, `'inline'`, `'contain
 
 Every node has an `attrs` property. The schema decides which keys exist on a given node type and what each key's value type is. A heading has a `level` number. A link has an `href` string. A list item may have a `listType`.
 
-```js
-const heading = {
+```ts
+{
     type: 'heading',
     attrs: { level: 2 },
     marks: [],
@@ -77,7 +79,7 @@ const heading = {
             text: 'Section title'
         }
     ]
-};
+}
 ```
 
 ## Mark
@@ -89,8 +91,10 @@ A mark has:
 - `type`: The mark's name,
 - `attrs`: Mark-specific values such as an `href` for a link or a `color` for text color.
 
-```js
-const link = {
+```ts
+import { Mark } from '@syncfusion/ej2-headless-editor';
+
+const link: Mark = {
     type: 'link',
     attrs: {
         href: 'https://example.com',
@@ -106,13 +110,13 @@ A text node carries its marks in the `marks` array. Adjacent text nodes can carr
 
 Marks have the same shape as node attributes: a `type` and an `attrs` property. The mark's `type` selects the formatting (`'bold'`, `'italic'`, `'link'`, `'underline'`, …), and the `attrs` carry the values the mark needs.
 
-```js
-const textColor = {
+```ts
+const textColor: Mark = {
     type: 'textColor',
     attrs: { color: '#ff0000' }
 };
 
-const highlight = {
+const highlight: Mark = {
     type: 'highlight',
     attrs: { color: '#fff176' }
 };
@@ -129,9 +133,9 @@ A document is composed in two layers:
 
 Most blocks (paragraphs, headings) accept only inline content. A few blocks (list items, table cells, callouts) accept other blocks inside them. The schema's content rule is what determines this.
 
-```js
+```ts
 // A paragraph that mixes bold and plain text:
-const paragraph = {
+{
     type: 'paragraph',
     attrs: {},
     marks: [],
@@ -149,5 +153,5 @@ const paragraph = {
             text: 'and plain text.'
         }
     ]
-};
+}
 ```

@@ -30,7 +30,7 @@ The `toLowerCaseExtension` registers the `toLowerCase` command, which transforms
 |---------|-------------|
 | `toLowerCase()` | Converts the literal text characters of the current selection to lowercase. |
 
-```js
+```ts
 // Convert the current selection to lowercase
 editor.commands.toLowerCase();
 ```

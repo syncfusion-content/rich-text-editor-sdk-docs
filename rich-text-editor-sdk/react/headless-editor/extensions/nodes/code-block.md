@@ -68,13 +68,13 @@ Use `.configure()` to apply custom settings:
 | `clearCodeBlock()` | Clears the code block formatting, converting it back to a standard paragraph. |
 | `exitCode()` | Exits the code block and creates a new paragraph below it. |
 
-```js
+```ts
 // Convert block to a TypeScript code block
 editor.commands.setCodeBlock({ language: 'typescript' });
 
 // Change the active code block's language
 editor.commands.setCodeBlockLanguage({ language: 'javascript' });
-editor.mount(document.getElementById('editor'));
+editor.mount(document.getElementById('editor') as HTMLElement);
 ```
 
 ## Keyboard shortcuts

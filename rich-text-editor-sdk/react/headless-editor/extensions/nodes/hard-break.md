@@ -43,7 +43,7 @@ The `hardBreak` extension exposes an `htmlAttributes` option that adds custom HT
 |---------|--------------|
 | `setHardBreak()` | Inserts a hard line break (`<br>`) at the current selection, maintaining the current paragraph or block context. |
 
-```js
+```ts
 editor.commands.setHardBreak();
 ```
 

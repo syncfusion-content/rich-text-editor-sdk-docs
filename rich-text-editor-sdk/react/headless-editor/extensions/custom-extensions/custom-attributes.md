@@ -25,13 +25,13 @@ Use the `attrs` field on `NodeDefinition` and `MarkDefinition` to declare the ty
 
 ## Example attribute definitions
 
-```js
-import { defineExtension, NodeContent } from '@syncfusion/ej2-headless-editor';
+```ts
+import { defineExtension, AttributeDefinition, NodeContent } from '@syncfusion/ej2-headless-editor';
 
 const customBlockExtension = defineExtension({
     name: 'customBlock',
     nodes() {
-        const blockAttrs = [
+        const blockAttrs: AttributeDefinition[] = [
             { name: 'variant', type: 'enum', default: 'primary',
               values: ['primary', 'secondary'] }
         ];

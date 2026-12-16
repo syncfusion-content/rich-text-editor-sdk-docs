@@ -15,16 +15,11 @@ Use the `keyboardShortcuts` field on `ExtensionConfig` to bind a key combination
 
 ## What you write
 
-```js
-const extension = defineExtension({
-    name: 'my-extension',
-    keyboardShortcuts() {
-        return { 'Mod-z': () => true };
-    }
-});
+```ts
+keyboardShortcuts?: (this: ExtensionScope<TOptions>) => Record<string, () => boolean>
 ```
 
-The option returns an object that maps key names to handler functions, a map from key name to handler. Each handler runs a command and returns `true` when it handled the key, or `false` to let the next handler try.
+The option returns a map from key name to handler. Each handler runs a command and returns `true` when it handled the key, or `false` to let the next handler try.
 
 ## Key names
 
@@ -44,8 +39,8 @@ The `Mod-` prefix lets the same binding work cross-platform without writing two 
 
 A handler is a zero-arg function that returns `true` when it handled the key, or `false` to let the next handler run:
 
-```js
-const handler = () => true;
+```ts
+() => boolean
 ```
 
 Return `true` after a successful command so the editor knows the key was used. Return `false` if you want the key event to keep flowing to other handlers.
@@ -54,7 +49,7 @@ Return `true` after a successful command so the editor knows the key was used. R
 
 The editor already ships with a `toggleBold` command. Bind a custom shortcut to it without touching the built-in `Mod-b` binding:
 
-```js
+```ts
 import { defineExtension } from '@syncfusion/ej2-headless-editor';
 
 const extraShortcutsExtension = defineExtension({

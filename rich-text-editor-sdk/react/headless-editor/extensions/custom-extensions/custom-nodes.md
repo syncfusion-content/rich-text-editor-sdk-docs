@@ -15,16 +15,11 @@ Use the `nodes` field on `ExtensionConfig` to add a new node type to the editor'
 
 ## What you write
 
-```js
-const extension = defineExtension({
-    name: 'my-extension',
-    nodes() {
-        return [/* NodeDefinition objects */];
-    }
-});
+```ts
+nodes?: (this: ExtensionScope<TOptions>) => NodeDefinition[]
 ```
 
-The contributor returns an array of `NodeDefinition` objects, the list of node definitions the extension adds to the editor. Each returned `NodeDefinition` must have a unique `name`.
+The contributor returns the list of node definitions the extension adds to the editor. Each returned `NodeDefinition` must have a unique `name`.
 
 ## `NodeDefinition` shape
 
@@ -39,12 +34,15 @@ The contributor returns an array of `NodeDefinition` objects, the list of node d
 
 ## Example: a custom `callout` block
 
-The callout options are `defaultVariant` (`'info'`, `'warning'` or `'error'`) and an optional `htmlAttributes` object of string values.
-
-```js
+```ts
 import { defineExtension, NodeContent } from '@syncfusion/ej2-headless-editor';
 
-const calloutExtension = defineExtension({
+interface CalloutOptions {
+    defaultVariant: 'info' | 'warning' | 'error';
+    htmlAttributes?: Readonly<Record<string, string>>;
+}
+
+const calloutExtension = defineExtension<CalloutOptions>({
     name: 'callout',
     priority: 10,
     defineOptions: () => ({ defaultVariant: 'info', htmlAttributes: {} }),

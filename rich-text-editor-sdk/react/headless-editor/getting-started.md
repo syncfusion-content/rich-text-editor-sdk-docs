@@ -168,10 +168,10 @@ Now, you can start adding the React Headless Editor library in the application. 
 
 {% tabs %}
 {% highlight ts tabtitle="App.tsx" %}
-{% include code-snippet/rich-text-editor-sdk/react/headless-editor/getting-started/app/app.tsx %}
+{% include code-snippet/rich-text-editor-sdk/react/headless-editor/getting-started/app/App.tsx %}
 {% endhighlight %}
 {% highlight js tabtitle="App.jsx" %}
-{% include code-snippet/rich-text-editor-sdk/react/headless-editor/getting-started/app/app.jsx %}
+{% include code-snippet/rich-text-editor-sdk/react/headless-editor/getting-started/app/App.jsx %}
 {% endhighlight %}
 {% highlight css tabtitle="App.css" %}
 

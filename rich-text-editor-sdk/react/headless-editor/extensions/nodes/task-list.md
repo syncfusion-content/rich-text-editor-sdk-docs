@@ -58,7 +58,7 @@ The `task-list` extension supports configuring container attributes, item attrib
 | `toggleTaskList({ keepMarks?, checked? })` | Toggles the task list container on the current selection. Accepts an optional `keepMarks` to retain active formatting marks, and `checked` to set the initial checked state of the new task items. |
 | `toggleTaskChecked({ pos? })` | Toggles the checked state of the active task item or the task item at the given document position. |
 
-```js
+```ts
 // Toggle task list on selection
 editor.commands.toggleTaskList();
 

@@ -44,7 +44,7 @@ I> When `config.enableTabKey` is `true`, the editor automatically registers `ind
 | `indent()` | Increases the indentation of the current block or selection by one step.|
 | `outdent()` | Decreases the indentation of the current block or selection by one step. When the block is already at the root indent, the call has no effect. |
 
-```js
+```ts
 // Increase indentation of the current block
 editor.commands.indent();
 

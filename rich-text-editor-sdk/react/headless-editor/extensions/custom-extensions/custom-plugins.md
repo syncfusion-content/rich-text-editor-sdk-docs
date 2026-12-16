@@ -15,16 +15,11 @@ Use the `plugins` field on `ExtensionConfig` to add a long-lived observer to the
 
 ## What you write
 
-```js
-const extension = defineExtension({
-    name: 'my-extension',
-    plugins() {
-        return [/* Plugin instances */];
-    }
-});
+```ts
+plugins?: (this: ExtensionScope<TOptions>) => readonly Plugin[]
 ```
 
-The option returns an array of `Plugin` instances, the list of plugins the extension adds. Each entry is a `Plugin` instance built with the `Plugin` constructor from the `prosemirror-state` package, imported directly.
+The option returns the list of plugins the extension adds. Each entry is a `Plugin` instance built with the `Plugin` constructor from the `prosemirror-state` package, imported directly.
 
 ## Import plugin
 
@@ -32,7 +27,7 @@ The option returns an array of `Plugin` instances, the list of plugins the exten
 
 Import it directly in your extension:
 
-```js
+```ts
 import { Plugin } from 'prosemirror-state';
 ```
 
@@ -40,7 +35,7 @@ import { Plugin } from 'prosemirror-state';
 
 The following plugin watches the editor's focus and blur events and logs them. It is mounted by the editor and lives for the life of the editor instance.
 
-```js
+```ts
 import { defineExtension } from '@syncfusion/ej2-headless-editor';
 import { Plugin } from 'prosemirror-state';
 

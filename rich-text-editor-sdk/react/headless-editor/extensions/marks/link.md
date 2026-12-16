@@ -59,7 +59,7 @@ The `link` extension exposes the following options. Use `.configure()` to set th
 | `rel` | `string` | No | Link relationship metadata (e.g., `noopener noreferrer`). |
 | `displayText` | `string` | No | When provided, the current selection is replaced with this text in the same transaction so the link mark wraps the new text. |
 
-```js
+```ts
 // Add a link to the current selection
 editor.commands.setLink({ href: 'https://example.com' });
 

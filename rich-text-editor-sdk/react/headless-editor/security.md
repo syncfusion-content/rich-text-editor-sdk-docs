@@ -25,11 +25,11 @@ Pasted HTML is sanitized before it is parsed into the editor document. The sanit
 
 Application clipboard transformations run after the built-in sanitizer:
 
-```js
-const editor = HeadlessEditor.create({
+```ts
+const editor: HeadlessEditor = HeadlessEditor.create({
   extensions: [basicExtensions],
   clipboard: {
-    transformHTML: (html) => html.replace(/\sdata-source="external"/g, '')
+    transformHTML: (html: string) => html.replace(/\sdata-source="external"/g, '')
   }
 });
 ```
@@ -52,9 +52,11 @@ Sanitization is applied at the clipboard boundary before the content reaches the
 
 The `beforeFileUpload` event is raised before processing begins. The public event handler receives `BeforeFileUploadEventArgs` directly. Set `args.cancel` to `true` to reject a file before the upload starts.
 
-```js
-editor.on('beforeFileUpload', (args) => {
-  const allowedTypes = new Set(['image/jpeg', 'image/png']);
+```ts
+import type { BeforeFileUploadEventArgs } from '@syncfusion/ej2-headless-editor';
+
+editor.on<BeforeFileUploadEventArgs>('beforeFileUpload', (args) => {
+  const allowedTypes: Set<string> = new Set(['image/jpeg', 'image/png']);
 
   if (!allowedTypes.has(args.file.type) || args.file.size > 5 * 1024 * 1024) {
     args.cancel = true;
@@ -68,10 +70,10 @@ editor.on('beforeFileUpload', (args) => {
 
 The link command validates URLs before applying a link mark. It rejects empty values and dangerous protocols such as `javascript:`, `data:`, and `vbscript:`. Common safe protocols include `http:`, `https:`, `mailto:`, `tel:`, `ftp:`, relative paths, and in-page anchors.
 
-```js
+```ts
 import { HeadlessEditor, linkExtension } from '@syncfusion/ej2-headless-editor';
 
-const editor = HeadlessEditor.create({
+const editor: HeadlessEditor = HeadlessEditor.create({
   extensions: [linkExtension]
 });
 

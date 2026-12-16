@@ -66,16 +66,16 @@ The Headless Editor does not add ARIA roles or labels automatically. Add the fol
 
 The following example applies the recommended attributes:
 
-```jsx
+```ts
 import { useEffect, useRef } from 'react';
 import { HeadlessEditor, basicExtensions } from '@syncfusion/ej2-headless-editor';
 
 function AccessibleEditor() {
-    const containerRef = useRef(null);
+    const containerRef = useRef<HTMLDivElement>(null);
     const readOnly = true;
 
     useEffect(() => {
-        const editor = HeadlessEditor.create({
+        const editor: HeadlessEditor = HeadlessEditor.create({
             extensions: [basicExtensions],
             readOnly
         });
@@ -109,7 +109,7 @@ Use `aria-labelledby` when a visible label is available. If the editor changes t
 
 The editor supports keyboard shortcuts for formatting, headings, lists, links, undo, and redo. Custom shortcuts are defined through an extension’s `keyboardShortcuts` contributor.
 
-```js
+```ts
 import { HeadlessEditor, basicExtensions, defineExtension } from '@syncfusion/ej2-headless-editor';
 
 const customShortcutExtension = defineExtension({
@@ -122,7 +122,7 @@ const customShortcutExtension = defineExtension({
 	}
 });
 
-const editor = HeadlessEditor.create({
+const editor: HeadlessEditor = HeadlessEditor.create({
   extensions: [basicExtensions, customShortcutExtension]
 });
 ```
@@ -155,8 +155,8 @@ Use `contenteditable="false"` for controls inside a custom node that should not 
 
 The following custom node renders semantic `aside` content with an accessible label:
 
-```js
-import { HeadlessEditor, defineExtension, NodeContent, basicExtensions } from '@syncfusion/ej2-headless-editor';
+```ts
+import { defineExtension, NodeContent, basicExtensions } from '@syncfusion/ej2-headless-editor';
 
 const noteExtension = defineExtension({
 	name: 'accessible-note',
@@ -197,8 +197,8 @@ Custom node views control the DOM rendered for embedded content and widgets. Acc
 
 This node view exposes a live status message while keeping its content separate from the editable text:
 
-```js
-import { HeadlessEditor, basicExtensions, defineExtension, NodeContent } from '@syncfusion/ej2-headless-editor';
+```ts
+import { HeadlessEditor, basicExtensions, defineExtension, NodeContent, type DocumentRoot, type TextNode } from '@syncfusion/ej2-headless-editor';
 
 const noteExtension = defineExtension({
     name: 'accessible-note',

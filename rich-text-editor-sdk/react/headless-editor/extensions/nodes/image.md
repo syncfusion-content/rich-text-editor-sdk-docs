@@ -123,7 +123,7 @@ The optional `caption` payload for `addCaption` and `toggleCaption` is `CaptionP
 |-------|------|-------------|
 | `caption` | `string` | Initial text for the new caption. When omitted or whitespace-only, the placeholder text `Insert caption` is used. |
 
-```js
+```ts
 // Insert a single block image
 editor.commands.insertImage({
     src: 'https://example.com/photo.png',
@@ -159,7 +159,7 @@ editor.commands.addCaption();
 
 // Toggle a caption, seeding it with text when adding
 editor.commands.toggleCaption({ caption: 'Figure 1' });
-editor.mount(document.getElementById('editor'));
+editor.mount(document.getElementById('editor') as HTMLElement);
 ```
 
 ## Resize events

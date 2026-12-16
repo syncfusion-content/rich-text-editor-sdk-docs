@@ -27,7 +27,7 @@ Extensions are free to extend `ExtensionOptions` with their own fields, or to us
 
 Use the `defineOptions` factory on the extension config to return the default option values:
 
-```js
+```ts
 import { defineExtension } from '@syncfusion/ej2-headless-editor';
 
 const counterExtension = defineExtension({
@@ -45,22 +45,28 @@ const counterExtension = defineExtension({
 
 ## Typing options with a custom shape
 
-The shape returned by `defineOptions` is carried through `configure`, `extend`, and the runtime `ExtensionScope.options` field. For the counter below, the options are `start`, `step` and `max`, all numbers.
+For stronger typing, pass an explicit shape as the `TOptions` generic to `defineExtension`. The shape is then carried through `configure`, `extend`, and the runtime `ExtensionScope.options` field.
 
-```js
-const counterExtension = defineExtension({
+```ts
+interface CounterOptions {
+    start: number;
+    step: number;
+    max: number;
+}
+
+const counterExtension = defineExtension<CounterOptions>({
     name: 'counter',
     defineOptions: () => ({ start: 0, step: 1, max: 10 })
 });
 ```
 
-`configure` now accepts a partial options object with `start`, `step` and `max`.
+`configure` now accepts a `Partial<CounterOptions>`.
 
 ## Reading options at runtime
 
 Inside any contributor, read the current options through the `ExtensionScope` passed as `this`:
 
-```js
+```ts
 const counterExtension = defineExtension({
     name: 'counter',
     defineOptions: () => ({ start: 0, step: 1, max: 10 }),
@@ -84,7 +90,7 @@ The `this.options` field is read-only. To change an option at runtime, expose a 
 
 Consumers customize options with `configure`, which shallow-merges the supplied options over the defaults:
 
-```js
+```ts
 const customCounter = counterExtension.configure({
     start: 100,
     step: 5

@@ -30,7 +30,7 @@ The `toUpperCaseExtension` registers the `toUpperCase` command, which transforms
 |---------|-------------|
 | `toUpperCase()` | Converts the literal text characters of the current selection to UPPERCASE. |
 
-```js
+```ts
 // Convert the current selection to uppercase
 editor.commands.toUpperCase();
 ```

@@ -49,7 +49,7 @@ The `textAlign` extension exposes options for choosing which block types accept 
 | `setTextAlign({ align })` | Applies the specified alignment to the current block or selection. Accepted values: `left`, `center`, `right`, `justify`. |
 | `unsetTextAlign()` | Removes the alignment attribute from the current block or selection. |
 
-```js
+```ts
 // Apply center alignment to the current block
 editor.commands.setTextAlign({ align: 'center' });
 

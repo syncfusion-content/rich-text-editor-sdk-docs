@@ -49,7 +49,7 @@ The `undoRedo` extension exposes options for tuning the history stack:
 | `undo()` | Reverts the last change in the editor history. |
 | `redo()` | Re-applies the most recently undone change. |
 
-```js
+```ts
 // Undo the last change
 editor.commands.undo();
 

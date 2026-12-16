@@ -15,17 +15,15 @@ Use `ExtensionDefinition.extend(overrides)` to add, replace, or remove a contrib
 
 ## Signature
 
-```js
-ext.extend(overrides);
+```ts
+extend(overrides: Partial<ExtensionConfig<TOptions>>): ExtensionDefinition<TOptions>
 ```
-
-`overrides` is a partial `ExtensionConfig` object, and the call returns a new `ExtensionDefinition`.
 
 Unlike `configure`, which only replaces option values, `extend` can override any field in `ExtensionConfig` — including the contributor functions and lifecycle hooks.
 
 ## Basic example
 
-```js
+```ts
 import { defineExtension } from '@syncfusion/ej2-headless-editor';
 
 const baseExtension = defineExtension({
@@ -48,7 +46,7 @@ const loggedExtension = baseExtension.extend({
 
 `extend` returns a new `ExtensionDefinition`. The original definition is unchanged.
 
-```js
+```ts
 const baseExtension = defineExtension({ name: 'counter' });
 const prioritizedExtension = baseExtension.extend({ priority: 10 });
 
@@ -60,7 +58,7 @@ prioritizedExtension.config.priority; // 10
 
 `keyboardShortcuts` is merged rather than replaced when both the base and the override define it. The override is applied on top of the base, so the override can add or replace individual bindings without losing the base's bindings.
 
-```js
+```ts
 const baseExtension = defineExtension({
     name: 'demo',
     keyboardShortcuts() {

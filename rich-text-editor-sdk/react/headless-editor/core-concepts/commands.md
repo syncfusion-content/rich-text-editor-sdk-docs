@@ -28,7 +28,7 @@ There are three ways to call a command.
 
 The typed facade is the common path. Every command is exposed as a method on `editor.commands`. The method returns `true` when a change happened, `false` otherwise.
 
-```js
+```ts
 // Select the entire document.
 editor.commands.selectAll();
 
@@ -43,7 +43,7 @@ editor.commands.setSelection({ from: 1, to: 5 });
 
 Use `editor.execute(name, payload)` when the command name is dynamic (for example, when it comes from a configuration or a user action).
 
-```js
+```ts
 const commandName = 'selectAll';
 editor.execute(commandName);
 
@@ -57,7 +57,7 @@ The string form returns the same `boolean` as the typed facade.
 
 Use `editor.chain()` to run several commands as one atomic step. Every step is collected, availability-checked, and dispatched together as single action.
 
-```js
+```ts
 editor.chain()
     .setSelection({ from: 1, to: 5 })
     .insertText({ text: 'Hello' })
@@ -70,7 +70,7 @@ Chaining is described in brief here [Command chaining](#command-chaining).
 
 Use `editor.can()` to check whether a command would run successfully without changing state. This is the standard way to update toolbar and menu state.
 
-```js
+```ts
 if (editor.can().selectAll()) {
     // Enable the select-all action.
 }
@@ -84,7 +84,7 @@ if (editor.can().setSelection({ from: 1, to: 5 })) {
 
 You can also dry-run a whole chain with `editor.chain().<a>().<b>().canRun()`.
 
-```js
+```ts
 if (editor.chain().clearSelection().setSelection({ from: 1, to: 5 }).canRun()) {
     // Safe to run the same chain.
 }
@@ -101,7 +101,7 @@ if (editor.chain().clearSelection().setSelection({ from: 1, to: 5 }).canRun()) {
 
 `editor.chain().run()` returns a richer result:
 
-```js
+```ts
 const result = editor.chain().setSelection({ from: 1, to: 5 }).insertText({ text: 'Hi' }).run();
 
 if (result.success) {
@@ -133,7 +133,7 @@ When a handler sets `cancel` to `true`, no transaction is created, `editor.execu
 
 Subscribe with the `beforeCommandExecute` and `commandExecuted` callbacks in the editor configuration:
 
-```jsx
+```ts
 import * as React from 'react';
 import { useRef, useEffect } from 'react';
 import { HeadlessEditor, basicExtensions } from '@syncfusion/ej2-headless-editor';
@@ -168,7 +168,7 @@ export default App;
 
 You can also subscribe on a live editor with `editor.on(eventName, handler)`. It returns a disposable. Call `dispose()` on it to unsubscribe.
 
-```js
+```ts
 const subscription = editor.on('commandExecuted', (args) => {
     console.log(args.name);
 });
@@ -210,7 +210,7 @@ The mark toggle commands of the extensions (`toggleBold`, `toggleItalic`, `toggl
 | `true` (default) | Removes the mark if any part of the selection has it. |
 | `false` | Removes the mark only if every part of the selection has it. Otherwise, applies the mark across the whole selection. |
 
-```js
+```ts
 // Apply bold to the whole selection when only part of it is bold
 editor.commands.toggleBold({ removeWhenPresent: false });
 ```
@@ -238,7 +238,7 @@ editor.commands.toggleBold({ removeWhenPresent: false });
 
 `editor.chain()` collects commands and dispatches them as one atomic step. Every step is run through the same availability guard that a single-command execution would use.
 
-```js
+```ts
 editor.chain()
     .setSelection({ from: 1, to: 5 })
     .insertText({ text: 'Hello' })

@@ -69,7 +69,7 @@ You can change the placeholder after the editor is created, without recreating t
 | `getPlaceholder()` | Returns an object with the placeholder text currently used for each node type. A node type with no placeholder has an empty string. Changing the returned object does not change the editor. |
 | `setNodePlaceholder(placeholders)` | Sets the placeholder for specific node types. A string overrides the global placeholder for that node type, and `null` removes the override. Other node types are not changed. |
 
-```js
+```ts
 // Change the global placeholder
 editor.storage.placeholder.setPlaceholder('Start writing your article...');
 

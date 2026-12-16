@@ -15,16 +15,11 @@ Use the `marks` field on `ExtensionConfig` to add a new mark type to the editor.
 
 ## What you write
 
-```js
-const extension = defineExtension({
-    name: 'my-extension',
-    marks() {
-        return [/* MarkDefinition objects */];
-    }
-});
+```ts
+marks?: (this: ExtensionScope<TOptions>) => MarkDefinition[]
 ```
 
-The contributor returns an array of `MarkDefinition` objects, the list of mark definitions the extension adds to the editor. Each returned `MarkDefinition` must have a unique `name`.
+The contributor returns the list of mark definitions the extension adds to the editor. Each returned `MarkDefinition` must have a unique `name`.
 
 ## `MarkDefinition` shape
 
@@ -40,7 +35,7 @@ For a tour of the built-in marks, see [Text](../nodes/text).
 
 ## Example: a custom `highlight` mark
 
-```js
+```ts
 import { defineExtension } from '@syncfusion/ej2-headless-editor';
 
 const highlightExtension = defineExtension({
