@@ -21,7 +21,7 @@ The following example uses a file input to select a file and demonstrates upload
 
 {% tabs %}
 {% highlight ts tabtitle="App.tsx" %}
-{% include code-snippet/rich-text-editor-sdk/react/headless-editor/files-operation/app/App.tsx %}
+{% include code-snippet/rich-text-editor-sdk/react/headless-editor/files-operation/app/app.tsx %}
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
 {% include code-snippet/rich-text-editor-sdk/react/headless-editor/files-operation/index.html %}

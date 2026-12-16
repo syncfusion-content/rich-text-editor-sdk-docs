@@ -47,7 +47,7 @@ Use `audioSettings` to control which audio files users can insert, how they are 
 | `playback` | All `false` | Default `autoplay`, `loop` and `muted` options |
 | `uploadUrl`, `removeUrl`, `audioUrl` | `null` | Server endpoints, as for images |
 
-```tsx
+```ts
 import * as React from 'react';
 import {
     RichTextEditorUIComponent, audioExtension, basicExtension, AudioSettingsModel, ToolbarSettingsModel

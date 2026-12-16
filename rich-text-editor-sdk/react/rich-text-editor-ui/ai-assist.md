@@ -18,7 +18,7 @@ N> The samples on this page assume the package, a theme and the component are se
 
 Set `aiAssistSettings.provider` to a provider from `@syncfusion/ej2-interactive-chat`, such as `OpenAIProvider`, that points to your AI endpoint. Without a provider, prompts fail.
 
-```tsx
+```ts
 import * as React from 'react';
 import {
     RichTextEditorUIComponent, basicExtension, aiAssistExtension, AIAssistSettingsModel,
@@ -78,7 +78,7 @@ The AI Chat panel has three views: the chat, the chat history and Skills & conne
 
 Each quick action has an `id`, `text`, optional `iconCss`, the `prompt` sent, and a `context`: `'Selection'`, `'Document'`, `'None'` or `'Auto'`. Use `items` to make a submenu and `separator` to add a line.
 
-```tsx
+```ts
 import * as React from 'react';
 import {
     RichTextEditorUIComponent, aiAssistExtension, basicExtension, AIAssistSettingsModel,
@@ -137,7 +137,7 @@ Use the AI Assist events to check prompts before they are sent, handle failed re
 | `aiResponseError` | When a response fails | `messageId`, `prompt`, `error`, `code` |
 | `beforeCommandExecute` with `command` `'insertAIContent'` | Before a response is inserted. Set `cancel` to `true` to stop it | `command`, `value` (`content`, `mode` (`'Insert'` or `'Replace'`) and `messageId`), `cancel` |
 
-```tsx
+```ts
 import * as React from 'react';
 import {
     RichTextEditorUIComponent, aiAssistExtension, basicExtension, AIPromptSendEventArgs,

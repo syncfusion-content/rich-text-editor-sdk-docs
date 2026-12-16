@@ -19,10 +19,10 @@ N> The samples on this page assume the package, a theme and the component are se
 | `Enable` | `true` |
 | `Text` | `null` (no text quick toolbar) |
 | `Link` | `['Open', 'Copy', 'Edit', 'Remove']` |
-| `Image` | `['AltText', 'Caption', '\|', 'Align', 'Display', 'WrapText', '\|', 'Dimension', 'Replace', 'Remove']` |
-| `Table` | `['Row', 'Column', '\|', 'CellBackgroundColor', 'Align', 'VerticalAlign', 'Styles', '\|', 'Remove']` |
-| `Video` | `['Caption', '\|', 'Align', 'Display', 'WrapText', '\|', 'Dimension', 'Replace', 'PlaybackSettings', '\|', 'Remove']` |
-| `Audio` | `['Caption', '\|', 'Align', 'Display', 'WrapText', '\|', 'Replace', 'PlaybackSettings', '\|', 'Remove']` |
+| `Image` | `['AltText', 'Caption', `&#124;`, 'Align', 'Display', 'WrapText', `&#124;`, 'Dimension', 'Replace', 'Remove']` |
+| `Table` | `['Row', 'Column', `&#124;`, 'CellBackgroundColor', 'Align', 'VerticalAlign', 'Styles', `&#124;`, 'Remove']` |
+| `Video` | `['Caption', `&#124;`, 'Align', 'Display', 'WrapText', `&#124;`, 'Dimension', 'Replace', 'PlaybackSettings', `&#124;`, 'Remove']` |
+| `Audio` | `['Caption', `&#124;`, 'Align', 'Display', 'WrapText', `&#124;`, 'Replace', 'PlaybackSettings', `&#124;`, 'Remove']` |
 | `EnableAppendToBody` | `false` |
 
 ## Enable or disable the quick toolbar

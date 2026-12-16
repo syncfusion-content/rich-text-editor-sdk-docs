@@ -158,14 +158,14 @@ Configure custom dimensions or preset sizes for images with min/max constraints.
 
 {% tabs %}
 {% highlight html tabtitle="app.vue" %}
-{% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/image/image-dimension-cs1/app.vue %}
+{% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/image-dimension-cs1/app.vue %}
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
-{% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/image/image-dimension-cs1/index.html %}
+{% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/image-dimension-cs1/index.html %}
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/image/image-dimension-cs1" %}
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/image-dimension-cs1" %}
 
 ## Image Display Options
 
@@ -181,14 +181,14 @@ Configure how images are rendered in the document - either flowing with text or 
 
 {% tabs %}
 {% highlight html tabtitle="app.vue" %}
-{% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/image/image-display-cs1/app.vue %}
+{% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/image-display-cs1/app.vue %}
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
-{% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/image/image-display-cs1/index.html %}
+{% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/image-display-cs1/index.html %}
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/image/image-display-cs1" %}
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/image-display-cs1" %}
 
 ---
 
@@ -202,11 +202,11 @@ The `resize` property controls whether images can be resized by users. By defaul
 
 {% tabs %}
 {% highlight html tabtitle="app.vue" %}
-{% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/image/image-resize-cs1/app.vue %}
+{% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/image-resize-cs1/app.vue %}
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
-{% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/image/image-resize-cs1/index.html %}
+{% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/image-resize-cs1/index.html %}
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/image/image-resize-cs1" %}
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/image-resize-cs1" %}
