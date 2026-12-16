@@ -171,17 +171,41 @@ The `gripperSelect` and `gripperHover` callbacks report gripper activity. You ca
 | `gripperSelect` | `gripper` (`'row'`, `'column'`, or `'table'`), `tablePath`, `row`, `col`, `selected`, `selection`, and `cells`. |
 | `gripperHover` | `tablePath`, `row`, and `col`. All three are `null` when the pointer leaves the table. |
 
+```html
+<div #editor></div>
+```
+
 ```ts
+import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
 import { HeadlessEditor, tableExtension } from '@syncfusion/ej2-headless-editor';
 
-this.editor = HeadlessEditor.create({
-  extensions: [
-    tableExtension.configure({
-      gripperSelect: (args) => console.log(args.gripper, args.selected),
-      gripperHover: (args) => console.log(args.row, args.col)
-    })
-  ]
-});
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  templateUrl: './app.html'
+})
+export class App implements AfterViewInit, OnDestroy {
+  @ViewChild('editor') editorRef!: ElementRef<HTMLDivElement>;
+  private editor!: HeadlessEditor;
+
+  ngAfterViewInit(): void {
+    this.editor = HeadlessEditor.create({
+      extensions: [
+        tableExtension.configure({
+          gripperSelect: (args) => console.log(args.gripper, args.selected),
+          gripperHover: (args) => console.log(args.row, args.col)
+        })
+      ]
+    });
+    this.editor.mount(this.editorRef.nativeElement);
+  }
+
+  ngOnDestroy(): void {
+    if (this.editor) {
+      this.editor.destroy();
+    }
+  }
+}
 ```
 
 ## Quick insert

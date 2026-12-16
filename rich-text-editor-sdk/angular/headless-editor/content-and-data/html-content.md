@@ -87,14 +87,40 @@ Serialization is driven by the same schema and extensions that govern parsing. E
 
 Register `inlineStylesExportExtension` to enable it:
 
+```html
+<div #editor></div>
+```
+
 ```ts
+import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
 import { HeadlessEditor, basicExtensions, inlineStylesExportExtension } from '@syncfusion/ej2-headless-editor';
 
-this.editor = HeadlessEditor.create({
-  content: '<h1>Welcome</h1><p>Hello <strong>world</strong></p>',
-  extensions: [basicExtensions, inlineStylesExportExtension]
-});
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  templateUrl: './app.html'
+})
+export class App implements AfterViewInit, OnDestroy {
+  @ViewChild('editor') editorRef!: ElementRef<HTMLDivElement>;
+  private editor!: HeadlessEditor;
 
+  ngAfterViewInit(): void {
+    this.editor = HeadlessEditor.create({
+      content: '<h1>Welcome</h1><p>Hello <strong>world</strong></p>',
+      extensions: [basicExtensions, inlineStylesExportExtension]
+    });
+    this.editor.mount(this.editorRef.nativeElement);
+  }
+
+  ngOnDestroy(): void {
+    if (this.editor) {
+      this.editor.destroy();
+    }
+  }
+}
+```
+
+```ts
 const html: string = await editor.getHtmlWithInlineStyles();
 ```
 
