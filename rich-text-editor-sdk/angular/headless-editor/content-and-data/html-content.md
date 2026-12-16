@@ -112,16 +112,17 @@ export class App implements AfterViewInit, OnDestroy {
     this.editor.mount(this.editorRef.nativeElement);
   }
 
+  async exportHtml(): Promise<void> {
+    const html: string = await this.editor.getHtmlWithInlineStyles();
+    console.log(html);
+  }
+
   ngOnDestroy(): void {
     if (this.editor) {
       this.editor.destroy();
     }
   }
 }
-```
-
-```ts
-const html: string = await editor.getHtmlWithInlineStyles();
 ```
 
 By default, the method uses the bundled Tailwind 3 content styles. Pass options to use your own styles:
