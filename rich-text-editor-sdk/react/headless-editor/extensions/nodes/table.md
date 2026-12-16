@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Table Extension in React Headless Editor | Syncfusion
-description: Learn how to configure the Table extension in the React Headless Editor, including row and column management, merging and splitting cells, cell and table attributes, grippers, quick insert, and navigation commands.
+description: Learn how to configure the Table extension in the TypeScript Headless Editor, including options, cell merging, attributes, grippers, and commands.
 platform: rich-text-editor-sdk
 control: Headless Editor
 documentation: ug
