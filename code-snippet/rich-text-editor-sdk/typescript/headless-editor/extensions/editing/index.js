@@ -28,28 +28,13 @@ if (container) {
 
 var toolbar = document.getElementById('toolbar');
 var status = document.getElementById('status');
-
-var findInput = new ej.inputs.TextBox({
-    placeholder: 'Find',
-    cssClass: 'e-outline',
-    floatLabelType: 'Auto',
-    input: function () {
-        headlessEditor.commands.setSearchTerm(findInput.value);
-    }
-});
-findInput.appendTo('#find-input');
-
-var replaceInput = new ej.inputs.TextBox({
-    placeholder: 'Replace with',
-    cssClass: 'e-outline',
-    floatLabelType: 'Auto'
-});
-replaceInput.appendTo('#replace-input');
+var findInput = document.getElementById('find-input');
+var replaceInput = document.getElementById('replace-input');
 
 var lineHeightBox = new ej.dropdowns.ComboBox({
     dataSource: ['1', '1.5', '2'],
     placeholder: 'Line height',
-    cssClass: 'e-outline',
+    cssClass: 'e-outline e-small',
     floatLabelType: 'Auto',
     popupHeight: '230px',
     change: function () {
@@ -67,6 +52,10 @@ toolbar.addEventListener('mousedown', function (event) {
     if (event.target.tagName === 'BUTTON') {
         event.preventDefault();
     }
+});
+
+findInput.addEventListener('input', () => {
+    headlessEditor.commands.setSearchTerm(findInput.value);
 });
 
 document.getElementById('find-next').addEventListener('click', function () {

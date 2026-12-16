@@ -11,7 +11,6 @@ import {
     lineHeightExtension
 } from '@syncfusion/ej2-headless-editor';
 import type { CounterStorage } from '@syncfusion/ej2-headless-editor';
-import { TextBox } from '@syncfusion/ej2-inputs';
 import { ComboBox } from '@syncfusion/ej2-dropdowns';
 
 const headlessEditor: HeadlessEditor = HeadlessEditor.create({
@@ -44,29 +43,13 @@ if (container) {
 
 const toolbar: HTMLElement = document.getElementById('toolbar') as HTMLElement;
 const status: HTMLElement = document.getElementById('status') as HTMLElement;
-
-const findInput: TextBox = new TextBox({
-    placeholder: 'Find',
-    cssClass: 'e-outline',
-    floatLabelType: 'Auto',
-    input: (): void => {
-        headlessEditor.commands.setSearchTerm(findInput.value);
-    }
-});
-findInput.appendTo('#find-input');
-
-const replaceInput: TextBox = new TextBox({
-    placeholder: 'Replace with',
-    cssClass: 'e-outline',
-    floatLabelType: 'Auto'
-});
-replaceInput.appendTo('#replace-input');
+const findInput: HTMLInputElement = document.getElementById('find-input') as HTMLInputElement;
+const replaceInput: HTMLInputElement = document.getElementById('replace-input') as HTMLInputElement;
 
 const lineHeightBox: ComboBox = new ComboBox({
     dataSource: ['1', '1.5', '2'],
     placeholder: 'Line height',
-    cssClass: 'e-outline',
-    floatLabelType: 'Auto',
+    cssClass: 'e-outline e-small',
     popupHeight: '230px',
     change: (): void => {
         if (lineHeightBox.value) {
@@ -83,6 +66,10 @@ toolbar.addEventListener('mousedown', (event: MouseEvent): void => {
     if ((event.target as HTMLElement).tagName === 'BUTTON') {
         event.preventDefault();
     }
+});
+
+findInput.addEventListener('input', (): void => {
+    headlessEditor.commands.setSearchTerm(findInput.value);
 });
 
 document.getElementById('find-next')?.addEventListener('click', (): void => {
