@@ -88,27 +88,29 @@ The `table` extension exposes options that control table behavior:
 | `gripperSelect` | Callback that runs when a gripper click selects, or clears the selection of, a row, column, or table. | - |
 | `gripperHover` | Callback that runs when the hovered row, column, or table changes. | - |
 
-```html
-<div id="editor"></div>
-```
+The following sample configures `enableGrippers`, `enableQuickInsert`, `withHeaderRow`, `freezeRowMode`, and `showRowNumbers` together. To test each option in the preview:
 
-```ts
-import { HeadlessEditor, tableExtension } from '@syncfusion/ej2-headless-editor';
+- **Grippers:** hover over the table, then click a row, column, or corner gripper to select it. The output panel shows the `gripperSelect` event.
+- **Quick insert:** hover over a row or column boundary and click the insert button to add a row or column.
+- **Header row:** the first row of the inserted table is a header row. Click **Insert Table** to create another table with a header row.
+- **Freeze rows:** scroll the editor. The header row stays at the top. Click **Toggle Freeze Rows** to turn this off and on.
+- **Row numbers:** the body rows are numbered. Click **Toggle Row Numbers** to turn the numbers off and on.
 
-const editor = HeadlessEditor.create({
-    extensions: [
-        tableExtension.configure({
-            resize: true,
-            enableGrippers: true,
-            enableQuickInsert: true,
-            withHeaderRow: true,
-            freezeRowMode: 'pushOff',
-            showRowNumbers: true
-        })
-    ]
-});
-editor.mount(document.getElementById('editor') as HTMLElement);
-```
+{% tabs %}
+{% highlight ts tabtitle="main.ts" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/headless-editor/extensions/nodes/table/index.ts%}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/rich-text-editor-sdk/typescript/headless-editor/extensions/nodes/table/index.html %}
+{% endhighlight %}
+{% highlight css tabtitle="styles.css" %}
+
+@import '../node_modules/@syncfusion/ej2-tailwind3-theme/styles/headless-editor/index.css';
+
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/headless-editor/extensions/nodes/table/" %}
 
 ## Table layout
 
