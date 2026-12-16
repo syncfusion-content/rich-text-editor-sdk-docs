@@ -17,6 +17,7 @@ This page covers:
 
 - [Loading HTML Content](#loading-html-content) – assigning HTML at creation and on a live editor.
 - [Exporting HTML Content](#exporting-html-content) – reading the current document as an HTML string.
+- [Exporting HTML with Inline Styles](#exporting-html-with-inline-styles) – writing the content styles into `style` attributes.
 
 ## Loading HTML Content
 
@@ -77,70 +78,152 @@ console.log(html); // "<p>Hello <strong>world</strong></p>"
 
 If an error occurs during serialization, `getHtml()` returns an empty string instead of throwing.
 
+`getHtml()` returns markup without styles. To show the HTML where the editor stylesheet is not loaded, such as in an email, use [`getHtmlWithInlineStyles()`](#exporting-html-with-inline-styles).
+
 ### Schema-driven Serialization
 
 Serialization is driven by the same schema and extensions that govern parsing. Each registered extension contributes a `toDOM` specification that defines how its node and mark types are rendered to HTML. The string returned by `getHtml()` therefore reflects the extensions you have loaded — adding an extension can change the HTML output for its node types.
 
-### Exporting HTML with Inline Styles
+The HTML returned by `getHtml()` is serialized according to the same schema and extensions used when loading HTML content.
 
-`this.editor.getHtmlWithInlineStyles()` returns the document as HTML with the matching CSS rules written into each element's `style` attribute. Use it when the HTML is displayed outside the editor, such as in an email or a page without the editor stylesheet. The method does not change the document.
+## Exporting HTML with Inline Styles
 
-Register `inlineStylesExportExtension` to enable it:
+`editor.getHtmlWithInlineStyles()` returns the document as HTML with the CSS written into each element's `style` attribute. Use it for emails, content management systems, and other places that do not load your stylesheet. The method returns a `Promise<string>` that resolves to the styled HTML.
 
-```html
-<div #editor></div>
-```
+You can set the export styles in two ways:
+
+- **Method-level configuration:** pass an options object to each call, with `editor.getHtmlWithInlineStyles(options)`.
+- **Extension-level configuration:** set the options once when you register the extension, with `inlineStylesExportExtension.configure(options)`. Every call then uses them.
+
+### Registering the Extension
+
+The method needs `inlineStylesExportExtension`, which is not part of `basicExtensions`. Register it when you create the editor:
 
 ```ts
-import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
 import { HeadlessEditor, basicExtensions, inlineStylesExportExtension } from '@syncfusion/ej2-headless-editor';
 
-@Component({
-  selector: 'app-root',
-  standalone: true,
-  templateUrl: './app.html'
-})
-export class App implements AfterViewInit, OnDestroy {
-  @ViewChild('editor') editorRef!: ElementRef<HTMLDivElement>;
-  private editor!: HeadlessEditor;
-
-  ngAfterViewInit(): void {
-    this.editor = HeadlessEditor.create({
-      content: '<h1>Welcome</h1><p>Hello <strong>world</strong></p>',
-      extensions: [basicExtensions, inlineStylesExportExtension]
-    });
-    this.editor.mount(this.editorRef.nativeElement);
-  }
-
-  async exportHtml(): Promise<void> {
-    const html: string = await this.editor.getHtmlWithInlineStyles();
-    console.log(html);
-  }
-
-  ngOnDestroy(): void {
-    if (this.editor) {
-      this.editor.destroy();
-    }
-  }
-}
-```
-
-By default, the method uses the bundled Tailwind 3 content styles. Pass options to use your own styles:
-
-| Option | Description |
-|--------|-------------|
-| `stylesheets` | An array of stylesheets. Each entry is either CSS text or a URL or path to a `.css` file. URLs must use `http` or `https`, return `text/css`, and be no larger than 2 MB. When set, it replaces the bundled styles. |
-| `inlineCss` | CSS text applied after all stylesheets, so its rules override them. |
-
-```ts
-const html: string = await this.editor.getHtmlWithInlineStyles({
-  stylesheets: ['https://example.com/content.css'],
-  inlineCss: '.e-headless-editor h1 { color: teal; }'
+const editor = HeadlessEditor.create({
+  extensions: [basicExtensions, inlineStylesExportExtension],
+  content: '<h2>Report</h2><p>Quarterly <strong>summary</strong>.</p>',
+  contentFormat: 'html'
 });
 ```
 
-You can also set default options with `inlineStylesExportExtension.configure({ stylesheets, inlineCss })`. A `stylesheets` array passed to the method replaces the one set on the extension. The `inlineCss` from the extension and from the method are both applied.
+N> `contentFormat` defaults to `'json'`. Set it to `'html'` when `content` is an HTML string, or the content is not loaded.
 
-The method returns a promise. It resolves to an empty string when the extension is not registered or the options are not an object. It rejects when a stylesheet URL cannot be loaded. It needs a browser `document`.
+### Getting HTML with Inline Styles
 
-The HTML returned by `getHtml()` is serialized according to the same schema and extensions used when loading HTML content.
+Call the method with no arguments to use the default styles:
+
+```ts
+const html: string = await editor.getHtmlWithInlineStyles();
+```
+
+### Options
+
+The options object, `HtmlWithInlineStylesOptions`, is the payload that sets the export styles. Both properties are optional, and you can leave out the whole object. The same object works with both configuration approaches: pass it to `getHtmlWithInlineStyles()` for one call, or to `configure()` for every call.
+
+| Option | Type | Description |
+|--------|------|-------------|
+| `stylesheets` | `string[]` | CSS file paths or CDN stylesheet URLs. The styles are applied in the order listed. When omitted, the bundled Tailwind 3 content styles are used. |
+| `inlineCss` | `string` | CSS rules as a string. Applied after the stylesheets, so its rules override them. |
+
+### Using a Local CSS File
+
+Pass the public path of a CSS file that your application serves:
+
+```ts
+const html: string = await editor.getHtmlWithInlineStyles({
+  stylesheets: ['/content-styles.css']
+});
+```
+
+Place the file in the folder your project serves as static assets, so that it is available at a public URL. The folder depends on your project setup:
+
+| Platform | CSS file location | Example stylesheet path |
+|----------|-------------------|-------------------------|
+| Angular | `public/` directory | `/content-styles.css` |
+
+### Using a CDN Stylesheet
+
+Pass the URL of a stylesheet hosted on a CDN:
+
+```ts
+const html: string = await editor.getHtmlWithInlineStyles({
+  stylesheets: ['https://cdn.example.com/styles/content-styles.css']
+});
+```
+
+### Using Custom Inline CSS
+
+Pass CSS rules as a string in `inlineCss`:
+
+```ts
+const html: string = await editor.getHtmlWithInlineStyles({
+  inlineCss: 'h2 { color: green; }'
+});
+```
+
+### Default Stylesheet Behavior
+
+| Call | Styles applied |
+|------|----------------|
+| No options | Bundled Tailwind 3 content styles. |
+| `{ inlineCss }` only | Bundled Tailwind 3 content styles, then `inlineCss`. |
+| `{ stylesheets }` | Only your stylesheets. |
+| `{ stylesheets, inlineCss }` | Your stylesheets, then `inlineCss`. |
+
+### Setting Defaults on the Extension
+
+Set `stylesheets` and `inlineCss` once with `configure()` so every call uses them:
+
+```ts
+const editor = HeadlessEditor.create({
+  extensions: [
+    basicExtensions,
+    inlineStylesExportExtension.configure({
+      stylesheets: ['/content-styles.css'],
+      inlineCss: 'p { margin: 0; }'
+    })
+  ]
+});
+```
+
+### Failure Handling
+
+| Situation | Result |
+|-----------|--------|
+| The extension is not registered | Resolves `''` and logs a warning. |
+| The options are invalid, or applying the styles fails | Resolves `''`. |
+| A stylesheet cannot be loaded | Rejects with an `Error`. |
+
+Wrap the call in `try/catch`:
+
+```ts
+try {
+  const html: string = await editor.getHtmlWithInlineStyles({
+    stylesheets: ['/content-styles.css']
+  });
+  if (html === '') {
+    console.warn('Nothing was exported. Check that the extension is registered.');
+  }
+} catch (error) {
+  console.error('A stylesheet could not be loaded:', error);
+}
+```
+
+The following sample registers the extension and exports HTML with the default styles, with custom styles, and with an unreachable stylesheet:
+
+{% tabs %}
+{% highlight ts tabtitle="app.ts" %}
+{% include code-snippet/rich-text-editor-sdk/angular/headless-editor/content-and-data/html-content-inline-styles/src/app/app.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="app.html" %}
+{% include code-snippet/rich-text-editor-sdk/angular/headless-editor/content-and-data/html-content-inline-styles/src/app/app.html %}
+{% endhighlight %}
+{% highlight css tabtitle="app.style.css" %}
+{% include code-snippet/rich-text-editor-sdk/angular/headless-editor/content-and-data/html-content-inline-styles/src/app/app.style.css %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/angular/headless-editor/content-and-data/html-content-inline-styles/" %}
