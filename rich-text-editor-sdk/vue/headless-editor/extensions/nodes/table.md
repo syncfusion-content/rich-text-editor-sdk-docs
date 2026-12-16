@@ -84,22 +84,43 @@ The `table` extension exposes options that control table behavior:
 | `gripperSelect` | Callback that runs when a gripper click selects, or clears the selection of, a row, column, or table. | - |
 | `gripperHover` | Callback that runs when the hovered row, column, or table changes. | - |
 
-```ts
+```html
+<script setup lang="ts">
+import { onMounted, onBeforeUnmount, ref } from 'vue';
 import { HeadlessEditor, tableExtension } from '@syncfusion/ej2-headless-editor';
 
-const editor = HeadlessEditor.create({
-    extensions: [
-        tableExtension.configure({
-            resize: true,
-            enableGrippers: true,
-            enableQuickInsert: true,
-            withHeaderRow: true,
-            freezeRowMode: 'pushOff',
-            showRowNumbers: true
-        })
-    ]
+const editorRef = ref<HTMLDivElement | null>(null);
+let editor: HeadlessEditor | null = null;
+
+onMounted(() => {
+    if (!editorRef.value) return;
+
+    editor = HeadlessEditor.create({
+        extensions: [
+            tableExtension.configure({
+                resize: true,
+                enableGrippers: true,
+                enableQuickInsert: true,
+                withHeaderRow: true,
+                freezeRowMode: 'pushOff',
+                showRowNumbers: true
+            })
+        ]
+    });
+
+    editor.mount(editorRef.value);
 });
-editor.mount(document.getElementById('editor') as HTMLElement);
+
+onBeforeUnmount(() => {
+    if (editor) {
+        editor.destroy();
+    }
+});
+</script>
+
+<template>
+    <div ref="editorRef"></div>
+</template>
 ```
 
 ## Table layout
@@ -127,15 +148,39 @@ The `gripperSelect` and `gripperHover` callbacks report gripper activity. You ca
 | `gripperSelect` | `gripper` (`'row'`, `'column'`, or `'table'`), `tablePath`, `row`, `col`, `selected`, `selection`, and `cells`. |
 | `gripperHover` | `tablePath`, `row`, and `col`. All three are `null` when the pointer leaves the table. |
 
-```ts
-const editor = HeadlessEditor.create({
-    extensions: [
-        tableExtension.configure({
-            gripperSelect: (args) => console.log(args.gripper, args.selected),
-            gripperHover: (args) => console.log(args.row, args.col)
-        })
-    ]
+```html
+<script setup lang="ts">
+import { onMounted, onBeforeUnmount, ref } from 'vue';
+import { HeadlessEditor, tableExtension } from '@syncfusion/ej2-headless-editor';
+
+const editorRef = ref<HTMLDivElement | null>(null);
+let editor: HeadlessEditor | null = null;
+
+onMounted(() => {
+    if (!editorRef.value) return;
+
+    editor = HeadlessEditor.create({
+        extensions: [
+            tableExtension.configure({
+                gripperSelect: (args) => console.log(args.gripper, args.selected),
+                gripperHover: (args) => console.log(args.row, args.col)
+            })
+        ]
+    });
+
+    editor.mount(editorRef.value);
 });
+
+onBeforeUnmount(() => {
+    if (editor) {
+        editor.destroy();
+    }
+});
+</script>
+
+<template>
+    <div ref="editorRef"></div>
+</template>
 ```
 
 ## Quick insert

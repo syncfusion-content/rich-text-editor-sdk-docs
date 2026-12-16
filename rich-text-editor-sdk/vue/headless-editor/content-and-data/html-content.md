@@ -89,15 +89,42 @@ The HTML returned by `getHtml()` is serialized according to the same schema and 
 
 Register `inlineStylesExportExtension` to enable it:
 
-```ts
+```html
+<script setup lang="ts">
+import { onMounted, onBeforeUnmount, ref } from 'vue';
 import { HeadlessEditor, basicExtensions, inlineStylesExportExtension } from '@syncfusion/ej2-headless-editor';
 
-const editor = HeadlessEditor.create({
-    content: '<h1>Welcome</h1><p>Hello <strong>world</strong></p>',
-    extensions: [basicExtensions, inlineStylesExportExtension]
+const editorRef = ref<HTMLDivElement | null>(null);
+let editor: HeadlessEditor | null = null;
+
+onMounted(() => {
+    if (!editorRef.value) return;
+
+    editor = HeadlessEditor.create({
+        content: '<h1>Welcome</h1><p>Hello <strong>world</strong></p>',
+        extensions: [basicExtensions, inlineStylesExportExtension]
+    });
+
+    editor.mount(editorRef.value);
 });
 
-const html: string = await editor.getHtmlWithInlineStyles();
+onBeforeUnmount(() => {
+    if (editor) {
+        editor.destroy();
+    }
+});
+
+const exportHtml = async (): Promise<void> => {
+    if (!editor) return;
+
+    const html: string = await editor.getHtmlWithInlineStyles();
+    console.log(html);
+};
+</script>
+
+<template>
+    <div ref="editorRef"></div>
+</template>
 ```
 
 By default, the method uses the bundled Tailwind 3 content styles. Pass options to use your own styles:

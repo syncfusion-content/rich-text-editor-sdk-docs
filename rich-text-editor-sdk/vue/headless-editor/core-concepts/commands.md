@@ -133,19 +133,43 @@ When a handler sets `cancel` to `true`, no transaction is created, `editor.execu
 
 Subscribe with the `beforeCommandExecute` and `commandExecuted` callbacks in the editor configuration:
 
-```ts
-const editor = HeadlessEditor.create({
-    extensions: [basicExtensions],
-    beforeCommandExecute: (args) => {
-        // Block formatting commands while a review is in progress.
-        if (args.name === 'toggleBold') {
-            args.cancel = true;
+```html
+<script setup lang="ts">
+import { onMounted, onBeforeUnmount, ref } from 'vue';
+import { HeadlessEditor, basicExtensions } from '@syncfusion/ej2-headless-editor';
+
+const editorRef = ref<HTMLDivElement | null>(null);
+let editor: HeadlessEditor | null = null;
+
+onMounted(() => {
+    if (!editorRef.value) return;
+
+    editor = HeadlessEditor.create({
+        extensions: [basicExtensions],
+        beforeCommandExecute: (args) => {
+            // Block formatting commands while a review is in progress.
+            if (args.name === 'toggleBold') {
+                args.cancel = true;
+            }
+        },
+        commandExecuted: (args) => {
+            console.log(`Command executed: ${args.name}`, args.payload);
         }
-    },
-    commandExecuted: (args) => {
-        console.log(`Command executed: ${args.name}`, args.payload);
+    });
+
+    editor.mount(editorRef.value);
+});
+
+onBeforeUnmount(() => {
+    if (editor) {
+        editor.destroy();
     }
 });
+</script>
+
+<template>
+    <div ref="editorRef"></div>
+</template>
 ```
 
 You can also subscribe on a live editor with `editor.on(eventName, handler)`. It returns a disposable. Call `dispose()` on it to unsubscribe.
