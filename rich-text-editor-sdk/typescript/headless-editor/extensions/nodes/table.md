@@ -113,25 +113,9 @@ The following sample configures `resize`, `enableGrippers`, `enableQuickInsert`,
 
 {% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/headless-editor/extensions/nodes/table/" %}
 
-## Table layout
+## Table gripper events
 
-### Header row and header column
-
-Set `withHeaderRow` or `withHeaderColumn` to create new tables with a header row or header column. The options apply only to tables created with `insertTable`. Use `toggleHeaderRow` and `toggleHeaderColumn` to change an existing table.
-
-### Row numbers
-
-Set `showRowNumbers` to number the body rows of every table, or call `toggleRowNumbers` to change a single table. Header rows are not numbered, and numbering starts at 1 on the first body row.
-
-### Freeze rows
-
-Set `freezeRowMode` to `'pushOff'` to keep the active header row visible at the top of the scrollable container while the table scrolls. The next header row replaces it, and the bottom edge of the table pushes it out. Body rows never freeze. Use `setFreezeRowMode` to change a single table. Freezing requires a mounted view.
-
-## Table grippers
-
-When `enableGrippers` is `true`, grippers appear beside the hovered row and column and at the top-left corner of the table. Clicking a gripper selects that row, column, or the whole table as a cell selection. Clicking the same gripper again returns the selection to a caret.
-
-The `gripperSelect` and `gripperHover` callbacks report gripper activity. You can also subscribe with `editor.on`.
+Set `enableGrippers` to `true` to enable the table gripper events.
 
 | Event | Payload |
 |-------|---------|
@@ -142,6 +126,7 @@ The `gripperSelect` and `gripperHover` callbacks report gripper activity. You ca
 const editor = HeadlessEditor.create({
     extensions: [
         tableExtension.configure({
+            enableGrippers: true,
             gripperSelect: (args) => console.log(args.gripper, args.selected),
             gripperHover: (args) => console.log(args.row, args.col)
         })
