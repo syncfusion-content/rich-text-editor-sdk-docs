@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Table - TypeScript Headless Editor</title>
+    <link href="https://cdn.syncfusion.com/ej2/35.1.37/tailwind3.css" rel="stylesheet">
+    <link href="index.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/systemjs/0.19.38/system.js"></script>
+    <script src="systemjs.config.js"></script>
+</head>
+
+<body>
+    <div id='loader'>LOADING....</div>
+    <div id="container">
+        <div id="headless-editor"></div>
+        <div class="actions">
+            <h3>Table actions</h3>
+            <div class="button-group">
+                <button id="insert-table">Insert Table</button>
+                <button id="toggle-header-row">Toggle Header Row</button>
+                <button id="toggle-row-numbers">Toggle Row Numbers</button>
+                <button id="toggle-freeze">Toggle Freeze Rows</button>
+            </div>
+        </div>
+        <h3>Output</h3>
+        <pre id="output">Hover over the table to see the grippers and quick insert controls.</pre>
+    </div>
+</body>
+
+</html>

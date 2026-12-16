@@ -65,8 +65,6 @@ const editor = HeadlessEditor.create({
 });
 ```
 
-`textDirection: 'rtl'` adds the `e-rtl` CSS class to the editor root, and `'ltr'` removes it. The setting changes only the editor styling. It does not change the document content, the selection, or the undo history.
-
 ### Lifecycle hooks
 
 `EditorConfig` exposes lifecycle callbacks such as `created`, `destroyed`, `contentChanged`, `selectionChanged`, `focus`, and `blur`. These are wired to the same-named public events on the editor instance.
@@ -135,16 +133,6 @@ The properties supported by `setOptions()` are:
 | `enableTabKey` | Enables or disables Tab and Shift+Tab behavior. |
 | `textDirection` | Switches the editor between `'left to right'` and `'right to left'`. |
 
-### Changing text direction
-
-Call `setOptions()` with `textDirection` to switch the editor between left-to-right and right-to-left. The change applies immediately, without recreating the editor.
-
-```ts
-editor.setOptions({ textDirection: 'rtl' });
-```
-
-Structural properties such as `document`, `content`, `extensions`, and `clipboard` cannot be changed after creation. To change them, destroy the editor and create a new one.
-
 ## Getting the selection context
 
 Use `getSelectionContext()` to read the formatting marks and the structural node at the current selection. This is useful for keeping a toolbar in sync with the cursor.
@@ -152,8 +140,6 @@ Use `getSelectionContext()` to read the formatting marks and the structural node
 ```ts
 const context = editor.getSelectionContext();
 
-console.log(context.marks);
-console.log(context.node);
 ```
 
 `getSelectionContext()` returns a `SelectionContext` object with two properties:
@@ -184,19 +170,4 @@ console.log(node?.parent?.type);            // 'bulletList'
 console.log(node?.parent?.listDepth);       // 1
 console.log(node?.parent?.parent?.type);    // 'bulletList'
 console.log(node?.parent?.parent?.listDepth); // 0
-```
-
-### Migrate from the `nodes` array
-
-`SelectionContext` now returns a single `node` instead of a `nodes` array. Read the focused node from `node`, and walk the `parent` chain to reach its ancestors. Each `SelectionNode` in the chain also carries its own `state`, and list nodes carry `listDepth`, which now starts at `0` for the outermost list.
-
-```ts
-// Before
-const { nodes } = editor.getSelectionContext();
-
-// After
-const { node } = editor.getSelectionContext();
-for (let current = node; current; current = current.parent) {
-    console.log(current.type);
-}
 ```
