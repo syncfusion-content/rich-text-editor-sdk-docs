@@ -11,7 +11,7 @@ appliesto: UI Component Suite, Rich Text Editor SDK
 
 # Working with Content in TypeScript Headless Editor
 
-After a Headless Editor instance is mounted, you can read the current content in different shapes, assign new content through `setContent` or `setDocument`, and modify the document in place through typed commands such as `insertText`, `replaceText`, and `insertNode`.
+After a Headless Editor instance is mounted, you can read the current content in different shapes, assign new content through `setContent` or `setDocument`, and modify the document in place through typed commands such as `insertText`, `replaceText`, `insertNode`, and `insertContent`.
 
 This page covers the three common content operations:
 
@@ -118,13 +118,15 @@ The `setDocument()` payload is validated against the active schema. Unknown node
 
 ## Update Content
 
-In-place changes are dispatched through typed commands on the command facade. The Headless Editor ships with three commands dedicated to content updates:
+In-place changes are dispatched through typed commands on the command facade. The Headless Editor ships with five commands dedicated to content updates:
 
 - `insertText` – insert plain text at the current selection or at an explicit offset.
 - `replaceText` – replace the text in an offset-based range.
 - `insertNode` – insert a structured `EditorNode` into a parent at a given index.
+- `insertContent` – insert HTML, plain text, or JSON content at the current selection.
+- `insertContentAt` – insert HTML, plain text, or JSON content at a given position or range.
 
-All three commands execute in a single transaction, participate in undo/redo, and honor the active selection snapshot.
+All five commands execute in a single transaction, participate in undo/redo, and honor the active selection snapshot.
 
 ### Insert Text
 
@@ -172,6 +174,63 @@ editor.commands.insertNode({
 ```
 
 The command rejects payloads with a missing parent, a negative `index`, or an out-of-bounds `index`.
+
+### Insert HTML at the Selection
+
+`insertContent` takes a `content` payload and inserts it at the current selection. An expanded selection is replaced. A string that starts with `<` is parsed as HTML. The HTML is sanitized and parsed with the schema, so tags that the schema does not support are dropped:
+
+```ts
+// Insert a block of HTML at the cursor
+editor.commands.insertContent({ content: '<h2>Release notes</h2><p>Added <strong>Markdown</strong> support.</p>' });
+
+// Insert an inline fragment inside the current paragraph
+editor.commands.insertContent({ content: '<strong>Bold text</strong>' });
+```
+
+Block markup such as `<p>` or `<h2>` is inserted as blocks. Inline markup stays in the current paragraph.
+
+### Insert Plain Text at the Selection
+
+A string that does not start with `<` is inserted as plain text. Line breaks become hard breaks when the schema has a `hardBreak` node, and spaces otherwise. Text such as `a < b` stays text and is never parsed as HTML:
+
+```ts
+editor.commands.insertContent({ content: 'First line\nSecond line' });
+```
+
+If the string looks like Markdown, such as `# Heading` or `- item`, it is parsed as Markdown instead.
+
+### Insert JSON at the Selection
+
+Pass an `EditorNode`, an array of `EditorNode` objects, or a `DocumentRoot` to insert structured content. For a `DocumentRoot`, the children of the document are inserted:
+
+```ts
+editor.commands.insertContent({
+    content: [
+        {
+            type: 'paragraph',
+            attrs: {},
+            marks: [],
+            children: [{ type: 'text', text: 'Inserted from JSON', attrs: {}, marks: [] }]
+        }
+    ]
+});
+```
+
+By default, the cursor moves to the end of the inserted content. Pass `options: { updateSelection: false }` to keep the selection where it is.
+
+### Insert Content at a Position
+
+`insertContentAt` accepts the same `content` values as `insertContent`, plus an `at` payload. The position, not the current selection, decides where the content goes. Use a number to insert at a position, or `{ from, to }` to replace a range. The positions use the same coordinates as `editor.getSelection()`:
+
+```ts
+// Insert at position 1
+editor.commands.insertContentAt({ at: 1, content: '<p>Inserted at the start</p>' });
+
+// Replace the range from 1 to 6
+editor.commands.insertContentAt({ at: { from: 1, to: 6 }, content: 'Replaced' });
+```
+
+Both commands return `false` and leave the document unchanged when the content is empty, the position is out of range, the content cannot be parsed, or the content cannot be placed at that position.
 
 {% tabs %}
 {% highlight ts tabtitle="main.ts" %}
