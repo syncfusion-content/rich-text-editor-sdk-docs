@@ -20,10 +20,10 @@ The `findReplaceExtension` adds text search to the editor. It finds every match 
 ```
 
 ```ts
-import { HeadlessEditor, findReplaceExtension } from '@syncfusion/ej2-headless-editor';
+import { HeadlessEditor, basicExtensions, findReplaceExtension } from '@syncfusion/ej2-headless-editor';
 
 const editor = HeadlessEditor.create({
-    extensions: [findReplaceExtension]
+    extensions: [basicExtensions, findReplaceExtension]
 });
 
 editor.mount(document.getElementById('editor') as HTMLElement);

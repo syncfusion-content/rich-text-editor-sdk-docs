@@ -20,10 +20,10 @@ The `audioExtension` registers the `audio` block node and the `audioInline` inli
 ```
 
 ```ts
-import { HeadlessEditor, audioExtension } from '@syncfusion/ej2-headless-editor';
+import { HeadlessEditor, basicExtensions, audioExtension } from '@syncfusion/ej2-headless-editor';
 
 const editor = HeadlessEditor.create({
-    extensions: [audioExtension]
+    extensions: [basicExtensions, audioExtension]
 });
 
 editor.mount(document.getElementById('editor') as HTMLElement);
@@ -63,10 +63,11 @@ Use `.configure()` to set options:
 | `addNodeView` | `() => Record<string, AudioUINodeViewFactory>` | Not set | Supplies custom UI, such as an upload progress badge, for rendered audio. |
 
 ```ts
-import { HeadlessEditor, audioExtension } from '@syncfusion/ej2-headless-editor';
+import { HeadlessEditor, basicExtensions, audioExtension } from '@syncfusion/ej2-headless-editor';
 
 const editor = HeadlessEditor.create({
     extensions: [
+        basicExtensions,
         audioExtension.configure({
             allowBase64: false,
             display: 'inline',
@@ -200,11 +201,12 @@ See [File operations](../../file-handler.md) for the upload handler, progress, a
 Use `addNodeView` to attach your own progress UI to block audio. The factory returns a `dom` element, an optional `placement` (`'top-right'`), and an optional `onUploadState` callback that receives upload state changes.
 
 ```ts
-import { HeadlessEditor, audioExtension } from '@syncfusion/ej2-headless-editor';
+import { HeadlessEditor, basicExtensions, audioExtension } from '@syncfusion/ej2-headless-editor';
 import type { AudioUIContribution } from '@syncfusion/ej2-headless-editor';
 
 const editor = HeadlessEditor.create({
     extensions: [
+        basicExtensions,
         audioExtension.configure({
             addNodeView: () => ({
                 audio: (): AudioUIContribution => {

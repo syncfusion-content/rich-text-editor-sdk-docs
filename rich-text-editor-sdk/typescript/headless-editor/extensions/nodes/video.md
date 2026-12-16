@@ -22,10 +22,10 @@ The extension plays local or remote files with an HTML5 `<video>` element. It em
 ```
 
 ```ts
-import { HeadlessEditor, videoExtension } from '@syncfusion/ej2-headless-editor';
+import { HeadlessEditor, basicExtensions, videoExtension } from '@syncfusion/ej2-headless-editor';
 
 const editor = HeadlessEditor.create({
-    extensions: [videoExtension]
+    extensions: [basicExtensions, videoExtension]
 });
 
 editor.mount(document.getElementById('editor') as HTMLElement);
@@ -69,10 +69,11 @@ Use `.configure()` to set options:
 | `addNodeView` | `() => Record<string, VideoUINodeViewFactory>` | Not set | Supplies custom UI, such as an upload progress badge, for rendered videos. |
 
 ```ts
-import { HeadlessEditor, videoExtension } from '@syncfusion/ej2-headless-editor';
+import { HeadlessEditor, basicExtensions, videoExtension } from '@syncfusion/ej2-headless-editor';
 
 const editor = HeadlessEditor.create({
     extensions: [
+        basicExtensions,
         videoExtension.configure({
             preload: 'none',
             sourceTypes: ['html5', 'youtube', 'vimeo'],
@@ -225,7 +226,9 @@ When `resize.enabled` is `true`, the extension publishes these events while the 
 `nodeType` is `video` or `videoInline`. When the drag ends, the extension calls `setVideoDimension` with the rounded size. The resize does not start when the editor is read-only.
 
 ```ts
-editor.on('resizeStop', (payload) => {
+import type { ResizeStopEventArgs } from '@syncfusion/ej2-headless-editor';
+
+editor.on<ResizeStopEventArgs>('resizeStop', (payload) => {
     console.log(payload.nodeType, payload.currentWidth, payload.currentHeight);
 });
 ```
@@ -244,10 +247,11 @@ See [File operations](../../file-handler.md) for the upload handler, progress, a
 Use `addNodeView` to attach your own progress UI to block videos. The factory returns a `dom` element, an optional `placement` (`'top-right'`), and an optional `onUploadState` callback that receives upload state changes.
 
 ```ts
-import { HeadlessEditor, videoExtension } from '@syncfusion/ej2-headless-editor';
+import { HeadlessEditor, basicExtensions, videoExtension } from '@syncfusion/ej2-headless-editor';
 
 const editor = HeadlessEditor.create({
     extensions: [
+        basicExtensions,
         videoExtension.configure({
             addNodeView: () => ({
                 video: () => {

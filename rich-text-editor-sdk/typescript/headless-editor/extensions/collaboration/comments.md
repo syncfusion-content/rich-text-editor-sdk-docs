@@ -155,12 +155,13 @@ With [real-time collaboration](./real-time-collaboration.md), comments can live 
 
 ```ts
 import * as Y from 'yjs';
-import { HeadlessEditor, collaborationExtension, commentsExtension } from '@syncfusion/ej2-headless-editor';
+import { HeadlessEditor, basicExtensions, collaborationExtension, commentsExtension } from '@syncfusion/ej2-headless-editor';
 
 const ydoc = new Y.Doc();
 
 const editor = HeadlessEditor.create({
     extensions: [
+        basicExtensions,
         commentsExtension.configure({ user: { id: 'user-1', name: 'Alice' } }),
         collaborationExtension.configure({
             yjs: Y,

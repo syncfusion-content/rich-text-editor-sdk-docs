@@ -20,10 +20,10 @@ The `counterExtension` reports the number of characters and words in a document.
 ```
 
 ```ts
-import { HeadlessEditor, counterExtension } from '@syncfusion/ej2-headless-editor';
+import { HeadlessEditor, basicExtensions, counterExtension } from '@syncfusion/ej2-headless-editor';
 
 const editor = HeadlessEditor.create({
-    extensions: [counterExtension]
+    extensions: [basicExtensions, counterExtension]
 });
 
 editor.mount(document.getElementById('editor') as HTMLElement);
@@ -115,10 +115,11 @@ Use `.configure()` to set options:
 | `autoTrim` | `boolean` | `true` | Trims content that is set by replacing the whole document back to the limit. See [Limits and trimming](#limits-and-trimming). |
 
 ```ts
-import { HeadlessEditor, counterExtension } from '@syncfusion/ej2-headless-editor';
+import { HeadlessEditor, basicExtensions, counterExtension } from '@syncfusion/ej2-headless-editor';
 
 const editor = HeadlessEditor.create({
     extensions: [
+        basicExtensions,
         counterExtension.configure({
             mode: 'textSize',
             words: { limit: 1000 },

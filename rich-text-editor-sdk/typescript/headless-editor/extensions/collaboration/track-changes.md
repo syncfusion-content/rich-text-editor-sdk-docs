@@ -140,8 +140,9 @@ Use the option callbacks, or subscribe with `editor.on()` and the exported const
 
 ```ts
 import { TRACKING_UNSUPPORTED } from '@syncfusion/ej2-headless-editor';
+import type { TrackingUnsupportedPayload } from '@syncfusion/ej2-headless-editor';
 
-editor.on<{ kind: string }>(TRACKING_UNSUPPORTED, (payload) => {
+editor.on<TrackingUnsupportedPayload>(TRACKING_UNSUPPORTED, (payload) => {
     console.warn('Edit applied without tracking:', payload.kind);
 });
 ```
