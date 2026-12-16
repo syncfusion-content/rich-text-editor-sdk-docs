@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Editing Extensions in TypeScript Headless Editor | Syncfusion
-description: Learn about the editing extensions available in the TypeScript Headless Editor, including undo and redo, placeholder, text alignment, indent and outdent, find and replace, character and word count, format painter, clear formatting, and line height.
+description: Learn about the editing extensions in the TypeScript Headless Editor, such as undo and redo, find and replace, format painter, line height, and word count.
 platform: rich-text-editor-sdk
 control: Headless Editor
 documentation: ug

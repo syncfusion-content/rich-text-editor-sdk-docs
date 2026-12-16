@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Markdown Content in TypeScript Headless Editor | Syncfusion
-description: Learn how the Syncfusion TypeScript Headless Editor loads and exports Markdown, including setMarkdown, getMarkdown, the markdown content format, and paste conversion.
+description: Learn how to load and export Markdown in the TypeScript Headless Editor using setMarkdown, getMarkdown, the markdown content format, and paste conversion.
 platform: rich-text-editor-sdk
 control: Headless Editor
 documentation: ug
@@ -118,7 +118,7 @@ It returns an empty string when serialization fails or when the Markdown extensi
 | Ordered list item | `1. item`, numbered from the list's start value |
 | Task list item | `- [ ] item` or `- [x] item` |
 | Horizontal rule | `---` |
-| Mention | The visible text, such as `@Manikandan`. Markdown has no mention syntax, so the `id` is not kept. |
+| Mention | The visible text, such as `@John`. Markdown has no mention syntax, so the `id` is not kept. |
 
 Callouts, collapsible sections, inline images, and other custom nodes with no Markdown form are written as HTML blocks so their content is not lost.
 

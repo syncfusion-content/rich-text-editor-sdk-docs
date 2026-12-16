@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Comments in TypeScript Headless Editor | Syncfusion
-description: Learn how to configure the Comments extension in the TypeScript Headless Editor, including threads, replies, persistence providers, events, and collaborative comments.
+description: Learn how to configure the Comments extension in the TypeScript Headless Editor, including threads, replies, persistence providers, events, and collaboration.
 platform: rich-text-editor-sdk
 control: Headless Editor
 documentation: ug

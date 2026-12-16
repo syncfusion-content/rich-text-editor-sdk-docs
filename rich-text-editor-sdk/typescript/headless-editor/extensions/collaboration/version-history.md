@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Version History in TypeScript Headless Editor | Syncfusion
-description: Learn how to configure the Version History extension in the TypeScript Headless Editor, including snapshot storage, automatic snapshots, restore, retention, and collaboration.
+description: Learn how to use the Version History extension in the TypeScript Headless Editor, including snapshot storage, automatic snapshots, restore, and retention.
 platform: rich-text-editor-sdk
 control: Headless Editor
 documentation: ug

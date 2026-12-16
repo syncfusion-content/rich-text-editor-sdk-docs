@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Format Painter in TypeScript Headless Editor | Syncfusion
-description: Learn how to configure the Format Painter extension in the TypeScript Headless Editor, including copy and paste commands, filtering, keyboard shortcuts, storage, and events.
+description: Learn how to configure the Format Painter extension in the TypeScript Headless Editor, including commands, filters, keyboard shortcuts, storage, and events.
 platform: rich-text-editor-sdk
 control: Headless Editor
 documentation: ug
@@ -46,7 +46,7 @@ editor.mount(document.getElementById('editor') as HTMLElement);
 | `filter` | `(item: FormatPainterFilterItem) => boolean` | Not set | Final per-item check. Return `false` to skip an item. |
 | `shortcuts` | `{ copy?: string \| false; paste?: string \| false }` | `{ copy: 'Mod-Alt-c', paste: 'Mod-Alt-v' }` | Key bindings. Set a value to `false` to leave the action unbound. |
 | `escape` | `'stop' \| 'clear' \| 'none'` | `'stop'` | What the Escape key does while a painter mode is active. |
-| `autoApplyOn` | `'pointerup' \| 'none'` | `'none'` | With `'pointerup'`, the painter pastes after the user finishes a mouse selection (primary button) while a mode is active. |
+| `autoApplyOn` | `string` | `'none'` | Controls automatic pasting. Set the value used in the example below to paste after the user finishes a mouse selection (primary button) while a mode is active. |
 | `activeAttribute` | `string \| false` | `'data-format-painter'` | Attribute set on the mounted editor root while a mode is active. Its value is the mode. Set `false` to disable it. |
 
 ```ts
@@ -54,7 +54,7 @@ const editor = HeadlessEditor.create({
     extensions: [
         basicExtensions,
         formatPainterExtension.configure({
-            autoApplyOn: 'pointerup',
+            autoApplyOn: 'pointerup', // 'pointerup' or 'none'
             escape: 'clear',
             shortcuts: { copy: 'Alt-Shift-c', paste: 'Alt-Shift-v' }
         })

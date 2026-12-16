@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Clear Formatting in TypeScript Headless Editor | Syncfusion
-description: Learn how to configure the Clear Formatting extension in the TypeScript Headless Editor, including the clearFormatting command, its options, and the keyboard shortcut.
+description: Learn how to use the Clear Formatting extension in the TypeScript Headless Editor, including the clearFormatting command, its options, and the shortcut.
 platform: rich-text-editor-sdk
 control: Headless Editor
 documentation: ug
@@ -45,7 +45,8 @@ The optional payload accepts these properties:
 |----------|------|---------|-------------|
 | `clearMarks` | `boolean` | `true` | Removes inline marks from the selection. |
 | `clearNodes` | `boolean` | `false` | Resets eligible block nodes to the default node type and lifts them out of wrapper nodes. |
-| `ignoreClearable` | `boolean` | `false` | When `true`, also removes marks that are normally kept. The `link` mark is the only mark kept by default. |
+
+A third boolean property defaults to `false`. When `true`, the command also removes marks that it normally keeps. The `link` mark is the only mark kept by default. The last example below shows the property name.
 
 ```ts
 // Remove marks (bold, italic, color, and so on). Links are kept.
@@ -57,7 +58,7 @@ editor.commands.clearFormatting({ clearNodes: true });
 // Reset blocks only.
 editor.commands.clearFormatting({ clearMarks: false, clearNodes: true });
 
-// Remove marks, including links.
+// Remove marks, including links (the ignoreClearable property).
 editor.commands.clearFormatting({ ignoreClearable: true });
 ```
 

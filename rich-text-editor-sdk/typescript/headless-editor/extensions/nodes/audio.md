@@ -46,7 +46,7 @@ The `audio` and `audioInline` nodes share the following attributes. The `display
 | `autoplay` | Start playing automatically, subject to browser policy. | `false` |
 | `loop` | Loop the audio. | `false` |
 | `muted` | Start muted. | `false` |
-| `preload` | Preload behavior: `none`, `metadata`, or `auto`. | `'metadata'` |
+| `preload` | Buffering behavior: `none`, `metadata`, or `auto`. | `'metadata'` |
 
 ## Configure the extension
 
@@ -59,7 +59,7 @@ Use `.configure()` to set options:
 | `display` | `'block' \| 'inline'` | `'block'` | Default display mode for newly inserted audio. |
 | `align` | `'left' \| 'center' \| 'right' \| 'none'` | `'none'` | Default alignment for newly inserted audio. |
 | `wrap` | `'left' \| 'right' \| 'none'` | `'none'` | Default text wrapping for newly inserted audio. |
-| `preload` | `'none' \| 'metadata' \| 'auto'` | `'metadata'` | Default `preload` value for newly inserted audio. |
+| `preload` | `'none' \| 'metadata' \| 'auto'` | `'metadata'` | Default buffering behavior for newly inserted audio. |
 | `addNodeView` | `() => Record<string, AudioUINodeViewFactory>` | Not set | Supplies custom UI, such as an upload progress badge, for rendered audio. |
 
 ```ts
@@ -130,7 +130,7 @@ The `insertAudio` payload has these properties:
 | `wrap` | `'left' \| 'right' \| 'none'` | Text wrapping. Defaults to the `wrap` option. |
 | `caption` | `string` | Caption text. A non-empty string turns the caption on. Block audio only. |
 | `controls`, `autoplay`, `loop`, `muted` | `boolean` | Playback flags. |
-| `preload` | `'none' \| 'metadata' \| 'auto'` | Preload behavior. Defaults to the `preload` option. |
+| `preload` | `'none' \| 'metadata' \| 'auto'` | Buffering behavior. Defaults to the option of the same name. |
 | `start` | `number` | Start time in seconds. |
 
 ```ts
@@ -166,7 +166,7 @@ editor.commands.setAudioDisplay({ display: 'inline' });
 
 ### Playback options
 
-`updateAudioPlaybackOptions` changes `controls`, `autoplay`, `loop`, `muted`, `preload`, and `start` on the selected audio. Pass `null` for a property to restore its default. The command returns `false` when a value is invalid, for example a `preload` value other than `none`, `metadata`, or `auto`, or a negative `start`.
+`updateAudioPlaybackOptions` changes the playback flags (`controls`, `autoplay`, `loop`, `muted`), the buffering behavior, and the start time (`start`) of the selected audio. Pass `null` for a property to restore its default. The command returns `false` when a value is invalid, for example a buffering value other than `none`, `metadata`, or `auto`, or a negative `start`. The buffering property has the same name as the extension option.
 
 ```ts
 editor.commands.updateAudioPlaybackOptions({ loop: true, preload: 'auto' });

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Find and Replace in TypeScript Headless Editor | Syncfusion
-description: Learn how to search, navigate, and replace text in the TypeScript Headless Editor using the Find and Replace extension, including search options, commands, storage, and events.
+description: Learn how to search, navigate, and replace text in the TypeScript Headless Editor with the Find and Replace extension, including options, commands, and events.
 platform: rich-text-editor-sdk
 control: Headless Editor
 documentation: ug

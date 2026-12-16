@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Line Height in TypeScript Headless Editor | Syncfusion
-description: Learn how to configure the Line Height extension in the TypeScript Headless Editor, including the setLineHeight and unsetLineHeight commands and accepted values.
+description: Learn how to configure the Line Height extension in the TypeScript Headless Editor, including the setLineHeight and unsetLineHeight commands and valid values.
 platform: rich-text-editor-sdk
 control: Headless Editor
 documentation: ug
@@ -62,7 +62,7 @@ editor.commands.unsetLineHeight();
 
 ### Accepted values
 
-`lineHeight` is a string that holds a positive, unitless multiplier. Common values are `'1'`, `'1.15'`, `'1.5'`, `'2'`, `'2.5'`, and `'3'`, but any positive number such as `'1.8'` is accepted. Surrounding whitespace is trimmed.
+`lineHeight` is a string that holds a positive number without a unit, used as a multiplier of the font size. Common values are `'1'`, `'1.15'`, `'1.5'`, `'2'`, `'2.5'`, and `'3'`, but any positive number such as `'1.8'` is accepted. Surrounding whitespace is trimmed.
 
 The command rejects values with units (`'24px'`), keywords (`'normal'`), and zero or negative numbers. `canExecute` returns `false` for these values and the command does nothing.
 

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Real-Time Collaboration in TypeScript Headless Editor | Syncfusion
-description: Learn how to configure the Collaboration extension in the TypeScript Headless Editor, including Yjs setup, remote cursors, schema compatibility checks, and collaborative comments.
+description: Learn how to configure the Collaboration extension in the TypeScript Headless Editor with Yjs, including remote cursors, schema checks, and shared comments.
 platform: rich-text-editor-sdk
 control: Headless Editor
 documentation: ug

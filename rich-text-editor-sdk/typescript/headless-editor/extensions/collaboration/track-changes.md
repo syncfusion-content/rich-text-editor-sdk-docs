@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Track Changes in TypeScript Headless Editor | Syncfusion
-description: Learn how to configure the Track Changes extension in the TypeScript Headless Editor, including recording edits, accepting and rejecting changes, storage queries, and events.
+description: Learn how to configure the Track Changes extension in the TypeScript Headless Editor, including recording edits, accepting or rejecting changes, and events.
 platform: rich-text-editor-sdk
 control: Headless Editor
 documentation: ug

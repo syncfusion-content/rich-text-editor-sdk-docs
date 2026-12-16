@@ -105,7 +105,7 @@ After the insert, the caret sits immediately after the mention and the mention d
 Use `editor.can()` to check a payload before running it:
 
 ```ts
-const payload = { id: 'user-123', label: 'Manikandan' };
+const payload = { id: 'user-123', label: 'John' };
 
 if (editor.can().insertMention(payload)) {
     editor.commands.insertMention(payload);
@@ -126,7 +126,7 @@ Both keys act only when the selection is a cursor next to a mention. They remove
 A mention renders as a `span` with a `data-mention-id` attribute:
 
 ```html
-<span data-mention-id="user-123">@Manikandan</span>
+<span data-mention-id="user-123">@John</span>
 ```
 
 When `kind` is not `'user'`, the span also has `data-mention-kind`. The HTML contains no classes.

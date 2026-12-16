@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Video in TypeScript Headless Editor | Syncfusion
-description: Learn how to configure the Video extension in the TypeScript Headless Editor, including source types, playback options, layout, captions, resizing, and file upload.
+description: Learn how to configure the Video extension in the TypeScript Headless Editor, including source types, playback options, captions, resizing, and file upload.
 platform: rich-text-editor-sdk
 control: Headless Editor
 documentation: ug
@@ -13,7 +13,7 @@ appliesto: UI Component Suite, Rich Text Editor SDK
 
 The `videoExtension` registers the `video` block node and the `videoInline` inline node. A block video renders as a `<figure>` that holds a `<video>` or `<iframe>` element and an optional `<figcaption>`. An inline video renders the `<video>` or `<iframe>` element directly in the text flow.
 
-The extension plays local or remote files with an HTML5 `<video>` element. It embeds YouTube videos in an `<iframe>`. Vimeo and Twitch are supported source types, but they are not enabled by default.
+The extension plays local or remote files with an HTML5 `<video>` element. It embeds YouTube videos in an `<iframe>`. The `vimeo` and `twitch` source types are also supported, but they are not enabled by default.
 
 ## Register the extension
 
@@ -63,7 +63,7 @@ Use `.configure()` to set options:
 | `display` | `'block' \| 'inline'` | `'block'` | Default display mode for newly inserted videos. |
 | `align` | `'left' \| 'center' \| 'right' \| 'none'` | `'none'` | Default horizontal alignment for newly inserted videos. |
 | `wrap` | `'left' \| 'right' \| 'none'` | `'none'` | Default text wrapping for newly inserted videos. |
-| `preload` | `'none' \| 'metadata' \| 'auto'` | `'metadata'` | Default `preload` value for HTML5 videos. |
+| `preload` | `'none' \| 'metadata' \| 'auto'` | `'metadata'` | Default buffering behavior for HTML5 videos. |
 | `sourceTypes` | `ReadonlyArray<string>` | `['html5', 'youtube']` | Source types that can be inserted or switched to. Videos already in a document keep rendering their stored source type. |
 | `resize` | `VideoResizeOptions \| false` | `{ enabled: true, alwaysPreserveAspectRatio: true }` | Resize handle behavior. Set to `false` to turn resizing off. |
 | `addNodeView` | `() => Record<string, VideoUINodeViewFactory>` | Not set | Supplies custom UI, such as an upload progress badge, for rendered videos. |
@@ -116,9 +116,18 @@ The extension reads the source type from the URL. A pasted URL decides whether t
 | Source type | Accepted URLs |
 |-------------|---------------|
 | `html5` | `http:`, `https:`, and `blob:` URLs, and relative paths. A URL that starts with `//` is rejected. |
-| `youtube` | Hosts `youtube.com`, `www.youtube.com`, `m.youtube.com`, `music.youtube.com`, `youtu.be`, `youtube-nocookie.com`, and `www.youtube-nocookie.com`. The video ID must be 11 characters. |
-| `vimeo` | Hosts `vimeo.com`, `www.vimeo.com`, and `player.vimeo.com` with a numeric ID. |
-| `twitch` | Hosts `twitch.tv`, `www.twitch.tv`, `player.twitch.tv`, and `clips.twitch.tv` with a numeric video ID. |
+| `youtube` | Only the hosts listed below. The video ID must be 11 characters. |
+| `vimeo` | Only the hosts listed below, with a numeric ID. |
+| `twitch` | Only the hosts listed below, with a numeric video ID. |
+
+The embedded source types accept these hosts:
+
+```text
+youtube: youtube.com, www.youtube.com, m.youtube.com, music.youtube.com,
+         youtu.be, youtube-nocookie.com, www.youtube-nocookie.com
+vimeo:   vimeo.com, www.vimeo.com, player.vimeo.com
+twitch:  twitch.tv, www.twitch.tv, player.twitch.tv, clips.twitch.tv
+```
 
 A URL that fails these checks makes `insertVideo` and `updateVideo` return `false`. The `sourceType` you pass to `insertVideo` must match the type detected from `src`. Otherwise the insert is rejected.
 
