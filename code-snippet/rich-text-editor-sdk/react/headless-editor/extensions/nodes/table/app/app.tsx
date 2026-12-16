@@ -1,23 +1,23 @@
 import * as React from 'react';
 import * as ReactDOM from 'react-dom';
 import { useRef, useEffect, useState } from 'react';
-import {
-    HeadlessEditor,
-    basicExtensions,
-    tableExtension,
-    indentOutdentExtension
-} from '@syncfusion/ej2-headless-editor';
+import { HeadlessEditor, basicExtensions, tableExtension, indentOutdentExtension } from '@syncfusion/ej2-headless-editor';
 
-function App(): JSX.Element {
-    const editorRef = useRef<HTMLDivElement | null>(null);
-    const instanceRef = useRef<ReturnType<typeof HeadlessEditor.create> | null>(null);
-    const freezeModeRef = useRef<'pushOff' | 'none'>('pushOff');
-    const [output, setOutput] = useState<string>(
-        'Hover over the table to see the grippers and quick insert controls.'
-    );
+type FreezeMode = 'pushOff' | 'none';
+
+interface GripperSelectArgs {
+    gripper: 'row' | 'column' | 'table';
+    selected: boolean;
+}
+
+function App(): React.ReactElement {
+    const editorRef = useRef<HTMLDivElement>(null);
+    const instanceRef = useRef<HeadlessEditor | null>(null);
+    const freezeModeRef = useRef<FreezeMode>('pushOff');
+    const [output, setOutput] = useState<string>('Hover over the table to see the grippers and quick insert controls.');
 
     useEffect(() => {
-        const editor = HeadlessEditor.create({
+        const editor: HeadlessEditor = HeadlessEditor.create({
             extensions: [
                 basicExtensions,
                 indentOutdentExtension,
@@ -28,53 +28,41 @@ function App(): JSX.Element {
                     withHeaderRow: true,
                     freezeRowMode: 'pushOff',
                     showRowNumbers: true,
-                    gripperSelect: (args) => {
-                        setOutput(
-                            `Gripper select: ${args.gripper} (${args.selected ? 'selected' : 'cleared'})`
-                        );
+                    gripperSelect: (args: GripperSelectArgs): void => {
+                        setOutput(`Gripper select: ${args.gripper} (${args.selected ? 'selected' : 'cleared'})`);
                     }
                 })
             ],
             content: '<h2>Table</h2><p></p>'
         });
-
         instanceRef.current = editor;
-
         if (editorRef.current) {
             editor.mount(editorRef.current);
         }
-
         /* Create a table. withHeaderRow makes the first row a header row. */
         editor.commands.insertTable({ rows: 15, columns: 3 });
-
-        return () => {
-            editor.destroy();
-            instanceRef.current = null;
-        };
+        return () => editor.destroy();
     }, []);
 
     /* Change a single table. The buttons keep the cursor inside the table. */
-    const keepSelection = (event: React.MouseEvent<HTMLButtonElement>): void => {
-        event.preventDefault();
-    };
+    const keepSelection = (event: React.MouseEvent<HTMLButtonElement>): void => event.preventDefault();
 
     const insertTable = (): void => {
-        instanceRef.current?.commands.insertTable({ rows: 5, columns: 3 });
+        instanceRef.current!.commands.insertTable({ rows: 5, columns: 3 });
     };
 
     const toggleHeaderRow = (): void => {
-        instanceRef.current?.commands.toggleHeaderRow({ target: 'first' });
+        instanceRef.current!.commands.toggleHeaderRow({ target: 'first' });
     };
 
     const toggleRowNumbers = (): void => {
-        instanceRef.current?.commands.toggleRowNumbers();
+        instanceRef.current!.commands.toggleRowNumbers();
     };
 
     const toggleFreeze = (): void => {
-        const nextMode = freezeModeRef.current === 'pushOff' ? 'none' : 'pushOff';
-        freezeModeRef.current = nextMode;
-        instanceRef.current?.commands.setFreezeRowMode({ freezeMode: nextMode });
-        setOutput(`Freeze rows: ${nextMode}`);
+        freezeModeRef.current = freezeModeRef.current === 'pushOff' ? 'none' : 'pushOff';
+        instanceRef.current!.commands.setFreezeRowMode({ freezeMode: freezeModeRef.current });
+        setOutput(`Freeze rows: ${freezeModeRef.current}`);
     };
 
     return (
@@ -94,7 +82,5 @@ function App(): JSX.Element {
         </div>
     );
 }
-
 export default App;
-
 ReactDOM.render(<App />, document.getElementById('container'));

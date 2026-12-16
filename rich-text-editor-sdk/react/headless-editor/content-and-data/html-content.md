@@ -254,6 +254,9 @@ editor.getHtmlWithInlineStyles({
 The following sample registers the extension and exports HTML with the default styles, with custom styles, and with an unreachable stylesheet:
 
     {% tabs %}
+    {% highlight ts tabtitle="App.tsx" %}
+    {% include code-snippet/rich-text-editor-sdk/react/headless-editor/content-and-data/html-content-inline-styles/app/app.tsx %}
+    {% endhighlight %}
     {% highlight js tabtitle="App.jsx" %}
     {% include code-snippet/rich-text-editor-sdk/react/headless-editor/content-and-data/html-content-inline-styles/app/app.jsx %}
     {% endhighlight %}

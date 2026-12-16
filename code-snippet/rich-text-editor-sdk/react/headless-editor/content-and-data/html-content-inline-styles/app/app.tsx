@@ -1,57 +1,38 @@
 import * as React from 'react';
 import * as ReactDOM from 'react-dom';
 import { useRef, useEffect, useState } from 'react';
-import {
-    HeadlessEditor,
-    basicExtensions,
-    inlineStylesExportExtension
-} from '@syncfusion/ej2-headless-editor';
+import { HeadlessEditor, basicExtensions, inlineStylesExportExtension } from '@syncfusion/ej2-headless-editor';
 
-function App(): JSX.Element {
-    const editorRef = useRef<HTMLDivElement | null>(null);
-    const instanceRef = useRef<ReturnType<typeof HeadlessEditor.create> | null>(null);
+function App(): React.ReactElement {
+    const editorRef = useRef<HTMLDivElement>(null);
+    const instanceRef = useRef<HeadlessEditor | null>(null);
     const [output, setOutput] = useState<string>('');
 
     useEffect(() => {
-        const editor = HeadlessEditor.create({
+        const editor: HeadlessEditor = HeadlessEditor.create({
             extensions: [basicExtensions, inlineStylesExportExtension],
             content: '<h2>Inline Styles</h2><p>This content is exported with <strong>inline styles</strong>.</p>',
             contentFormat: 'html'
         });
-
         instanceRef.current = editor;
-
         if (editorRef.current) {
             editor.mount(editorRef.current);
         }
-
-        return () => {
-            editor.destroy();
-            instanceRef.current = null;
-        };
+        return () => editor.destroy();
     }, []);
 
     const showError = (error: unknown): void => {
-        setOutput(
-            'Export failed: ' +
-                (error instanceof Error ? error.message : String(error))
-        );
+        setOutput('Export failed: ' + (error instanceof Error ? error.message : String(error)));
     };
 
     /* Default styles: the bundled Tailwind 3 content styles are applied */
     const getDefault = (): void => {
-        const editor = instanceRef.current;
-        if (!editor) return;
-
-        editor.getHtmlWithInlineStyles().then(setOutput).catch(showError);
+        instanceRef.current!.getHtmlWithInlineStyles().then(setOutput).catch(showError);
     };
 
     /* Custom inline CSS: applied after the bundled default styles */
     const getCustom = (): void => {
-        const editor = instanceRef.current;
-        if (!editor) return;
-
-        editor.getHtmlWithInlineStyles({
+        instanceRef.current!.getHtmlWithInlineStyles({
             inlineCss: 'h2 { color: green; }'
         }).then((html: string) => {
             setOutput(html === '' ? 'Nothing was exported.' : html);
@@ -60,10 +41,7 @@ function App(): JSX.Element {
 
     /* Failure handling: a stylesheet URL that cannot be loaded rejects the promise */
     const getFailure = (): void => {
-        const editor = instanceRef.current;
-        if (!editor) return;
-
-        editor.getHtmlWithInlineStyles({
+        instanceRef.current!.getHtmlWithInlineStyles({
             stylesheets: ['https://example.invalid/missing.css']
         }).then(setOutput).catch(showError);
     };
@@ -84,7 +62,5 @@ function App(): JSX.Element {
         </div>
     );
 }
-
 export default App;
-
 ReactDOM.render(<App />, document.getElementById('container'));

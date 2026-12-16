@@ -94,6 +94,9 @@ The following sample configures `resize`, `enableGrippers`, `enableQuickInsert`,
 - **Row numbers:** the body rows are numbered. Click **Toggle Row Numbers** to turn the numbers off and on.
 
 {% tabs %}
+{% highlight ts tabtitle="app.tsx" %}
+{% include code-snippet/rich-text-editor-sdk/react/headless-editor/extensions/nodes/table/app/app.tsx %}
+{% endhighlight %}
 {% highlight js tabtitle="app.jsx" %}
 {% include code-snippet/rich-text-editor-sdk/react/headless-editor/extensions/nodes/table/app/app.jsx %}
 {% endhighlight %}
