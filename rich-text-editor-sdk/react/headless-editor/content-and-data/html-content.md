@@ -116,29 +116,13 @@ You can set the export styles in two ways:
 The method needs `inlineStylesExportExtension`, which is not part of `basicExtensions`. Register it when you create the editor:
 
 ```ts
-import * as React from 'react';
-import { useRef, useEffect } from 'react';
 import { HeadlessEditor, basicExtensions, inlineStylesExportExtension } from '@syncfusion/ej2-headless-editor';
 
-function App() {
-    const editorRef = useRef(null);
-
-    useEffect(() => {
-        const editor = HeadlessEditor.create({
-            extensions: [basicExtensions, inlineStylesExportExtension],
-            content: '<h2>Report</h2><p>Quarterly <strong>summary</strong>.</p>',
-            contentFormat: 'html'
-        });
-        if (editorRef.current) {
-            editor.mount(editorRef.current);
-        }
-        return () => editor.destroy();
-    }, []);
-
-    return <div ref={editorRef}></div>;
-}
-
-export default App;
+const editor = HeadlessEditor.create({
+    extensions: [basicExtensions, inlineStylesExportExtension],
+    content: '<h2>Report</h2><p>Quarterly <strong>summary</strong>.</p>',
+    contentFormat: 'html'
+});
 ```
 
 N> `contentFormat` defaults to `'json'`. Set it to `'html'` when `content` is an HTML string, or the content is not loaded.
