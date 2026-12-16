@@ -18,12 +18,12 @@
     <div id="container">
         <div id="toolbar">
             <div>
-                <input id="find-input" type="text" placeholder="Find" aria-label="Find" />
+                <input id="find-input" type="text" />
                 <button class="e-btn e-small" id="find-previous" type="button">Previous</button>
                 <button class="e-btn e-small" id="find-next" type="button">Next</button>
             </div>
             <div>
-                <input id="replace-input" type="text" placeholder="Replace with" aria-label="Replace with" />
+                <input id="replace-input" type="text" />
                 <button class="e-btn e-small" id="replace" type="button">Replace</button>
                 <button class="e-btn e-small" id="replace-all" type="button">Replace all</button>
             </div>
@@ -33,12 +33,7 @@
                 <button class="e-btn e-small" id="clear-formatting" type="button">Clear formatting</button>
             </div>
             <div>
-                <select id="line-height" aria-label="Line height">
-                    <option value="">Line height</option>
-                    <option value="1">1</option>
-                    <option value="1.5">1.5</option>
-                    <option value="2">2</option>
-                </select>
+                <input id="line-height" type="text" />
             </div>
         </div>
         <div id="headless-editor"></div>

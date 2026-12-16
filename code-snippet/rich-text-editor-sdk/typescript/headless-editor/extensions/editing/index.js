@@ -27,10 +27,40 @@ if (container) {
 }
 
 var toolbar = document.getElementById('toolbar');
-var findInput = document.getElementById('find-input');
-var replaceInput = document.getElementById('replace-input');
-var lineHeightSelect = document.getElementById('line-height');
 var status = document.getElementById('status');
+
+var findInput = new ej.inputs.TextBox({
+    placeholder: 'Find',
+    cssClass: 'e-outline',
+    floatLabelType: 'Auto',
+    input: function () {
+        headlessEditor.commands.setSearchTerm(findInput.value);
+    }
+});
+findInput.appendTo('#find-input');
+
+var replaceInput = new ej.inputs.TextBox({
+    placeholder: 'Replace with',
+    cssClass: 'e-outline',
+    floatLabelType: 'Auto'
+});
+replaceInput.appendTo('#replace-input');
+
+var lineHeightBox = new ej.dropdowns.ComboBox({
+    dataSource: ['1', '1.5', '2'],
+    placeholder: 'Line height',
+    cssClass: 'e-outline',
+    floatLabelType: 'Auto',
+    popupHeight: '230px',
+    change: function () {
+        if (lineHeightBox.value) {
+            headlessEditor.commands.setLineHeight({ lineHeight: lineHeightBox.value.toString() });
+        } else {
+            headlessEditor.commands.unsetLineHeight();
+        }
+    }
+});
+lineHeightBox.appendTo('#line-height');
 
 // Keep the editor selection when a toolbar button is pressed.
 toolbar.addEventListener('mousedown', function (event) {
@@ -39,9 +69,6 @@ toolbar.addEventListener('mousedown', function (event) {
     }
 });
 
-findInput.addEventListener('input', function () {
-    headlessEditor.commands.setSearchTerm(findInput.value);
-});
 document.getElementById('find-next').addEventListener('click', function () {
     headlessEditor.commands.findNext();
 });
@@ -63,14 +90,6 @@ document.getElementById('paste-format').addEventListener('click', function () {
 });
 document.getElementById('clear-formatting').addEventListener('click', function () {
     headlessEditor.commands.clearFormatting();
-});
-
-lineHeightSelect.addEventListener('change', function () {
-    if (lineHeightSelect.value) {
-        headlessEditor.commands.setLineHeight({ lineHeight: lineHeightSelect.value });
-    } else {
-        headlessEditor.commands.unsetLineHeight();
-    }
 });
 
 function renderCounts() {
