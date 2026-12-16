@@ -27,7 +27,7 @@ N> The samples on this page assume the package, a theme and the component are se
 
 The `beforeFileUpload` event is raised before a file is sent to `uploadUrl`. Set `args.cancel` to `true` to stop the upload. The following sample cancels uploads while the browser is offline.
 
-```tsx
+```ts
 import * as React from 'react';
 import {
     RichTextEditorUIComponent, standardExtension, BeforeFileUploadEventArgs, ImageSettingsModel
@@ -58,7 +58,7 @@ export default App;
 
 Use `fileUploading` to add headers to the upload request.
 
-```tsx
+```ts
 import * as React from 'react';
 import {
     RichTextEditorUIComponent, standardExtension, FileUploadingEventArgs, ImageSettingsModel
@@ -87,7 +87,7 @@ export default App;
 
 Use `fileUploadSuccess` and `fileUploadFailed` to react when an upload finishes. The following sample logs the result of each upload.
 
-```tsx
+```ts
 import * as React from 'react';
 import {
     RichTextEditorUIComponent, standardExtension, FileUploadFailedEventArgs, FileUploadSuccessEventArgs,

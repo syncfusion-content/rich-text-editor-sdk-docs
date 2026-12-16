@@ -23,7 +23,7 @@ The Modern Rich Text Editor is published in its own package, and its component h
 | `@syncfusion/ej2-react-richtexteditor` | `@syncfusion/ej2-react-richtexteditor-ui` |
 | `RichTextEditorComponent` | `RichTextEditorUIComponent` |
 
-```tsx
+```ts
 // Before
 import { RichTextEditorComponent } from '@syncfusion/ej2-react-richtexteditor';
 
@@ -35,7 +35,7 @@ import { RichTextEditorUIComponent } from '@syncfusion/ej2-react-richtexteditor-
 
 The Modern Rich Text Editor does not use the `Inject` component. Features are loaded with the `extensions` property instead. With no `extensions`, the editor loads the basic preset; use `standardExtension` for the full feature set. See [Extensions](./extensions).
 
-```tsx
+```ts
 // Before
 import { RichTextEditorComponent, Inject, Toolbar, Link, Image, HtmlEditor, QuickToolbar, Table } from '@syncfusion/ej2-react-richtexteditor';
 <RichTextEditorComponent>

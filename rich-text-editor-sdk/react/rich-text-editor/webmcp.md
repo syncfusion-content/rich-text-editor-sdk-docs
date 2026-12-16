@@ -67,7 +67,7 @@ Create a React application and integrate the Syncfusion® React Rich Text Editor
 
 Import the WebMCP module and inject it into the component using the `<Inject>` element to make the WebMCP functionality available.
 
-```tsx
+```ts
 import { HtmlEditor, Image, Inject, Link, QuickToolbar, RichTextEditorComponent, Table, Toolbar, WebMcpRichTextEditor, ToolbarSettingsModel } from '@syncfusion/ej2-react-richtexteditor';
 import * as React from 'react';
 
@@ -97,7 +97,7 @@ When `enableWebMcp` is enabled, the WebMCP module registers the Rich Text Editor
 
 An AI assistant can discover these tools and invoke them based on user prompts.
 
-```tsx
+```ts
 import { HtmlEditor, Image, Inject, Link, QuickToolbar, RichTextEditorComponent, Table, Toolbar, WebMcpRichTextEditor, RichTextEditorWebMcpSettingsModel, ToolbarSettingsModel } from '@syncfusion/ej2-react-richtexteditor';
 import * as React from 'react';
 
@@ -140,7 +140,7 @@ Use the `webMcpSettings` property to customize how WebMCP tools are exposed to A
 | `tools` | List of tool names or `WebMcpTool` objects to register. Any supported tools not included in this list will not be registered. |
 | `exposedTo` | List of trusted origins that are allowed to interact with the component through WebMCP. |
 
-```tsx
+```ts
 import { HtmlEditor, Image, Inject, Link, QuickToolbar, RichTextEditorComponent, Table, Toolbar, WebMcpRichTextEditor, RichTextEditorWebMcpSettingsModel, ToolbarSettingsModel } from '@syncfusion/ej2-react-richtexteditor';
 import * as React from 'react';
 
@@ -186,7 +186,7 @@ The `beforeWebMcpToolExecute` event is triggered before a tool is executed. This
 
 > AI-generated requests should always be validated before executing write operations. Restrict access using `exposedTo` and perform additional authorization checks within `beforeWebMcpToolExecute` when modifying editor content.
 
-```tsx
+```ts
 import { HtmlEditor, Image, Inject, Link, QuickToolbar, RichTextEditorComponent, Table, Toolbar, WebMcpRichTextEditor, WebMcpToolExecuteEventArgs, RichTextEditorWebMcpSettingsModel, ToolbarSettingsModel } from '@syncfusion/ej2-react-richtexteditor';
 import * as React from 'react';
 
@@ -263,7 +263,7 @@ The following table lists the WebMCP tools supported by the Rich Text Editor.
 
 The list of `WebMcpTool` objects can also be retrieved programmatically using the `getWebMcpTools` method of the Rich Text Editor.
 
-```tsx
+```ts
 import { WebMcpTool } from '@syncfusion/ej2-react-richtexteditor';
 
 // Returns the schema of all supported tools.
