@@ -65,8 +65,6 @@ const editor = HeadlessEditor.create({
 });
 ```
 
-`textDirection: 'rtl'` adds the `e-rtl` CSS class to the editor root, and `'ltr'` removes it.
-
 ### Lifecycle hooks
 
 `EditorConfig` exposes lifecycle callbacks such as `created`, `destroyed`, `contentChanged`, `selectionChanged`, `focus`, and `blur`. These are wired to the same-named public events on the editor instance.

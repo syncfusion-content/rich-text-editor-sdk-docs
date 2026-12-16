@@ -115,6 +115,7 @@ The following sample configures `resize`, `enableGrippers`, `enableQuickInsert`,
 
 ## Table gripper events
 
+The `gripperSelect` and `gripperHover` callbacks report gripper activity. You can also subscribe with `editor.on`.
 Set `enableGrippers` to `true` to enable the table gripper events.
 
 | Event | Payload |
@@ -207,24 +208,6 @@ editor.commands.setFreezeRowMode({ freezeMode: 'pushOff' });
 
 // Move to the next cell
 editor.commands.moveToNextCell();
-```
-
-### Custom cell attributes
-
-`setCellAttributes` also accepts attributes that another extension adds to `tableCell` or `tableHeader`. The attribute is stored in the document. It reaches the HTML output only when the extension that adds it also provides `renderHTML` and `parseHTML`. The table's own style mapping covers only the built-in attributes. Without those hooks, the attribute stays in the document model and is not serialized to HTML.
-
-An unknown attribute name, an invalid value, or a value outside an allowed set makes `canExecute` return `false`, and `execute` throws an error.
-
-### Migrate from `setCellAttribute`
-
-`setCellAttributes` replaces `setCellAttribute({ attribute, value })`. Pass the attribute names as keys of one object.
-
-```ts
-// Before
-editor.commands.setCellAttribute({ attribute: 'backgroundColor', value: '#f0f8ff' });
-
-// After
-editor.commands.setCellAttributes({ backgroundColor: '#f0f8ff' });
 ```
 
 ## Keyboard shortcuts
