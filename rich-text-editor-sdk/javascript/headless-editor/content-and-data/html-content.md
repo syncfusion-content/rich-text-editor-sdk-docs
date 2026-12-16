@@ -122,7 +122,7 @@ editor.getHtmlWithInlineStyles().then(function (html) {
 
 ### Options
 
-The options object, `HtmlWithInlineStylesOptions`, is the payload that sets the export styles. Both properties are optional, and you can leave out the whole object. The same object works with both configuration approaches: pass it to `getHtmlWithInlineStyles()` for one call, or to `configure()` for every call.
+The below options, is the payload that sets the export styles. Both properties are optional, and you can leave out the whole object. The same object works with both configuration approaches: pass it to `getHtmlWithInlineStyles()` for one call, or to `configure()` for every call.
 
 | Option | Type | Description |
 |--------|------|-------------|
