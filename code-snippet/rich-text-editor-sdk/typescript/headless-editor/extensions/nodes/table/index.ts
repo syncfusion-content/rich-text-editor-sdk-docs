@@ -18,6 +18,7 @@ const editor = HeadlessEditor.create({
         basicExtensions,
         indentOutdentExtension,
         tableExtension.configure({
+            resize: true,
             enableGrippers: true,
             enableQuickInsert: true,
             withHeaderRow: true,

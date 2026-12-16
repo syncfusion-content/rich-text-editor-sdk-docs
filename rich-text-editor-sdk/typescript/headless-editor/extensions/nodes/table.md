@@ -88,8 +88,9 @@ The `table` extension exposes options that control table behavior:
 | `gripperSelect` | Callback that runs when a gripper click selects, or clears the selection of, a row, column, or table. | - |
 | `gripperHover` | Callback that runs when the hovered row, column, or table changes. | - |
 
-The following sample configures `enableGrippers`, `enableQuickInsert`, `withHeaderRow`, `freezeRowMode`, and `showRowNumbers` together. To test each option in the preview:
+The following sample configures `resize`, `enableGrippers`, `enableQuickInsert`, `withHeaderRow`, `freezeRowMode`, and `showRowNumbers` together. To test each option in the preview:
 
+- **Resize:** drag a column separator handle in the header row to change the column width.
 - **Grippers:** hover over the table, then click a row, column, or corner gripper to select it. The output panel shows the `gripperSelect` event.
 - **Quick insert:** hover over a row or column boundary and click the insert button to add a row or column.
 - **Header row:** the first row of the inserted table is a header row. Click **Insert Table** to create another table with a header row.
