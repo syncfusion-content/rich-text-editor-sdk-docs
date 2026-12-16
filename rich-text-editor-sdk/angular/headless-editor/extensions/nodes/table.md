@@ -116,13 +116,13 @@ The following sample configures `resize`, `enableGrippers`, `enableQuickInsert`,
 
 {% tabs %}
 {% highlight ts tabtitle="app.ts" %}
-{% include code-snippet/rich-text-editor-sdk/angular/headless-editor/extensions/nodes/table/src/app/app.ts %}
+{% include code-snippet/rich-text-editor-sdk/angular/headless-editor/extensions/nodes/table/src/app.ts %}
 {% endhighlight %}
 {% highlight html tabtitle="app.html" %}
-{% include code-snippet/rich-text-editor-sdk/angular/headless-editor/extensions/nodes/table/src/app/app.html %}
+{% include code-snippet/rich-text-editor-sdk/angular/headless-editor/extensions/nodes/table/src/app.html %}
 {% endhighlight %}
 {% highlight css tabtitle="app.style.css" %}
-{% include code-snippet/rich-text-editor-sdk/angular/headless-editor/extensions/nodes/table/src/app/app.style.css %}
+{% include code-snippet/rich-text-editor-sdk/angular/headless-editor/extensions/nodes/table/src/app.style.css %}
 {% endhighlight %}
 {% endtabs %}
 
