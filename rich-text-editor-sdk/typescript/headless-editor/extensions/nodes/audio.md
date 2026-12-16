@@ -59,8 +59,9 @@ Use `.configure()` to set options:
 | `display` | `'block' \| 'inline'` | `'block'` | Default display mode for newly inserted audio. |
 | `align` | `'left' \| 'center' \| 'right' \| 'none'` | `'none'` | Default alignment for newly inserted audio. |
 | `wrap` | `'left' \| 'right' \| 'none'` | `'none'` | Default text wrapping for newly inserted audio. |
-| `preload` | `'none' \| 'metadata' \| 'auto'` | `'metadata'` | Default buffering behavior for newly inserted audio. |
 | `addNodeView` | `() => Record<string, AudioUINodeViewFactory>` | Not set | Supplies custom UI, such as an upload progress badge, for rendered audio. |
+
+One more option sets the default buffering behavior (`none`, `metadata`, or `auto`, default `metadata`) for newly inserted audio. It has the same name as the matching node attribute. The example sets it to `none`.
 
 ```ts
 import { HeadlessEditor, basicExtensions, audioExtension } from '@syncfusion/ej2-headless-editor';
