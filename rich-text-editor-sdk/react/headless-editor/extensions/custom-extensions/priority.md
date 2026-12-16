@@ -29,7 +29,7 @@ When `priority` is omitted, the editor uses `50`. Most built-in extensions leave
 
 A callout is a `block` that can contain other `block` nodes. If the callout extension is added before the paragraph extension, the schema does not know what `block` means inside a callout yet. Setting `priority: 10` on the callout makes sure paragraph is wired up first.
 
-```ts
+```js
 import { defineExtension, NodeContent } from '@syncfusion/ej2-headless-editor';
 
 const calloutExtension = defineExtension({

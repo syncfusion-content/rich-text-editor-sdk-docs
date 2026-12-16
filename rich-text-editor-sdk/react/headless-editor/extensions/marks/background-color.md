@@ -33,7 +33,7 @@ Supported color formats include hex values (`#ffff00`), RGB/RGBA values (`rgb(25
 | `setHighlight({ color })` | Applies the specified background color to the current selection. |
 | `unsetHighlight()` | Removes the background color from the current selection. |
 
-```ts
+```js
 // Apply yellow highlight to the current selection
 editor.commands.setHighlight({ color: '#ffff00' });
 

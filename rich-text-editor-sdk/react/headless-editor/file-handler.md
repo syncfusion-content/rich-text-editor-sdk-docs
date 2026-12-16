@@ -21,7 +21,7 @@ The following example uses a file input to select a file and demonstrates upload
 
 {% tabs %}
 {% highlight ts tabtitle="App.tsx" %}
-{% include code-snippet/rich-text-editor-sdk/react/headless-editor/files-operation/app/App.tsx %}
+{% include code-snippet/rich-text-editor-sdk/react/headless-editor/files-operation/app/app.tsx %}
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
 {% include code-snippet/rich-text-editor-sdk/react/headless-editor/files-operation/index.html %}
@@ -55,9 +55,9 @@ The upload handler receives a `FileUploadRequest` containing the file, upload ID
 
 The handler must return a promise that resolves to a `FileUploadResult`. The result must contain a non-empty `url`. Additional file metadata such as file name, MIME type, size, width, and height can also be returned.
 
-```ts
-const uploadHandler: FileUploadHandler = {
-    upload: async (request: FileUploadRequest) => {
+```js
+const uploadHandler = {
+    upload: async (request) => {
         return {
             url: 'https://example.com/uploaded-file'
         };
@@ -101,7 +101,7 @@ For extension-driven UI, the upload state can be associated with the extension's
 
 The upload handler reports progress by calling the `onProgress` callback supplied in the `FileUploadRequest`.
 
-```ts
+```js
 request.onProgress?.({
     loaded: 500,
     total: 1000,
@@ -117,9 +117,9 @@ The `total` and `percentage` values are optional. When the total size is known, 
 
 The `startUpload` method returns an upload ID. Pass this ID to the file handler's `cancel` method to cancel the upload.
 
-```ts
+```js
 // Assume `file` is a File obtained from a file input, drop event, or paste event.
-const uploadId: string =
+const uploadId =
     headlessEditor.getFileHandler().startUpload(file);
 
 headlessEditor.getFileHandler().cancel(uploadId);
@@ -135,10 +135,10 @@ When the upload handler rejects its promise, the editor records the upload as `f
 
 The resulting upload state contains the error that was raised by the upload handler.
 
-```ts
-const uploadHandler: FileUploadHandler = {
-    upload: async (request: FileUploadRequest) => {
-        const response: Response = await fetch('/api/upload', {
+```js
+const uploadHandler = {
+    upload: async (request) => {
+        const response = await fetch('/api/upload', {
             method: 'POST',
             body: request.file,
             signal: request.signal
@@ -148,7 +148,7 @@ const uploadHandler: FileUploadHandler = {
             throw new Error(`Upload failed: ${response.status}`);
         }
 
-        const result: { url?: string } = await response.json();
+        const result = await response.json();
 
         if (!result.url) {
             throw new Error('Upload response does not contain a URL.');

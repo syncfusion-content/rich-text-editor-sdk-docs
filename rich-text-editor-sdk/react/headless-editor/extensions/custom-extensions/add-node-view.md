@@ -15,9 +15,15 @@ Built-in extensions expose an `addNodeView` option so the consuming product can 
 
 ## What you write
 
-```ts
-addNodeView?: () => Record<string, NodeViewFactory>
+```js
+const options = {
+    addNodeView() {
+        return { /* node name: NodeViewFactory */ };
+    }
+};
 ```
+
+The option returns an object that maps each node name to a `NodeViewFactory`.
 
 ## When to use `addNodeView` instead of `nodeViews`
 
@@ -31,12 +37,12 @@ addNodeView?: () => Record<string, NodeViewFactory>
 
 A product can mount its own DOM around a built-in node by passing a factory through `addNodeView`. The factory receives the node and returns the DOM the editor should display.
 
-```ts
+```jsx
 import { useEffect, useRef } from 'react';
 import { HeadlessEditor } from '@syncfusion/ej2-headless-editor';
 
 function App() {
-    const editorRef = useRef<HTMLDivElement>(null);
+    const editorRef = useRef(null);
 
     useEffect(() => {
         const editor = HeadlessEditor.create({
@@ -44,7 +50,7 @@ function App() {
             imageExtension: {
                 addNodeView: () => ({
                     image: ({ node }) => ({
-                        dom: // Define your custom UI here
+                        dom: document.createElement('div') // Define your custom UI here
                     })
                 })
             }

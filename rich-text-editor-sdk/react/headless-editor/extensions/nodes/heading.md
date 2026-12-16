@@ -51,10 +51,10 @@ The `heading` extension exposes an `htmlAttributes` option that adds custom HTML
 |---------|--------------|
 | `setHeading({ level })` | Converts the current block into a heading at the specified level (`1` to `6`). Existing block attributes like `align` and `indent` are preserved. |
 
-```ts
+```js
 // Convert the current block to an <h2>
 editor.commands.setHeading({ level: 2 });
-editor.mount(document.getElementById('editor') as HTMLElement);
+editor.mount(document.getElementById('editor'));
 ```
 
 ## Keyboard shortcuts

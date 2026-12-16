@@ -15,11 +15,16 @@ Use the `commands` field on `ExtensionConfig` to add new commands to the editor 
 
 ## What you write
 
-```ts
-commands?: () => Command[]
+```js
+const extension = defineExtension({
+    name: 'my-extension',
+    commands() {
+        return [/* Command objects */];
+    }
+});
 ```
 
-The option returns the list of commands the extension adds. You can return commands you define inline, or import and re-export a built-in command. The same name can only be registered once; conflicts are surfaced by the editor.
+The option returns an array of `Command` objects, the list of commands the extension adds. You can return commands you define inline, or import and re-export a built-in command. The same name can only be registered once; conflicts are surfaced by the editor.
 
 ## `Command` shape
 
@@ -42,7 +47,7 @@ The option returns the list of commands the extension adds. You can return comma
 
 ## Defining a command
 
-```ts
+```js
 import { defineExtension } from '@syncfusion/ej2-headless-editor';
 
 const counterExtension = defineExtension({
@@ -66,21 +71,19 @@ const counterExtension = defineExtension({
 
 Commands accept an optional payload. The payload is opaque to the editor; you define its shape inside the command:
 
-```ts
-interface SetVariantPayload {
-    variant: 'info' | 'warning' | 'error';
-}
+The payload for `setCalloutVariant` is an object with a `variant` field set to `'info'`, `'warning'` or `'error'`.
 
+```js
 const calloutExtension = defineExtension({
     name: 'callout',
     commands() {
         return [
             {
                 name: 'setCalloutVariant',
-                canExecute(ctx, payload: SetVariantPayload) {
+                canExecute(ctx, payload) {
                     return payload?.variant !== undefined;
                 },
-                execute(ctx, payload: SetVariantPayload) {
+                execute(ctx, payload) {
                     // Apply payload.variant to the current callout
                 }
             }
@@ -95,7 +98,7 @@ The command facade at `editor.execute('setCalloutVariant', { variant: 'warning' 
 
 You can also import a built-in `Command` and re-export it from your own extension. The commands option accepts both new commands and command instances you have on hand:
 
-```ts
+```js
 import { defineExtension, insertNodeCommand } from '@syncfusion/ej2-headless-editor';
 
 const mentionExtension = defineExtension({
@@ -114,7 +117,7 @@ Use this when you want a command to live alongside your extension's other code s
 
 Once the editor is created, custom commands are reachable through the same `execute` API as built-in commands:
 
-```ts
+```js
 const editor = HeadlessEditor.create({
     extensions: [counterExtension]
 });

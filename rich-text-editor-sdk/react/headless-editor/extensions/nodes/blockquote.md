@@ -43,7 +43,7 @@ The `blockquote` extension exposes an `htmlAttributes` option that adds custom H
 |---------|--------------|
 | `toggleBlockQuote()` | Toggles the block quote wrapper on the current block or selection. If the selection is already inside a block quote, it unwraps the content back to regular blocks. |
 
-```ts
+```js
 editor.commands.toggleBlockQuote();
 ```
 

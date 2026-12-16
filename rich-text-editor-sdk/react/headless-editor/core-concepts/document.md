@@ -38,10 +38,8 @@ The document root has below fields:
 | `attrs` | Reserved for future root-level attributes. Typically empty. |
 | `children` | The top-level block nodes. |
 
-```ts
-import { DocumentRoot } from '@syncfusion/ej2-headless-editor';
-
-const document: DocumentRoot = {
+```js
+const documentRoot = {
     type: 'document',
     schemaVersion: 1,
     attrs: {},
@@ -73,8 +71,8 @@ A document contains two layers of content:
 
 Blocks are the top-level children of the document root. A text node is always inside a block and never appears directly under the document root.
 
-```ts
-{
+```js
+const paragraph = {
     type: 'paragraph',
     attrs: { align: 'left', indent: 0 },
     marks: [],
@@ -94,7 +92,7 @@ Blocks are the top-level children of the document root. A text node is always in
             text: ' followed by plain text.'
         }
     ]
-}
+};
 ```
 
 ## Stable shape across sessions

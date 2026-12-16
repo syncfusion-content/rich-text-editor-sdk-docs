@@ -47,7 +47,7 @@ The `inlineCode` extension exposes an `htmlAttributes` option that adds custom H
 |---------|-------------|
 | `toggleCodeMark({ removeWhenPresent }?)` | Toggles inline code formatting on the current selection. By default (`removeWhenPresent: true`), inline code is removed if any part of the selection is inline code. Set `removeWhenPresent` to `false` to remove inline code only when the whole selection is inline code. Otherwise, inline code is applied to the whole selection. |
 
-```ts
+```js
 editor.commands.toggleCodeMark();
 
 // Apply inline code to the whole selection when only part of it is inline code

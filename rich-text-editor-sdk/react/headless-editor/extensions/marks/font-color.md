@@ -33,7 +33,7 @@ Supported color formats include hex values (`#ff0000`), RGB/RGBA values (`rgb(25
 | `setColor({ color })` | Applies the specified color to the current selection. |
 | `unsetColor()` | Removes the font color from the current selection. |
 
-```ts
+```js
 // Apply red color to the current selection
 editor.commands.setColor({ color: '#ff0000' });
 

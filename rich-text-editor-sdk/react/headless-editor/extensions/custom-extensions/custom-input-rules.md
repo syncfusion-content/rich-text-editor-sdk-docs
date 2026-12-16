@@ -15,11 +15,16 @@ Use the `inputRules` field on `ExtensionConfig` to turn a short typing pattern i
 
 ## What you write
 
-```ts
-inputRules?: (this: ExtensionScope<TOptions>) => readonly InputRuleDefinition[]
+```js
+const extension = defineExtension({
+    name: 'my-extension',
+    inputRules() {
+        return [/* InputRuleDefinition objects */];
+    }
+});
 ```
 
-The contributor returns the list of input rule definitions the extension registers. Each rule matches a pattern against the text immediately before the cursor; when the pattern matches, the rule's handler runs and mutates state through `dispatchCommand`.
+The contributor returns an array of `InputRuleDefinition` objects, the list of input rule definitions the extension registers. Each rule matches a pattern against the text immediately before the cursor; when the pattern matches, the rule's handler runs and mutates state through `dispatchCommand`.
 
 ## `InputRuleDefinition` shape
 
@@ -47,7 +52,7 @@ The contributor returns the list of input rule definitions the extension registe
 
 Inside a handler, call `dispatchCommand(commandName, payload)` to mutate the document:
 
-```ts
+```js
 dispatchCommand('wrapInHeading', { level: 1 });
 ```
 
@@ -55,7 +60,7 @@ The pattern must end with `$` so it only matches when the user has just typed th
 
 ## Example: a `**bold**` input rule
 
-```ts
+```js
 import { defineExtension } from '@syncfusion/ej2-headless-editor';
 
 const boldStarsExtension = defineExtension({

@@ -50,7 +50,7 @@ The `paragraph` extension exposes an `htmlAttributes` option that adds custom HT
 |---------|--------------|
 | `setParagraph()` | Converts the current block into a paragraph. If the source block had `align` or `indent` attributes, they are preserved on the resulting paragraph. |
 
-```ts
+```js
 editor.commands.setParagraph();
 ```
 

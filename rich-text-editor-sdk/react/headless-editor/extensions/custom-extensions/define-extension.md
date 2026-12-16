@@ -15,25 +15,23 @@ Use the `defineExtension` factory to build a custom extension from an `Extension
 
 ## Import
 
-```ts
+```js
 import { defineExtension } from '@syncfusion/ej2-headless-editor';
 ```
 
 ## Signature
 
-```ts
-function defineExtension<TOptions extends object = object>(
-    config: ExtensionConfig<TOptions>
-): ExtensionDefinition<TOptions>
+```js
+defineExtension(config);
 ```
 
-`TOptions` is the extension's option shape. It defaults to `object`; pass a stronger shape for typed `defineOptions`, `configure`, and `extend`.
+`config` is an `ExtensionConfig` object, and the call returns an `ExtensionDefinition`. The extension's option shape is whatever `defineOptions` returns; it is carried through `configure` and `extend`.
 
 ## The minimum config
 
 The only required field is `name`. Every other field is optional.
 
-```ts
+```js
 import { defineExtension } from '@syncfusion/ej2-headless-editor';
 
 const greetingExtension = defineExtension({
@@ -43,7 +41,7 @@ const greetingExtension = defineExtension({
 
 The factory requires a non-empty `name`. Passing an empty or whitespace-only string throws an error.
 
-```ts
+```js
 defineExtension({ name: '   ' });
 // throws: Error: Extension name cannot be empty.
 ```
@@ -62,7 +60,7 @@ Other contributors are not validated here; pass valid shapes to avoid editor sta
 
 A defined extension can be registered with multiple editors. `configure` and `extend` return a new definition each time; the original is not modified, so the same base extension can be customized differently for different editors.
 
-```ts
+```js
 const base = defineExtension({ name: 'demo' });
 const themed = base.configure({ htmlAttributes: { class: 'dark' } });
 ```
@@ -71,7 +69,7 @@ const themed = base.configure({ htmlAttributes: { class: 'dark' } });
 
 Pass the returned `ExtensionDefinition` to `HeadlessEditor.create`:
 
-```ts
+```jsx
 import { HeadlessEditor, defineExtension } from '@syncfusion/ej2-headless-editor';
 import { useEffect, useRef } from 'react';
 
@@ -86,7 +84,7 @@ const counterExtension = defineExtension({
 });
 
 function App() {
-    const editorRef = useRef<HTMLDivElement>(null);
+    const editorRef = useRef(null);
 
     useEffect(() => {
         const editor = HeadlessEditor.create({

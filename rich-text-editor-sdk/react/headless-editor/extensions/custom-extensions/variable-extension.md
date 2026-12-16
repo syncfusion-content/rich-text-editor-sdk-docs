@@ -24,64 +24,50 @@ This page demonstrates how to build a custom extension using the contributors co
 The example below mounts the editor with the Document Variable extension.
 
 {% raw %}
-```html
-  <div class="variable-hint">
-    Type <code>{{ '{' }}{{ '{' }}customerName{{ '}' }}{{ '}' }}</code> in the editor to convert it into a variable chip, click a button to insert one, or press <kbd>Mod</kbd>+<kbd>Alt</kbd>+<kbd>v</kbd> to cycle through the list.
-  </div>
+```jsx
+<>
+    <div className="variable-hint">
+        Type <code>{'{{'}customerName{'}}'}</code> in the editor to convert it into a variable chip, click a button to insert one, or press <kbd>Mod</kbd>+<kbd>Alt</kbd>+<kbd>v</kbd> to cycle through the list.
+    </div>
 
-  <div id="variable-toolbar">
-  @for (variable of variables; track variable.name) {
-    <button type="button" (click)="insertVariable(variable)">
-      Insert {{ variable.label }}
-    </button>
-  }
-</div>
+    <div id="variable-toolbar">
+        {VARIABLES.map((variable) => (
+            <button type="button" key={variable.name} onClick={() => insertVariable(variable)}>
+                Insert {variable.label}
+            </button>
+        ))}
+    </div>
 
-<div #editor></div>
+    <div ref={editorElementRef} />
+</>
 ```
 {% endraw %}
 
-```ts
-import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
+Each variable has a `name`, a `label` and a `value`.
+
+```jsx
+import { useEffect, useRef } from 'react';
 import {
   HeadlessEditor,
   basicExtensions,
   defineExtension
 } from '@syncfusion/ej2-headless-editor';
 
-interface VariableDef {
-  name: string;
-  label: string;
-  value: string;
-}
-
-const VARIABLES: VariableDef[] = [
+const VARIABLES = [
   { name: 'customerName', label: 'Customer Name', value: 'John Smith' },
   { name: 'invoiceNumber', label: 'Invoice Number', value: 'INV-2026-0042' },
   { name: 'dueDate', label: 'Due Date', value: '2026-10-15' }
 ];
 
-interface InsertVariablePayload {
-  name: string;
-}
-
 // Resolves a variable definition by name from the option table.
-function resolveVariable(
-  variables: readonly VariableDef[],
-  name: string
-): VariableDef | undefined {
+function resolveVariable(variables, name) {
   return variables.find((v) => v.name === name);
 }
 
-let editorRef: HeadlessEditor | null = null;
+let editorRef = null;
 
-// Reusable payload used by the custom command and by the keyboard
-// shortcut so both paths share the same arguments.
-interface InsertVariableArgs {
-  name: string;
-  from: number;
-  to: number;
-}
+// The custom command and the keyboard shortcut share the same payload:
+// { name, from, to }
 
 const variableExtension = defineExtension({
   name: 'variable',
@@ -106,7 +92,7 @@ const variableExtension = defineExtension({
     return [
       {
         name: 'insertVariable',
-        canExecute(_ctx: any, payload: InsertVariablePayload) {
+        canExecute(_ctx, payload) {
           return (
             payload !== undefined &&
             typeof payload.name === 'string' &&
@@ -115,7 +101,7 @@ const variableExtension = defineExtension({
         },
         // The custom command dispatches the built-in
         // `inputRuleMark` command through `editorRef`.
-        execute(_ctx: any, payload: InsertVariableArgs) {
+        execute(_ctx, payload) {
           const def = resolveVariable(VARIABLES, payload.name);
           if (!def) {
             return;
@@ -161,14 +147,14 @@ const variableExtension = defineExtension({
     };
   },
 
-  inputRules(this) {
+  inputRules() {
     const _this = this;
 
     return [
       {
         id: 'variable:double-braces',
         pattern: /\{\{(\w+)\}\}$/,
-        handler(ctx: any) {
+        handler(ctx) {
           const name = ctx.match[1];
           const def = resolveVariable(_this.options.variables, name);
 
@@ -209,10 +195,8 @@ const variableExtension = defineExtension({
             {
               tag: 'span[data-type="variable"]',
               getAttrs(node) {
-                const element = node as HTMLElement;
-
                 return {
-                  name: element.getAttribute('data-name') ?? '',
+                  name: node.getAttribute('data-name') ?? '',
                   value: ''
                 };
               }
@@ -224,43 +208,54 @@ const variableExtension = defineExtension({
   }
 });
 
-@Component({
-  selector: 'app-root',
-  standalone: true,
-  templateUrl: './app.html'
-})
-export class App implements AfterViewInit, OnDestroy {
-  @ViewChild('editor') editorElement!: ElementRef<HTMLDivElement>;
+function App() {
+  const editorElementRef = useRef(null);
+  const editorInstanceRef = useRef(null);
 
-  readonly variables = VARIABLES;
-  private editor!: HeadlessEditor;
-
-  ngAfterViewInit(): void {
-    this.editor = HeadlessEditor.create({
+  useEffect(() => {
+    const editor = HeadlessEditor.create({
       enableTabKey: true,
       extensions: [basicExtensions, variableExtension]
     });
 
-    editorRef = this.editor;
-    this.editor.mount(this.editorElement.nativeElement);
-  }
+    editorInstanceRef.current = editor;
+    editorRef = editor;
+    editor.mount(editorElementRef.current);
 
-  insertVariable(variable: VariableDef): void {
-    const selection = this.editor.getSelection();
+    return () => {
+      editor.destroy();
+      editorInstanceRef.current = null;
+      editorRef = null;
+    };
+  }, []);
 
-    this.editor.execute('insertVariable', {
+  const insertVariable = (variable) => {
+    const editor = editorInstanceRef.current;
+    const selection = editor.getSelection();
+
+    editor.execute('insertVariable', {
       name: variable.name,
       from: selection.from,
       to: selection.to
     });
-  }
+  };
 
-  ngOnDestroy(): void {
-    if (this.editor) {
-      this.editor.destroy();
-    }
+  return (
+    <>
+      <div className="variable-hint">
+        Type <code>{'{{'}customerName{'}}'}</code> in the editor to convert it into a variable chip, click a button to insert one, or press <kbd>Mod</kbd>+<kbd>Alt</kbd>+<kbd>v</kbd> to cycle through the list.
+      </div>
 
-    editorRef = null;
-  }
+      <div id="variable-toolbar">
+        {VARIABLES.map((variable) => (
+          <button type="button" key={variable.name} onClick={() => insertVariable(variable)}>
+            Insert {variable.label}
+          </button>
+        ))}
+      </div>
+
+      <div ref={editorElementRef} />
+    </>
+  );
 }
 ```

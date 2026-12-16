@@ -60,7 +60,7 @@ The `list` extension supports custom HTML attributes for both the list container
 | `indentListItem()` | Indents the active list item to create a nested sub-list. |
 | `outdentListItem()` | Outdents the active list item to the parent list level or converts it back to a standard block. |
 
-```ts
+```js
 // Toggle default ordered list (decimal)
 editor.commands.toggleOrderedList();
 

@@ -27,7 +27,7 @@ The schema is the source of truth for the document's shape. As long as the edito
 
 In Headless Editor, the schema is not something you hand-author as a single object. It is built automatically from the extensions you pass to `HeadlessEditor.create()`. Each extension contributes one or more `NodeDefinition`, `MarkDefinition`, or `AttributeDefinition` entries.
 
-```ts
+```js
 import { HeadlessEditor, basicExtensions } from '@syncfusion/ej2-headless-editor';
 
 const editor = HeadlessEditor.create({
@@ -59,13 +59,12 @@ A `NodeDefinition` describes one node type and it has below fields:
 | `inline` | `true` if the node is inline (lives inside a block). |
 | `leaf` | `true` if the node is a leaf with no content (for example, `image` or `horizontalRule`). |
 
-```ts
+```js
 import { defineExtension, NodeContent } from '@syncfusion/ej2-headless-editor';
-import type { NodeDefinition } from '@syncfusion/ej2-headless-editor';
 
 const customParagraph = defineExtension({
     name: 'paragraph',
-    nodes(): NodeDefinition[] {
+    nodes() {
         return [
             {
                 name: 'paragraph',
@@ -89,13 +88,12 @@ A `MarkDefinition` describes one mark type and it has below fields:
 | `spanning` | Whether the mark can span across block boundaries. |
 | `excludes` | The names of marks that cannot coexist with this mark. |
 
-```ts
+```js
 import { defineExtension } from '@syncfusion/ej2-headless-editor';
-import type { MarkDefinition } from '@syncfusion/ej2-headless-editor';
 
 const bold = defineExtension({
     name: 'bold',
-    marks(): MarkDefinition[] {
+    marks() {
         return [
             {
                 name: 'bold',
@@ -118,10 +116,8 @@ An `AttributeDefinition` declares a single typed attribute on a node or a mark a
 | `required` | If `true`, the attribute must be supplied explicitly and has no default. |
 | `values` | Allowed values for an `enum` type. Required when `type` is `'enum'`. |
 
-```ts
-import type { AttributeDefinition } from '@syncfusion/ej2-headless-editor';
-
-const textAlign: AttributeDefinition = {
+```js
+const textAlign = {
     name: 'align',
     type: 'enum',
     default: 'left',

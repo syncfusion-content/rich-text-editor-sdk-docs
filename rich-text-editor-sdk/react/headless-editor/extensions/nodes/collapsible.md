@@ -58,7 +58,7 @@ The `collapsible` extension exposes an `htmlAttributes` option that adds custom 
 | `expand({ pos? })` | Sets `collapsed` to `false` on the nearest collapsible ancestor. Pass an explicit document `pos` to target a specific collapsible (used by custom NodeViews). |
 
 
-```ts
+```js
 // Wrap the current block as a heading-triggered collapsible (level 1)
 editor.commands.toggleCollapsible({ triggerType: 'heading', level: 2 });
 

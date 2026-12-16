@@ -36,7 +36,7 @@ The Headless Editor provides four read APIs, each returning a different represen
 
 Read the structured document. The returned `DocumentRoot` exposes the document tree through its `children` array:
 
-```ts
+```js
 const doc = editor.getDocument();
 console.log(doc.type); // 'document'
 doc.children.forEach((node) => console.log(node.type));
@@ -44,21 +44,21 @@ doc.children.forEach((node) => console.log(node.type));
 
 Serialize the document to HTML:
 
-```ts
+```js
 const html = editor.getHtml();
 console.log(html); // "<p>Hello <strong>world</strong></p>"
 ```
 
 Read the plain text of the whole document:
 
-```ts
+```js
 const text = editor.getText();
 console.log(text); // "Hello world"
 ```
 
 Read only the currently selected text. Returns an empty string when the selection is collapsed to a caret:
 
-```ts
+```js
 const selected = editor.getSelectionText();
 if (selected) {
   console.log(`User selected: ${selected}`);
@@ -78,7 +78,7 @@ Both APIs are all-or-nothing:
 
 `setContent()` accepts an HTML string. Pass an empty or whitespace-only string to clear the document to a single empty paragraph:
 
-```ts
+```js
 // Replace the document with HTML
 editor.setContent('<h1>New Title</h1><p>Fresh content.</p>');
 
@@ -102,7 +102,7 @@ The `DocumentRoot` payload has these properties:
 | `children` | `EditorNode[]` | Top-level block children. |
 | `schemaVersion` | `number` | Schema version associated with the document. |
 
-```ts
+```js
 editor.setDocument({
   type: 'document',
   attrs: {},
@@ -132,7 +132,7 @@ All five commands execute in a single transaction, participate in undo/redo, and
 
 `insertText` accepts a `text` payload and inserts it at the current selection. `offset` values use ProseMirror document positions. They refer to positions in the document tree rather than character indexes within an individual text node. Pass an `at` payload to target a specific offset instead:
 
-```ts
+```js
 // Insert at the current selection
 editor.commands.insertText({ text: 'Hello world' });
 
@@ -146,7 +146,7 @@ The command is a no-op when `text` is empty.
 
 `replaceText` replaces the plain text between two offsets. Use it to update a segment of an existing paragraph or block without rebuilding the surrounding structure:
 
-```ts
+```js
 editor.commands.replaceText({
   from: { offset: 0 },
   to:   { offset: 11 },
@@ -160,7 +160,7 @@ If `from.offset` is greater than or equal to `to.offset`, the command silently n
 
 `insertNode` inserts a structured `EditorNode` into a parent at a given index. The parent is identified by its PM position (`parentPos`), the `index` is the zero-based insertion position within the parent's children, and `node` is the `EditorNode` to insert:
 
-```ts
+```js
 editor.commands.insertNode({
   parentPos: 0,
   index: 1,
@@ -177,7 +177,7 @@ editor.commands.insertNode({
 
 `insertContent` takes a `content` payload and inserts it at the current selection. An expanded selection is replaced. A string that starts with `<` is parsed as HTML. The HTML is sanitized and parsed with the schema, so tags that the schema does not support are dropped:
 
-```ts
+```js
 // Insert a block of HTML at the cursor
 editor.commands.insertContent({ content: '<h2>Release notes</h2><p>Added <strong>Markdown</strong> support.</p>' });
 
@@ -191,7 +191,7 @@ Block markup such as `<p>` or `<h2>` is inserted as blocks. Inline markup stays 
 
 A string that does not start with `<` is inserted as plain text. Line breaks become hard breaks when the schema has a `hardBreak` node, and spaces otherwise. Text such as `a < b` stays text and is never parsed as HTML:
 
-```ts
+```js
 editor.commands.insertContent({ content: 'First line\nSecond line' });
 ```
 
@@ -201,7 +201,7 @@ If the string looks like Markdown, such as `# Heading` or `- item`, it is parsed
 
 Pass an `EditorNode`, an array of `EditorNode` objects, or a `DocumentRoot` to insert structured content. For a `DocumentRoot`, the children of the document are inserted:
 
-```ts
+```js
 editor.commands.insertContent({
   content: [
     {
@@ -220,7 +220,7 @@ By default, the cursor moves to the end of the inserted content. Pass `options: 
 
 `insertContentAt` accepts the same `content` values as `insertContent`, plus an `at` payload. The position, not the current selection, decides where the content goes. Use a number to insert at a position, or `{ from, to }` to replace a range. The positions use the same coordinates as `editor.getSelection()`:
 
-```ts
+```js
 // Insert at position 1
 editor.commands.insertContentAt({ at: 1, content: '<p>Inserted at the start</p>' });
 

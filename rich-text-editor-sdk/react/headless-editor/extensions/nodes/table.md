@@ -116,7 +116,7 @@ Set `enableGrippers` to `true` to enable the table gripper events.
 | `gripperSelect` | `gripper` (`'row'`, `'column'`, or `'table'`), `tablePath`, `row`, `col`, `selected`, `selection`, and `cells`. |
 | `gripperHover` | `tablePath`, `row`, and `col`. All three are `null` when the pointer leaves the table. |
 
-```ts
+```jsx
 import * as React from 'react';
 import { useRef, useEffect } from 'react';
 import { HeadlessEditor, tableExtension } from '@syncfusion/ej2-headless-editor';
@@ -191,7 +191,7 @@ When `enableQuickInsert` is `true`, hovering a row or column boundary shows a pr
 | `moveToNextCell()` | Moves the cursor to the next table cell. If the cursor is in the last cell, a new row is appended automatically. |
 | `moveToPreviousCell()` | Moves the cursor to the previous table cell. |
 
-```ts
+```js
 // Insert a 3x3 table at the cursor
 editor.commands.insertTable({ rows: 3, columns: 3 });
 

@@ -47,7 +47,7 @@ The `italic` extension exposes an `htmlAttributes` option that adds custom HTML 
 |---------|-------------|
 | `toggleItalic({ removeWhenPresent }?)` | Toggles italic formatting on the current selection. By default (`removeWhenPresent: true`), italic is removed if any part of the selection is italic. Set `removeWhenPresent` to `false` to remove italic only when the whole selection is italic. Otherwise, italic is applied to the whole selection. |
 
-```ts
+```js
 editor.commands.toggleItalic();
 
 // Apply italic to the whole selection when only part of it is italic

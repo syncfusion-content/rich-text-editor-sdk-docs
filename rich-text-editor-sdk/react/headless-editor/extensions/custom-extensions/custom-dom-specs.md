@@ -15,8 +15,13 @@ Use the `domSpecs` field on `ExtensionConfig` to describe how a node or mark is 
 
 ## What you write
 
-```ts
-domSpecs?: (this: ExtensionScope<TOptions>) => ExtensionDOMSpecs
+```js
+const extension = defineExtension({
+    name: 'my-extension',
+    domSpecs() {
+        return { /* ExtensionDOMSpecs */ };
+    }
+});
 ```
 
 The option returns a `ExtensionDOMSpecs` collection keyed by node name and mark name. Each entry is one descriptor.
@@ -39,12 +44,15 @@ The option returns a `ExtensionDOMSpecs` collection keyed by node name and mark 
 
 `DOMOutputDescriptor` accepts either a tag-name string or a nested array spec:
 
-```ts
-'div'
+```js
+// A tag-name string
+const simpleSpec = 'div';
 
-['div', { class: 'callout' }, 0]
+// A nested array spec for a block
+const calloutSpec = ['div', { class: 'callout' }, 0];
 
-['span', { class: 'highlight', style: 'background-color: yellow' }, 0]
+// A nested array spec for a mark
+const highlightSpec = ['span', { class: 'highlight', style: 'background-color: yellow' }, 0];
 ```
 
 `0` is the content slot where the children are rendered.
@@ -62,7 +70,7 @@ Each entry in `parseDOM` is a rule that matches against an HTML element and read
 
 The following extension describes a callout that renders as a `<div data-type="callout" data-variant="...">` and parses the same shape back when HTML is loaded into the editor:
 
-```ts
+```js
 import { defineExtension, NodeContent } from '@syncfusion/ej2-headless-editor';
 
 const calloutExtension = defineExtension({
@@ -94,10 +102,9 @@ const calloutExtension = defineExtension({
                     parseDOM: [
                         {
                             tag: 'div[data-type="callout"]',
-                            getAttrs(node: Node) {
-                                const element = node as HTMLElement;
+                            getAttrs(node) {
                                 return {
-                                    variant: element.getAttribute('data-variant') ?? 'info'
+                                    variant: node.getAttribute('data-variant') ?? 'info'
                                 };
                             }
                         }

@@ -27,7 +27,7 @@ HTML can be assigned to the editor at two points: when the editor is created, th
 
 Pass an HTML string as the `content` property of `EditorConfig` to seed the editor with HTML on first mount:
 
-```ts
+```js
 import { HeadlessEditor } from '@syncfusion/ej2-headless-editor';
 
 const editor = HeadlessEditor.create({
@@ -43,7 +43,7 @@ N> `EditorConfig.content` is read once at creation. To replace the content of a 
 
 On a mounted editor, `editor.setContent(html)` replaces the current document with the parsed HTML in a single transaction. Pass an empty or whitespace-only string to reset the document to a single empty paragraph:
 
-```ts
+```js
 // Replace the document with HTML
 editor.setContent('<h1>New Title</h1><p>Fresh content.</p>');
 
@@ -71,8 +71,8 @@ The Headless Editor exposes a single HTML export method on a mounted editor.
 
 `editor.getHtml()` returns the current document serialized as an HTML string:
 
-```ts
-const html: string = editor.getHtml();
+```js
+const html = editor.getHtml();
 console.log(html); // "<p>Hello <strong>world</strong></p>"
 ```
 
@@ -115,7 +115,7 @@ You can set the export styles in two ways:
 
 The method needs `inlineStylesExportExtension`, which is not part of `basicExtensions`. Register it when you create the editor:
 
-```ts
+```jsx
 import * as React from 'react';
 import { useRef, useEffect } from 'react';
 import { HeadlessEditor, basicExtensions, inlineStylesExportExtension } from '@syncfusion/ej2-headless-editor';
@@ -147,7 +147,7 @@ N> `contentFormat` defaults to `'json'`. Set it to `'html'` when `content` is an
 
 Call the method with no arguments to use the default styles:
 
-```ts
+```js
 editor.getHtmlWithInlineStyles().then((html) => {
     console.log(html);
 });
@@ -166,7 +166,7 @@ The options object is the payload that sets the export styles. Both properties a
 
 Pass the public path of a CSS file that your application serves:
 
-```ts
+```js
 editor.getHtmlWithInlineStyles({
     stylesheets: ['/content-styles.css']
 }).then((html) => {
@@ -184,7 +184,7 @@ Place the file in the folder your project serves as static assets, so that it is
 
 Pass the URL of a stylesheet hosted on a CDN:
 
-```ts
+```js
 editor.getHtmlWithInlineStyles({
     stylesheets: ['https://cdn.example.com/styles/content-styles.css']
 }).then((html) => {
@@ -196,7 +196,7 @@ editor.getHtmlWithInlineStyles({
 
 Pass CSS rules as a string in `inlineCss`:
 
-```ts
+```js
 editor.getHtmlWithInlineStyles({
     inlineCss: 'h2 { color: green; }'
 }).then((html) => {
@@ -217,7 +217,7 @@ editor.getHtmlWithInlineStyles({
 
 Set `stylesheets` and `inlineCss` once with `configure()` so every call uses them:
 
-```ts
+```js
 const editor = HeadlessEditor.create({
     extensions: [
         basicExtensions,
@@ -239,7 +239,7 @@ const editor = HeadlessEditor.create({
 
 Handle the rejection with `catch()`:
 
-```ts
+```js
 editor.getHtmlWithInlineStyles({
     stylesheets: ['/content-styles.css']
 }).then((html) => {

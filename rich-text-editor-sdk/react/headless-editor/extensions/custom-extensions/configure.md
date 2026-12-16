@@ -15,17 +15,17 @@ Use `ExtensionDefinition.configure(options)` to change an extension's option val
 
 ## Signature
 
-```ts
-configure(options: Partial<TOptions>): ExtensionDefinition<TOptions>
+```js
+ext.configure(options);
 ```
 
-`TOptions` is the extension's option shape. The `configure` method only affects the option values; every other contributor (`nodes`, `marks`, `commands`, `keyboardShortcuts`, and so on) is inherited unchanged from the base definition.
+`options` is a partial object of the extension's option values, and the call returns a new `ExtensionDefinition`. The `configure` method only affects the option values; every other contributor (`nodes`, `marks`, `commands`, `keyboardShortcuts`, and so on) is inherited unchanged from the base definition.
 
 ## How the merge works
 
 `configure` merges the supplied options over the defaults returned by `defineOptions`. The merge is shallow; nested objects are not deep-merged.
 
-```ts
+```js
 const baseExtension = defineExtension({
     name: 'counter',
     defineOptions: () => ({ start: 0, step: 1, max: 10 })
@@ -39,7 +39,7 @@ const zeroStepExtension = baseExtension.configure({ step: 0 });
 
 `configure` returns a new `ExtensionDefinition`. The original definition is unchanged, so a base extension can be customized differently for different editors.
 
-```ts
+```js
 const baseExtension = defineExtension({
     name: 'counter',
     defineOptions: () => ({ start: 0, step: 1 })
@@ -62,7 +62,7 @@ themedExtension.config.defineOptions?.().step; // 5
 
 Most built-in extensions expose an `htmlAttributes` option through the shared `ExtensionOptions` interface. Pass a partial set of attributes and the rest of the defaults are preserved.
 
-```ts
+```jsx
 import { useEffect, useRef } from 'react';
 import { HeadlessEditor, paragraphExtension } from '@syncfusion/ej2-headless-editor';
 
@@ -71,7 +71,7 @@ const themedBasicExtensions = paragraphExtension.configure({
 });
 
 function App() {
-    const editorRef = useRef<HTMLDivElement>(null);
+    const editorRef = useRef(null);
 
     useEffect(() => {
         const editor = HeadlessEditor.create({

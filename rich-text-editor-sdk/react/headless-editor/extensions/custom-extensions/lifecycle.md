@@ -38,7 +38,7 @@ When the editor is destroyed:
 
 ## Example
 
-```ts
+```js
 import { defineExtension } from '@syncfusion/ej2-headless-editor';
 
 const analyticsExtension = defineExtension({

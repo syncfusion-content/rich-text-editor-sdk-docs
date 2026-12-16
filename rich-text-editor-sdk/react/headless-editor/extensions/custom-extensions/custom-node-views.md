@@ -15,9 +15,18 @@ Use the `nodeViews` field on `ExtensionConfig` to take over how a node is render
 
 ## What you write
 
-```ts
-nodeViews?: (this: ExtensionScope<TOptions>) => Record<string, (node: EditorNode) => NodeViewDescriptor | null>
+```js
+const extension = defineExtension({
+    name: 'my-extension',
+    nodeViews() {
+        return {
+            nodeName: (node) => { /* return a NodeViewDescriptor or null */ }
+        };
+    }
+});
 ```
+
+The option returns an object that maps each node name to a function. The function receives the `EditorNode` and returns a `NodeViewDescriptor`, or `null`.
 
 ## `NodeViewDescriptor` shape
 
@@ -47,7 +56,7 @@ nodeViews?: (this: ExtensionScope<TOptions>) => Record<string, (node: EditorNode
 
 Imagine a `badge` block that displays a label and reacts to a click. The node view builds the wrapper element, attaches the click handler, and cleans up on teardown:
 
-```ts
+```js
 import { defineExtension } from '@syncfusion/ej2-headless-editor';
 
 const badgeExtension = defineExtension({

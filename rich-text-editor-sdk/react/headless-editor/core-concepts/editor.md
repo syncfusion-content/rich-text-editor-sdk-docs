@@ -17,7 +17,7 @@ The `HeadlessEditor` class is the single entry point for the Headless Editor. Yo
 
 Use the static `HeadlessEditor.create()` method to instantiate the editor. The constructor is internal and `create()` is the only public way to obtain an instance.
 
-```ts
+```js
 import { HeadlessEditor, basicExtensions } from '@syncfusion/ej2-headless-editor';
 
 const editor = HeadlessEditor.create({
@@ -35,7 +35,7 @@ The `create()` call returns a fully initialized editor that is ready to mount. I
 
 Use `document` or `content` to provide a starting document, and `extensions` to enable features such as bold, headings, lists, and tables.
 
-```ts
+```js
 import { HeadlessEditor, basicExtensions } from '@syncfusion/ej2-headless-editor';
 
 const editor = HeadlessEditor.create({
@@ -55,7 +55,7 @@ const editor = HeadlessEditor.create({
 | `autoSaveSelectionOnBlur` | Save the selection when the editor loses focus. |
 | `textDirection` | Set the text direction of the editor to `'ltr'` or `'rtl'` (default `'ltr'`). |
 
-```ts
+```js
 const editor = HeadlessEditor.create({
     extensions: [basicExtensions],
     autofocus: 'start',
@@ -69,7 +69,7 @@ const editor = HeadlessEditor.create({
 
 `EditorConfig` exposes lifecycle callbacks such as `created`, `destroyed`, `contentChanged`, `selectionChanged`, `focus`, and `blur`. These are wired to the same-named public events on the editor instance.
 
-```ts
+```js
 const editor = HeadlessEditor.create({
     extensions: [basicExtensions],
     created: () => {
@@ -89,14 +89,14 @@ For the full list of events and their payloads, see the `Events` api.
 
 Use `mount()` to attach the editor to a DOM container, and `unmount()` to detach it.
 
-```ts
+```js
 // `editorRef` is a React ref attached to the mount target element.
 const container = editorRef.current;
 
 editor.mount(container);
 ```
 
-```ts
+```js
 editor.unmount();
 ```
 
@@ -106,7 +106,7 @@ After `unmount()`, the editor's state, including the document, selection and his
 
 Use `destroy()` to release the editor and all of its resources. After `destroy()` the instance is unusable; create a new one with `HeadlessEditor.create()` if you need another editor.
 
-```ts
+```js
 editor.destroy();
 ```
 
@@ -116,7 +116,7 @@ editor.destroy();
 
 A small set of behavior toggles can be updated at runtime with `setOptions()`. Updates take effect immediately on the live editor.
 
-```ts
+```js
 editor.setOptions({
     readOnly: true,
     autoSaveSelectionOnBlur: true
@@ -138,7 +138,7 @@ The properties supported by `setOptions()` are:
 
 Use `getSelectionContext()` to read the formatting marks and the structural node at the current selection. This is useful for keeping a toolbar in sync with the cursor.
 
-```ts
+```js
 const context = editor.getSelectionContext();
 ```
 
@@ -161,7 +161,7 @@ The `node` property is a `SelectionNode` with these properties:
 | `listDepth` | The nesting level of a list node. It is set only for `bulletList`, `orderedList`, and `taskList`. The outermost list is `0`, and a list nested directly inside it is `1`. |
 | `parent` | The nearest structural ancestor, as another `SelectionNode`. Following `parent` walks outward through the hierarchy. Wrapper nodes such as `listItem`, `taskItem`, `tableCell`, `tableRow`, `collapsibleHeader`, and `collapsibleBody` are skipped. |
 
-```ts
+```js
 // Cursor in a paragraph inside a bullet list nested in another bullet list
 const { node } = editor.getSelectionContext();
 

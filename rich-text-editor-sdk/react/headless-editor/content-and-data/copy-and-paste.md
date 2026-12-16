@@ -31,7 +31,7 @@ Two lifecycle callbacks are exposed via `EditorConfig` and as named events on th
 
 The `beforePaste` callback fires before the paste is inserted and lets you inspect the paste payload:
 
-```ts
+```js
 import { HeadlessEditor } from '@syncfusion/ej2-headless-editor';
 
 const editor = HeadlessEditor.create({
@@ -49,7 +49,7 @@ const editor = HeadlessEditor.create({
 
 The same callbacks are available as named events through `editor.on(...)`:
 
-```ts
+```js
 editor.on('beforePaste', (payload) => {
   console.log('Pasting content:', payload.content);
   console.log('Paste event:', payload.event);
@@ -79,7 +79,7 @@ The detected source is available to the customization hooks described in the nex
 
 When `markdownExtension` is registered, pasted plain text that looks like Markdown, such as `# Heading`, `- item`, or `**bold**`, is converted to rich content instead of being inserted as literal text. If the clipboard also carries rich HTML, the HTML is used. Set `enablePasteConversion` to `false` in the `markdownExtension` options to insert the text literally:
 
-```ts
+```jsx
 import * as React from 'react';
 import { useRef, useEffect } from 'react';
 import { HeadlessEditor, basicExtensions, markdownExtension } from '@syncfusion/ej2-headless-editor';
@@ -112,18 +112,18 @@ Use `EditorConfig.clipboard` to register transformation hooks for clipboard cont
 
 The two hooks receive a shared `ClipboardTransformContext` with the active editor and the detected `source`:
 
-```ts
-interface ClipboardTransformContext {
-  editor: HeadlessEditor;
-  source: 'html' | 'text' | 'unknown';
-}
+```js
+const context = {
+  editor,          // the active HeadlessEditor instance
+  source: 'html'   // 'html', 'text', or 'unknown'
+};
 ```
 
 ### Transforming HTML
 
 `transformHTML` runs after the editor's built-in security sanitizer has stripped unsafe content and before the HTML is parsed by ProseMirror. It receives the sanitized HTML plus the context, and returns the (possibly rewritten) HTML string to feed into the schema parser:
 
-```ts
+```js
 const editor = HeadlessEditor.create({
   schema,
   extensions,
@@ -140,7 +140,7 @@ const editor = HeadlessEditor.create({
 
 `transformContent` runs after ProseMirror has parsed the HTML into a schema-aware slice. It receives a `ClipboardContent` payload whose `slice` field can be replaced, and returns the replacement to insert:
 
-```ts
+```js
 const editor = HeadlessEditor.create({
   schema,
   extensions,
