@@ -16,8 +16,25 @@
 <body>
     <div id='loader'>LOADING....</div>
     <div id="container">
-    </div>
+        <div id="toolbar">
+            <input id="find-input" type="text" placeholder="Find" aria-label="Find" />
+            <button id="find-previous" type="button">Previous</button>
+            <button id="find-next" type="button">Next</button>
+            <input id="replace-input" type="text" placeholder="Replace with" aria-label="Replace with" />
+            <button id="replace" type="button">Replace</button>
+            <button id="replace-all" type="button">Replace all</button>
+            <button id="copy-format" type="button">Copy format</button>
+            <button id="paste-format" type="button">Paste format</button>
+            <button id="clear-formatting" type="button">Clear formatting</button>
+            <select id="line-height" aria-label="Line height">
+                <option value="">Line height</option>
+                <option value="1">1</option>
+                <option value="1.5">1.5</option>
+                <option value="2">2</option>
+            </select>
+        </div>
         <div id="headless-editor"></div>
+        <div id="status" aria-live="polite"></div>
     </div>
     <script type="module" src="index.ts"></script>
 </body>
