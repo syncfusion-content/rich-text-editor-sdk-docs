@@ -1,13 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Syncfusion Vue Headless Editor - Table" />
+    <meta name="author" content="Syncfusion" />
     <title>Table - Vue Headless Editor</title>
-    <link href="https://cdn.syncfusion.com/ej2/35.1.37/tailwind3.css" rel="stylesheet" />
+    <link href="https://cdn.syncfusion.com/ej2/36.1.1/tailwind3.css" rel="stylesheet" />
+    <link href="index.css" rel="stylesheet" />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/systemjs/0.19.38/system.js"></script>
+    <script src="systemjs.config.js"></script>
 </head>
+
 <body>
-    <div id="app"></div>
-    <script type="module" src="./main.ts"></script>
+    <div id="loader">LOADING....</div>
+
+    <div id="app">
+        <div id="container">
+            <div id="headless-editor"></div>
+            <div class="actions">
+                <h3>Table actions</h3>
+                <div class="button-group" v-on:mousedown.prevent>
+                    <button type="button" v-on:click="insertTable(5)">Insert Table</button>
+                    <button type="button" v-on:click="toggleHeaderRow">Toggle Header Row</button>
+                    <button type="button" v-on:click="toggleRowNumbers">Toggle Row Numbers</button>
+                    <button type="button" v-on:click="toggleFreezeRows">Toggle Freeze Rows</button>
+                </div>
+            </div>
+            <h3>Output</h3>
+            <pre id="output">{{ output }}</pre>
+        </div>
+    </div>
 </body>
+
 </html>
