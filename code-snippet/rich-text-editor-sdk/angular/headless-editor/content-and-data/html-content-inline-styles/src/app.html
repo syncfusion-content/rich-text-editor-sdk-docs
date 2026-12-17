@@ -1,0 +1,13 @@
+<div id="container">
+    <div #editor id="headless-editor"></div>
+    <div class="actions">
+        <h3>Export HTML with Inline Styles</h3>
+        <div class="button-group">
+            <button type="button" (click)="exportDefault()">Default Styles</button>
+            <button type="button" (click)="exportCustom()">Custom Styles</button>
+            <button type="button" (click)="exportWithUnreachableStylesheet()">Unreachable Stylesheet</button>
+        </div>
+    </div>
+    <h3>Output</h3>
+    <pre id="output">{{ output }}</pre>
+</div>

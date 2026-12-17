@@ -93,10 +93,13 @@ export class App implements AfterViewInit, OnDestroy {
 
 | Command | Description |
 |---------|-------------|
-| `toggleSuperscript()` | Toggles superscript formatting on the current selection. |
+| `toggleSuperscript({ removeWhenPresent }?)` | Toggles superscript formatting on the current selection. By default (`removeWhenPresent: true`), superscript is removed if any part of the selection is superscript. Set `removeWhenPresent` to `false` to remove superscript only when the whole selection is superscript. Otherwise, superscript is applied to the whole selection. |
 
 ```ts
 this.editor.commands.toggleSuperscript();
+
+// Apply superscript to the whole selection when only part of it is superscript
+this.editor.commands.toggleSuperscript({ removeWhenPresent: false });
 ```
 
 ## Keyboard shortcut
@@ -112,4 +115,4 @@ The Superscript mark supports `^text^` syntax for inline conversion.
 ```text
 Type:    ^2^
 Result:  <sup>2</sup>
-```
+```
