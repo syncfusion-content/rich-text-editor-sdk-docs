@@ -21,7 +21,7 @@ The `tableExtension` registers the `table`, `tableRow`, `tableCell`, and `tableH
 
 ```ts
 import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
-import { HeadlessEditor, tableExtension } from '@syncfusion/ej2-headless-editor';
+import { HeadlessEditor, tableExtension, paragraphExtension } from '@syncfusion/ej2-headless-editor';
 
 @Component({
   selector: 'app-root',
@@ -33,7 +33,7 @@ export class App implements AfterViewInit, OnDestroy {
   private editor!: HeadlessEditor;
 
   ngAfterViewInit(): void {
-    this.editor = HeadlessEditor.create({ extensions: [tableExtension] });
+    this.editor = HeadlessEditor.create({ extensions: [tableExtension, paragraphExtension] });
     this.editor.mount(this.editorRef.nativeElement);
   }
 
@@ -144,7 +144,7 @@ Set `enableGrippers` to `true` to enable the table gripper events.
 
 ```ts
 import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
-import { HeadlessEditor, tableExtension } from '@syncfusion/ej2-headless-editor';
+import { HeadlessEditor, tableExtension, paragraphExtension } from '@syncfusion/ej2-headless-editor';
 
 @Component({
   selector: 'app-root',
@@ -158,6 +158,7 @@ export class App implements AfterViewInit, OnDestroy {
   ngAfterViewInit(): void {
     this.editor = HeadlessEditor.create({
       extensions: [
+        paragraphExtension,
         tableExtension.configure({
           enableGrippers: true,
           gripperSelect: (args) => console.log(args.gripper, args.selected),
