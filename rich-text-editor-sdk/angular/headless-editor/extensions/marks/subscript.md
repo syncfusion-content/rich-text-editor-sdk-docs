@@ -93,10 +93,13 @@ export class App implements AfterViewInit, OnDestroy {
 
 | Command | Description |
 |---------|-------------|
-| `toggleSubscript()` | Toggles subscript formatting on the current selection. |
+| `toggleSubscript({ removeWhenPresent }?)` | Toggles subscript formatting on the current selection. By default (`removeWhenPresent: true`), subscript is removed if any part of the selection is subscript. Set `removeWhenPresent` to `false` to remove subscript only when the whole selection is subscript. Otherwise, subscript is applied to the whole selection. |
 
 ```ts
 this.editor.commands.toggleSubscript();
+
+// Apply subscript to the whole selection when only part of it is subscript
+this.editor.commands.toggleSubscript({ removeWhenPresent: false });
 ```
 
 ## Keyboard shortcut
@@ -112,4 +115,4 @@ The Subscript mark supports `,,text,,` syntax for inline conversion.
 ```text
 Type:    ,,2,,
 Result:  <sub>2</sub>
-```
+```

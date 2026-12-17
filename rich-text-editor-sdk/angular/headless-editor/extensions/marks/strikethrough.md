@@ -93,10 +93,13 @@ export class App implements AfterViewInit, OnDestroy {
 
 | Command | Description |
 |---------|-------------|
-| `toggleStrikethrough()` | Toggles strikethrough formatting on the current selection. |
+| `toggleStrikethrough({ removeWhenPresent }?)` | Toggles strikethrough formatting on the current selection. By default (`removeWhenPresent: true`), strikethrough is removed if any part of the selection has it. Set `removeWhenPresent` to `false` to remove strikethrough only when the whole selection has it. Otherwise, strikethrough is applied to the whole selection. |
 
 ```ts
 this.editor.commands.toggleStrikethrough();
+
+// Apply strikethrough to the whole selection when only part of it has it
+this.editor.commands.toggleStrikethrough({ removeWhenPresent: false });
 ```
 
 ## Keyboard shortcut
@@ -112,4 +115,4 @@ The Strikethrough mark supports Markdown-style input rules using `~~text~~` synt
 ```text
 Type:    ~~deprecated~~
 Result:  <s>deprecated</s>
-```
+```

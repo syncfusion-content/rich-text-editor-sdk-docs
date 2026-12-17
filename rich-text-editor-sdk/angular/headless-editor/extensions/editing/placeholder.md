@@ -141,3 +141,35 @@ export class App implements AfterViewInit, OnDestroy {
   }
 }
 ```
+
+## Update the placeholder at runtime
+
+You can change the placeholder after the editor is created, without recreating the editor or changing the document. The `placeholder` extension exposes these methods on `this.editor.storage.placeholder`:
+
+| Method | Description |
+|--------|-------------|
+| `setPlaceholder(value)` | Replaces the global placeholder. A string sets the text, an empty string hides the placeholder, and `null` restores the initial `placeholder` option. Node-specific placeholders are kept. |
+| `getPlaceholder()` | Returns an object with the placeholder text currently used for each node type. A node type with no placeholder has an empty string. Changing the returned object does not change the editor. |
+| `setNodePlaceholder(placeholders)` | Sets the placeholder for specific node types. A string overrides the global placeholder for that node type, and `null` removes the override. Other node types are not changed. |
+
+```ts
+// Change the global placeholder
+this.editor.storage.placeholder.setPlaceholder('Start writing your article...');
+
+// Use a different placeholder for headings and paragraphs
+this.editor.storage.placeholder.setNodePlaceholder({
+  heading1: 'Enter the title...',
+  paragraph: 'Write something...'
+});
+
+// Remove the heading override
+this.editor.storage.placeholder.setNodePlaceholder({ heading1: null });
+
+// Read the placeholder used for each node type
+console.log(this.editor.storage.placeholder.getPlaceholder());
+
+// Restore the placeholder from the extension options
+this.editor.storage.placeholder.setPlaceholder(null);
+```
+
+The node type keys are `paragraph`, `heading1` to `heading6`, `blockquote`, `codeBlock`, `image`, `callout`, `collapsibleHeader`, `collapsibleBody`, `bulletList`, `orderedList`, `taskList`, `tableCell`, and `tableHeader`. A node-specific placeholder takes precedence over the global placeholder.

@@ -1,0 +1,14 @@
+<div id="container">
+    <div #editor id="headless-editor"></div>
+    <div class="actions">
+        <h3>Table actions</h3>
+        <div class="button-group" (mousedown)="$event.preventDefault()">
+            <button type="button" (click)="insertTable(5)">Insert Table</button>
+            <button type="button" (click)="toggleHeaderRow()">Toggle Header Row</button>
+            <button type="button" (click)="toggleRowNumbers()">Toggle Row Numbers</button>
+            <button type="button" (click)="toggleFreezeRows()">Toggle Freeze Rows</button>
+        </div>
+    </div>
+    <h3>Output</h3>
+    <pre id="output">{{ output }}</pre>
+</div>
