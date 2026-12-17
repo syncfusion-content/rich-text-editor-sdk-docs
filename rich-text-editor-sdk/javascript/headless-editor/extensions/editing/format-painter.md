@@ -44,7 +44,7 @@ editor.mount(document.getElementById('editor'));
 | `filter` | Not set | Function for the final per-item check. Return `false` to skip an item. |
 | `shortcuts` | `{ copy: 'Mod-Alt-c', paste: 'Mod-Alt-v' }` | Key bindings, as an object with optional `copy` and `paste` key strings. Set a value to `false` to leave the action unbound. |
 | `escape` | `'stop'` | What the Escape key does while a painter mode is active. Allowed values: `'stop'`, `'clear'`, `'none'`. |
-| `autoApplyOn` | `'none'` | Controls automatic pasting. Allowed values: `'pointerup'`, `'none'`. Use `'pointerup'` to paste after the user finishes a mouse selection (primary button) while a mode is active. |
+| `autoApplyOn` | `'none'` |  Controls automatic pasting. Set the value used in the example below to paste after the user finishes a mouse selection (primary button) while a mode is active. |
 | `activeAttribute` | `'data-format-painter'` | Attribute set on the mounted editor root while a mode is active. Its value is the mode. Set `false` to disable it. |
 
 ```js
