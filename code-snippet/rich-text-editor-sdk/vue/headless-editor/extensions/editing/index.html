@@ -18,7 +18,28 @@
 
     <div id="app">
         <div id="container">
+            <div id="toolbar" @mousedown="preserveEditorSelection">
+                <div>
+                    <input v-model="searchTerm" class="e-input" type="text" placeholder="Find" aria-label="Find" />
+                    <button class="e-btn e-small" type="button" @click="findPrevious">Previous</button>
+                    <button class="e-btn e-small" type="button" @click="findNext">Next</button>
+                </div>
+                <div>
+                    <input v-model="replaceTerm" class="e-input" type="text" placeholder="Replace with" aria-label="Replace with" />
+                    <button class="e-btn e-small" type="button" @click="replace">Replace</button>
+                    <button class="e-btn e-small" type="button" @click="replaceAll">Replace all</button>
+                </div>
+                <div>
+                    <button class="e-btn e-small" type="button" @click="copyFormat">Copy format</button>
+                    <button class="e-btn e-small" type="button" @click="pasteFormat">Paste format</button>
+                    <button class="e-btn e-small" type="button" @click="clearFormatting">Clear formatting</button>
+                </div>
+                <div>
+                    <input id="line-height" type="text" />
+                </div>
+            </div>
             <div id="headless-editor"></div>
+            <div id="status" aria-live="polite">{{ status }}</div>
         </div>
     </div>
 </body>
