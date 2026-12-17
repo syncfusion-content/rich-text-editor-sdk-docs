@@ -20,10 +20,10 @@ The `tableExtension` registers the `table`, `tableRow`, `tableCell`, and `tableH
 ```
 
 ```ts
-import { HeadlessEditor, tableExtension } from '@syncfusion/ej2-headless-editor';
+import { HeadlessEditor, tableExtension, paragraphExtension } from '@syncfusion/ej2-headless-editor';
 
 const editor = HeadlessEditor.create({
-    extensions: [tableExtension]
+    extensions: [tableExtension, paragraphExtension]
 });
 editor.mount(document.getElementById('editor') as HTMLElement);
 ```
@@ -126,6 +126,7 @@ Set `enableGrippers` to `true` to enable the table gripper events.
 ```ts
 const editor = HeadlessEditor.create({
     extensions: [
+        paragraphExtension,
         tableExtension.configure({
             enableGrippers: true,
             gripperSelect: (args) => console.log(args.gripper, args.selected),
