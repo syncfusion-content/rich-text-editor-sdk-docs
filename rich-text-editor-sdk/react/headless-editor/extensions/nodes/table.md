@@ -122,7 +122,7 @@ Set `enableGrippers` to `true` to enable the table gripper events.
 ```ts
 import * as React from 'react';
 import { useRef, useEffect } from 'react';
-import { HeadlessEditor, tableExtension } from '@syncfusion/ej2-headless-editor';
+import { HeadlessEditor, tableExtension, paragraphExtension } from '@syncfusion/ej2-headless-editor';
 
 function App() {
     const editorRef = useRef(null);
@@ -130,6 +130,7 @@ function App() {
     useEffect(() => {
         const editor = HeadlessEditor.create({
             extensions: [
+                paragraphExtension,
                 tableExtension.configure({
                     enableGrippers: true,
                     gripperSelect: (args) => console.log(args.gripper, args.selected),

@@ -76,6 +76,41 @@ source: 'html' | 'text' | 'unknown'
 
 The detected source is available to the customization hooks described in the next section, so applications that need to branch on the format can do so there.
 
+When `markdownExtension` is registered, pasted plain text that looks like Markdown, such as `# Heading`, `- item`, or `**bold**`, is converted to rich content instead of being inserted as literal text. If the clipboard also carries rich HTML, the HTML is used. Set `enablePasteConversion` to `false` in the `markdownExtension` options to insert the text literally:
+
+```html
+<script setup lang="ts">
+import { onMounted, onBeforeUnmount, ref } from 'vue';
+import { HeadlessEditor, basicExtensions, markdownExtension } from '@syncfusion/ej2-headless-editor';
+
+const editorRef = ref<HTMLDivElement | null>(null);
+let editor: HeadlessEditor | null = null;
+
+onMounted(() => {
+    if (!editorRef.value) return;
+
+    editor = HeadlessEditor.create({
+        extensions: [
+            basicExtensions,
+            markdownExtension.configure({ enablePasteConversion: false })
+        ]
+    });
+
+    editor.mount(editorRef.value);
+});
+
+onBeforeUnmount(() => {
+    if (editor) {
+        editor.destroy();
+    }
+});
+</script>
+
+<template>
+    <div ref="editorRef"></div>
+</template>
+```
+
 ## Customizing Paste
 
 Use `EditorConfig.clipboard` to register transformation hooks for clipboard content. Both hooks are optional and run inside the paste pipeline.
