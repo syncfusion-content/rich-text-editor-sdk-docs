@@ -98,7 +98,6 @@ The matching extensions must be registered. For example, tables need the [Table]
 
 ```js
 var markdown = editor.getMarkdown();
-console.log(markdown); // "# Hello\n\n- one\n- two\n"
 ```
 
 It returns an empty string when serialization fails or when the Markdown extension is not registered.
