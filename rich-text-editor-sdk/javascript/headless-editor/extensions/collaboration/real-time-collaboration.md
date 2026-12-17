@@ -47,24 +47,24 @@ I> The `fragment` is the source of truth. If it already has content, that conten
 
 ## Configure the extension
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `yjs` | `YjsNamespace` | None (required) | The Yjs module, for example `import * as Y from 'yjs'`. The editor uses this instance and never imports Yjs itself. |
-| `fragment` | `YjsXmlFragment` | None (required) | The `Y.XmlFragment` that holds the shared document. It must be created from the same `yjs` instance. |
-| `awareness` | `CollaborationAwareness` | Not set | Enables remote cursors and selections. Typically an `Awareness` from `y-protocols/awareness`, or the `awareness` of your provider. |
-| `cursor` | `CollaborationCursorOptions` | Not set | Local user identity and cursor options. Used only when `awareness` is set. |
-| `synced` | `Promise<void>` | Not set | Resolves when your provider has synchronized the document. Version history and collaborative comments wait for it before they write. Omit it when the document is already synchronized. |
-| `comments` | `boolean` | `false` | Stores comment threads in the shared document. See [Comments](./comments.md). |
-| `schemaGuard` | `boolean` | Enabled | Set to `false` to turn off the schema compatibility check. |
-| `onSchemaIncompatible` | `(mismatch) => void` | Not set | Called when the editor schema cannot represent the shared document. |
+| Option | Default | Description |
+|--------|---------|-------------|
+| `yjs` | None (required) | The Yjs module, for example the `Y` object from `import * as Y from 'yjs'`. The editor uses this instance and never imports Yjs itself. |
+| `fragment` | None (required) | The `Y.XmlFragment` that holds the shared document. It must be created from the same `yjs` instance. |
+| `awareness` | Not set | Enables remote cursors and selections. Typically an `Awareness` from `y-protocols/awareness`, or the `awareness` of your provider. |
+| `cursor` | Not set | Local user identity and cursor options. Used only when `awareness` is set. |
+| `synced` | Not set | A promise that resolves when your provider has synchronized the document. Version history and collaborative comments wait for it before they write. Omit it when the document is already synchronized. |
+| `comments` | `false` | Stores comment threads in the shared document. See [Comments](./comments.md). |
+| `schemaGuard` | Enabled | Set to `false` to turn off the schema compatibility check. |
+| `onSchemaIncompatible` | Not set | Called when the editor schema cannot represent the shared document. |
 
 ### Cursor options
 
-| Option | Type | Description |
-|--------|------|-------------|
-| `user` | `CollaborationUser` | Identity sent to peers. Fields: `id`, `name`, `color` (`#RRGGBB`), and any extra fields you add.|
-| `render` | `(user) => HTMLElement` | Declared as a custom renderer for the remote caret.|
-| `selectionRender` | `(user) => Record<string, string>` | Declared as a custom renderer for the remote selection.|
+| Option | Description |
+|--------|-------------|
+| `user` | Identity sent to peers. Fields: `id`, `name`, `color` (`#RRGGBB`), and any extra fields you add.|
+| `render` | Declared as a custom renderer for the remote caret. A function that receives the user and returns an HTML element.|
+| `selectionRender` | Declared as a custom renderer for the remote selection. A function that receives the user and returns an object of style properties.|
 
 When `awareness` and `cursor.user` are both set, the extension publishes `cursor.user` as the `user` field of the local awareness state when the editor becomes ready.
 

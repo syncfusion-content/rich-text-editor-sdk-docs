@@ -31,9 +31,9 @@ editor.mount(document.getElementById('editor'));
 
 ## Configure the extension
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `types` | `string[]` | `['paragraph', 'heading']` | Block node types that can receive a line height. |
+| Option | Default | Description |
+|--------|---------|-------------|
+| `types` | `['paragraph', 'heading']` | Array of block node types that can receive a line height. |
 
 ```js
 var editor = ej.headlesseditor.HeadlessEditor.create({

@@ -25,10 +25,10 @@ var editor = ej.headlesseditor.HeadlessEditor.create({
 
 ### Options
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `allowHtml` | `boolean` | `true` | Imports raw HTML blocks inside Markdown through the schema's `parseDOM` rules, so custom blocks such as `<div data-type="callout">` survive a round trip. When `false`, only standard Markdown is read. Inline HTML tags are never imported. |
-| `enablePasteConversion` | `boolean` | `true` | Converts pasted Markdown text into formatted content. When `false`, the Markdown characters stay in the document as typed. |
+| Option | Default | Description |
+|--------|---------|-------------|
+| `allowHtml` | `true` | Imports raw HTML blocks inside Markdown through the schema's `parseDOM` rules, so custom blocks such as `<div data-type="callout">` survive a round trip. When `false`, only standard Markdown is read. Inline HTML tags are never imported. |
+| `enablePasteConversion` | `true` | Converts pasted Markdown text into formatted content. When `false`, the Markdown characters stay in the document as typed. |
 
 ```js
 var editor = ej.headlesseditor.HeadlessEditor.create({

@@ -31,24 +31,24 @@ editor.mount(document.getElementById('editor'));
 
 ## Node attributes
 
-| Attribute | Type | Default | Description |
-|-----------|------|---------|-------------|
-| `id` | `string` | Required | Application-defined identity, such as a user ID. |
-| `label` | `string` | Required | Display text without the trigger character. |
-| `kind` | `string` | `'user'` | Mention category. It is left out of the output while it is `'user'`. |
+| Attribute | Default | Description |
+|-----------|---------|-------------|
+| `id` | Required | Application-defined identity, such as a user ID. |
+| `label` | Required | Display text without the trigger character. |
+| `kind` | `'user'` | Mention category. It is left out of the output while it is `'user'`. |
 
 ## Configure the extension
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `char` | `string` | `'@'` | Character shown before the label and used in plain-text output. The stored label never contains it. |
-| `maxIdLength` | `number` | `256` | Maximum length of `id`. |
-| `maxLabelLength` | `number` | `256` | Maximum length of `label`. |
-| `validateId` | `(id: string) => boolean` | Not set | Checks the format or length of an `id`. It does not check permissions or whether the user exists. |
-| `pastePolicy` | `'text' \| 'trusted'` | `'text'` | How mention spans in pasted HTML are treated. See [Paste policy](#paste-policy). |
-| `isTrustedSource` | `(html: string) => boolean` | Not set | Decides whether pasted HTML is trusted. Used when `pastePolicy` is `'trusted'`. |
-| `allowedMarks` | `string[]` | `['trackedInsertion', 'trackedDeletion', 'commentThread']` | Marks allowed on a mention. All other marks, such as bold, italic, or link, are removed from mentions. |
-| `ariaLabel` | `(label: string, kind: string) => string` | `(label) => 'Mention: ' + label` | Text that screen readers announce for a mention. Use it to localize the label. |
+| Option | Default | Description |
+|--------|---------|-------------|
+| `char` | `'@'` | Character shown before the label and used in plain-text output. The stored label never contains it. |
+| `maxIdLength` | `256` | Maximum length of `id`. |
+| `maxLabelLength` | `256` | Maximum length of `label`. |
+| `validateId` | Not set | Function that receives an `id` and returns whether it is valid. Checks the format or length of an `id`. It does not check permissions or whether the user exists. |
+| `pastePolicy` | `'text'` | How mention spans in pasted HTML are treated. Allowed values: `'text'`, `'trusted'`. See [Paste policy](#paste-policy). |
+| `isTrustedSource` | Not set | Function that receives the pasted HTML and returns whether it is trusted. Used when `pastePolicy` is `'trusted'`. |
+| `allowedMarks` | `['trackedInsertion', 'trackedDeletion', 'commentThread']` | Array of mark names allowed on a mention. All other marks, such as bold, italic, or link, are removed from mentions. |
+| `ariaLabel` | `function (label) { return 'Mention: ' + label; }` | Function that receives the label and the kind and returns the text that screen readers announce for a mention. Use it to localize the label. |
 
 ```js
 var editor = ej.headlesseditor.HeadlessEditor.create({
@@ -72,13 +72,13 @@ var editor = ej.headlesseditor.HeadlessEditor.create({
 
 The payload has these properties:
 
-| Property | Type | Required | Description |
-|----------|------|----------|-------------|
-| `id` | `string` | Yes | Application-defined identity. |
-| `label` | `string` | Yes | Display label without the trigger character. |
-| `kind` | `string` | No | Mention kind. Defaults to `'user'`. |
-| `range` | `{ from: number; to: number }` | No | Range to replace. `from` is inclusive and `to` is exclusive. When omitted, the current selection is replaced. |
-| `expectedText` | `string` | No | Text the range must still contain, such as `'@John'`. If the live text differs, the command does nothing. |
+| Property | Required | Description |
+|----------|----------|-------------|
+| `id` | Yes | Application-defined identity. |
+| `label` | Yes | Display label without the trigger character. |
+| `kind` | No | Mention kind. Defaults to `'user'`. |
+| `range` | No | Object with `from` and `to` positions of the range to replace. `from` is inclusive and `to` is exclusive. When omitted, the current selection is replaced. |
+| `expectedText` | No | Text the range must still contain, such as `'@John'`. If the live text differs, the command does nothing. |
 
 ```js
 var inserted = editor.commands.insertMention({

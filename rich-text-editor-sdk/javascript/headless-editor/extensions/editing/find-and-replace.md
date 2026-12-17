@@ -31,10 +31,10 @@ editor.mount(document.getElementById('editor'));
 
 The extension defines two options.
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `matchClass` | `string` | `'e-find-match'` | Intended class name for matches. |
-| `activeClass` | `string` | `'e-find-active-match'` | Intended class name for the active match. |
+| Option | Default | Description |
+|--------|---------|-------------|
+| `matchClass` | `'e-find-match'` | Intended class name for matches. |
+| `activeClass` | `'e-find-active-match'` | Intended class name for the active match. |
 
 The source declares these options and their defaults, but no code in the extension reads them. Changing them has no documented effect. Not documented: how matches are styled through these options.
 
@@ -109,12 +109,14 @@ editor.commands.replaceAll('color');
 
 These commands change one search option and, if a search term exists, run the search again.
 
-| Command | Payload | Description |
-|---------|---------|-------------|
-| `setMatchCase(value)` | `boolean` | Turns `matchCase` on or off. |
-| `setUseRegex(value)` | `boolean` | Turns `regex` on or off. |
-| `setWholeWord(value)` | `boolean` | Turns `wholeWord` on or off. |
-| `setSearchInSelection(value)` | `boolean` | Turns `searchInSelection` on or off. |
+| Command | Description |
+|---------|-------------|
+| `setMatchCase(value)` | Turns `matchCase` on or off. |
+| `setUseRegex(value)` | Turns `regex` on or off. |
+| `setWholeWord(value)` | Turns `wholeWord` on or off. |
+| `setSearchInSelection(value)` | Turns `searchInSelection` on or off. |
+
+Each command takes `true` or `false`.
 
 ```js
 editor.commands.setMatchCase(true);
@@ -125,20 +127,20 @@ editor.commands.setUseRegex(true);
 
 The extension stores its state in `editor.storage.findReplace`.
 
-| Property | Type | Description |
-|----------|------|-------------|
-| `searchTerm` | `string` | Current search term. |
-| `replaceTerm` | `string` | Current replacement text. |
-| `matchCase` | `boolean` | Current `matchCase` setting. |
-| `useRegex` | `boolean` | Current `regex` setting. |
-| `wholeWord` | `boolean` | Current `wholeWord` setting. |
-| `searchInSelection` | `boolean` | Current `searchInSelection` setting. |
-| `results` | `MatchInfo[]` | Matches of the current search. |
-| `currentIndex` | `number \| null` | Index of the active match, or `null` when there is none. |
-| `valid` | `boolean` | `false` when the search term is an invalid regular expression. |
-| `error` | `string \| undefined` | Error message when `valid` is `false`. |
+| Property | Description |
+|----------|-------------|
+| `searchTerm` | Current search term. |
+| `replaceTerm` | Current replacement text. |
+| `matchCase` | Current `matchCase` setting. |
+| `useRegex` | Current `regex` setting. |
+| `wholeWord` | Current `wholeWord` setting. |
+| `searchInSelection` | Current `searchInSelection` setting. |
+| `results` | Array of matches of the current search. |
+| `currentIndex` | Index of the active match, or `null` when there is none. |
+| `valid` | `false` when the search term is an invalid regular expression. |
+| `error` | Error message when `valid` is `false`. Otherwise not set. |
 
-Each `MatchInfo` has `id`, `from`, `to`, `text`, and an optional `blockId`.
+Each match has `id`, `from`, `to`, `text`, and an optional `blockId`.
 
 ```js
 var storage = editor.storage.findReplace;
@@ -149,13 +151,13 @@ console.log(storage.results.length + ' matches, active: ' + storage.currentIndex
 
 Subscribe with `editor.on()`. The event names are also exported as constants.
 
-| Event | Constant | Payload | Fires when |
-|-------|----------|---------|------------|
-| `findStart` | `FIND_START` | `FindStartEventArgs` | A search is about to run. |
-| `findUpdate` | `FIND_UPDATE` | `FindUpdateEventArgs` | Results change, including after navigation and replacement. |
-| `activeMatchChange` | `ACTIVE_MATCH_CHANGE` | `ActiveMatchChangeEventArgs` | The active match changes. |
-| `replace` | `REPLACE` | `ReplaceEventArgs` | A replace or replace-all changes the document. |
-| `findClear` | `FIND_CLEAR` | `FindClearEventArgs` | The search is cleared. |
+| Event | Constant | Fires when |
+|-------|----------|------------|
+| `findStart` | `FIND_START` | A search is about to run. |
+| `findUpdate` | `FIND_UPDATE` | Results change, including after navigation and replacement. |
+| `activeMatchChange` | `ACTIVE_MATCH_CHANGE` | The active match changes. |
+| `replace` | `REPLACE` | A replace or replace-all changes the document. |
+| `findClear` | `FIND_CLEAR` | The search is cleared. |
 
 ```js
 editor.on(ej.headlesseditor.FIND_UPDATE, function (payload) {

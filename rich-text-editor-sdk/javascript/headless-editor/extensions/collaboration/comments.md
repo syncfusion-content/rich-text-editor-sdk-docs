@@ -31,18 +31,18 @@ Without a `provider`, threads live in memory for the session and are not saved.
 
 ## Configure the extension
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `documentId` | `string` | `'default'` | Logical document id used by the persistence provider. |
-| `user` | `CommentUser` | `{ id: 'anonymous', name: 'Anonymous' }` | Identity of the local user. `CommentUser` has `id`, `name`, and optional `avatarUrl` and `color`. |
-| `provider` | `CommentProvider` | Not set | Persistence provider. See [Persist comments](#persist-comments). |
-| `shortcut` | `string` | `''` | Key combination that fires `commentShortcutPressed`. An empty string disables the shortcut. |
-| `orphanPolicy` | `'keep' \| 'resolve' \| 'delete'` | `'delete'` | What happens to a thread when an edit removes its anchor. |
-| `canPerform` | `(action, actor) => boolean` | Not set | Permission hook. Return `false` to refuse `'create'`, `'edit'`, `'delete'`, `'resolve'`, or `'reopen'`. |
-| `onThreadsChanged` | `(payload) => void` | Not set | Called when any comment state changes. |
-| `onSyncStateChanged` | `(payload) => void` | Not set | Called when the provider load state changes. |
-| `onShortcutPressed` | `(payload) => void` | Not set | Called when the configured shortcut is pressed. |
-| `onBeforeThreadDelete` | `(payload, event) => void` | Not set | Called before a thread is deleted. Set `event.cancel = true` to stop the deletion. |
+| Option | Default | Description |
+|--------|---------|-------------|
+| `documentId` | `'default'` | Logical document id used by the persistence provider. |
+| `user` | `{ id: 'anonymous', name: 'Anonymous' }` | Identity of the local user. An object with `id`, `name`, and optional `avatarUrl` and `color`. |
+| `provider` | Not set | Persistence provider. See [Persist comments](#persist-comments). |
+| `shortcut` | `''` | Key combination that fires `commentShortcutPressed`. An empty string disables the shortcut. |
+| `orphanPolicy` | `'delete'` | What happens to a thread when an edit removes its anchor. Allowed values: `'keep'`, `'resolve'`, `'delete'`. |
+| `canPerform` | Not set | Permission hook, a function that receives the action and the actor. Return `false` to refuse `'create'`, `'edit'`, `'delete'`, `'resolve'`, or `'reopen'`. |
+| `onThreadsChanged` | Not set | Called when any comment state changes. |
+| `onSyncStateChanged` | Not set | Called when the provider load state changes. |
+| `onShortcutPressed` | Not set | Called when the configured shortcut is pressed. |
+| `onBeforeThreadDelete` | Not set | Called before a thread is deleted. Set `event.cancel = true` to stop the deletion. |
 
 A read-only editor does not block comment commands. Map your own permission model to `canPerform`.
 
@@ -110,11 +110,11 @@ Each command returns `false` when its guard fails, for example when the thread d
 
 `editor.storage.comments` has these query methods:
 
-| Method | Returns | Description |
-|--------|---------|-------------|
-| `getThreads()` | `StoredThread[]` | Every visible thread, resolved and open, newest first. Each item has `thread` (messages, status, author, dates) and `anchor`. |
-| `getActiveThreadId()` | `string \| null` | Id of the selected thread. |
-| `getCurrentUser()` | `CommentUser \| undefined` | The user passed in the options. |
+| Method | Description |
+|--------|-------------|
+| `getThreads()` | Returns every visible thread, resolved and open, newest first. Each item has `thread` (messages, status, author, dates) and `anchor`. |
+| `getActiveThreadId()` | Returns the id of the selected thread, or `null`. |
+| `getCurrentUser()` | Returns the user passed in the options, or `undefined`. |
 
 `anchor.state` is one of `'attached'`, `'orphaned'`, `'undone'`, `'dangling'`, or `'pending'`. `'pending'` means the anchor is in the document but the thread data has not finished loading from the provider.
 
@@ -141,7 +141,7 @@ var editor = ej.headlesseditor.HeadlessEditor.create({
 });
 ```
 
-To write your own provider, implement the `CommentProvider` interface. It requires `id`, `loadThreads`, `createThread`, `updateThread`, `deleteThread`, `purgeThread`, and `subscribe`.
+To write your own provider, implement a provider object. It requires `id`, `loadThreads`, `createThread`, `updateThread`, `deleteThread`, `purgeThread`, and `subscribe`.
 
 ## Collaborative comments
 
@@ -180,7 +180,7 @@ Use the option callbacks, or subscribe with `editor.on()` and the exported const
 | `commentShortcutPressed` | `COMMENT_SHORTCUT_PRESSED` | `onShortcutPressed` | `CommentShortcutPayload` |
 | `beforeCommentThreadDelete` | `BEFORE_COMMENT_THREAD_DELETE` | `onBeforeThreadDelete` | `CommentBeforeDeletePayload` |
 
-`commentThreadsChanged` fires at most once for each committed change. The `action` is one of the `CommentAction` type. When one commit carries several changes, `action` describes the first and `changes` lists all of them. Read the current threads from `editor.storage.comments` instead of relying on the payload alone.
+`commentThreadsChanged` fires at most once for each committed change. The `action` names the kind of change. When one commit carries several changes, `action` describes the first and `changes` lists all of them. Read the current threads from `editor.storage.comments` instead of relying on the payload alone.
 
 The `status` in `commentSyncStateChanged` is `'idle'`, `'loading'`, `'ready'`, or `'error'`. The `reason` is `'load'`, `'loadFailed'`, `'providerError'`, or `'providerRecovered'`.
 

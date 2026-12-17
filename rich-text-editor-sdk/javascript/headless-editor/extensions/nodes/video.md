@@ -55,15 +55,15 @@ The `video` and `videoInline` nodes share the following attributes. The block no
 
 Use `.configure()` to set options:
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `htmlAttributes` | `Record<string, string>` | `{}` | Static HTML attributes merged onto every rendered `<video>` element. |
-| `display` | `'block' \| 'inline'` | `'block'` | Default display mode for newly inserted videos. |
-| `align` | `'left' \| 'center' \| 'right' \| 'none'` | `'none'` | Default horizontal alignment for newly inserted videos. |
-| `wrap` | `'left' \| 'right' \| 'none'` | `'none'` | Default text wrapping for newly inserted videos. |
-| `sourceTypes` | `ReadonlyArray<string>` | `['html5', 'youtube']` | Source types that can be inserted or switched to. Videos already in a document keep rendering their stored source type. |
-| `resize` | `VideoResizeOptions \| false` | `{ enabled: true, alwaysPreserveAspectRatio: true }` | Resize handle behavior. Set to `false` to turn resizing off. |
-| `addNodeView` | `() => Record<string, VideoUINodeViewFactory>` | Not set | Supplies custom UI, such as an upload progress badge, for rendered videos. |
+| Option | Default | Description |
+|--------|---------|-------------|
+| `htmlAttributes` | `{}` | Object of static HTML attributes (names and string values) merged onto every rendered `<video>` element. |
+| `display` | `'block'` | Default display mode for newly inserted videos. Allowed values: `'block'`, `'inline'`. |
+| `align` | `'none'` | Default horizontal alignment for newly inserted videos. Allowed values: `'left'`, `'center'`, `'right'`, `'none'`. |
+| `wrap` | `'none'` | Default text wrapping for newly inserted videos. Allowed values: `'left'`, `'right'`, `'none'`. |
+| `sourceTypes` | `['html5', 'youtube']` | Array of source types that can be inserted or switched to. Videos already in a document keep rendering their stored source type. |
+| `resize` | `{ enabled: true, alwaysPreserveAspectRatio: true }` | Resize handle behavior. Accepts an object of [resize options](#resize-options). Set to `false` to turn resizing off. |
+| `addNodeView` | Not set | Function that returns custom UI factories, such as an upload progress badge, for rendered videos. |
 
 One more option sets the default buffering behavior (`none`, `metadata`, or `auto`, default `metadata`) for HTML5 videos. It has the same name as the matching node attribute. The example sets it to `none`.
 
@@ -86,13 +86,13 @@ editor.mount(document.getElementById('editor'));
 
 The `resize` option accepts these properties:
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `enabled` | `boolean` | Required | Turns the resize handles on or off. |
-| `directions` | `Array<'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'>` | All four corners | Handles to show. |
-| `minWidth` | `number` | `8` | Minimum width in pixels. |
-| `minHeight` | `number` | `8` | Minimum height in pixels. |
-| `alwaysPreserveAspectRatio` | `boolean` | Not set | Keeps the aspect ratio during a resize when `true`. |
+| Property | Default | Description |
+|----------|---------|-------------|
+| `enabled` | Required | Turns the resize handles on or off. |
+| `directions` | All four corners | Array of handles to show. Allowed values: `'top-left'`, `'top-right'`, `'bottom-left'`, `'bottom-right'`. |
+| `minWidth` | `8` | Minimum width in pixels. |
+| `minHeight` | `8` | Minimum height in pixels. |
+| `alwaysPreserveAspectRatio` | Not set | Keeps the aspect ratio during a resize when `true`. |
 
 ```js
 ej.headlesseditor.videoExtension.configure({
@@ -147,7 +147,7 @@ All commands act on the selected video, except `insertVideo`. A command returns 
 
 | Command | Description |
 |---------|-------------|
-| `insertVideo(payload)` | Inserts a video. Accepts one `InsertVideoPayload` or an array of payloads. |
+| `insertVideo(payload)` | Inserts a video. Accepts one payload object or an array of payloads. |
 | `removeVideo()` | Removes the selected video. |
 | `updateVideo(payload)` | Changes `src`, `title`, or `attributes` of the selected video. Only the properties you pass change. When you pass `src`, the source type is derived from it again. |
 
@@ -225,9 +225,9 @@ When `resize.enabled` is `true`, the extension publishes these events while the 
 
 | Event | Payload |
 |-------|---------|
-| `resizeStart` | `ResizeStartEventArgs`. Set `cancel` to `true` to stop the resize. |
-| `resizing` | `ResizingEventArgs` |
-| `resizeStop` | `ResizeStopEventArgs` |
+| `resizeStart` | Resize start details. Set `cancel` to `true` to stop the resize. |
+| `resizing` | Resize progress details. |
+| `resizeStop` | Resize end details. |
 
 `nodeType` is `video` or `videoInline`. When the drag ends, the extension calls `setVideoDimension` with the rounded size. The resize does not start when the editor is read-only.
 

@@ -35,16 +35,16 @@ Tracking is off by default. Turn it on with the `enabled` option or the `enableT
 
 All options are optional.
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `author` | `string` | `'unknown'` | Author id stamped on new changes. Show display names from your own user data. |
-| `enabled` | `boolean` | `false` | Records edits from the start. The editor reads it once. Change it later with the enable and disable commands. |
-| `nodeTypeChanges` | `string[]` | `[]` | Text block types that can change type as one pending change, for example `['paragraph', 'heading']`. List both the source and the target type. A change outside the list is not tracked as a type change. |
-| `trackedAttributes` | `string[]` | See below | Node attributes whose changes are tracked. Pass a list to replace the default. |
-| `ignoredMarks` | `string[]` | `['commentThread']` | Mark types whose changes are never tracked as format changes. |
-| `resolutionSettleMs` | `number` | `100` | With collaboration, the wait in milliseconds before an accept or reject is applied, so concurrent decisions from other reviewers arrive first. Ignored without collaboration. |
-| `onTrackingChangeRecorded` | `(payload) => void` | Not set | Called when an edit is recorded as pending changes. |
-| `onTrackingChangeResolved` | `(result) => void` | Not set | Called when an accept or reject finishes, including a refused one. |
+| Option | Default | Description |
+|--------|---------|-------------|
+| `author` | `'unknown'` | Author id stamped on new changes. Show display names from your own user data. |
+| `enabled` | `false` | Records edits from the start. The editor reads it once. Change it later with the enable and disable commands. |
+| `nodeTypeChanges` | `[]` | Array of text block types that can change type as one pending change, for example `['paragraph', 'heading']`. List both the source and the target type. A change outside the list is not tracked as a type change. |
+| `trackedAttributes` | See below | Array of node attributes whose changes are tracked. Pass a list to replace the default. |
+| `ignoredMarks` | `['commentThread']` | Array of mark types whose changes are never tracked as format changes. |
+| `resolutionSettleMs` | `100` | With collaboration, the wait in milliseconds before an accept or reject is applied, so concurrent decisions from other reviewers arrive first. Ignored without collaboration. |
+| `onTrackingChangeRecorded` | Not set | Called when an edit is recorded as pending changes. |
+| `onTrackingChangeResolved` | Not set | Called when an accept or reject finishes, including a refused one. |
 
 The default `trackedAttributes` list is `align`, `indent`, `lineHeight`, `level`, `listStyleType`, `order`, `start`, `checked`, `collapsed`, `language`, `variant`, `width`, `height`, `alt`, `title`, `caption`, `display`, `wrap`, `backgroundColor`, `color`, `fontSize`, `fontFamily`, `colspan`, and `rowspan`. Extend the list for attributes on custom nodes.
 
@@ -73,8 +73,8 @@ var editor = ej.headlesseditor.HeadlessEditor.create({
 |---------|---------|-------------|
 | `enableTrackChanges()` | None | Starts recording user edits. |
 | `disableTrackChanges()` | None | Stops recording. Existing pending changes stay. |
-| `acceptTrackedChanges(payload)` | `{ ids: string[] }` | Keeps the proposed content of the listed changes. |
-| `rejectTrackedChanges(payload)` | `{ ids: string[] }` | Restores the original content of the listed changes. |
+| `acceptTrackedChanges(payload)` | `{ ids }` (array of change ids) | Keeps the proposed content of the listed changes. |
+| `rejectTrackedChanges(payload)` | `{ ids }` (array of change ids) | Restores the original content of the listed changes. |
 | `acceptAllTrackChanges()` | None | Accepts every pending change. |
 | `rejectAllTrackChanges()` | None | Rejects every pending change. |
 
@@ -96,18 +96,18 @@ When the command name comes from your own code, call `editor.execute('acceptTrac
 
 ## Read pending changes
 
-`editor.storage.trackChanges` is the read surface. Cast it to `TrackChangesStorage` for types.
+`editor.storage.trackChanges` is the read surface.
 
-| Member | Type | Description |
-|--------|------|-------------|
-| `pending` | `ChangeOperation[]` | Pending changes found in the document, in document order. Recomputed from the document state. |
-| `author` | `string \| undefined` | Author stamped on new changes. |
-| `enabled` | `boolean` | Whether edits are recorded now. |
-| `lastResult` | `TrackingResolutionResult \| undefined` | The latest accept or reject outcome. |
-| `getTrackedChanges()` | `ChangeOperation[]` | Copies of all pending changes. |
-| `getTrackedChange(id)` | `ChangeOperation \| undefined` | One change by id. |
-| `getTrackedChangesByAuthor(author)` | `ChangeOperation[]` | Changes by one author. The match is exact and case-sensitive. |
-| `getTrackedChangesByType(type)` | `ChangeOperation[]` | Changes of one type. `type` is `'insert'`, `'delete'`, `'replace'`, `'mark'`, `'attribute'`, or `'structure'`. Throws an `Error` for any other value. |
+| Member | Description |
+|--------|-------------|
+| `pending` | Pending changes found in the document, in document order. Recomputed from the document state. |
+| `author` | Author stamped on new changes. It can be `undefined`. |
+| `enabled` | Whether edits are recorded now. |
+| `lastResult` | The latest accept or reject outcome, or `undefined` before the first one. |
+| `getTrackedChanges()` | Copies of all pending changes. |
+| `getTrackedChange(id)` | One change by id, or `undefined`. |
+| `getTrackedChangesByAuthor(author)` | Changes by one author. The match is exact and case-sensitive. |
+| `getTrackedChangesByType(type)` | Changes of one type. `type` is `'insert'`, `'delete'`, `'replace'`, `'mark'`, `'attribute'`, or `'structure'`. Throws an `Error` for any other value. |
 
 ```js
 var storage = editor.storage['trackChanges'];

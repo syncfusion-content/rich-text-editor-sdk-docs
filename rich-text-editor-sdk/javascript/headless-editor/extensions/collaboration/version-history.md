@@ -39,43 +39,43 @@ editor.mount(document.getElementById('editor'));
 
 ## Configure the extension
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `storage` | `VersionHistoryStorage` | None (required) | Persistence adapter. See [Storage adapters](#storage-adapters). |
-| `documentId` | `string` | `'default'` | Id of the document whose history this editor shows. Built-in storages keep one history for each id. |
-| `getCurrentUser` | `() => VersionHistoryUser \| undefined` | Not set | Returns the user who starts a snapshot. `VersionHistoryUser` has `id` and an optional `name`. It is not read from collaboration awareness. |
-| `autoSnapshot` | `AutoSnapshotOptions` | See below | Automatic snapshot settings. |
-| `retention` | `RetentionOptions` | See below | Automatic pruning settings. |
-| `backupBeforeRestore` | `boolean` | `true` | Saves a backup snapshot before each restore. |
-| `onSnapshotCreated` | `(payload) => void` | Not set | Called after a snapshot is saved. |
-| `onSnapshotRestored` | `(payload) => void` | Not set | Called after a snapshot is applied. |
-| `onSnapshotDeleted` | `(payload) => void` | Not set | Called after a snapshot is deleted. |
-| `onSnapshotUpdated` | `(payload) => void` | Not set | Called after `renameSnapshot` or `setProtected` changes a snapshot. |
-| `onHistoryChanged` | `(payload) => void` | Not set | Called when the snapshot list changes here, at a collaborator, or on the server. |
-| `onPruned` | `(payload) => void` | Not set | Called after a prune pass finishes. |
-| `onError` | `(payload) => void` | Not set | Called when initialization, an automatic snapshot, an automatic prune, or publishing a version fails. |
+| Option | Default | Description |
+|--------|---------|-------------|
+| `storage` | None (required) | Persistence adapter. See [Storage adapters](#storage-adapters). |
+| `documentId` | `'default'` | Id of the document whose history this editor shows. Built-in storages keep one history for each id. |
+| `getCurrentUser` | Not set | Function that returns the user who starts a snapshot, or `undefined`. The user is an object with `id` and an optional `name`. It is not read from collaboration awareness. |
+| `autoSnapshot` | See below | Automatic snapshot settings. |
+| `retention` | See below | Automatic pruning settings. |
+| `backupBeforeRestore` | `true` | Saves a backup snapshot before each restore. |
+| `onSnapshotCreated` | Not set | Called after a snapshot is saved. |
+| `onSnapshotRestored` | Not set | Called after a snapshot is applied. |
+| `onSnapshotDeleted` | Not set | Called after a snapshot is deleted. |
+| `onSnapshotUpdated` | Not set | Called after `renameSnapshot` or `setProtected` changes a snapshot. |
+| `onHistoryChanged` | Not set | Called when the snapshot list changes here, at a collaborator, or on the server. |
+| `onPruned` | Not set | Called after a prune pass finishes. |
+| `onError` | Not set | Called when initialization, an automatic snapshot, an automatic prune, or publishing a version fails. |
 
 ### Automatic snapshots
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `autoSnapshot.enable` | `boolean` | `true` | When `false`, document changes do not schedule snapshots. |
-| `autoSnapshot.debounceMs` | `number` | `3000` | Quiet period before an automatic snapshot, in milliseconds. |
-| `autoSnapshot.maxIntervalMs` | `number` | `60000` | Longest wait before a changed document is saved. `0` turns off this timer. |
-| `autoSnapshot.actions` | `DocumentChangeAction[]` | `['Insertion', 'Deletion', 'Moved', 'Replaced', 'Update', 'Formatting']` | Document actions that schedule a snapshot. |
-| `autoSnapshot.writer` | `'auto' \| 'off'` | `'auto'` | Which client writes automatic snapshots. `'off'` stops this editor from writing automatic snapshots and from automatic pruning. Manual snapshots still work. |
-| `autoSnapshot.isWriter` | `() => boolean` | Not set | Decides whether this client writes automatic snapshots. It replaces the collaboration election on this client. |
+| Option | Default | Description |
+|--------|---------|-------------|
+| `autoSnapshot.enable` | `true` | When `false`, document changes do not schedule snapshots. |
+| `autoSnapshot.debounceMs` | `3000` | Quiet period before an automatic snapshot, in milliseconds. |
+| `autoSnapshot.maxIntervalMs` | `60000` | Longest wait before a changed document is saved. `0` turns off this timer. |
+| `autoSnapshot.actions` | `['Insertion', 'Deletion', 'Moved', 'Replaced', 'Update', 'Formatting']` | Document actions that schedule a snapshot. |
+| `autoSnapshot.writer` | `'auto'` | Which client writes automatic snapshots. Allowed values: `'auto'`, `'off'`. `'off'` stops this editor from writing automatic snapshots and from automatic pruning. Manual snapshots still work. |
+| `autoSnapshot.isWriter` | Not set | Function that returns whether this client writes automatic snapshots. It replaces the collaboration election on this client. |
 
 ### Retention
 
 Automatic pruning is off by default. You can still call `prune()` yourself.
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `retention.enable` | `boolean` | `false` | Allows pruning after a snapshot is saved. |
-| `retention.runAfterSnapshot` | `boolean` | `true` | With `enable`, prunes after each successful save. |
-| `retention.maxAgeMs` | `number` | 30 days (`2592000000`) | Deletes unprotected snapshots older than this. |
-| `retention.maxCount` | `number` | Not set | After the age pass, keeps at most this many unprotected snapshots. |
+| Option | Default | Description |
+|--------|---------|-------------|
+| `retention.enable` | `false` | Allows pruning after a snapshot is saved. |
+| `retention.runAfterSnapshot` | `true` | With `enable`, prunes after each successful save. |
+| `retention.maxAgeMs` | 30 days (`2592000000`) | Deletes unprotected snapshots older than this. |
+| `retention.maxCount` | Not set | After the age pass, keeps at most this many unprotected snapshots. |
 
 Protected snapshots are never deleted by retention. A snapshot with a non-empty label is protected.
 
@@ -192,7 +192,7 @@ ej.headlesseditor.versionHistoryExtension.configure({
 
 `getToken` is your own function.
 
-To write a custom adapter, implement `VersionHistoryStorage`. It requires `load`, `loadById`, `save`, `delete`, and `dispose`. `connect`, `disconnect`, `deleteMany`, `sharing`, `whenShared`, and `watch` are optional. An adapter without `sharing` is treated as `'shared'`.
+To write a custom adapter, implement the storage interface. It requires `load`, `loadById`, `save`, `delete`, and `dispose`. `connect`, `disconnect`, `deleteMany`, `sharing`, `whenShared`, and `watch` are optional. An adapter without `sharing` is treated as `'shared'`.
 
 ## Use with collaboration
 

@@ -37,15 +37,15 @@ editor.mount(document.getElementById('editor'));
 
 ## Configure the extension
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `include` | `FormatPainterFilter` | Not set | Narrows what can be copied and painted. |
-| `exclude` | `FormatPainterFilter` | `{ marks: ['link', 'commentThread', 'trackedDeletion'] }` | Marks, blocks, and attributes that are never copied or overwritten. |
-| `filter` | `(item: FormatPainterFilterItem) => boolean` | Not set | Final per-item check. Return `false` to skip an item. |
-| `shortcuts` | `{ copy?: string \| false; paste?: string \| false }` | `{ copy: 'Mod-Alt-c', paste: 'Mod-Alt-v' }` | Key bindings. Set a value to `false` to leave the action unbound. |
-| `escape` | `'stop' \| 'clear' \| 'none'` | `'stop'` | What the Escape key does while a painter mode is active. |
-| `autoApplyOn` | `string` | `'none'` | Controls automatic pasting. Set the value used in the example below to paste after the user finishes a mouse selection (primary button) while a mode is active. |
-| `activeAttribute` | `string \| false` | `'data-format-painter'` | Attribute set on the mounted editor root while a mode is active. Its value is the mode. Set `false` to disable it. |
+| Option | Default | Description |
+|--------|---------|-------------|
+| `include` | Not set | Narrows what can be copied and painted. An object with `marks`, `blocks`, and `attributes`. See [Filter what is painted](#filter-what-is-painted). |
+| `exclude` | `{ marks: ['link', 'commentThread', 'trackedDeletion'] }` | Marks, blocks, and attributes that are never copied or overwritten. Uses the same object shape as `include`. |
+| `filter` | Not set | Function for the final per-item check. Return `false` to skip an item. |
+| `shortcuts` | `{ copy: 'Mod-Alt-c', paste: 'Mod-Alt-v' }` | Key bindings, as an object with optional `copy` and `paste` key strings. Set a value to `false` to leave the action unbound. |
+| `escape` | `'stop'` | What the Escape key does while a painter mode is active. Allowed values: `'stop'`, `'clear'`, `'none'`. |
+| `autoApplyOn` | `'none'` | Controls automatic pasting. Allowed values: `'pointerup'`, `'none'`. Use `'pointerup'` to paste after the user finishes a mouse selection (primary button) while a mode is active. |
+| `activeAttribute` | `'data-format-painter'` | Attribute set on the mounted editor root while a mode is active. Its value is the mode. Set `false` to disable it. |
 
 ```js
 var editor = ej.headlesseditor.HeadlessEditor.create({
@@ -64,13 +64,13 @@ var editor = ej.headlesseditor.HeadlessEditor.create({
 
 `include`, `exclude`, and `filter` are applied in that order. `include` narrows the candidates, `exclude` removes items from the remainder, and `filter` has the final decision.
 
-`FormatPainterFilter` has three optional properties:
+The `include` and `exclude` objects have three optional properties:
 
-| Property | Type | Description |
-|----------|------|-------------|
-| `marks` | `string[]` | Mark names, such as `bold` or `textStyle`. |
-| `blocks` | `string[]` | Block names, such as `heading` or `blockquote`. `'*'` matches every block. |
-| `attributes` | `Record<string, string[]>` | Attribute keys per mark or block name, such as `{ textStyle: ['color'] }`. |
+| Property | Description |
+|----------|-------------|
+| `marks` | Array of mark names, such as `bold` or `textStyle`. |
+| `blocks` | Array of block names, such as `heading` or `blockquote`. `'*'` matches every block. |
+| `attributes` | Object that maps a mark or block name to an array of attribute keys, such as `{ textStyle: ['color'] }`. |
 
 Without `include.blocks`, the painter handles `paragraph`, `heading`, `bulletList`, `orderedList`, and `taskList`. Add `blockquote` or `codeBlock` to `include.blocks` to paint them too.
 
@@ -89,13 +89,13 @@ ej.headlesseditor.formatPainterExtension.configure({
 
 Setting `exclude` replaces the default excluded marks. Include `link` in `exclude.marks` if you still want links left alone.
 
-The `filter` callback receives a `FormatPainterFilterItem`:
+The `filter` callback receives an item object with these properties:
 
-| Property | Type | Description |
-|----------|------|-------------|
-| `kind` | `'mark' \| 'block'` | Whether the item is an inline mark or a block. |
-| `type` | `string` | Mark or block type name. |
-| `attrs` | `Record<string, unknown>` | Attributes being copied or applied. |
+| Property | Description |
+|----------|-------------|
+| `kind` | Whether the item is an inline mark or a block. Allowed values: `'mark'`, `'block'`. |
+| `type` | Mark or block type name. |
+| `attrs` | Attributes being copied or applied. |
 
 ```js
 ej.headlesseditor.formatPainterExtension.configure({
@@ -162,12 +162,12 @@ The copy shortcut runs `copyFormat({ mode: 'none' })`, so it does not arm the pa
 
 The extension stores its state in `editor.storage.formatPainter`.
 
-| Property | Type | Description |
-|----------|------|-------------|
-| `mode` | `'idle' \| 'once' \| 'sticky'` | Current painter mode. |
-| `copied` | `CopiedFormat \| null` | Last copied format, kept after painting. |
+| Property | Description |
+|----------|-------------|
+| `mode` | Current painter mode. Allowed values: `'idle'`, `'once'`, `'sticky'`. |
+| `copied` | Last copied format, kept after painting. `null` when nothing is copied. |
 
-`CopiedFormat` has `marks` (an array of `{ type, attrs }`) and `block` (paragraph, heading, or code block data: `type`, `level`, `align`, `indent`, `lineHeight`, `list`, `wrapper`), or `null` when no block format applies.
+The copied format has `marks` (an array of `{ type, attrs }`) and `block` (paragraph, heading, or code block data: `type`, `level`, `align`, `indent`, `lineHeight`, `list`, `wrapper`), or `null` when no block format applies.
 
 ```js
 var storage = editor.storage.formatPainter;
@@ -178,10 +178,10 @@ console.log(storage.mode, storage.copied);
 
 Subscribe with `editor.on()`. Import the event names as constants.
 
-| Event | Constant | Payload | Raised when |
-|-------|----------|---------|-------------|
-| `formatPainterModeChange` | `FORMAT_PAINTER_MODE_CHANGE` | `FormatPainterModeChangeEventArgs` | The mode changes. |
-| `formatPainted` | `FORMAT_PAINTED` | `FormatPaintedEventArgs` | `pasteFormat` applies a format. |
+| Event | Constant | Raised when |
+|-------|----------|-------------|
+| `formatPainterModeChange` | `FORMAT_PAINTER_MODE_CHANGE` | The mode changes. |
+| `formatPainted` | `FORMAT_PAINTED` | `pasteFormat` applies a format. |
 
 ```js
 editor.on(ej.headlesseditor.FORMAT_PAINTER_MODE_CHANGE, function (args) {

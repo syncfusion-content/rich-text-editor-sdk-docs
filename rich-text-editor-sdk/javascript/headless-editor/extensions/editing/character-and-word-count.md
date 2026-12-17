@@ -58,12 +58,12 @@ editor.on('documentChanged', renderCounts);
 
 ### Measure a single node or change the mode
 
-Both methods accept an optional `CountReadOptions` object:
+Both methods accept an optional options object:
 
-| Property | Type | Description |
-|----------|------|-------------|
-| `mode` | `'textSize' \| 'nodeSize'` | Measurement for this call. Overrides the `mode` option. |
-| `node` | `EditorNode` | Measures this node and its children instead of the whole document. |
+| Property | Description |
+|----------|-------------|
+| `mode` | Measurement for this call. Allowed values: `'textSize'`, `'nodeSize'`. Overrides the `mode` option. |
+| `node` | Measures this node and its children instead of the whole document. |
 
 ```js
 var firstBlock = editor.getDocument().children[0];
@@ -97,18 +97,18 @@ In `textSize` mode:
 
 Use `.configure()` to set options:
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `mode` | `'textSize' \| 'nodeSize'` | `'textSize'` | Measurement used when a count is read without an explicit mode. Limits always use this mode. |
-| `characters` | `CountUnitOptions` | Not set | Character limit. When omitted, characters are not limited. |
-| `words` | `CountUnitOptions` | Not set | Word limit. When omitted, words are not limited. |
+| Option | Default | Description |
+|--------|---------|-------------|
+| `mode` | `'textSize'` | Measurement used when a count is read without an explicit mode. Allowed values: `'textSize'`, `'nodeSize'`. Limits always use this mode. |
+| `characters` | Not set | Character limit, as an object with the properties below. When omitted, characters are not limited. |
+| `words` | Not set | Word limit, as an object with the properties below. When omitted, words are not limited. |
 
-`CountUnitOptions` has these properties:
+The `characters` and `words` objects have these properties:
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `limit` | `number` | Not set | Maximum size for this unit. Leave it out, or use a negative number, to remove the limit. `0` is a real limit: no content can be added. |
-| `autoTrim` | `boolean` | `true` | Trims content that is set by replacing the whole document back to the limit. See [Limits and trimming](#limits-and-trimming). |
+| Property | Default | Description |
+|----------|---------|-------------|
+| `limit` | Not set | Maximum size for this unit. Leave it out, or use a negative number, to remove the limit. `0` is a real limit: no content can be added. |
+| `autoTrim` | `true` | Trims content that is set by replacing the whole document back to the limit. See [Limits and trimming](#limits-and-trimming). |
 
 ```js
 var editor = ej.headlesseditor.HeadlessEditor.create({

@@ -50,14 +50,14 @@ The `audio` and `audioInline` nodes share the following attributes. The `display
 
 Use `.configure()` to set options:
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `allowBase64` | `boolean` | `true` | Accept `data:audio/*;base64` sources. When `false`, these sources are rejected. |
-| `saveFormat` | `'blob' \| 'base64'` | `'blob'` | Format of a local audio file that is pasted or dropped. `base64` takes effect only when `allowBase64` is also `true`. |
-| `display` | `'block' \| 'inline'` | `'block'` | Default display mode for newly inserted audio. |
-| `align` | `'left' \| 'center' \| 'right' \| 'none'` | `'none'` | Default alignment for newly inserted audio. |
-| `wrap` | `'left' \| 'right' \| 'none'` | `'none'` | Default text wrapping for newly inserted audio. |
-| `addNodeView` | `() => Record<string, AudioUINodeViewFactory>` | Not set | Supplies custom UI, such as an upload progress badge, for rendered audio. |
+| Option | Default | Description |
+|--------|---------|-------------|
+| `allowBase64` | `true` | Accept `data:audio/*;base64` sources. When `false`, these sources are rejected. |
+| `saveFormat` | `'blob'` | Format of a local audio file that is pasted or dropped. Allowed values: `'blob'`, `'base64'`. `base64` takes effect only when `allowBase64` is also `true`. |
+| `display` | `'block'` | Default display mode for newly inserted audio. Allowed values: `'block'`, `'inline'`. |
+| `align` | `'none'` | Default alignment for newly inserted audio. Allowed values: `'left'`, `'center'`, `'right'`, `'none'`. |
+| `wrap` | `'none'` | Default text wrapping for newly inserted audio. Allowed values: `'left'`, `'right'`, `'none'`. |
+| `addNodeView` | Not set | Function that returns custom UI factories, such as an upload progress badge, for rendered audio. |
 
 One more option sets the default buffering behavior (`none`, `metadata`, or `auto`, default `metadata`) for newly inserted audio. It has the same name as the matching node attribute. The example sets it to `none`.
 
@@ -110,23 +110,23 @@ All commands act on the selected audio, except `insertAudio`. A command returns 
 
 | Command | Description |
 |---------|-------------|
-| `insertAudio(payload)` | Inserts audio. Accepts one `InsertAudioPayload` or an array of payloads. |
+| `insertAudio(payload)` | Inserts audio. Accepts one payload object or an array of payloads. |
 | `removeAudio()` | Removes the selected audio. |
 | `updateAudio(payload)` | Changes `src` or `title` of the selected audio. Only the properties you pass change. |
 
 The `insertAudio` payload has these properties:
 
-| Property | Type | Description |
-|----------|------|-------------|
-| `src` | `string` | Required. Audio URL. |
-| `title` | `string` | Accessible name. |
-| `display` | `'block' \| 'inline'` | Display mode. Defaults to the `display` option. |
-| `align` | `'left' \| 'center' \| 'right' \| 'none'` | Alignment. Defaults to the `align` option. |
-| `wrap` | `'left' \| 'right' \| 'none'` | Text wrapping. Defaults to the `wrap` option. |
-| `caption` | `string` | Caption text. A non-empty string turns the caption on. Block audio only. |
-| `controls`, `autoplay`, `loop`, `muted` | `boolean` | Playback flags. |
-| `preload` | `'none' \| 'metadata' \| 'auto'` | Buffering behavior. Defaults to the option of the same name. |
-| `start` | `number` | Start time in seconds. |
+| Property | Description |
+|----------|-------------|
+| `src` | Required. Audio URL. |
+| `title` | Accessible name. |
+| `display` | Display mode: `'block'` or `'inline'`. Defaults to the `display` option. |
+| `align` | Alignment: `'left'`, `'center'`, `'right'`, or `'none'`. Defaults to the `align` option. |
+| `wrap` | Text wrapping: `'left'`, `'right'`, or `'none'`. Defaults to the `wrap` option. |
+| `caption` | Caption text. A non-empty string turns the caption on. Block audio only. |
+| `controls`, `autoplay`, `loop`, `muted` | Playback flags (true or false). |
+| `preload` | Buffering behavior: `'none'`, `'metadata'`, or `'auto'`. Defaults to the option of the same name. |
+| `start` | Start time in seconds. |
 
 ```js
 // Insert a block audio with a caption

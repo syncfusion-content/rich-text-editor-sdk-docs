@@ -39,10 +39,10 @@ The extension has no configurable options.
 
 The optional payload accepts these properties:
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `clearMarks` | `boolean` | `true` | Removes inline marks from the selection. |
-| `clearNodes` | `boolean` | `false` | Resets eligible block nodes to the default node type and lifts them out of wrapper nodes. |
+| Property | Default | Description |
+|----------|---------|-------------|
+| `clearMarks` | `true` | Removes inline marks from the selection. |
+| `clearNodes` | `false` | Resets eligible block nodes to the default node type and lifts them out of wrapper nodes. |
 
 A third boolean property defaults to `false`. When `true`, the command also removes marks that it normally keeps. The `link` mark is the only mark kept by default. The last example below shows the property name.
 
