@@ -21,7 +21,7 @@ The `tableExtension` registers the `table`, `tableRow`, `tableCell`, and `tableH
 
 ```js
 var editor = ej.headlesseditor.HeadlessEditor.create({
-  extensions: [ej.headlesseditor.tableExtension]
+  extensions: [ej.headlesseditor.tableExtension, ej.headlesseditor.paragraphExtension]
 });
 editor.mount(document.getElementById('editor'));
 ```
@@ -119,6 +119,7 @@ Set `enableGrippers` to `true` to enable the table gripper events.
 ```js
 var editor = ej.headlesseditor.HeadlessEditor.create({
   extensions: [
+    ej.headlesseditor.paragraphExtension,
     ej.headlesseditor.tableExtension.configure({
       enableGrippers: true,
       gripperSelect: function (args) { console.log(args.gripper, args.selected); },

@@ -93,10 +93,13 @@ export class App implements AfterViewInit, OnDestroy {
 
 | Command | Description |
 |---------|-------------|
-| `toggleItalic()` | Toggles italic formatting on the current selection. |
+| `toggleItalic({ removeWhenPresent }?)` | Toggles italic formatting on the current selection. By default (`removeWhenPresent: true`), italic is removed if any part of the selection is italic. Set `removeWhenPresent` to `false` to remove italic only when the whole selection is italic. Otherwise, italic is applied to the whole selection. |
 
 ```ts
 this.editor.commands.toggleItalic();
+
+// Apply italic to the whole selection when only part of it is italic
+this.editor.commands.toggleItalic({ removeWhenPresent: false });
 ```
 
 ## Keyboard shortcut
@@ -112,4 +115,4 @@ The Italic mark supports Markdown-style input rules using `*text*` or `_text_` s
 ```text
 Type:    *emphasis*
 Result:  <em>emphasis</em>
-```
+```
