@@ -27,7 +27,7 @@ The `Import` and `Export` items show all formats in one dropdown each.
 
 Load `importExportExtension`, set the service URL of each conversion in `importExportSettings`, and add the `Import` and `Export` toolbar items. Word import and Word and PDF export need a server that converts the content, so the following sample uses placeholder URLs; replace them with your service endpoints.
 
-```tsx
+```ts
 import * as React from 'react';
 import {
     RichTextEditorUIComponent, basicExtension, importExportExtension, ImportExportSettingsModel,
@@ -81,7 +81,7 @@ export default App;
 
 `stylesheets` is a list of CSS sources (CSS text, a local path or a CDN URL) written into the `style` attribute of each exported element, in order. `inlineCss` is applied after them. When `stylesheets` is `null`, the built-in content styles are used. The file extension is added to `fileName` when it is missing.
 
-```tsx
+```ts
 import * as React from 'react';
 import {
     RichTextEditorUIComponent, basicExtension, importExportExtension, ImportExportSettingsModel,
@@ -129,7 +129,7 @@ editor.ui.importExport.exportMarkdown();
 
 `wordImporting` fires while the Word file uploads; set `args.cancel` to `true` to stop it. `documentExporting` fires before the export request is sent; add headers with `args.currentRequest` and form fields with `args.customFormData`.
 
-```tsx
+```ts
 import * as React from 'react';
 import {
     RichTextEditorUIComponent, basicExtension, importExportExtension, ExportingEventArgs,

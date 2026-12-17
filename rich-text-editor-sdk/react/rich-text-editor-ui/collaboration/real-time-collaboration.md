@@ -22,7 +22,7 @@ Install `yjs` and a provider, then pass the Yjs module and a shared XML fragment
 npm install yjs y-websocket
 ```
 
-```tsx
+```ts
 import * as React from 'react';
 import {
     RichTextEditorUIComponent, standardExtension, collaborationExtension, CollaborationSettingsModel

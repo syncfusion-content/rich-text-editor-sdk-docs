@@ -52,15 +52,19 @@ The Syncfusion Modern Rich Text Editor is a next-generation WYSIWYG editor that 
 
 {% doccards %}
 
-{% doccard text="React" link="/rich-text-editor-sdk/react/richtexteditor-ui/getting-started" icon="/rich-text-editor-sdk/images/React.svg" %}
+{% doccard text="React" link="/rich-text-editor-sdk/react/rich-text-editor-ui/getting-started" icon="/rich-text-editor-sdk/images/React.svg" %}
 
-{% doccard text="Angular" link="/rich-text-editor-sdk/angular/richtexteditor-ui/getting-started" icon="/rich-text-editor-sdk/images/Angular.svg" %}
+{% doccard text="Angular" link="/rich-text-editor-sdk/angular/rich-text-editor-ui/getting-started" icon="/rich-text-editor-sdk/images/Angular.svg" %}
 
-{% doccard text="TypeScript" link="/rich-text-editor-sdk/typescript/richtexteditor-ui/getting-started" icon="/rich-text-editor-sdk/images/TypeScript.svg" %}
+{% doccard text="TypeScript" link="/rich-text-editor-sdk/typescript/rich-text-editor-ui/getting-started" icon="/rich-text-editor-sdk/images/TypeScript.svg" %}
 
-{% doccard text="JavaScript" link="/rich-text-editor-sdk/javascript/richtexteditor-ui/getting-started" icon="/rich-text-editor-sdk/images/JavaScript.svg" %}
+{% doccard text="JavaScript" link="/rich-text-editor-sdk/javascript/rich-text-editor-ui/getting-started" icon="/rich-text-editor-sdk/images/JavaScript.svg" %}
 
-{% doccard text="Vue" link="/rich-text-editor-sdk/vue/richtexteditor-ui/getting-started" icon="/rich-text-editor-sdk/images/Vue.svg" %}
+{% doccard text="Vue" link="/rich-text-editor-sdk/vue/rich-text-editor-ui/getting-started" icon="/rich-text-editor-sdk/images/Vue.svg" %}
+
+{% doccard text="ASP.NET Core" link="/rich-text-editor-sdk/asp-net-core/rich-text-editor-ui/getting-started" icon="/rich-text-editor-sdk/images/ASP.NET Core.png" %}
+
+{% doccard text="ASP.NET MVC" link="/rich-text-editor-sdk/asp-net-mvc/rich-text-editor-ui/getting-started" icon="/rich-text-editor-sdk/images/ASP.NET MVC.png" %}
 
 {% enddoccards %}
 
@@ -124,14 +128,8 @@ The Syncfusion Headless Editor is a framework-agnostic editing foundation built 
 
 {% doccards %}
 
-{% doccard text="React" link="/rich-text-editor-sdk/react/headless-editor/getting-started" icon="/rich-text-editor-sdk/images/React.svg" %}
-
-{% doccard text="Angular" link="/rich-text-editor-sdk/angular/headless-editor/getting-started" icon="/rich-text-editor-sdk/images/Angular.svg" %}
-
 {% doccard text="JavaScript" link="/rich-text-editor-sdk/javascript/headless-editor/getting-started" icon="/rich-text-editor-sdk/images/JavaScript.svg" %}
 
 {% doccard text="TypeScript" link="/rich-text-editor-sdk/typescript/headless-editor/getting-started" icon="/rich-text-editor-sdk/images/TypeScript.svg" %}
-
-{% doccard text="Vue" link="/rich-text-editor-sdk/vue/headless-editor/getting-started" icon="/rich-text-editor-sdk/images/Vue.svg" %}
 
 {% enddoccards %}

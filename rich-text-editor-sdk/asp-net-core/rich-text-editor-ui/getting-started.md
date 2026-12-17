@@ -109,8 +109,8 @@ Include the [theme stylesheet](https://ej2.syncfusion.com/aspnetcore/documentati
     ...
     <!-- Syncfusion ASP.NET Core controls styles -->
     <link rel="stylesheet" href="_content/Syncfusion.AspNetCore.Themes/styles/fluent2.css" />
-    <!-- Syncfusion ASP.NET Core Modern Rich Text Editor script -->
-    <script src="_content/Syncfusion.AspNetCore.RichTextEditorUI/scripts/sf-richtexteditor-ui.min.js"></script>
+    <!-- Syncfusion ASP.NET Core controls scripts -->
+    <script src="https://cdn.syncfusion.com/ej2/{{ site.ej2version }}/dist/ej2.min.js"></script>
 </head>
 
 {% endhighlight %}

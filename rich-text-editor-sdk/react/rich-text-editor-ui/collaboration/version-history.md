@@ -156,7 +156,7 @@ Because each user reads snapshots from the storage, every collaborator must use 
 
 `IndexedDbVersionHistoryStorage` keeps snapshots in one browser profile. Other users can't read them, so they would see a version in the list but couldn't open it. For this reason a collaborative editor doesn't start version history with a browser-only storage: `operationFailed` is raised with `operation: 'init'`, `willRetry: false` and an error named `VersionHistoryConfigurationError`, and no versions are saved. Change the storage and create the editor again.
 
-```tsx
+```ts
 import * as React from 'react';
 import {
     RichTextEditorUIComponent, standardExtension, collaborationExtension, versionHistoryExtension,

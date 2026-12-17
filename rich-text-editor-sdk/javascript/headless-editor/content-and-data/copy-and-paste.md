@@ -75,6 +75,17 @@ source: 'html' | 'text' | 'unknown'
 
 The detected source is available to the customization hooks described in the next section, so applications that need to branch on the format can do so there.
 
+When `markdownExtension` is registered, pasted plain text that looks like Markdown, such as `# Heading`, `- item`, or `**bold**`, is converted to rich content instead of being inserted as literal text. If the clipboard also carries rich HTML, the HTML is used. Set `enablePasteConversion` to `false` in the `markdownExtension` options to insert the text literally:
+
+```js
+var editor = ej.headlesseditor.HeadlessEditor.create({
+  extensions: [
+    ej.headlesseditor.basicExtensions,
+    ej.headlesseditor.markdownExtension.configure({ enablePasteConversion: false })
+  ]
+});
+```
+
 ## Customizing Paste
 
 Use `EditorConfig.clipboard` to register transformation hooks for clipboard content. Both hooks are optional and run inside the paste pipeline.

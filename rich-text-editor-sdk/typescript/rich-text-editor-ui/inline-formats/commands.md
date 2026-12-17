@@ -80,19 +80,19 @@ The toolbar item label is `FontName`, but the command name and mark type are bot
 
 {% highlight ts tabtitle="main.ts" %}
 
-{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/inlineformats-commands1/index.ts %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/Inlineformats-commands1/index.ts %}
 
 {% endhighlight %}
 
 {% highlight html tabtitle="index.html" %}
 
-{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/inlineformats-commands1/index.html %}
+{% include code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/Inlineformats-commands1/index.html %}
 
 {% endhighlight %}
 
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/inlineformats-commands1/" %}
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/Inlineformats-commands1/" %}
 
 ## See also
 
