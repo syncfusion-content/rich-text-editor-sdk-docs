@@ -1,0 +1,26 @@
+<div id="container">
+  <div id="toolbar" (mousedown)="keepSelection($event)">
+    <div>
+      <input #findInput id="find-input" class="e-input" style="width: 200px;" type="text" placeholder="Find"
+        (input)="setSearchTerm(findInput.value)" />
+      <button class="e-btn e-small" id="find-previous" type="button" (click)="findPrevious()">Previous</button>
+      <button class="e-btn e-small" id="find-next" type="button" (click)="findNext()">Next</button>
+    </div>
+    <div>
+      <input #replaceInput id="replace-input" class="e-input" style="width: 200px;" type="text"
+        placeholder="Replace with" />
+      <button class="e-btn e-small" id="replace" type="button" (click)="replace(replaceInput.value)">Replace</button>
+      <button class="e-btn e-small" id="replace-all" type="button" (click)="replaceAll(replaceInput.value)">Replace all</button>
+    </div>
+    <div>
+      <button class="e-btn e-small" id="copy-format" type="button" (click)="copyFormat()">Copy format</button>
+      <button class="e-btn e-small" id="paste-format" type="button" (click)="pasteFormat()">Paste format</button>
+      <button class="e-btn e-small" id="clear-formatting" type="button" (click)="clearFormatting()">Clear formatting</button>
+    </div>
+    <div>
+      <input #lineHeight id="line-height" type="text" />
+    </div>
+  </div>
+  <div #editor id="headless-editor"></div>
+  <div #status id="status" aria-live="polite"></div>
+</div>
