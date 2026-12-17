@@ -39,7 +39,7 @@ export class App implements AfterViewInit, OnDestroy {
         formatPainterExtension,
         clearFormattingExtension,
         lineHeightExtension
-      ],
+      ] as any,
       enableTabKey: true,
       contentFormat: 'html',
       content: '<h2>Editing extensions</h2>' +
@@ -115,7 +115,7 @@ export class App implements AfterViewInit, OnDestroy {
   }
 
   private renderCounts(): void {
-    const counter: CounterStorage = this.editor.storage.counter as CounterStorage;
+    const counter: CounterStorage = (this.editor.storage as any).counter as CounterStorage;
     this.statusRef.nativeElement.textContent = `${counter.words()} words, ${counter.characters()} characters`;
   }
 }
