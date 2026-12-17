@@ -17,8 +17,7 @@ import { ComboBox } from '@syncfusion/ej2-dropdowns';
 @Component({
   selector: 'app-root',
   standalone: true,
-  templateUrl: './app.html',
-  styleUrl: './app.style.css'
+  templateUrl: './app.html'
 })
 export class App implements AfterViewInit, OnDestroy {
   @ViewChild('editor') editorRef!: ElementRef<HTMLDivElement>;
