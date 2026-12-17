@@ -1,4 +1,6 @@
 import * as React from 'react';
+import { useRef, useEffect } from 'react';
+
 import {
     HeadlessEditor,
     basicExtensions,
@@ -8,8 +10,13 @@ import {
     subscriptExtension,
     superscriptExtension,
     linkExtension,
+    mentionExtension,
+    videoExtension,
+    audioExtension,
     DocumentRoot,
-    TextNode
+    TextNode,
+    taskListExtension,
+    codeBlockExtension
 } from '@syncfusion/ej2-headless-editor';
 
 const initialDocument: DocumentRoot = {
@@ -228,12 +235,12 @@ const initialDocument: DocumentRoot = {
     marks: []
 };
 
-class App extends React.Component {
-    private editorRef: React.RefObject<HTMLDivElement> = React.createRef<HTMLDivElement>();
-    private editor: HeadlessEditor | null = null;
+function App(): React.ReactElement {
+    const editorRef = useRef<HTMLDivElement>(null);
+    const instanceRef = useRef<HeadlessEditor | null>(null);
 
-    componentDidMount() {
-        this.editor = HeadlessEditor.create({
+    useEffect(() => {
+        const editor: HeadlessEditor = HeadlessEditor.create({
             document: initialDocument,
             extensions: [
                 basicExtensions,
@@ -242,24 +249,55 @@ class App extends React.Component {
                 calloutExtension,
                 subscriptExtension,
                 superscriptExtension,
-                linkExtension
-            ],
+                linkExtension,
+                mentionExtension,
+                videoExtension,
+                audioExtension,
+                taskListExtension,
+                codeBlockExtension
+            ]
         });
-        if (this.editorRef.current) {
-            this.editor.mount(this.editorRef.current);
+        instanceRef.current = editor;
+        if (editorRef.current) {
+            editor.mount(editorRef.current);
         }
-    }
+        return () => {
+            editor.destroy();
+            instanceRef.current = null;
+        };
+    }, []);
 
-    componentWillUnmount() {
-        if (this.editor) {
-            this.editor.destroy();
-            this.editor = null;
-        }
-    }
+    const insertMention = (): void => {
+        instanceRef.current?.commands.insertMention({ id: 'user-1', label: 'Alice' });
+    };
 
-    render() {
-        return <div ref={this.editorRef} />;
-    }
+    const insertVideo = (): void => {
+        instanceRef.current?.commands.insertVideo({
+            src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+            sourceType: 'html5',
+            title: 'Flower',
+            controls: true
+        });
+    };
+
+    const insertAudio = (): void => {
+        instanceRef.current?.commands.insertAudio({
+            src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3',
+            title: 'Roar',
+            controls: true
+        });
+    };
+
+    return (
+        <div id="container">
+            <div className="editor-actions">
+                <button id="insert-mention" type="button" onClick={insertMention}>Insert Mention</button>
+                <button id="insert-video" type="button" onClick={insertVideo}>Insert Video</button>
+                <button id="insert-audio" type="button" onClick={insertAudio}>Insert Audio</button>
+            </div>
+            <div id="headless-editor" ref={editorRef}></div>
+        </div>
+    );
 }
 
 export default App;

@@ -1,4 +1,21 @@
 import * as React from 'react';
+import { useRef, useEffect } from 'react';
+
+import {
+    HeadlessEditor,
+    basicExtensions,
+    tableExtension,
+    calloutExtension,
+    collapsibleExtension,
+    subscriptExtension,
+    superscriptExtension,
+    linkExtension,
+    mentionExtension,
+    videoExtension,
+    audioExtension,
+    taskListExtension,
+    codeBlockExtension
+} from '@syncfusion/ej2-headless-editor';
 
 const initialDocument = {
     type: 'document',
@@ -13,17 +30,17 @@ const initialDocument = {
         {
             type: 'paragraph', attrs: { align: null, indent: 0 },
             children: [
-                { type: 'text', text: 'A short tour of the ', attrs: {}, children: [], marks: [] },
-                { type: 'text', text: 'block nodes', attrs: {}, children: [], marks: [{ type: 'bold', attrs: {} }] },
+                { type: 'text', text: 'A short tour of the ', attrs: {}, children: [], marks: [] } ,
+                { type: 'text', text: 'block nodes', attrs: {}, children: [], marks: [{ type: 'bold', attrs: {} }] } ,
                 { type: 'text', text: ' and ', attrs: {}, children: [], marks: [] },
-                { type: 'text', text: 'inline marks', attrs: {}, children: [], marks: [{ type: 'italic', attrs: {} }] },
-                { type: 'text', text: ' you can register through the built-in extensions.', attrs: {}, children: [], marks: [] }
+                { type: 'text', text: 'inline marks', attrs: {}, children: [], marks: [{ type: 'italic', attrs: {} }] } ,
+                { type: 'text', text: ' you can register through the built-in extensions.', attrs: {}, children: [], marks: [] } 
             ],
             marks: []
         },
         {
             type: 'heading', attrs: { level: 3, align: null, indent: 0 },
-            children: [{ type: 'text', text: 'Blockquote', attrs: {}, children: [], marks: [] }],
+            children: [{ type: 'text', text: 'Blockquote', attrs: {}, children: [], marks: [] } ],
             marks: []
         },
         {
@@ -108,7 +125,7 @@ const initialDocument = {
             marks: []
         },
         {
-            type: 'codeBlock', attrs: { language: 'ts' },
+            type: 'codeBlock', attrs: { language: 'typescript' },
             children: [{ type: 'text', text: "const editor = HeadlessEditor.create({ extensions: [basicExtensions] });", attrs: {}, children: [], marks: [] }],
             marks: []
         },
@@ -216,41 +233,69 @@ const initialDocument = {
     marks: []
 };
 
-class App extends React.Component {
-    constructor(props) {
-        super(props);
-        this.editorRef = React.createRef();
-        this.editor = null;
-    }
+function App() {
+    const editorRef = useRef(null);
+    const instanceRef = useRef(null);
 
-    componentDidMount() {
-        this.editor = ej.headlesseditor.HeadlessEditor.create({
+    useEffect(() => {
+        const editor = HeadlessEditor.create({
             document: initialDocument,
             extensions: [
-                ej.headlesseditor.basicExtensions,
-                ej.headlesseditor.tableExtension,
-                ej.headlesseditor.collapsibleExtension,
-                ej.headlesseditor.calloutExtension,
-                ej.headlesseditor.subscriptExtension,
-                ej.headlesseditor.superscriptExtension,
-                ej.headlesseditor.linkExtension
-            ],
+                basicExtensions,
+                tableExtension,
+                collapsibleExtension,
+                calloutExtension,
+                subscriptExtension,
+                superscriptExtension,
+                linkExtension,
+                mentionExtension,
+                videoExtension,
+                audioExtension,
+                taskListExtension,
+                codeBlockExtension
+            ]
         });
-        if (this.editorRef.current) {
-            this.editor.mount(this.editorRef.current);
+        instanceRef.current = editor;
+        if (editorRef.current) {
+            editor.mount(editorRef.current);
         }
-    }
+        return () => {
+            editor.destroy();
+            instanceRef.current = null;
+        };
+    }, []);
 
-    componentWillUnmount() {
-        if (this.editor) {
-            this.editor.destroy();
-            this.editor = null;
-        }
-    }
+    const insertMention = () => {
+        instanceRef.current?.commands.insertMention({ id: 'user-1', label: 'Alice' });
+    };
 
-    render() {
-        return React.createElement('div', { ref: this.editorRef });
-    }
+    const insertVideo = () => {
+        instanceRef.current?.commands.insertVideo({
+            src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+            sourceType: 'html5',
+            title: 'Flower',
+            controls: true
+        });
+    };
+
+    const insertAudio = () => {
+        instanceRef.current?.commands.insertAudio({
+            src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3',
+            title: 'Roar',
+            controls: true
+        });
+    };
+
+    return (
+        <div id="container">
+            <div className="editor-actions">
+                <button id="insert-mention" type="button" onClick={insertMention}>Insert Mention</button>
+                <button id="insert-video" type="button" onClick={insertVideo}>Insert Video</button>
+                <button id="insert-audio" type="button" onClick={insertAudio}>Insert Audio</button>
+            </div>
+            <div id="headless-editor" ref={editorRef}></div>
+        </div>
+    );
 }
 
 export default App;
