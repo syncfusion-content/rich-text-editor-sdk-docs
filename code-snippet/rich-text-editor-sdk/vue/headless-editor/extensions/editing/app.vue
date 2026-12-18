@@ -18,7 +18,7 @@
             </div>
             <div ref="lineHeightElement"></div>
         </div>
-        <div ref="editorElement"></div>
+        <div id="headless-editor" ref="editorElement"></div>
         <div id="status" aria-live="polite">{{ status }}</div>
     </div>
 </template>

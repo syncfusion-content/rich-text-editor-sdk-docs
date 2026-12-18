@@ -5,7 +5,7 @@
             <button class="e-btn e-small" type="button" @click="insertVideo">Insert video</button>
             <button class="e-btn e-small" type="button" @click="insertAudio">Insert audio</button>
         </div>
-        <div ref="editorElement"></div>
+        <div id="headless-editor" ref="editorElement"></div>
     </div>
 </template>
 
