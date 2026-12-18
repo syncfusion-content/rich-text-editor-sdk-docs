@@ -68,7 +68,7 @@ When you run the `sf` command, the CLI prompts you to select the required projec
 √ Project name? ... syncfusion-angular-app
 √ Choose Framework: » Angular
 √ Choose Template: » Headless Editor
-√ Choose Theme: » Material3
+√ Choose Theme: » Tailwind3
 √ Choose Style Format: » CSS
 √ Would you like to integrate the Syncfusion MCP Server (AI Assistant) into this project? ... no
 √ Would you like to install Syncfusion Component Skills for AI-powered development? ... no
@@ -158,16 +158,16 @@ npm install @syncfusion/ej2-headless-editor
 
 Syncfusion provides multiple themes for the Headless Editor library. For a complete list of available themes, refer to the [themes packages](https://ej2.syncfusion.com/angular/documentation/appearance/overview#theme-packages).
 
-To apply the [Material 3](https://www.npmjs.com/package/@syncfusion/ej2-material3-theme) theme, install the corresponding theme package by using the following command:
+To apply the [Material 3](https://www.npmjs.com/package/@syncfusion/ej2-tailwind3-theme) theme, install the corresponding theme package by using the following command:
 
 ```bash
-npm install @syncfusion/ej2-material3-theme
+npm install @syncfusion/ej2-tailwind3-theme
 ```
 
 The installed theme package includes an `index.css` file that automatically imports all the required dependency styles. Import the following stylesheet into `src/style.css`.
 
 ```css
-@import '../node_modules/@syncfusion/ej2-material3-theme/styles/headless-editor/index.css';
+@import '../node_modules/@syncfusion/ej2-tailwind3-theme/styles/headless-editor/index.css';
 ```
 
 ## Add the Headless Editor library
