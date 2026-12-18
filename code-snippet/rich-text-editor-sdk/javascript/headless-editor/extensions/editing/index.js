@@ -35,7 +35,6 @@ var lineHeightBox = new ej.dropdowns.ComboBox({
     dataSource: ['1', '1.5', '2'],
     placeholder: 'Line height',
     cssClass: 'e-outline e-small',
-    floatLabelType: 'Auto',
     popupHeight: '230px',
     change: function () {
         if (lineHeightBox.value) {
