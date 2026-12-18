@@ -1,171 +1,133 @@
 import * as React from 'react';
-import { useEffect, useRef } from 'react';
-import {
-    HeadlessEditor,
-    basicExtensions,
-    textAlignExtension,
-    indentOutdentExtension,
-    placeholderExtension,
-    findReplaceExtension,
-    counterExtension,
-    formatPainterExtension,
-    clearFormattingExtension,
-    lineHeightExtension
-} from '@syncfusion/ej2-headless-editor';
-import { ComboBox } from '@syncfusion/ej2-dropdowns';
 
-function App() {
-    const editorRef = useRef(null);
-    const toolbarRef = useRef(null);
-    const statusRef = useRef(null);
-    const findInputRef = useRef(null);
-    const replaceInputRef = useRef(null);
-    const lineHeightRef = useRef(null);
-    const editorInstanceRef = useRef(null);
+class App extends React.Component {
+    constructor(props) {
+        super(props);
+        this.editorRef = React.createRef();
+        this.findInputRef = React.createRef();
+        this.replaceInputRef = React.createRef();
+        this.statusRef = React.createRef();
+        this.editor = null;
+        this.lineHeightBox = null;
+        this.renderCounts = this.renderCounts.bind(this);
+    }
 
-    useEffect(() => {
-        const headlessEditor = HeadlessEditor.create({
+    componentDidMount() {
+        this.editor = ej.headlesseditor.HeadlessEditor.create({
             extensions: [
-                basicExtensions,
-                textAlignExtension,
-                indentOutdentExtension,
-                placeholderExtension,
-                findReplaceExtension,
-                counterExtension,
-                formatPainterExtension,
-                clearFormattingExtension,
-                lineHeightExtension
+                ej.headlesseditor.basicExtensions,
+                ej.headlesseditor.textAlignExtension,
+                ej.headlesseditor.indentOutdentExtension,
+                ej.headlesseditor.placeholderExtension,
+                ej.headlesseditor.findReplaceExtension,
+                ej.headlesseditor.counterExtension,
+                ej.headlesseditor.formatPainterExtension,
+                ej.headlesseditor.clearFormattingExtension,
+                ej.headlesseditor.lineHeightExtension
             ],
             enableTabKey: true,
             contentFormat: 'html',
-            content:
-                '<h2>Editing extensions</h2>' +
+            content: '<h2>Editing extensions</h2>' +
                 '<p>Search for the word <strong>editor</strong> to try find and replace. ' +
                 'The editor highlights each match.</p>' +
                 '<p>Select this <em>formatted</em> text, choose <strong>Copy format</strong>, ' +
                 'then select another paragraph and choose <strong>Paste format</strong>.</p>' +
                 '<p>Choose a line height, or clear the formatting on a selection.</p>'
         });
-
-        editorInstanceRef.current = headlessEditor;
-
-        if (editorRef.current) {
-            headlessEditor.mount(editorRef.current);
+        if (this.editorRef.current) {
+            this.editor.mount(this.editorRef.current);
         }
-
-        const lineHeightBox = new ComboBox({
+        this.lineHeightBox = new ej.dropdowns.ComboBox({
             dataSource: ['1', '1.5', '2'],
             placeholder: 'Line height',
             cssClass: 'e-outline e-small',
             popupHeight: '230px',
             change: () => {
-                if (lineHeightBox.value) {
-                    headlessEditor.commands.setLineHeight({
-                        lineHeight: lineHeightBox.value.toString()
-                    });
+                if (this.lineHeightBox.value) {
+                    this.editor.commands.setLineHeight({ lineHeight: this.lineHeightBox.value.toString() });
                 } else {
-                    headlessEditor.commands.unsetLineHeight();
+                    this.editor.commands.unsetLineHeight();
                 }
             }
         });
+        this.lineHeightBox.appendTo('#line-height');
+        this.renderCounts();
+        this.editor.on('documentChanged', this.renderCounts);
+    }
 
-        if (lineHeightRef.current) {
-            lineHeightBox.appendTo(lineHeightRef.current);
+    componentWillUnmount() {
+        if (this.editor) {
+            this.editor.destroy();
+            this.editor = null;
         }
+        if (this.lineHeightBox) {
+            this.lineHeightBox.destroy();
+            this.lineHeightBox = null;
+        }
+    }
 
-        const renderCounts = () => {
-            const counter = headlessEditor.storage.counter;
+    renderCounts() {
+        if (this.statusRef.current) {
+            var counter = this.editor.storage.counter;
+            this.statusRef.current.textContent = counter.words() + ' words, ' + counter.characters() + ' characters';
+        }
+    }
 
-            if (statusRef.current) {
-                statusRef.current.textContent =
-                    `${counter.words()} words, ${counter.characters()} characters`;
-            }
-        };
-
-        renderCounts();
-        headlessEditor.on('documentChanged', renderCounts);
-
-        return () => {
-            lineHeightBox.destroy();
-            headlessEditor.destroy();
-            editorInstanceRef.current = null;
-        };
-    }, []);
-
-    const keepSelection = (event) => {
-        const target = event.target;
-
-        if (target instanceof HTMLElement && target.tagName === 'BUTTON') {
+    keepSelection(event) {
+        if (event.target.tagName === 'BUTTON') {
             event.preventDefault();
         }
-    };
+    }
 
-    const setSearchTerm = (event) => {
-        editorInstanceRef.current?.commands.setSearchTerm(event.currentTarget.value);
-    };
-
-    const findNext = () => {
-        editorInstanceRef.current?.commands.findNext();
-    };
-
-    const findPrevious = () => {
-        editorInstanceRef.current?.commands.findPrevious();
-    };
-
-    const replace = () => {
-        const value = replaceInputRef.current?.value ?? '';
-        editorInstanceRef.current?.commands.replace(value);
-    };
-
-    const replaceAll = () => {
-        const value = replaceInputRef.current?.value ?? '';
-        editorInstanceRef.current?.commands.replaceAll(value);
-    };
-
-    const copyFormat = () => {
-        editorInstanceRef.current?.commands.copyFormat();
-    };
-
-    const pasteFormat = () => {
-        editorInstanceRef.current?.commands.pasteFormat();
-    };
-
-    const clearFormatting = () => {
-        editorInstanceRef.current?.commands.clearFormatting();
-    };
-
-    return (
-        <div id="container">
-            <div id="toolbar" ref={toolbarRef} onMouseDown={keepSelection}>
-                <input
-                    id="find-input"
-                    ref={findInputRef}
-                    type="text"
-                    placeholder="Find"
-                    onInput={setSearchTerm}
-                />
-                <input
-                    id="replace-input"
-                    ref={replaceInputRef}
-                    type="text"
-                    placeholder="Replace with"
-                />
-                <button id="find-next" onClick={findNext}>Find next</button>
-                <button id="find-previous" onClick={findPrevious}>Find previous</button>
-                <button id="replace" onClick={replace}>Replace</button>
-                <button id="replace-all" onClick={replaceAll}>Replace all</button>
-                <button id="copy-format" onClick={copyFormat}>Copy format</button>
-                <button id="paste-format" onClick={pasteFormat}>Paste format</button>
-                <button id="clear-formatting" onClick={clearFormatting}>Clear formatting</button>
-                <div id="line-height" ref={lineHeightRef}></div>
-            </div>
-
-            <div id="headless-editor" ref={editorRef}></div>
-            <div id="status" ref={statusRef}></div>
-        </div>
-    );
+    render() {
+        return React.createElement(
+            'div',
+            { id: 'container' },
+            React.createElement(
+                'div',
+                { id: 'toolbar', onMouseDown: (event) => this.keepSelection(event) },
+                React.createElement(
+                    'div',
+                    null,
+                    React.createElement('input', {
+                        id: 'find-input',
+                        ref: this.findInputRef,
+                        className: 'e-input',
+                        style: { width: '200px' },
+                        type: 'text',
+                        placeholder: 'Find',
+                        onInput: () => this.editor.commands.setSearchTerm(this.findInputRef.current.value)
+                    }),
+                    React.createElement('button', { className: 'e-btn e-small', type: 'button', onClick: () => this.editor.commands.findPrevious() }, 'Previous'),
+                    React.createElement('button', { className: 'e-btn e-small', type: 'button', onClick: () => this.editor.commands.findNext() }, 'Next')
+                ),
+                React.createElement(
+                    'div',
+                    null,
+                    React.createElement('input', {
+                        id: 'replace-input',
+                        ref: this.replaceInputRef,
+                        className: 'e-input',
+                        style: { width: '200px' },
+                        type: 'text',
+                        placeholder: 'Replace with'
+                    }),
+                    React.createElement('button', { className: 'e-btn e-small', type: 'button', onClick: () => this.editor.commands.replace(this.replaceInputRef.current.value) }, 'Replace'),
+                    React.createElement('button', { className: 'e-btn e-small', type: 'button', onClick: () => this.editor.commands.replaceAll(this.replaceInputRef.current.value) }, 'Replace all')
+                ),
+                React.createElement(
+                    'div',
+                    null,
+                    React.createElement('button', { className: 'e-btn e-small', type: 'button', onClick: () => this.editor.commands.copyFormat() }, 'Copy format'),
+                    React.createElement('button', { className: 'e-btn e-small', type: 'button', onClick: () => this.editor.commands.pasteFormat() }, 'Paste format'),
+                    React.createElement('button', { className: 'e-btn e-small', type: 'button', onClick: () => this.editor.commands.clearFormatting() }, 'Clear formatting')
+                ),
+                React.createElement('div', null, React.createElement('input', { id: 'line-height', type: 'text' }))
+            ),
+            React.createElement('div', { id: 'headless-editor', ref: this.editorRef }),
+            React.createElement('div', { id: 'status', ref: this.statusRef, 'aria-live': 'polite' })
+        );
+    }
 }
 
 export default App;
-
-ReactDOM.render(<App />, document.getElementById('container'));

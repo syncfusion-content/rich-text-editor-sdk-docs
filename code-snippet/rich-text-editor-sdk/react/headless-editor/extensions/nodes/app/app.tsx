@@ -1,6 +1,4 @@
 import * as React from 'react';
-import { useRef, useEffect } from 'react';
-
 import {
     HeadlessEditor,
     basicExtensions,
@@ -13,10 +11,10 @@ import {
     mentionExtension,
     videoExtension,
     audioExtension,
-    DocumentRoot,
-    TextNode,
     taskListExtension,
-    codeBlockExtension
+    codeBlockExtension,
+    type DocumentRoot,
+    type TextNode
 } from '@syncfusion/ej2-headless-editor';
 
 const initialDocument: DocumentRoot = {
@@ -235,12 +233,12 @@ const initialDocument: DocumentRoot = {
     marks: []
 };
 
-function App(): React.ReactElement {
-    const editorRef = useRef<HTMLDivElement>(null);
-    const instanceRef = useRef<HeadlessEditor | null>(null);
+class App extends React.Component {
+    private editorRef: React.RefObject<HTMLDivElement> = React.createRef<HTMLDivElement>();
+    private editor: HeadlessEditor | null = null;
 
-    useEffect(() => {
-        const editor: HeadlessEditor = HeadlessEditor.create({
+    componentDidMount() {
+        this.editor = HeadlessEditor.create({
             document: initialDocument,
             extensions: [
                 basicExtensions,
@@ -255,49 +253,41 @@ function App(): React.ReactElement {
                 audioExtension,
                 taskListExtension,
                 codeBlockExtension
-            ]
+            ],
         });
-        instanceRef.current = editor;
-        if (editorRef.current) {
-            editor.mount(editorRef.current);
+        if (this.editorRef.current) {
+            this.editor.mount(this.editorRef.current);
         }
-        return () => {
-            editor.destroy();
-            instanceRef.current = null;
-        };
-    }, []);
+    }
 
-    const insertMention = (): void => {
-        instanceRef.current?.commands.insertMention({ id: 'user-1', label: 'Alice' });
-    };
+    componentWillUnmount() {
+        if (this.editor) {
+            this.editor.destroy();
+            this.editor = null;
+        }
+    }
 
-    const insertVideo = (): void => {
-        instanceRef.current?.commands.insertVideo({
-            src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
-            sourceType: 'html5',
-            title: 'Flower',
-            controls: true
-        });
-    };
-
-    const insertAudio = (): void => {
-        instanceRef.current?.commands.insertAudio({
-            src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3',
-            title: 'Roar',
-            controls: true
-        });
-    };
-
-    return (
-        <div id="container">
-            <div className="editor-actions">
-                <button id="insert-mention" type="button" onClick={insertMention}>Insert Mention</button>
-                <button id="insert-video" type="button" onClick={insertVideo}>Insert Video</button>
-                <button id="insert-audio" type="button" onClick={insertAudio}>Insert Audio</button>
+    render() {
+        return (
+            <div id="container">
+                <div id="toolbar">
+                    <button className="e-btn e-small" type="button" onClick={() => this.editor && this.editor.commands.insertMention({ id: 'user-1', label: 'Alice' })}>Insert mention</button>
+                    <button className="e-btn e-small" type="button" onClick={() => this.editor && this.editor.commands.insertVideo({
+                        src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+                        sourceType: 'html5',
+                        title: 'Flower',
+                        controls: true
+                    })}>Insert video</button>
+                    <button className="e-btn e-small" type="button" onClick={() => this.editor && this.editor.commands.insertAudio({
+                        src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3',
+                        title: 'Roar',
+                        controls: true
+                    })}>Insert audio</button>
+                </div>
+                <div id="headless-editor" ref={this.editorRef} />
             </div>
-            <div id="headless-editor" ref={editorRef}></div>
-        </div>
-    );
+        );
+    }
 }
 
 export default App;
