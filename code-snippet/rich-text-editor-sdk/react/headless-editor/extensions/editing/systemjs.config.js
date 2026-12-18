@@ -30,6 +30,18 @@ System.config({
 
         "@syncfusion/ej2-headless-editor":
             "syncfusion:ej2-headless-editor/dist/ej2-headless-editor.umd.min.js",
+        "@syncfusion/ej2-data":
+            "syncfusion:ej2-data/dist/ej2-data.umd.min.js",
+        "@syncfusion/ej2-lists":
+            "syncfusion:ej2-lists/dist/ej2-lists.umd.min.js",
+        "@syncfusion/ej2-popups":
+            "syncfusion:ej2-popups/dist/ej2-popups.umd.min.js",
+        "@syncfusion/ej2-buttons":
+            "syncfusion:ej2-buttons/dist/ej2-buttons.umd.min.js",
+        "@syncfusion/ej2-inputs":
+            "syncfusion:ej2-inputs/dist/ej2-inputs.umd.min.js",
+        "@syncfusion/ej2-dropdowns":
+            "syncfusion:ej2-dropdowns/dist/ej2-dropdowns.umd.min.js",
 
         "react":
             "https://unpkg.com/react@16.3.1/umd/react.development.js",
