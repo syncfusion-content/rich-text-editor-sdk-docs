@@ -1,0 +1,194 @@
+---
+layout: post
+title: Find and Replace in JavaScript Headless Editor | Syncfusion
+description: Learn how to search, navigate, and replace text in the JavaScript Headless Editor with the Find and Replace extension, including options, commands, and events.
+platform: rich-text-editor-sdk
+control: Headless Editor
+documentation: ug
+domainurl: https://help.syncfusion.com/rich-text-editor-sdk
+appliesto: UI Component Suite, Rich Text Editor SDK
+---
+
+# Find and Replace in JavaScript Headless Editor
+
+The `findReplaceExtension` adds text search to the editor. It finds every match in the document, highlights the matches, moves between them, and replaces the active match or all matches. The extension has no user interface. You build the search panel and call its commands.
+
+## Register the extension
+
+```html
+<div id="editor"></div>
+```
+
+```js
+var editor = ej.headlesseditor.HeadlessEditor.create({
+  extensions: [ej.headlesseditor.basicExtensions, ej.headlesseditor.findReplaceExtension]
+});
+
+editor.mount(document.getElementById('editor'));
+```
+
+## Configure the extension
+
+The extension defines two options.
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `matchClass` | `'e-find-match'` | Intended class name for matches. |
+| `activeClass` | `'e-find-active-match'` | Intended class name for the active match. |
+
+The source declares these options and their defaults, but no code in the extension reads them. Changing them has no documented effect. Not documented: how matches are styled through these options.
+
+For highlighting, see [Style the matches](#style-the-matches).
+
+## Search options
+
+Four options change how a search matches text. Each is a boolean and is `false` by default.
+
+| Option | Description |
+|--------|-------------|
+| `matchCase` | Match upper and lower case exactly. When `false`, the search ignores case. |
+| `regex` | Treat the search term as a regular expression. When `false`, the term is matched as plain text and special characters are escaped. |
+| `wholeWord` | Match whole words only. |
+| `searchInSelection` | Search only inside the current selection. When the selection is empty, the search covers the whole document. |
+
+If `regex` is `true` and the term is not a valid regular expression, the search is invalid. The result has `valid: false` and an `error` message, and it has no matches.
+
+## Commands
+
+The extension registers these commands.
+
+### Search
+
+| Command | Description |
+|---------|-------------|
+| `setSearchTerm(payload)` | Starts or updates a search. `payload` is a string, or an object with `term`, `matchCase`, `regex`, `wholeWord`, `searchInSelection`, and `replaceTerm`. Omitted options keep their current value. |
+| `find(payload)` | Same as `setSearchTerm`. |
+| `findNext()` | Moves to the next match. Available only after a search has started. |
+| `findPrevious()` | Moves to the previous match. Available only after a search has started. |
+| `clearSearch()` | Clears the search, the highlights, and the stored results. |
+
+An empty term clears the search, the same as `clearSearch()`.
+
+```js
+// Search with a plain string
+editor.commands.setSearchTerm('editor');
+
+// Search with options
+editor.commands.setSearchTerm({
+  term: 'Editor',
+  matchCase: true,
+  wholeWord: true
+});
+
+editor.commands.findNext();
+editor.commands.findPrevious();
+editor.commands.clearSearch();
+```
+
+### Replace
+
+| Command | Description |
+|---------|-------------|
+| `setReplaceTerm(text)` | Stores the replacement text in `editor.storage.findReplace.replaceTerm`. |
+| `replace(payload)` | Replaces the active match. `payload` is a string or `{ text }`. When you omit it, the stored replace term is used. |
+| `replaceAll(payload)` | Replaces every match. `payload` works as it does for `replace`. |
+
+`replace` and `replaceAll` are not available when the editor is read-only, or when no search has started. Matches on inline atoms, such as a mention, are found and highlighted but are never replaced.
+
+```js
+editor.commands.setSearchTerm('colour');
+
+// Replace the active match
+editor.commands.replace('color');
+
+// Replace all matches
+editor.commands.replaceAll('color');
+```
+
+### Change an option
+
+These commands change one search option and, if a search term exists, run the search again.
+
+| Command | Description |
+|---------|-------------|
+| `setMatchCase(value)` | Turns `matchCase` on or off. |
+| `setUseRegex(value)` | Turns `regex` on or off. |
+| `setWholeWord(value)` | Turns `wholeWord` on or off. |
+| `setSearchInSelection(value)` | Turns `searchInSelection` on or off. |
+
+Each command takes `true` or `false`.
+
+```js
+editor.commands.setMatchCase(true);
+editor.commands.setUseRegex(true);
+```
+
+## Read the search state
+
+The extension stores its state in `editor.storage.findReplace`.
+
+| Property | Description |
+|----------|-------------|
+| `searchTerm` | Current search term. |
+| `replaceTerm` | Current replacement text. |
+| `matchCase` | Current `matchCase` setting. |
+| `useRegex` | Current `regex` setting. |
+| `wholeWord` | Current `wholeWord` setting. |
+| `searchInSelection` | Current `searchInSelection` setting. |
+| `results` | Array of matches of the current search. |
+| `currentIndex` | Index of the active match, or `null` when there is none. |
+| `valid` | `false` when the search term is an invalid regular expression. |
+| `error` | Error message when `valid` is `false`. Otherwise not set. |
+
+Each match has `id`, `from`, `to`, `text`, and an optional `blockId`.
+
+```js
+var storage = editor.storage.findReplace;
+console.log(storage.results.length + ' matches, active: ' + storage.currentIndex);
+```
+
+## Events
+
+Subscribe with `editor.on()`. The event names are also exported as constants.
+
+| Event | Constant | Fires when |
+|-------|----------|------------|
+| `findStart` | `FIND_START` | A search is about to run. |
+| `findUpdate` | `FIND_UPDATE` | Results change, including after navigation and replacement. |
+| `activeMatchChange` | `ACTIVE_MATCH_CHANGE` | The active match changes. |
+| `replace` | `REPLACE` | A replace or replace-all changes the document. |
+| `findClear` | `FIND_CLEAR` | The search is cleared. |
+
+```js
+editor.on(ej.headlesseditor.FIND_UPDATE, function (payload) {
+  var position = payload.activeMatchIndex + 1;
+  console.log(position + ' of ' + payload.totalMatches);
+});
+```
+
+## Keyboard shortcuts
+
+The extension does not register keyboard shortcuts. The demo application wires them in its own code:
+
+| Action | Windows | Mac |
+|--------|---------|-----|
+| Open the find panel | <kbd>Ctrl</kbd> + <kbd>F</kbd> | <kbd>⌘</kbd> + <kbd>F</kbd> |
+| Open the replace panel | <kbd>Ctrl</kbd> + <kbd>H</kbd> | <kbd>⌘</kbd> + <kbd>H</kbd> |
+| Close the panel | <kbd>Esc</kbd> | <kbd>Esc</kbd> |
+| Next or previous match in the panel's fields | <kbd>Enter</kbd> or <kbd>Shift</kbd> + <kbd>Enter</kbd> | <kbd>Enter</kbd> or <kbd>Shift</kbd> + <kbd>Enter</kbd> |
+
+To add shortcuts to your own application, see [Custom keyboard shortcuts](../custom-extensions/custom-keyboard-shortcuts.md).
+
+## Style the matches
+
+The extension's own code adds the class `ProseMirror-search-match` to matches on inline atoms, and `ProseMirror-active-search-match` to the active one. The demo application styles the same two classes to highlight matches, so define them in your CSS. How text matches are decorated comes from the underlying search library.
+
+```css
+.ProseMirror .ProseMirror-search-match {
+  background-color: #fff3a3;
+}
+
+.ProseMirror .ProseMirror-active-search-match {
+  background-color: #ffb347;
+}
+```
