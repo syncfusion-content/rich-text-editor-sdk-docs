@@ -44,12 +44,12 @@ const initialContent = '<h2>Editing extensions</h2>' +
     '<p>Select this <em>formatted</em> text, choose <strong>Copy format</strong>, ' +
     'then select another paragraph and choose <strong>Paste format</strong>.</p>' +
     '<p>Choose a line height, or clear the formatting on a selection.</p>';
+const editorInstances = new WeakMap();
 
 export default {
     name: "App",
     data() {
         return {
-            headlessEditor: null,
             lineHeightBox: null,
             searchTerm: "",
             replaceTerm: "",
@@ -57,7 +57,7 @@ export default {
         };
     },
     mounted() {
-        this.headlessEditor = HeadlessEditor.create({
+        const editor = HeadlessEditor.create({
             extensions: [
                 basicExtensions,
                 textAlignExtension,
@@ -73,7 +73,8 @@ export default {
             contentFormat: "html",
             content: initialContent
         });
-        this.headlessEditor.mount(this.$refs.editorElement);
+        editorInstances.set(this, editor);
+        editor.mount(this.$refs.editorElement);
 
         this.lineHeightBox = new ComboBox({
             dataSource: ["1", "1.5", "2"],
@@ -82,62 +83,67 @@ export default {
             popupHeight: "230px",
             change: () => {
                 if (this.lineHeightBox.value) {
-                    this.headlessEditor.commands.setLineHeight({
+                    this.getHeadlessEditor().commands.setLineHeight({
                         lineHeight: this.lineHeightBox.value.toString()
                     });
                 } else {
-                    this.headlessEditor.commands.unsetLineHeight();
+                    this.getHeadlessEditor().commands.unsetLineHeight();
                 }
             }
         });
         this.lineHeightBox.appendTo(this.$refs.lineHeightElement);
 
         this.renderCounts();
-        this.headlessEditor.on("documentChanged", this.renderCounts);
+        editor.on("documentChanged", this.renderCounts);
     },
     beforeUnmount() {
         if (this.lineHeightBox) {
             this.lineHeightBox.destroy();
         }
-        if (this.headlessEditor && typeof this.headlessEditor.destroy === "function") {
-            this.headlessEditor.destroy();
+        const editor = editorInstances.get(this);
+        if (editor && typeof editor.destroy === "function") {
+            editor.destroy();
         }
+        editorInstances.delete(this);
     },
     methods: {
+        getHeadlessEditor() {
+            return editorInstances.get(this);
+        },
         preserveEditorSelection(event) {
             if (event.target.tagName === "BUTTON") {
                 event.preventDefault();
             }
         },
         findPrevious() {
-            this.headlessEditor.commands.findPrevious();
+            this.getHeadlessEditor().commands.findPrevious();
         },
         findNext() {
-            this.headlessEditor.commands.findNext();
+            this.getHeadlessEditor().commands.findNext();
         },
         replace() {
-            this.headlessEditor.commands.replace(this.replaceTerm);
+            this.getHeadlessEditor().commands.replace(this.replaceTerm);
         },
         replaceAll() {
-            this.headlessEditor.commands.replaceAll(this.replaceTerm);
+            this.getHeadlessEditor().commands.replaceAll(this.replaceTerm);
         },
         copyFormat() {
-            this.headlessEditor.commands.copyFormat();
+            this.getHeadlessEditor().commands.copyFormat();
         },
         pasteFormat() {
-            this.headlessEditor.commands.pasteFormat();
+            this.getHeadlessEditor().commands.pasteFormat();
         },
         clearFormatting() {
-            this.headlessEditor.commands.clearFormatting();
+            this.getHeadlessEditor().commands.clearFormatting();
         },
         renderCounts() {
-            const counter = this.headlessEditor.storage.counter;
+            const counter = this.getHeadlessEditor().storage.counter;
             this.status = `${counter.words()} words, ${counter.characters()} characters`;
         }
     },
     watch: {
         searchTerm(value) {
-            this.headlessEditor.commands.setSearchTerm(value);
+            this.getHeadlessEditor().commands.setSearchTerm(value);
         }
     }
 };
