@@ -132,9 +132,9 @@ The Syncfusion Headless Editor is a framework-agnostic editing foundation built 
 
 {% doccard text="Angular" link="/rich-text-editor-sdk/angular/headless-editor/getting-started" icon="/rich-text-editor-sdk/images/Angular.svg" %}
 
-{% doccard text="JavaScript" link="/rich-text-editor-sdk/javascript/headless-editor/getting-started" icon="/rich-text-editor-sdk/images/JavaScript.svg" %}
-
 {% doccard text="TypeScript" link="/rich-text-editor-sdk/typescript/headless-editor/getting-started" icon="/rich-text-editor-sdk/images/TypeScript.svg" %}
+
+{% doccard text="JavaScript" link="/rich-text-editor-sdk/javascript/headless-editor/getting-started" icon="/rich-text-editor-sdk/images/JavaScript.svg" %}
 
 {% doccard text="Vue" link="/rich-text-editor-sdk/vue/headless-editor/getting-started" icon="/rich-text-editor-sdk/images/Vue.svg" %}
 
