@@ -229,7 +229,7 @@ try {
 The following sample registers the extension and exports HTML with the default styles, with custom styles, and with an unreachable stylesheet:
 
 {% tabs %}
-{% highlight vue tabtitle="app.vue" %}
+{% highlight html tabtitle="app.vue" %}
 {% include code-snippet/rich-text-editor-sdk/vue/headless-editor/content-and-data/html-content-inline-styles/app.vue %}
 {% endhighlight %}
 {% highlight css tabtitle="index.css" %}
