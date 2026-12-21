@@ -227,7 +227,9 @@ var headlessEditor = new ej.headlesseditor.HeadlessEditor.create({
         ej.headlesseditor.calloutExtension,
         ej.headlesseditor.subscriptExtension,
         ej.headlesseditor.superscriptExtension,
-        ej.headlesseditor.linkExtension
+        ej.headlesseditor.linkExtension,
+        ej.headlesseditor.taskListExtension,
+        ej.headlesseditor.codeBlockExtension
     ]
 });
 

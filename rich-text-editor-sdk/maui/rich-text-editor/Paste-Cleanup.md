@@ -10,16 +10,16 @@ appliesto: UI Component Suite, Rich Text Editor SDK
 
 # Paste Cleanup in .NET MAUI Rich Text Editor
 
-Content copied from web pages, Microsoft Word, or other applications often carries inline styles, CSS classes, and markup that does not belong in your document. The [.NET MAUI Rich Text Editor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html) cleans this content before it inserts it. Configure the cleanup with the `PasteCleanupSettings` property.
+Content copied from web pages, Microsoft Word, or other applications often carries inline styles, CSS classes, and markup that does not belong in your document. The [.NET MAUI Rich Text Editor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html) cleans this content before it inserts it. Configure the cleanup with the [PasteCleanupSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_PasteCleanupSettings) property.
 
 ## Paste cleanup settings
 
-`PasteCleanupSettings` is a bindable property of type `RichTextEditorPasteCleanupSettings`. All properties of the settings object are bindable.
+`PasteCleanupSettings` is a bindable property of type [RichTextEditorPasteCleanupSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorPasteCleanupSettings.html). All properties of the settings object are bindable.
 
-* **PlainText** Type: `bool` Default: `false` Inserts pasted content as plain text. When `true`, the other settings have no effect.
-* **KeepFormat** Type: `bool` Default: `true` Keeps inline formatting such as bold, italic, links, and `span` styling. When `false`, the editor removes styles and inline formatting tags and keeps block structure.
-* **DeniedTags** Type: `IList<string>` Default: empty list. Tag names, without angle brackets and not case-sensitive, that the editor removes from pasted content. The editor keeps the text of a removed tag.
-* **AllowedStyles** Type: `IList<string>` Default: `font-weight`, `font-style`, `text-decoration`, `text-transform`. CSS property names that the editor keeps in `style` attributes when `KeepFormat` is `true`.
+* **[PlainText](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorPasteCleanupSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorPasteCleanupSettings_PlainText)** Type: `bool` Default: `false` Inserts pasted content as plain text. When `true`, the other settings have no effect.
+* **[KeepFormat](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorPasteCleanupSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorPasteCleanupSettings_KeepFormat)** Type: `bool` Default: `true` Keeps inline formatting such as bold, italic, links, and `span` styling. When `false`, the editor removes styles and inline formatting tags and keeps block structure.
+* **[DeniedTags](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorPasteCleanupSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorPasteCleanupSettings_DeniedTags)** Type: `IList<string>` Default: empty list. Tag names, without angle brackets and not case-sensitive, that the editor removes from pasted content. The editor keeps the text of a removed tag.
+* **[AllowedStyles](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorPasteCleanupSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorPasteCleanupSettings_AllowedStyles)** Type: `IList<string>` Default: `font-weight`, `font-style`, `text-decoration`, `text-transform`. CSS property names that the editor keeps in `style` attributes when `KeepFormat` is `true`.
 
 ## Paste as plain text
 
