@@ -16,12 +16,12 @@ N> The editor does not convert Word files itself. It sends the document or the e
 
 ## Word settings
 
-Set `WordSettings` to configure the conversion service. The default value is `null`.
+Set [WordSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_WordSettings) of type [RichTextEditorWordSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorWordSettings.html) to configure the conversion service. The default value is `null`.
 
-* **ImportServiceUrl** Type: `string?` Default: `null` Endpoint that receives the uploaded .docx file and returns HTML. Import fails when this value is empty.
-* **ExportServiceUrl** Type: `string?` Default: `null` Endpoint that receives the editor HTML and returns the .docx bytes. Export fails when this value is empty.
-* **ExportStylesheet** Type: `string?` Default: `null` CSS text added after the default export styles in the HTML sent to the service.
-* **RequestTimeout** Type: `int` Default: `100` Timeout of each request, in seconds. A value of zero or less uses 100 seconds.
+* **[ImportServiceUrl](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorWordSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorWordSettings_ImportServiceUrl)** Type: `string?` Default: `null` Endpoint that receives the uploaded .docx file and returns HTML. Import fails when this value is empty.
+* **[ExportServiceUrl](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorWordSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorWordSettings_ExportServiceUrl)** Type: `string?` Default: `null` Endpoint that receives the editor HTML and returns the .docx bytes. Export fails when this value is empty.
+* **[ExportStylesheet](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorWordSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorWordSettings_ExportStylesheet)** Type: `string?` Default: `null` CSS text added after the default export styles in the HTML sent to the service.
+* **[RequestTimeout](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorWordSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorWordSettings_RequestTimeout)** Type: `int` Default: `100` Timeout of each request, in seconds. A value of zero or less uses 100 seconds.
 
 {% tabs %}
 
@@ -69,9 +69,9 @@ N> Populating `ToolbarItems` replaces the default toolbar items. See [Toolbar](h
 
 Use the `ImportWord` toolbar item, or call `ImportFromWordAsync`. The editor uploads the .docx file to `ImportServiceUrl` and inserts the returned HTML at the current selection.
 
-* **ImportFromWordAsync(string filePath, CancellationToken cancellationToken = default)** Returns `Task<bool>`. Returns `true` when the content was inserted. Returns `false` when the path is empty, the editor is read-only, another Word operation is running, the request is canceled, or an error occurs.
-* **WordImporting** Type: `EventHandler<RichTextEditorImportingEventArgs>` Occurs before an import starts. Set `Cancel` to `true` to stop it.
-* **WordImported** Type: `EventHandler<RichTextEditorImportedEventArgs>` Occurs after an import succeeds or fails. The arguments have `IsSuccessful`, `Error`, and `Message`.
+* **[ImportFromWordAsync(string filePath, CancellationToken cancellationToken = default)](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_ImportFromWordAsync_System_String_System_Threading_CancellationToken_)** Returns `Task<bool>`. Returns `true` when the content was inserted. Returns `false` when the path is empty, the editor is read-only, another Word operation is running, the request is canceled, or an error occurs.
+* **[WordImporting](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_WordImporting)** Type: `EventHandler<RichTextEditorImportingEventArgs>` Occurs before an import starts. Set `Cancel` to `true` to stop it.
+* **[WordImported](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_WordImported)** Type: `EventHandler<RichTextEditorImportedEventArgs>` Occurs after an import succeeds or fails. The arguments have `IsSuccessful`, `Error`, and `Message`.
 
 {% tabs %}
 
@@ -88,9 +88,9 @@ bool imported = await richTextEditor.ImportFromWordAsync(filePath);
 
 Use the `ExportWord` toolbar item, or call `ExportToWordAsync`. The editor sends its HTML to `ExportServiceUrl` and raises `WordExported` with the .docx file. Your app saves or shares the file.
 
-* **ExportToWordAsync()** Returns `Task`. Exports the current content and raises `WordExported`.
-* **WordExporting** Type: `EventHandler<RichTextEditorExportingEventArgs>` Occurs before an export starts. Set `Cancel` to `true` to stop it.
-* **WordExported** Type: `EventHandler<RichTextEditorExportedEventArgs>` Occurs after an export succeeds or fails. The arguments have `IsSuccessful`, `Error`, `Message`, and `Stream`. `Stream` is a `MemoryStream?` that holds the .docx file. It is `null` when the export fails, and your app must dispose it.
+* **[ExportToWordAsync()](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_ExportToWordAsync)** Returns `Task`. Exports the current content and raises `WordExported`.
+* **[WordExporting](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_WordExporting)** Type: `EventHandler<RichTextEditorExportingEventArgs>` Occurs before an export starts. Set `Cancel` to `true` to stop it.
+* **[WordExported](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_WordExported)** Type: `EventHandler<RichTextEditorExportedEventArgs>` Occurs after an export succeeds or fails. The arguments have `IsSuccessful`, `Error`, `Message`, and `Stream`. `Stream` is a `MemoryStream?` that holds the .docx file. It is `null` when the export fails, and your app must dispose it.
 
 {% tabs %}
 
