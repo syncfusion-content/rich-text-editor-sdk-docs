@@ -16,35 +16,18 @@ N> The samples on this page assume the package, a theme and the component are se
 
 ## Connect an AI provider
 
-Set `aiAssistSettings.provider` to a provider from `@syncfusion/ej2-interactive-chat`, such as `OpenAIProvider`, that points to your AI endpoint. Without a provider, prompts fail.
+Set `aiAssistSettings.provider` to a provider, such as `OpenAIProvider`, that points to your AI endpoint. Without a provider, prompts fail.
 
-```ts
-import * as React from 'react';
-import {
-    RichTextEditorUIComponent, basicExtension, aiAssistExtension, AIAssistSettingsModel,
-    ToolbarSettingsModel
-} from '@syncfusion/ej2-react-richtexteditor-ui';
-import { OpenAIProvider } from '@syncfusion/ej2-interactive-chat';
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
+{% include code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-connect-provider/app/App.tsx %}
+{% endhighlight %}
+{% highlight js tabtitle="App.jsx" %}
+{% include code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-connect-provider/app/App.jsx %}
+{% endhighlight %}
+{% endtabs %}
 
-const aiAssistSettings: AIAssistSettingsModel = {
-    provider: new OpenAIProvider({ url: 'https://example.com/api/chat' }),
-    selectedModel: 'gpt-4o'
-};
-
-const toolbarSettings: ToolbarSettingsModel = { items: ['Bold', 'Italic', '|', 'AIAssist', 'AIQuickActions'] };
-
-function App() {
-    return (
-        <RichTextEditorUIComponent
-            extensions={[basicExtension, aiAssistExtension]}
-            aiAssistSettings={aiAssistSettings}
-            toolbarSettings={toolbarSettings}
-        />
-    );
-}
-
-export default App;
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-connect-provider" %}
 
 N> Keep your AI service keys on your server. Point the provider to a server endpoint that calls the AI service.
 
@@ -143,41 +126,16 @@ The `AIQuickActions` toolbar item opens a menu of quick actions. Each quick acti
 
 Set `quickActions` to replace the built-in actions. Set it to `[]` to show an empty menu.
 
-```ts
-import * as React from 'react';
-import {
-    RichTextEditorUIComponent, aiAssistExtension, basicExtension, AIAssistSettingsModel,
-    ToolbarSettingsModel
-} from '@syncfusion/ej2-react-richtexteditor-ui';
-import { OpenAIProvider } from '@syncfusion/ej2-interactive-chat';
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
+{% include code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-customize-quick-actions/app/App.tsx %}
+{% endhighlight %}
+{% highlight js tabtitle="App.jsx" %}
+{% include code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-customize-quick-actions/app/App.jsx %}
+{% endhighlight %}
+{% endtabs %}
 
-const aiAssistSettings: AIAssistSettingsModel = {
-    provider: new OpenAIProvider({ url: 'https://example.com/api/chat' }),
-    quickActions: [
-        { id: 'summarize', text: 'Summarize', prompt: 'Summarize the text', context: 'Selection' },
-        { id: 'tone', text: 'Change tone', items: [
-            { id: 'formal', text: 'Formal', prompt: 'Rewrite the text in a formal tone', context: 'Selection' },
-            { id: 'friendly', text: 'Friendly', prompt: 'Rewrite the text in a friendly tone', context: 'Selection' }
-        ] },
-        { separator: true },
-        { id: 'title', text: 'Suggest a title', prompt: 'Suggest a title for this document', context: 'Document' }
-    ]
-};
-
-const toolbarSettings: ToolbarSettingsModel = { items: ['AIQuickActions'] };
-
-function App() {
-    return (
-        <RichTextEditorUIComponent
-            extensions={[basicExtension, aiAssistExtension]}
-            aiAssistSettings={aiAssistSettings}
-            toolbarSettings={toolbarSettings}
-        />
-    );
-}
-
-export default App;
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-customize-quick-actions" %}
 
 ### Built-in quick actions
 
@@ -239,46 +197,18 @@ By default, the chat shows these suggestions:
 
 Set `promptSuggestions` to an array of strings to show your own suggestions for your users. Each string appears as the suggestion text and is sent as the prompt. Use short, clear wording that tells users what the assistant will do.
 
-```ts
-promptSuggestions: [
-    'Summarize the selected text in three bullet points',
-    'Check this document for passive voice'
-]
-```
-
 To hide the suggestions, set `promptSuggestions` to an empty array, `[]`.
 
-```ts
-import * as React from 'react';
-import {
-    RichTextEditorUIComponent, aiAssistExtension, basicExtension, AIAssistSettingsModel,
-    ToolbarSettingsModel
-} from '@syncfusion/ej2-react-richtexteditor-ui';
-import { OpenAIProvider } from '@syncfusion/ej2-interactive-chat';
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
+{% include code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-prompt-suggestions/app/App.tsx %}
+{% endhighlight %}
+{% highlight js tabtitle="App.jsx" %}
+{% include code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-prompt-suggestions/app/App.jsx %}
+{% endhighlight %}
+{% endtabs %}
 
-const aiAssistSettings: AIAssistSettingsModel = {
-    provider: new OpenAIProvider({ url: 'https://example.com/api/chat' }),
-    promptSuggestions: [
-        'Summarize the selected text in three bullet points',
-        'Check this document for passive voice',
-        'Draft a short meeting agenda from these notes'
-    ]
-};
-
-const toolbarSettings: ToolbarSettingsModel = { items: ['AIAssist'] };
-
-function App() {
-    return (
-        <RichTextEditorUIComponent
-            extensions={[basicExtension, aiAssistExtension]}
-            aiAssistSettings={aiAssistSettings}
-            toolbarSettings={toolbarSettings}
-        />
-    );
-}
-
-export default App;
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-prompt-suggestions" %}
 
 The default suggestions are localized. To change them, see [Localization](#localization).
 
@@ -291,37 +221,16 @@ Use `models` to offer a list of models in the model picker of the prompt box, an
 | `models` | Each model is a `ModelInfo` object with an `id` and a `name`, and optionally a `description`. When the array is empty, the model picker is hidden and the provider's default model is used |
 | `selectedModel` | `id` of the model used for new prompts. When it is empty, the provider's default is used |
 
-```ts
-import * as React from 'react';
-import {
-    RichTextEditorUIComponent, aiAssistExtension, basicExtension, AIAssistSettingsModel,
-    ToolbarSettingsModel
-} from '@syncfusion/ej2-react-richtexteditor-ui';
-import { OpenAIProvider } from '@syncfusion/ej2-interactive-chat';
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
+{% include code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-model-configuration/app/App.tsx %}
+{% endhighlight %}
+{% highlight js tabtitle="App.jsx" %}
+{% include code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-model-configuration/app/App.jsx %}
+{% endhighlight %}
+{% endtabs %}
 
-const aiAssistSettings: AIAssistSettingsModel = {
-    provider: new OpenAIProvider({ url: 'https://example.com/api/chat' }),
-    models: [
-        { id: 'gpt-4o', name: 'GPT-4o', description: 'Best for complex writing' },
-        { id: 'gpt-4o-mini', name: 'GPT-4o mini', description: 'Fast for short edits' }
-    ],
-    selectedModel: 'gpt-4o-mini'
-};
-
-const toolbarSettings: ToolbarSettingsModel = { items: ['AIAssist'] };
-
-function App() {
-    return (
-        <RichTextEditorUIComponent
-            extensions={[basicExtension, aiAssistExtension]}
-            aiAssistSettings={aiAssistSettings}
-            toolbarSettings={toolbarSettings}
-        />
-    );
-}
-
-export default App;
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-model-configuration" %}
 
 Users can change the model in the picker. Their choice is saved with the preferences. See [Persistence](#persistence).
 
@@ -387,12 +296,16 @@ A custom connector is described by these properties. They are the details the co
 
 The tools of the server are found when the AI first uses the connector.
 
-```ts
-const aiAssistSettings: AIAssistSettingsModel = {
-    provider: new OpenAIProvider({ url: 'https://example.com/api/chat' }),
-    allowCustomConnectors: true
-};
-```
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
+{% include code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-custom-connectors/app/App.tsx %}
+{% endhighlight %}
+{% highlight js tabtitle="App.jsx" %}
+{% include code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-custom-connectors/app/App.jsx %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-custom-connectors" %}
 
 To manage a custom connector, open the Skills & connectors view. Users can turn it on or off, or remove it from the list.
 
@@ -426,8 +339,6 @@ Use the `fileId` from `upload` to refer to the file in your AI service. Use `rem
 
 N> `attachmentSettings` only limits what the prompt box accepts. Check the type and size of each file again on your server.
 
-N> `attachmentSettings` only limits what the prompt box accepts. Check the type and size of each file again on your server.
-
 ## Persistence
 
 AI Assist keeps three kinds of data:
@@ -440,7 +351,7 @@ AI Assist keeps three kinds of data:
 
 By default, the data is saved in the browser's local storage. The storage key contains the id of the editor, so two editors on one page keep separate data. The footer of the History view shows *Saved in this browser* in this case.
 
-To save the data on your server, or to use another storage, set `persistenceAdapter` to an object that implements the `PersistenceAdapter` interface from `@syncfusion/ej2-interactive-chat`. The adapter has these methods:
+To save the data on your server, or to use another storage, set `persistenceAdapter` to an object that implements the `PersistenceAdapter` interface. The adapter has these methods:
 
 | Method | Purpose |
 | --- | --- |
@@ -455,14 +366,16 @@ To save the data on your server, or to use another storage, set `persistenceAdap
 
 To keep the default browser storage under a different name, use `LocalPersistence`:
 
-```ts
-import { LocalPersistence } from '@syncfusion/ej2-interactive-chat';
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
+{% include code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-persistence/app/App.tsx %}
+{% endhighlight %}
+{% highlight js tabtitle="App.jsx" %}
+{% include code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-persistence/app/App.jsx %}
+{% endhighlight %}
+{% endtabs %}
 
-const aiAssistSettings: AIAssistSettingsModel = {
-    provider: new OpenAIProvider({ url: 'https://example.com/api/chat' }),
-    persistenceAdapter: new LocalPersistence('support-desk')
-};
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-persistence" %}
 
 N> Conversations saved in the browser stay on that device and in that browser. Clearing the browser's data deletes them.
 
@@ -470,47 +383,16 @@ N> Conversations saved in the browser stay on that device and in that browser. C
 
 AI Assist strings are part of the editor's `richtexteditor-ui` locale. They are in English by default, and any key you do not translate falls back to English. Load your translations with `L10n.load` and set `locale`, as described in [Globalization](./globalization).
 
-```ts
-import * as React from 'react';
-import { L10n } from '@syncfusion/ej2-base';
-import {
-    RichTextEditorUIComponent, aiAssistExtension, basicExtension, AIAssistSettingsModel,
-    ToolbarSettingsModel
-} from '@syncfusion/ej2-react-richtexteditor-ui';
-import { OpenAIProvider } from '@syncfusion/ej2-interactive-chat';
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
+{% include code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-localization/app/App.tsx %}
+{% endhighlight %}
+{% highlight js tabtitle="App.jsx" %}
+{% include code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-localization/app/App.jsx %}
+{% endhighlight %}
+{% endtabs %}
 
-L10n.load({
-    'de-DE': {
-        'richtexteditor-ui': {
-            aiChat: 'KI-Chat',
-            aiPromptPlaceholder: 'KI zu diesem Dokument fragen',
-            aiDisclaimer: 'KI kann Fehler machen. Bitte vor dem Einfügen prüfen.',
-            aiSuggestSummarize: 'Diese Seite zusammenfassen',
-            aiInsert: 'Einfügen',
-            aiReplace: 'Ersetzen'
-        }
-    }
-});
-
-const aiAssistSettings: AIAssistSettingsModel = {
-    provider: new OpenAIProvider({ url: 'https://example.com/api/chat' })
-};
-
-const toolbarSettings: ToolbarSettingsModel = { items: ['AIAssist', 'AIQuickActions'] };
-
-function App() {
-    return (
-        <RichTextEditorUIComponent
-            extensions={[basicExtension, aiAssistExtension]}
-            locale="de-DE"
-            aiAssistSettings={aiAssistSettings}
-            toolbarSettings={toolbarSettings}
-        />
-    );
-}
-
-export default App;
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-localization" %}
 
 The following keys are used by AI Assist:
 
@@ -548,41 +430,16 @@ Use the AI Assist events to check prompts before they are sent, handle failed re
 
 `code` is the error code reported by the provider, such as `rate_limited`.
 
-```ts
-import * as React from 'react';
-import {
-    RichTextEditorUIComponent, aiAssistExtension, basicExtension, AIPromptSendEventArgs,
-    BeforeCommandExecuteEventArgs, AIAssistSettingsModel
-} from '@syncfusion/ej2-react-richtexteditor-ui';
-import { OpenAIProvider } from '@syncfusion/ej2-interactive-chat';
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
+{% include code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-handle-events/app/App.tsx %}
+{% endhighlight %}
+{% highlight js tabtitle="App.jsx" %}
+{% include code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-handle-events/app/App.jsx %}
+{% endhighlight %}
+{% endtabs %}
 
-const aiAssistSettings: AIAssistSettingsModel = { provider: new OpenAIProvider({ url: 'https://example.com/api/chat' }) };
-
-const beforeAIPromptSend = (args: AIPromptSendEventArgs) => {
-    if (args.context.content.length > 20000) {
-        args.cancel = true;
-    }
-};
-
-const beforeCommandExecute = (args: BeforeCommandExecuteEventArgs) => {
-    if (args.command === 'insertAIContent') {
-        console.log(`Inserting AI response in ${args.value.mode} mode`);
-    }
-};
-
-function App() {
-    return (
-        <RichTextEditorUIComponent
-            extensions={[basicExtension, aiAssistExtension]}
-            aiAssistSettings={aiAssistSettings}
-            beforeAIPromptSend={beforeAIPromptSend}
-            beforeCommandExecute={beforeCommandExecute}
-        />
-    );
-}
-
-export default App;
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-handle-events" %}
 
 ## See also
 
