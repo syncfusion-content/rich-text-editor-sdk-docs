@@ -233,7 +233,12 @@ class App extends React.Component {
                 ej.headlesseditor.calloutExtension,
                 ej.headlesseditor.subscriptExtension,
                 ej.headlesseditor.superscriptExtension,
-                ej.headlesseditor.linkExtension
+                ej.headlesseditor.linkExtension,
+                ej.headlesseditor.mentionExtension,
+                ej.headlesseditor.videoExtension,
+                ej.headlesseditor.audioExtension,
+                ej.headlesseditor.taskListExtension,
+                ej.headlesseditor.codeBlockExtension
             ],
         });
         if (this.editorRef.current) {
@@ -249,7 +254,39 @@ class App extends React.Component {
     }
 
     render() {
-        return React.createElement('div', { ref: this.editorRef });
+        return React.createElement(
+            'div',
+            { id: 'container' },
+            React.createElement(
+                'div',
+                { id: 'toolbar' },
+                React.createElement('button', {
+                    className: 'e-btn e-small',
+                    type: 'button',
+                    onClick: () => this.editor.commands.insertMention({ id: 'user-1', label: 'Alice' })
+                }, 'Insert mention'),
+                React.createElement('button', {
+                    className: 'e-btn e-small',
+                    type: 'button',
+                    onClick: () => this.editor.commands.insertVideo({
+                        src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+                        sourceType: 'html5',
+                        title: 'Flower',
+                        controls: true
+                    })
+                }, 'Insert video'),
+                React.createElement('button', {
+                    className: 'e-btn e-small',
+                    type: 'button',
+                    onClick: () => this.editor.commands.insertAudio({
+                        src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3',
+                        title: 'Roar',
+                        controls: true
+                    })
+                }, 'Insert audio')
+            ),
+            React.createElement('div', { id: 'headless-editor', ref: this.editorRef })
+        );
     }
 }
 
