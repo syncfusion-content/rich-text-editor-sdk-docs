@@ -50,12 +50,12 @@ richTextEditor.ToolbarItems.Add(new RichTextToolbarItem { Type = RichTextToolbar
 
 ## AI Assistant Settings
 
-Set the `AIAssistantSettings` property of `SfRichTextEditor` to a `RichTextEditorAIAssistantSettings` object. All its properties are bindable.
+Set the [AIAssistantSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_AIAssistantSettings) property of `SfRichTextEditor` to a [RichTextEditorAIAssistantSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorAIAssistantSettings.html) object. All its properties are bindable.
 
-* **AssistItems** `ObservableCollection<IAssistItem>?` Default: `null`. Represents the conversation items displayed in the AI assistant. The editor adds request items, and your application adds response items. If it is `null` when a request is sent, the editor uses the assistant view's collection.
-* **RequestCommand** `ICommand?` Default: `null`. Runs when a request is sent. The parameter is the request item.
-* **ItemRetryCommand** `ICommand?` Default: `null`. Runs when the user taps Retry. The parameter is the response item. Use its `RequestItem` to find the original request.
-* **StopRespondingCommand** `ICommand?` Default: `null`. Passed to the assistant view as the command that stops an in-flight request.
+* **[AssistItems](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorAIAssistantSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorAIAssistantSettings_AssistItems)** `ObservableCollection<IAssistItem>?` Default: `null`. Represents the conversation items displayed in the AI assistant. The editor adds request items, and your application adds response items. If it is `null` when a request is sent, the editor uses the assistant view's collection.
+* **[RequestCommand](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorAIAssistantSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorAIAssistantSettings_RequestCommand)** `ICommand?` Default: `null`. Runs when a request is sent. The parameter is the request item.
+* **[ItemRetryCommand](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorAIAssistantSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorAIAssistantSettings_ItemRetryCommand)** `ICommand?` Default: `null`. Runs when the user taps Retry. The parameter is the response item. Use its `RequestItem` to find the original request.
+* **[StopRespondingCommand](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorAIAssistantSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorAIAssistantSettings_StopRespondingCommand)** `ICommand?` Default: `null`. Passed to the assistant view as the command that stops an in-flight request.
 
 The request item is an `AssistItem`. `Text` holds the instruction or the typed prompt, `IsRequested` is `true`, and `Data` is a `string` with the selected text or the document plain text.
 
@@ -127,8 +127,8 @@ public class AIAssistantViewModel
 
 Use these methods of `SfRichTextEditor` to apply AI output from your own UI. Both accept plain text only and take part in undo and redo.
 
-* **ReplaceSelectionAsync(string content)** `Task<bool>`: Replaces the selected text. When nothing is selected, it inserts the text at the cursor. Returns `false` when the editor is not initialized or is disposed.
-* **InsertAtCursorAsync(string content)** `Task<bool>`: Inserts text at the cursor.
+* **[ReplaceSelectionAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_ReplaceSelectionAsync_System_String_)(string content)** `Task<bool>`: Replaces the selected text. When nothing is selected, it inserts the text at the cursor. Returns `false` when the editor is not initialized or is disposed.
+* **[InsertAtCursorAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_InsertAtCursorAsync_System_String_)(string content)** `Task<bool>`: Inserts text at the cursor.
 
 {% tabs %}
 

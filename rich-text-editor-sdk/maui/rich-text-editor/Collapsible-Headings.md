@@ -45,9 +45,9 @@ Place the cursor in a paragraph or heading, open the **Collapsible** item, and c
 
 All methods belong to [SfRichTextEditor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html) and return `Task<bool>`. The result is `true` when the command was sent to the editor, and `false` when the editor is not ready. It does not tell you whether the document changed.
 
-* **ToggleCollapsibleParagraphAsync()**: Makes the current block the title of a collapsible section. If the block is already a paragraph title, it removes the container. If the title is of another type, it converts it.
-* **ToggleCollapsibleHeadingAsync(int level)**: Does the same for a heading title. Values below 1 become 1, and values above 6 become 6. The toolbar offers levels 1 to 4.
-* **ToggleCollapsibleStateAsync()**: Collapses the nearest collapsible section around the cursor when it is expanded, and expands it when it is collapsed.
+* **[ToggleCollapsibleParagraphAsync()](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_ToggleCollapsibleParagraphAsync)**: Makes the current block the title of a collapsible section. If the block is already a paragraph title, it removes the container. If the title is of another type, it converts it.
+* **[ToggleCollapsibleHeadingAsync(int level)](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_ToggleCollapsibleHeadingAsync_System_Int32_)**: Does the same for a heading title. Values below 1 become 1, and values above 6 become 6. The toolbar offers levels 1 to 4.
+* **[ToggleCollapsibleStateAsync()](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_ToggleCollapsibleStateAsync)**: Collapses the nearest collapsible section around the cursor when it is expanded, and expands it when it is collapsed.
 
 {% tabs %}
 
@@ -72,7 +72,7 @@ private async void OnToggleStateClicked(object sender, EventArgs e)
 
 ## Load collapsible sections from HTML
 
-Set `TValue` to `HTML` and set `Value` to HTML with this structure. `data-collapsed` is `true` when the section is collapsed. The body can contain other collapsible sections.
+Set [TValue](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_TValue) to `HTML` and set [Value](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_Value) to HTML with this structure. `data-collapsed` is `true` when the section is collapsed. The body can contain other collapsible sections.
 
 {% tabs %}
 

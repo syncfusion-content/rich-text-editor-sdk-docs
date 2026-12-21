@@ -14,15 +14,15 @@ Mentions let users reference a person or item from a list while they type. When 
 
 ## Mention items and trigger character
 
-* **MentionItems** Type: `IEnumerable?` Default: `null` The items shown in the suggestion popup. The popup does not open when this is `null`. Bindable.
-* **MentionTriggerCharacter** Type: `string` Default: `"@"` The single character that opens the suggestion popup. The value must be exactly one non-white-space character. Bindable.
+* **[MentionItems](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_MentionItems)** Type: `IEnumerable?` Default: `null` The items shown in the suggestion popup. The popup does not open when this is `null`. Bindable.
+* **[MentionTriggerCharacter](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_MentionTriggerCharacter)** Type: `string` Default: `"@"` The single character that opens the suggestion popup. The value must be exactly one non-white-space character. Bindable.
 
 The popup shows up to 25 items whose label starts with the typed text, ignoring case. If the collection implements `INotifyCollectionChanged`, such as `ObservableCollection<T>`, an open popup refreshes when items change.
 
 ## Display member path and item template
 
-* **DisplayMemberPath** Type: `string?` Default: `null` The property path on each item that provides the label. Use dots for nested properties, for example `Contact.Name`. When not set, the editor uses `ToString()`. Bindable.
-* **MentionItemTemplate** Type: `DataTemplate?` Default: `null` A template for each suggestion row. The binding context exposes a `Label` property. When `null`, the editor shows the label as text. Bindable.
+* **[DisplayMemberPath](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_DisplayMemberPath)** Type: `string?` Default: `null` The property path on each item that provides the label. Use dots for nested properties, for example `Contact.Name`. When not set, the editor uses `ToString()`. Bindable.
+* **[MentionItemTemplate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_MentionItemTemplate)** Type: `DataTemplate?` Default: `null` A template for each suggestion row. The binding context exposes a `Label` property. When `null`, the editor shows the label as text. Bindable.
 
 ## Mention people from a list
 
