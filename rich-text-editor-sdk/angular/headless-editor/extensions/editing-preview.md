@@ -29,44 +29,16 @@ Editing extensions add the commands, keyboard shortcuts, and runtime behavior th
 
 The following example demonstrates the Document Variable extension. A toolbar above the editor calls the find and replace, format painter, clear formatting, and line height commands. A status line below the editor shows the word and character count.
 
-```html
-<div #editor></div>
-```
+{% tabs %}
+{% highlight ts tabtitle="app.ts" %}
+{% include code-snippet/rich-text-editor-sdk/angular/headless-editor/extensions/editing/src/app.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="app.html" %}
+{% include code-snippet/rich-text-editor-sdk/angular/headless-editor/extensions/editing/src/app.html %}
+{% endhighlight %}
+{% highlight css tabtitle="style.css" %}
+{% include code-snippet/rich-text-editor-sdk/angular/headless-editor/extensions/editing/src/style.css %}
+{% endhighlight %}
+{% endtabs %}
 
-```ts
-import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
-import {
-  HeadlessEditor,
-  textAlignExtension,
-  indentOutdentExtension,
-  placeholderExtension
-} from '@syncfusion/ej2-headless-editor';
-
-@Component({
-  selector: 'app-root',
-  standalone: true,
-  templateUrl: './app.html'
-})
-export class App implements AfterViewInit, OnDestroy {
-  @ViewChild('editor') editorRef!: ElementRef<HTMLDivElement>;
-  private editor!: HeadlessEditor;
-
-  ngAfterViewInit(): void {
-    this.editor = HeadlessEditor.create({
-      extensions: [
-        textAlignExtension,
-        indentOutdentExtension,
-        placeholderExtension
-      ],
-      enableTabKey: true
-    });
-    this.editor.mount(this.editorRef.nativeElement);
-  }
-
-  ngOnDestroy(): void {
-    if (this.editor) {
-      this.editor.destroy();
-    }
-  }
-}
-```
+{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/angular/headless-editor/extensions/editing" %}
