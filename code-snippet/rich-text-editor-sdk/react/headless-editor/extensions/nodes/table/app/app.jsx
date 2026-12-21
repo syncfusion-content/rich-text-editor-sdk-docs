@@ -64,10 +64,10 @@ function App() {
             <div className="actions">
                 <h3>Table actions</h3>
                 <div className="button-group">
-                    <button id="insert-table" onMouseDown={keepSelection} onClick={insertTable}>Insert Table</button>
-                    <button id="toggle-header-row" onMouseDown={keepSelection} onClick={toggleHeaderRow}>Toggle Header Row</button>
-                    <button id="toggle-row-numbers" onMouseDown={keepSelection} onClick={toggleRowNumbers}>Toggle Row Numbers</button>
-                    <button id="toggle-freeze" onMouseDown={keepSelection} onClick={toggleFreeze}>Toggle Freeze Rows</button>
+                    <button className="e-btn e-small" id="insert-table" onMouseDown={keepSelection} onClick={insertTable}>Insert Table</button>
+                    <button className="e-btn e-small" id="toggle-header-row" onMouseDown={keepSelection} onClick={toggleHeaderRow}>Toggle Header Row</button>
+                    <button className="e-btn e-small" id="toggle-row-numbers" onMouseDown={keepSelection} onClick={toggleRowNumbers}>Toggle Row Numbers</button>
+                    <button className="e-btn e-small" id="toggle-freeze" onMouseDown={keepSelection} onClick={toggleFreeze}>Toggle Freeze Rows</button>
                 </div>
             </div>
             <h3>Output</h3>

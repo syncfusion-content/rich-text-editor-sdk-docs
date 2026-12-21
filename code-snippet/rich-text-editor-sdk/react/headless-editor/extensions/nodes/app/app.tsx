@@ -8,8 +8,13 @@ import {
     subscriptExtension,
     superscriptExtension,
     linkExtension,
-    DocumentRoot,
-    TextNode
+    mentionExtension,
+    videoExtension,
+    audioExtension,
+    taskListExtension,
+    codeBlockExtension,
+    type DocumentRoot,
+    type TextNode
 } from '@syncfusion/ej2-headless-editor';
 
 const initialDocument: DocumentRoot = {
@@ -242,7 +247,12 @@ class App extends React.Component {
                 calloutExtension,
                 subscriptExtension,
                 superscriptExtension,
-                linkExtension
+                linkExtension,
+                mentionExtension,
+                videoExtension,
+                audioExtension,
+                taskListExtension,
+                codeBlockExtension
             ],
         });
         if (this.editorRef.current) {
@@ -258,7 +268,25 @@ class App extends React.Component {
     }
 
     render() {
-        return <div ref={this.editorRef} />;
+        return (
+            <div id="container">
+                <div id="toolbar">
+                    <button className="e-btn e-small" type="button" onClick={() => this.editor && this.editor.commands.insertMention({ id: 'user-1', label: 'Alice' })}>Insert mention</button>
+                    <button className="e-btn e-small" type="button" onClick={() => this.editor && this.editor.commands.insertVideo({
+                        src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+                        sourceType: 'html5',
+                        title: 'Flower',
+                        controls: true
+                    })}>Insert video</button>
+                    <button className="e-btn e-small" type="button" onClick={() => this.editor && this.editor.commands.insertAudio({
+                        src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3',
+                        title: 'Roar',
+                        controls: true
+                    })}>Insert audio</button>
+                </div>
+                <div id="headless-editor" ref={this.editorRef} />
+            </div>
+        );
     }
 }
 

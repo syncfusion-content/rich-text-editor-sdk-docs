@@ -33,17 +33,17 @@ When the user taps the image toolbar button, the [ImageRequested](https://help.s
 
 ### Insert an image from a custom source
 
-To override the default picker (for example, to insert an image from a URI, stream, or other custom source), set `e.IsHandled = true` in the `ImageRequested` handler, then call `InsertImage` with a `RichTextEditorImageSource`. 
+To override the default picker (for example, to insert an image from a URI, stream, or other custom source), set `e.IsHandled = true` in the `ImageRequested` handler, then call [InsertImage](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_InsertImage_Syncfusion_Maui_RichTextEditor_RichTextEditorImageSource_) with a [RichTextEditorImageSource](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorImageSource.html). 
 
 #### RichTextEditorImageSource properties
 
-* **Source** Type: `ImageSource?` Default: `null` The image to insert. Accepts a URI, stream, file path, or resource via ImageSource.
+* **[Source](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorImageSource.html#Syncfusion_Maui_RichTextEditor_RichTextEditorImageSource_Source)** Type: `ImageSource?` Default: `null` The image to insert. Accepts a URI, stream, file path, or resource via ImageSource.
 
-* **ImageFormat** Type: `RichTextEditorImageFormat` Default: `Default` Specifies how the image is embedded in the editor content, as a blob URL (Default) or as a base64 string (Base64).
+* **[ImageFormat](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorImageSource.html#Syncfusion_Maui_RichTextEditor_RichTextEditorImageSource_ImageFormat)** Type: `RichTextEditorImageFormat` Default: `Default` Specifies how the image is embedded in the editor content, as a blob URL (Default) or as a base64 string (Base64).
 
-* **Width** Type: `double` Default: `-1` Width of the inserted image. A value of -1 uses the image's actual width.
+* **[Width](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorImageSource.html#Syncfusion_Maui_RichTextEditor_RichTextEditorImageSource_Width)** Type: `double` Default: `-1` Width of the inserted image. A value of -1 uses the image's actual width.
 
-* **Height** Type: `double` Default: `-1` Height of the inserted image. A value of -1 uses the image's actual height.
+* **[Height](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorImageSource.html#Syncfusion_Maui_RichTextEditor_RichTextEditorImageSource_Height)** Type: `double` Default: `-1` Height of the inserted image. A value of -1 uses the image's actual height.
 
 #### RichTextEditorImageFormat enum members
 
@@ -92,7 +92,7 @@ N> Every programmatic image method works on the currently selected image. If no 
 
 ## Image Properties
 
-Use the `ImageSettings` property to show or hide the quick toolbar and to set the limits of the **Change Size** dialog.
+Use the [ImageSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_ImageSettings) property of type [RichTextEditorImageSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorImageSettings.html) to show or hide the quick toolbar and to set the limits of the **Change Size** dialog.
 
 {% tabs %}
 {% highlight xaml %}
@@ -128,13 +128,13 @@ SfRichTextEditor richTextEditor = new SfRichTextEditor
 {% endhighlight %}
 {% endtabs %}
 
-* **ShowQuickToolbar** Type: `bool` Default: `true` Shows the quick toolbar when an image is selected. The image methods keep working when it is `false`.
-* **ImageQuickToolbarItems** Type: `ImageToolBarItemCollection` Default: empty collection (the editor then shows the default items) Items shown in the quick toolbar.
-* **MinWidth** Type: `double?` Default: `null` Minimum width in pixels in the Change Size dialog. When `null`, the minimum is 8.
-* **MaxWidth** Type: `double?` Default: `null` Maximum width in pixels. When `null`, the width has no maximum.
-* **MinHeight** Type: `double?` Default: `null` Minimum height in pixels. When `null`, the minimum is 8.
-* **MaxHeight** Type: `double?` Default: `null` Maximum height in pixels. When `null`, the height has no maximum.
-* **AlwaysPreserveAspectRatio** Type: `bool` Default: `false` Keeps the width-to-height ratio while the user edits one value in the Change Size dialog.
+* **[ShowQuickToolbar](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorImageSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorImageSettings_ShowQuickToolbar)** Type: `bool` Default: `true` Shows the quick toolbar when an image is selected. The image methods keep working when it is `false`.
+* **[ImageQuickToolbarItems](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorImageSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorImageSettings_ImageQuickToolbarItems)** Type: `ImageToolBarItemCollection` Default: empty collection (the editor then shows the default items) Items shown in the quick toolbar.
+* **[MinWidth](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorImageSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorImageSettings_MinWidth)** Type: `double?` Default: `null` Minimum width in pixels in the Change Size dialog. When `null`, the minimum is 8.
+* **[MaxWidth](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorImageSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorImageSettings_MaxWidth)** Type: `double?` Default: `null` Maximum width in pixels. When `null`, the width has no maximum.
+* **[MinHeight](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorImageSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorImageSettings_MinHeight)** Type: `double?` Default: `null` Minimum height in pixels. When `null`, the minimum is 8.
+* **[MaxHeight](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorImageSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorImageSettings_MaxHeight)** Type: `double?` Default: `null` Maximum height in pixels. When `null`, the height has no maximum.
+* **[AlwaysPreserveAspectRatio](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorImageSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorImageSettings_AlwaysPreserveAspectRatio)** Type: `bool` Default: `false` Keeps the width-to-height ratio while the user edits one value in the Change Size dialog.
 
 N> The Change Size dialog accepts whole numbers only. `SetImageDimension` sends the values to the editor as given, so the limits above do not apply to it.
 
@@ -166,16 +166,16 @@ N> A programmatic method runs only when its matching item is in the effective it
 
 ## Image APIs
 
-* **GetSelectedImage()** Returns `Task<RichTextEditorImageInfo?>`. Returns the selected image, or `null`. Does not depend on a quick toolbar item.
-* **SetImageDimension(double? width = null, double? height = null)** Returns `Task`. Pass `null` to leave a dimension unchanged. Needs the `Resize` item.
-* **SetImageAlignment(RichTextEditorImageAlignment alignment)** Returns `Task`. Needs the `Alignment` item.
-* **SetImageDisplay(RichTextEditorImageDisplay display)** Returns `Task`. Needs the `Display` item. Setting `Inline` removes the caption, because only block images carry a caption.
-* **SetImageWrap(RichTextEditorImageWrap wrap)** Returns `Task`. Needs the `Wrap` item.
-* **SetImageCaption(string caption)** Returns `Task`. Adds or changes the caption. A `null` or empty string adds a caption with the default placeholder text. Needs the `Caption` item.
-* **RemoveImageCaption()** Returns `Task`. Needs the `Caption` item.
-* **ReplaceImage(RichTextEditorImageSource? newSource)** Returns `Task`. Replaces the image source and keeps size, alignment, and caption. Only `Source` is used. Needs the `Replace` item.
-* **ReplaceImage(string dataUri, string? altText = null)** Returns `Task`. Replaces the image source with a data URI or URL. A non-null `altText` also sets the alternative text. Needs the `Replace` item.
-* **DeleteImage()** Returns `Task`. Removes the selected image. Needs the `Delete` item.
+* **[GetSelectedImage()](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_GetSelectedImage)** Returns `Task<RichTextEditorImageInfo?>`. Returns the selected image, or `null`. Does not depend on a quick toolbar item.
+* **[SetImageDimension(double? width = null, double? height = null)](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_SetImageDimension_System_Nullable_System_Double__System_Nullable_System_Double__)** Returns `Task`. Pass `null` to leave a dimension unchanged. Needs the `Resize` item.
+* **[SetImageAlignment(RichTextEditorImageAlignment alignment)](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_SetImageAlignment_Syncfusion_Maui_RichTextEditor_RichTextEditorImageAlignment_)** Returns `Task`. Needs the `Alignment` item.
+* **[SetImageDisplay(RichTextEditorImageDisplay display)](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_SetImageDisplay_Syncfusion_Maui_RichTextEditor_RichTextEditorImageDisplay_)** Returns `Task`. Needs the `Display` item. Setting `Inline` removes the caption, because only block images carry a caption.
+* **[SetImageWrap(RichTextEditorImageWrap wrap)](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_SetImageWrap_Syncfusion_Maui_RichTextEditor_RichTextEditorImageWrap_)** Returns `Task`. Needs the `Wrap` item.
+* **[SetImageCaption(string caption)](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_SetImageCaption_System_String_)** Returns `Task`. Adds or changes the caption. A `null` or empty string adds a caption with the default placeholder text. Needs the `Caption` item.
+* **[RemoveImageCaption()](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_RemoveImageCaption)** Returns `Task`. Needs the `Caption` item.
+* **[ReplaceImage(RichTextEditorImageSource? newSource)](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_ReplaceImage_Syncfusion_Maui_RichTextEditor_RichTextEditorImageSource_)** Returns `Task`. Replaces the image source and keeps size, alignment, and caption. Only `Source` is used. Needs the `Replace` item.
+* **[ReplaceImage(string dataUri, string? altText = null)](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_ReplaceImage_System_String_System_String_)** Returns `Task`. Replaces the image source with a data URI or URL. A non-null `altText` also sets the alternative text. Needs the `Replace` item.
+* **[DeleteImage()](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_DeleteImage)** Returns `Task`. Removes the selected image. Needs the `Delete` item.
 
 {% tabs %}
 {% highlight c# %}
@@ -191,11 +191,11 @@ await richTextEditor.SetImageCaption("Figure 1: Quarterly revenue");
 
 ## Image Events
 
-The `ImageRequested` event is described in [Image Insertion](#image-insertion). The `ImageChanged` event fires after an image changes. `e.Action` is a string, and `e.ImageInfo` holds the state after the change.
+The `ImageRequested` event is described in [Image Insertion](#image-insertion). The [ImageChanged](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_ImageChanged) event fires after an image changes. `e.Action` is a string, and `e.ImageInfo` holds the state after the change.
 
-* **ImageChanged** Type: `EventHandler<RichTextEditorImageChangedEventArgs>` Occurs after an image changes.
-* **Action** Type: `string` One of `Resize`, `Replace`, `Alignment` (alignment, wrap, or display change), `CaptionChanged`, or `CaptionRemoved`.
-* **ImageInfo** Type: `RichTextEditorImageInfo` The image state after the change.
+* **[ImageChanged](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_ImageChanged)** Type: `EventHandler<RichTextEditorImageChangedEventArgs>` Occurs after an image changes.
+* **[Action](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorImageChangedEventArgs.html#Syncfusion_Maui_RichTextEditor_RichTextEditorImageChangedEventArgs_Action)** Type: `string` One of `Resize`, `Replace`, `Alignment` (alignment, wrap, or display change), `CaptionChanged`, or `CaptionRemoved`.
+* **[ImageInfo](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorImageChangedEventArgs.html#Syncfusion_Maui_RichTextEditor_RichTextEditorImageChangedEventArgs_ImageInfo)** Type: [RichTextEditorImageInfo](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorImageInfo.html) The image state after the change.
 
 {% tabs %}
 {% highlight c# %}
