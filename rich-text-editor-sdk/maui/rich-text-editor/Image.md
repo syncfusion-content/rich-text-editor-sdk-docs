@@ -45,7 +45,7 @@ To override the default picker (for example, to insert an image from a URI, stre
 
 * **[Height](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorImageSource.html#Syncfusion_Maui_RichTextEditor_RichTextEditorImageSource_Height)** Type: `double` Default: `-1` Height of the inserted image. A value of -1 uses the image's actual height.
 
-#### [RichTextEditorImageFormat](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorImageFormat.html) enum members
+#### RichTextEditorImageFormat enum members
 
 * `Default` - Saves the image as a blob URL in the editor content.
 
