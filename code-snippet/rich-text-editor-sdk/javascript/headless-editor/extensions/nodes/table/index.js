@@ -10,6 +10,7 @@ var editor = ej.headlesseditor.HeadlessEditor.create({
     extensions: [
         ej.headlesseditor.basicExtensions,
         ej.headlesseditor.indentOutdentExtension,
+        ej.headlesseditor.taskListExtension,
         ej.headlesseditor.tableExtension.configure({
             resize: true,
             enableGrippers: true,

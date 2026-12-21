@@ -230,7 +230,9 @@ var headlessEditor = new ej.headlesseditor.HeadlessEditor.create({
         ej.headlesseditor.linkExtension,
         ej.headlesseditor.mentionExtension,
         ej.headlesseditor.videoExtension,
-        ej.headlesseditor.audioExtension
+        ej.headlesseditor.audioExtension,
+        ej.headlesseditor.taskListExtension,
+        ej.headlesseditor.codeBlockExtension
     ]
 });
 
