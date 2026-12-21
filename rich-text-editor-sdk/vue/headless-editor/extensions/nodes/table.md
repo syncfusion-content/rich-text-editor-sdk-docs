@@ -94,7 +94,7 @@ The following sample configures `resize`, `enableGrippers`, `enableQuickInsert`,
 - **Row numbers:** the body rows are numbered. Click **Toggle Row Numbers** to turn the numbers off and on.
 
 {% tabs %}
-{% highlight vue tabtitle="app.vue" %}
+{% highlight html tabtitle="app.vue" %}
 {% include code-snippet/rich-text-editor-sdk/vue/headless-editor/extensions/nodes/table/app.vue %}
 {% endhighlight %}
 {% highlight css tabtitle="index.css" %}
