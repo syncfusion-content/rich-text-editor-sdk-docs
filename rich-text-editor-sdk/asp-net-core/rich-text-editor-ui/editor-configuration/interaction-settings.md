@@ -16,8 +16,8 @@ N> The samples on this page assume the package, a theme and the component are se
 
 | Property | Default | Description |
 | --- | --- | --- |
-| `EnableAutoFormat` | `true` | Turns Markdown-style typing shortcuts into formatting |
-| `EnableTabKeyIndent` | `true` | Uses the Tab key for indentation inside the editor |
+| [EnableAutoFormat](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIInteractionSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIInteractionSettings_EnableAutoFormat) | `true` | Turns Markdown-style typing shortcuts into formatting |
+| [EnableTabKeyIndent](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIInteractionSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIInteractionSettings_EnableTabKeyIndent) | `true` | Uses the Tab key for indentation inside the editor |
 
 ## Turn auto-format on or off
 

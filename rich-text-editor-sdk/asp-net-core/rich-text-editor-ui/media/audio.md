@@ -38,12 +38,12 @@ Use [AudioSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2
 
 | Property | Default | Description |
 | --- | --- | --- |
-| `AllowedTypes` | `['.wav', '.mp3', '.m4a', '.wma']` | File types users can insert |
-| `MaxFileSize` | `30000000` (30 MB) | Largest file size, in bytes |
+| [AllowedTypes](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIAudioSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIAudioSettings_AllowedTypes) | `['.wav', '.mp3', '.m4a', '.wma']` | File types users can insert |
+| [MaxFileSize](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIAudioSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIAudioSettings_MaxFileSize) | `30000000` (30 MB) | Largest file size, in bytes |
 | `SaveFormat` | `'Blob'` | `'Blob'` or `'Base64'`, used when no upload URL is set |
 | `LayoutOption` | `'Inline'` | Shows new audio `'Inline'` or as a block (`'Break'`) |
 | `Playback` | All `false` | Default `autoplay`, `loop` and `muted` options |
-| `UploadUrl`, `RemoveUrl`, `AudioUrl` | `null` | Server endpoints, as for images |
+| [UploadUrl](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIAudioSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIAudioSettings_UploadUrl), [RemoveUrl](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIAudioSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIAudioSettings_RemoveUrl), `AudioUrl` | `null` | Server endpoints, as for images |
 
 ```cshtml
 @using Syncfusion.EJ2.RichTextEditorUI

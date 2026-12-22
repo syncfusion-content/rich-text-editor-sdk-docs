@@ -42,13 +42,13 @@ Use [ImageSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2
 
 | Property | Default | Description |
 | --- | --- | --- |
-| `AllowedTypes` | `['.jpg', '.jpeg', '.png', '.gif', '.bmp', '.webp']` | File types users can insert |
-| `MaxFileSize` | `30000000` (30 MB) | Largest file size, in bytes |
+| [AllowedTypes](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImageSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIImageSettings_AllowedTypes) | `['.jpg', '.jpeg', '.png', '.gif', '.bmp', '.webp']` | File types users can insert |
+| [MaxFileSize](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImageSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIImageSettings_MaxFileSize) | `30000000` (30 MB) | Largest file size, in bytes |
 | `SaveFormat` | `'Blob'` | How local images are stored when no upload URL is set: `'Blob'` (object URL) or `'Base64'` (data URI) |
 | `Display` | `'inline'` | Shows new images `'inline'` with the text or as a block (`'break'`) |
 | `Dimension` | `width: 'auto'`, `height: 'auto'` | Default `width`, `height` and their `min` and `max` limits |
 | `Resize` | `true` | Lets users resize images with the handles |
-| `UploadUrl`, `RemoveUrl`, `ImageUrl` | `null` | Server endpoints. See below |
+| [UploadUrl](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImageSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIImageSettings_UploadUrl), [RemoveUrl](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImageSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIImageSettings_RemoveUrl), [ImageUrl](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImageSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIImageSettings_ImageUrl) | `null` | Server endpoints. See below |
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}
