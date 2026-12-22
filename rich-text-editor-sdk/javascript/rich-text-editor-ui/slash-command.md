@@ -63,7 +63,7 @@ Set [`slashCommandSettings.items`](https://ej2.syncfusion.com/documentation/api/
 
 ## Add custom slash command items
 
-Add an object with `text`, `command`, `iconCss`, `type` and an optional `description`. Handle it in the `itemSelect` event.
+Add an object with `text`, `command`, `iconCss`, `type` and an optional `description`. Handle it in the [`itemSelect`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/slashcommandsettings#itemselect) event.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
@@ -90,7 +90,7 @@ Add an object with `text`, `command`, `iconCss`, `type` and an optional `descrip
 
 ## Set the slash command popup size
 
-`popupWidth` (default `'300px'`) and `popupHeight` (default `'320px'`) accept pixels, numbers or percentages.
+[`popupWidth`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/slashcommandsettings#popupwidth) (default `'300px'`) and [`popupHeight`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/slashcommandsettings#popupheight) (default `'320px'`) accept pixels, numbers or percentages.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}

@@ -40,7 +40,7 @@ The default list contains Default, Arial, Helvetica, Times New Roman and Courier
 
 ## Customize font family items
 
-Set [`fontFamily.items`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/fontfamily#items) to the fonts you want. Each item has a `text` shown in the dropdown and a `value` applied to the text. Use `fontFamily.width` to set the dropdown width.
+Set [`fontFamily.items`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/fontfamily#items) to the fonts you want. Each item has a `text` shown in the dropdown and a `value` applied to the text. Use [`fontFamily.width`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/fontfamily#width) to set the dropdown width.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}

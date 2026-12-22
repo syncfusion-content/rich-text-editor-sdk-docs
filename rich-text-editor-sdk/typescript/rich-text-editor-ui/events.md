@@ -82,7 +82,7 @@ Some features raise events from their settings object:
 | --- | --- |
 | [`toolbarSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings) | [`itemClicked`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings#itemclicked), [`updatedToolbarStatus`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings#updatedtoolbarstatus) |
 | [`slashCommandSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/slashcommandsettings) | [`itemSelect`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/slashcommandsettings#itemselect) |
-| `emojiSettings` | `itemSelect` |
+| [`emojiSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#emojisettings) | `itemSelect` |
 | [`codeBlockSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/codeblocksettings) | [`languageChange`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/codeblocksettings#languagechange) |
 | [`mentionSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#mentionsettings) | `filtering`, `mentionSelecting`, `mentionInserted`, `mentionClick` |
 | [`commentSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#commentsettings) | `commentChange`, `beforeCommentDelete`, `commentSyncStateChange` |
