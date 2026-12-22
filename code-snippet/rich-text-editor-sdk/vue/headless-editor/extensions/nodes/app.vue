@@ -1,6 +1,11 @@
 <template>
     <div id="container">
-        <div ref="editorElement"></div>
+        <div id="toolbar">
+            <button class="e-btn e-small" type="button" @click="insertMention">Insert mention</button>
+            <button class="e-btn e-small" type="button" @click="insertVideo">Insert video</button>
+            <button class="e-btn e-small" type="button" @click="insertAudio">Insert audio</button>
+        </div>
+        <div id="headless-editor" ref="editorElement"></div>
     </div>
 </template>
 
@@ -13,7 +18,12 @@ import {
     collapsibleExtension,
     subscriptExtension,
     superscriptExtension,
-    linkExtension
+    linkExtension,
+    mentionExtension,
+    videoExtension,
+    audioExtension,
+    taskListExtension,
+    codeBlockExtension
 } from "@syncfusion/ej2-headless-editor";
 
 // Initial document rendered into the editor on mount. The shape is
@@ -249,7 +259,12 @@ export default {
                 calloutExtension,
                 subscriptExtension,
                 superscriptExtension,
-                linkExtension
+                linkExtension,
+                mentionExtension,
+                videoExtension,
+                audioExtension,
+                taskListExtension,
+                codeBlockExtension
             ]
         });
         this.headlessEditor.mount(this.$refs.editorElement);
@@ -258,11 +273,32 @@ export default {
         if (this.headlessEditor && typeof this.headlessEditor.destroy === "function") {
             this.headlessEditor.destroy();
         }
+    },
+    methods: {
+        insertMention() {
+            this.headlessEditor.commands.insertMention({ id: "user-1", label: "Alice" });
+        },
+        insertVideo() {
+            this.headlessEditor.commands.insertVideo({
+                src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+                sourceType: "html5",
+                title: "Flower",
+                controls: true
+            });
+        },
+        insertAudio() {
+            this.headlessEditor.commands.insertAudio({
+                src: "https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3",
+                title: "Roar",
+                controls: true
+            });
+        }
     }
 };
 </script>
 
 <style>
-@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/base/index.css";
+@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/base/base.css";
 @import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/headless-editor/index.css";
+@import "../node_modules/@syncfusion/ej2-buttons/styles/tailwind3.css";
 </style>
