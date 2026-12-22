@@ -44,7 +44,7 @@ The `toolbarSettings.itemClicked` event fires when the user clicks any toolbar i
 
 {% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/custom-toolbar-items-handle-custom-toolbar-item" %}
 
-N> `itemClicked` reports the click; it cannot cancel built-in items. To stop a built-in action, cancel its command in `beforeCommandExecute`.
+N> [`itemClicked`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings#itemclicked) reports the click; it cannot cancel built-in items. To stop a built-in action, cancel its command in `beforeCommandExecute`.
 
 ## Add custom items to quick toolbars
 

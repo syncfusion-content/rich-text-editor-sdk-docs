@@ -90,7 +90,7 @@ editor.ui.trackChanges.acceptTrackedChanges(ids);
 
 ## Handle track changes events
 
-These events are set inside `trackChangesSettings`.
+These events are set inside [`trackChangesSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#trackchangessettings).
 
 | Event | Raised | Arguments |
 | --- | --- | --- |

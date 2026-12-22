@@ -55,7 +55,7 @@ To change the items, set `quickToolbarSettings.link`.
 
 ## Configure link settings
 
-Use `linkSettings` to control how links are created, which target they open in and which protocols are accepted.
+Use [`linkSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/linksettings) to control how links are created, which target they open in and which protocols are accepted.
 
 | Property | Default | Description |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ Use `linkSettings` to control how links are created, which target they open in a
 | `defaultTarget` | `'_blank'` | Target of new links: `''`, `'_self'`, `'_blank'`, `'_parent'` or `'_top'` |
 | `autoPrependProtocol` | `true` | Adds a protocol to addresses that don't have one, such as `example.com` |
 | `defaultProtocol` | `'https'` | The protocol added by `autoPrependProtocol` |
-| `allowedProtocols` | `['http', 'https', 'mailto', 'tel']` | Protocols the editor accepts. Addresses with other protocols are rejected |
+| [`allowedProtocols`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/linksettings#allowedprotocols) | `['http', 'https', 'mailto', 'tel']` | Protocols the editor accepts. Addresses with other protocols are rejected |
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}

@@ -33,7 +33,7 @@ The Modern Rich Text Editor turns these into features: each built-in extension p
 
 ## How settings reach the Headless Editor
 
-Several editor properties are passed to the Headless Editor when it is created, such as `interactionSettings`, `undoRedoSteps` and `undoRedoTimer`, and the collaboration, comment, track changes and version history settings. Commands you run with `commands()` and from the UI go through the Headless Editor and raise `beforeCommandExecute` and `commandExecuted`.
+Several editor properties are passed to the Headless Editor when it is created, such as [`interactionSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/interactionsettings), [`undoRedoSteps`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#undoredosteps) and [`undoRedoTimer`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#undoredotimer), and the collaboration, comment, track changes and version history settings. Commands you run with `commands()` and from the UI go through the Headless Editor and raise [`beforeCommandExecute`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#beforecommandexecute) and [`commandExecuted`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#commandexecuted).
 
 ## Use Headless Editor extensions in the Modern Rich Text Editor
 

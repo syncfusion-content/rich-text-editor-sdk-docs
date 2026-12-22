@@ -120,11 +120,11 @@ editor.ui.versionHistory.getVersions({ limit: 10, namedOnly: true }).then((page)
 
 ## Handle version history events
 
-These events are set inside `versionHistorySettings`.
+These events are set inside [`versionHistorySettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#versionhistorysettings).
 
 | Event | Raised | Arguments |
 | --- | --- | --- |
-| `created` | After a version is saved | `version`, `origin`, `isInteracted` |
+| [`created`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#created) | After a version is saved | `version`, `origin`, `isInteracted` |
 | `restoring` | Before a restore. Set `cancel` to `true` to stop | `id`, `version`, `isInteracted`, `cancel` |
 | `restored` | After a restore | `version`, `backup`, `isInteracted` |
 | `updated` | After a version is renamed or pinned | `version`, `changes`, `origin`, `isInteracted` |
