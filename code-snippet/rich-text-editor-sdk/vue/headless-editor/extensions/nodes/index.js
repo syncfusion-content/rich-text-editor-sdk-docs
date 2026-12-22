@@ -7,7 +7,10 @@ import {
     collapsibleExtension,
     subscriptExtension,
     superscriptExtension,
-    linkExtension
+    linkExtension,
+    mentionExtension,
+    videoExtension,
+    audioExtension
 } from '@syncfusion/ej2-headless-editor';
 
 // Initial document rendered into the editor on mount. The shape is
@@ -250,7 +253,10 @@ new Vue({
                 calloutExtension,
                 subscriptExtension,
                 superscriptExtension,
-                linkExtension
+                linkExtension,
+                mentionExtension,
+                videoExtension,
+                audioExtension
             ]
         });
 
@@ -264,7 +270,26 @@ new Vue({
         }
     },
 
-    methods: {},
+    methods: {
+        insertMention: function () {
+            this.editor.commands.insertMention({ id: 'user-1', label: 'Alice' });
+        },
+        insertVideo: function () {
+            this.editor.commands.insertVideo({
+                src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+                sourceType: 'html5',
+                title: 'Flower',
+                controls: true
+            });
+        },
+        insertAudio: function () {
+            this.editor.commands.insertAudio({
+                src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3',
+                title: 'Roar',
+                controls: true
+            });
+        }
+    },
 
     beforeDestroy: function () {
         if (this.editor && typeof this.editor.destroy === 'function') {
