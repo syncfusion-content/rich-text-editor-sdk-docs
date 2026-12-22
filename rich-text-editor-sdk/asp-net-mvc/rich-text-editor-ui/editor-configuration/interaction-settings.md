@@ -10,7 +10,7 @@ domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 
 # Interaction Settings in ASP.NET MVC Modern Rich Text Editor
 
-The `InteractionSettings` property controls how the editor reacts to typing shortcuts and the Tab key. It changes only editing behavior, not the saved content format.
+The [`InteractionSettings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIInteractionSettings.html) property controls how the editor reacts to typing shortcuts and the Tab key. It changes only editing behavior, not the saved content format.
 
 N> The samples on this page assume the package, a theme and the component are set up. See [Prerequisites](./basic-setup#prerequisites).
 
@@ -45,7 +45,7 @@ With `EnableTabKeyIndent` on, pressing Tab inside a paragraph inserts indentatio
 {% endhighlight %}
 {% endtabs %}
 
-N> Tab at the start of a list item still nests the item when `EnableTabKeyIndent` is `false`, because list indentation uses the `indents` and `outdents` keyboard shortcuts. To change that, set `KeyBindings`.
+N> Tab at the start of a list item still nests the item when `EnableTabKeyIndent` is `false`, because list indentation uses the `indents` and `outdents` keyboard shortcuts. To change that, set [`KeyBindings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_KeyBindings).
 
 ## Change interaction settings at runtime
 

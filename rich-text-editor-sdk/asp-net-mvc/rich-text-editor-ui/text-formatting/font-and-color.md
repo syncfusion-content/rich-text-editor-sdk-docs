@@ -16,10 +16,10 @@ N> The samples on this page assume the package, a theme and the component are se
 
 | Tool | Toolbar item | Extension | Settings property |
 | --- | --- | --- | --- |
-| Font family | `FontName` | `EditorExtension.FontFamily` | `FontFamily` |
-| Font size | `FontSize` | `EditorExtension.FontSize` | `FontSize` |
-| Font color | `FontColor` | `EditorExtension.FontColor` | `FontColor` |
-| Background color | `BackgroundColor` | `EditorExtension.BackgroundColor` | `BackgroundColor` |
+| Font family | `FontName` | `EditorExtension.FontFamily` | [`FontFamily`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_FontFamily) |
+| Font size | `FontSize` | `EditorExtension.FontSize` | [`FontSize`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_FontSize) |
+| Font color | `FontColor` | `EditorExtension.FontColor` | [`FontColor`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_FontColor) |
+| Background color | `BackgroundColor` | `EditorExtension.BackgroundColor` | [`BackgroundColor`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_BackgroundColor) |
 
 ## Change the font family
 

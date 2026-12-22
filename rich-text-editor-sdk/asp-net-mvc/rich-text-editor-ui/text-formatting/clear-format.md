@@ -36,7 +36,7 @@ editor.commands().clearFormat().apply();
 
 ## Configure what clear format removes
 
-`ClearFormatSettings` controls which formatting is removed. The editor reads it each time the command runs, so changes apply at once.
+[`ClearFormatSettings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIClearFormatSettings.html) controls which formatting is removed. The editor reads it each time the command runs, so changes apply at once.
 
 | Property | Default | Removes |
 | --- | --- | --- |

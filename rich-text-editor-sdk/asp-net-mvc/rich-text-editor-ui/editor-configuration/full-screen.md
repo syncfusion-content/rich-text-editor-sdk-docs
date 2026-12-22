@@ -31,7 +31,7 @@ Clicking the item enters full screen; clicking it again, or pressing Esc, leaves
 
 ## Choose a full-screen layout
 
-`FullScreenMode` sets the layout of the editor in full screen.
+[`FullScreenMode`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_FullScreenMode) sets the layout of the editor in full screen.
 
 | Value | Layout |
 | --- | --- |

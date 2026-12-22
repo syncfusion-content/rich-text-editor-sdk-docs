@@ -65,7 +65,7 @@ Features that are not single commands have their own API on `editor.ui`. Each is
 | `getHtml()` | Returns the content as HTML |
 | `getText()` | Returns the plain text |
 | `getMarkdown()` | Returns the content as Markdown. Requires `EditorExtension.Markdown` |
-| `save()` | Writes the current content to `Value` without raising `Change` |
+| `save()` | Writes the current content to [`Value`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Value) without raising [`Change`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Change) |
 | `reset()` | Restores the initial value |
 
 See [Editor value](./editor-value).
@@ -76,8 +76,8 @@ Use these methods to move focus into or out of the editor and to select content 
 
 | Method | Description |
 | --- | --- |
-| `focusIn()` | Moves focus into the editor and raises `Focus` |
-| `focusOut()` | Removes focus from the editor, raises any pending `Change` and raises `Blur` |
+| `focusIn()` | Moves focus into the editor and raises [`Focus`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Focus) |
+| `focusOut()` | Removes focus from the editor, raises any pending `Change` and raises [`Blur`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Blur) |
 | `selectRange(range)` | Selects a DOM `Range` in the editor |
 
 ```javascript

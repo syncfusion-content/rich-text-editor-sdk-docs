@@ -10,7 +10,7 @@ domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 
 # Toolbar in ASP.NET MVC Modern Rich Text Editor
 
-The toolbar gives users access to the editor's formatting and insert tools. Configure it with the `ToolbarSettings` property.
+The toolbar gives users access to the editor's formatting and insert tools. Configure it with the [`ToolbarSettings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIToolbarSettings.html) property.
 
 N> The samples on this page assume the package, a theme and the component are set up. See [Prerequisites](../editor-configuration/basic-setup#prerequisites).
 

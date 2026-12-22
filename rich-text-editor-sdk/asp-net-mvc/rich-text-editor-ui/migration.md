@@ -33,7 +33,7 @@ The Modern Rich Text Editor is published in its own package, and its component h
 
 ## Module injection is replaced by extensions
 
-The Rich Text Editor injects its feature modules for you. The Modern Rich Text Editor loads features with the `Extensions` property instead. With no `Extensions`, the editor loads the basic preset; use `EditorExtension.Standard` for the full feature set. See [Extensions](./extensions).
+The Rich Text Editor injects its feature modules for you. The Modern Rich Text Editor loads features with the [`Extensions`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Extensions) property instead. With no `Extensions`, the editor loads the basic preset; use `EditorExtension.Standard` for the full feature set. See [Extensions](./extensions).
 
 ```cshtml
 @* Before *@
@@ -47,7 +47,7 @@ The Rich Text Editor injects its feature modules for you. The Modern Rich Text E
 
 ## Content loading
 
-Content is set with the `Value` property in the format named by `ValueFormat`: `'json'` (default), `'html'` or `'markdown'`. Content placed inside the host element is not loaded. See [Editor value](./editor-value).
+Content is set with the [`Value`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Value) property in the format named by [`ValueFormat`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_ValueFormat): `'json'` (default), `'html'` or `'markdown'`. Content placed inside the host element is not loaded. See [Editor value](./editor-value).
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
@@ -90,13 +90,13 @@ Content is set with the `Value` property in the format named by `ValueFormat`: `
 
 | Rich Text Editor | Modern Rich Text Editor |
 | --- | --- |
-| `insertImageSettings` | `ImageSettings` |
+| `insertImageSettings` | [`ImageSettings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImageSettings.html) |
 | `insertImageSettings.saveUrl` | `ImageSettings.UploadUrl` |
 | `insertImageSettings.path` | `ImageSettings.ImageUrl` |
-| `slashMenuSettings` | `SlashCommandSettings` |
+| `slashMenuSettings` | [`SlashCommandSettings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUISlashCommandSettings.html) |
 | `enableTabKey` | `InteractionSettings.EnableTabKeyIndent` |
-| `showCharCount`, `maxLength` | `EditorExtension.Counter` with `CounterSettings` |
-| `importWord`, `exportWord`, `exportPdf` | `EditorExtension.ImportExport` with `ImportExportSettings` |
+| `showCharCount`, `maxLength` | `EditorExtension.Counter` with [`CounterSettings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUICounterSettings.html) |
+| `importWord`, `exportWord`, `exportPdf` | `EditorExtension.ImportExport` with [`ImportExportSettings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImportExportSettings.html) |
 | `quickToolbarSettings.showOnRightClick` | Not available |
 
 ## Event changes
@@ -105,7 +105,7 @@ Content is set with the `Value` property in the format named by `ValueFormat`: `
 | --- | --- |
 | `actionBegin` | `BeforeCommandExecute` |
 | `actionComplete` | `CommandExecuted` |
-| `change` | `Change`, raised after `SaveInterval` or on blur, with `value`, `action` and `affectedNodes` |
+| `change` | [`Change`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Change), raised after [`SaveInterval`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_SaveInterval) or on blur, with `value`, `action` and `affectedNodes` |
 
 See [Events](./events).
 

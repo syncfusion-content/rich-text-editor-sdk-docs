@@ -21,7 +21,7 @@ N> The samples on this page assume the package, a theme and the component are se
 * Find and replace options have their own shortcuts (Alt + C, Alt + W, Alt + L).
 * The History panel of version history supports the arrow keys, Home, End, Enter, F2 to rename, Delete and Shift + F10 for the menu.
 
-See [Keyboard shortcuts](./keyboard-shortcuts) for the full list, and change any shortcut with `KeyBindings`.
+See [Keyboard shortcuts](./keyboard-shortcuts) for the full list, and change any shortcut with [`KeyBindings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_KeyBindings).
 
 ## WAI-ARIA support
 
@@ -34,7 +34,7 @@ The editor uses WAI-ARIA roles and attributes so assistive technologies can desc
 
 ## Screen reader support
 
-Use `HtmlAttributes` to give the editor an accessible name that describes its purpose.
+Use [`HtmlAttributes`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_HtmlAttributes) to give the editor an accessible name that describes its purpose.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
@@ -49,7 +49,7 @@ Add alternative text to images with the `AltText` item of the image quick toolba
 
 ## Right-to-left and localization
 
-Set `EnableRtl` and `Locale` to support users who read right to left or in other languages. See [Globalization](./globalization).
+Set [`EnableRtl`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_EnableRtl) and [`Locale`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Locale) to support users who read right to left or in other languages. See [Globalization](./globalization).
 
 ## See also
 
