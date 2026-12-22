@@ -10,7 +10,7 @@ domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 
 # Line Height in ASP.NET Core Modern Rich Text Editor
 
-The `LineHeight` toolbar item sets the spacing between lines in the selected paragraphs. Load `EditorExtension.LineHeight`, which is also part of `EditorExtension.Standard`.
+The [LineHeight](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_LineHeight) toolbar item sets the spacing between lines in the selected paragraphs. Load `EditorExtension.LineHeight`, which is also part of `EditorExtension.Standard`.
 
 N> The samples on this page assume the package, a theme and the component are set up. See [Prerequisites](../editor-configuration/basic-setup#prerequisites).
 

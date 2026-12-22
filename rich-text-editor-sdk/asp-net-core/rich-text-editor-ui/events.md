@@ -55,35 +55,35 @@ Commands that are handled by the editor itself, such as `print`, `exportPdf`, `e
 
 | Group | Event | Raised |
 | --- | --- | --- |
-| Lifecycle | `Created` | After the editor is rendered |
-| | `Destroyed` | After the editor is destroyed |
-| Focus | `Focus` | When focus enters the editor or its toolbar |
-| | `Blur` | When focus leaves the editor |
+| Lifecycle | [Created](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Created) | After the editor is rendered |
+| | [Destroyed](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Destroyed) | After the editor is destroyed |
+| Focus | [Focus](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Focus) | When focus enters the editor or its toolbar |
+| | [Blur](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Blur) | When focus leaves the editor |
 | Commands | `BeforeCommandExecute`, `CommandExecuted` | Before and after every command |
 | | `BeforeKeyAction` | Before Enter, Backspace or Delete is handled |
-| Content | `Change` | After edits, once the `SaveInterval` passes, or on blur |
-| | `SelectionChanged` | Each time the selection moves |
-| Dialogs | `BeforeDialogOpen`, `BeforeDialogClose` | Before a dialog opens or closes |
-| Files | `FileSelected`, `BeforeFileUpload`, `FileUploading`, `FileUploadSuccess`, `FileUploadFailed`, `FileRemoving` | During image, video and audio uploads |
-| Paste | `BeforePasteCleanup`, `AfterPasteCleanup` | Before and after pasted content is cleaned |
-| Import and export | `WordImporting`, `DocumentExporting` | During Word import and Word or PDF export |
-| Resize | `ResizeStart`, `Resizing`, `ResizeStop` | While the editor, an image or a video is resized |
-| Sidebar | `BeforeSidebarOpen`, `BeforeSidebarClose` | Before the sidebar opens or closes |
-| AI Assist | `BeforeAIPromptSend`, `AiResponseError` | Before a prompt is sent and when a response fails |
-| Format painter | `FormatPainterStateChange`, `FormatPainted` | When the format painter mode changes and after formatting is applied |
+| Content | [Change](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Change) | After edits, once the [SaveInterval](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_SaveInterval) passes, or on blur |
+| | [SelectionChanged](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_SelectionChanged) | Each time the selection moves |
+| Dialogs | [BeforeDialogOpen](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_BeforeDialogOpen), [BeforeDialogClose](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_BeforeDialogClose) | Before a dialog opens or closes |
+| Files | [FileSelected](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_FileSelected), [BeforeFileUpload](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_BeforeFileUpload), [FileUploading](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_FileUploading), [FileUploadSuccess](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_FileUploadSuccess), [FileUploadFailed](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_FileUploadFailed), [FileRemoving](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_FileRemoving) | During image, video and audio uploads |
+| Paste | [BeforePasteCleanup](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_BeforePasteCleanup), [AfterPasteCleanup](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_AfterPasteCleanup) | Before and after pasted content is cleaned |
+| Import and export | [WordImporting](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_WordImporting), [DocumentExporting](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_DocumentExporting) | During Word import and Word or PDF export |
+| Resize | [ResizeStart](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_ResizeStart), [Resizing](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Resizing), [ResizeStop](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_ResizeStop) | While the editor, an image or a video is resized |
+| Sidebar | [BeforeSidebarOpen](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_BeforeSidebarOpen), [BeforeSidebarClose](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_BeforeSidebarClose) | Before the sidebar opens or closes |
+| AI Assist | [BeforeAIPromptSend](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_BeforeAIPromptSend), [AiResponseError](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_AiResponseError) | Before a prompt is sent and when a response fails |
+| Format painter | [FormatPainterStateChange](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_FormatPainterStateChange), [FormatPainted](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_FormatPainted) | When the format painter mode changes and after formatting is applied |
 
 Some features raise events from their settings object:
 
 | Settings | Events |
 | --- | --- |
-| `ToolbarSettings` | `ItemClicked`, `UpdatedToolbarStatus` |
-| `SlashCommandSettings` | `ItemSelect` |
-| `EmojiSettings` | `ItemSelect` |
-| `CodeBlockSettings` | `LanguageChange` |
-| `MentionSettings` | `Filtering`, `MentionSelecting`, `MentionInserted`, `MentionClick` |
-| `CommentSettings` | `CommentChange`, `BeforeCommentDelete`, `CommentSyncStateChange` |
-| `TrackChangesSettings` | `ChangeRecorded`, `ChangeResolving`, `ChangeResolved` |
-| `VersionHistorySettings` | `Created`, `Restoring`, `Restored`, `Updated`, `Deleted`, `OperationFailed` |
+| [ToolbarSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIToolbarSettings.html) | `ItemClicked`, `UpdatedToolbarStatus` |
+| [SlashCommandSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUISlashCommandSettings.html) | `ItemSelect` |
+| [EmojiSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIEmojiSettings.html) | `ItemSelect` |
+| [CodeBlockSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUICodeBlockSettings.html) | `LanguageChange` |
+| [MentionSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIMentionSettings.html) | `Filtering`, `MentionSelecting`, `MentionInserted`, `MentionClick` |
+| [CommentSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUICommentSettings.html) | `CommentChange`, `BeforeCommentDelete`, `CommentSyncStateChange` |
+| [TrackChangesSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUITrackChangesSettings.html) | `ChangeRecorded`, `ChangeResolving`, `ChangeResolved` |
+| [VersionHistorySettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIVersionHistorySettings.html) | `Created`, `Restoring`, `Restored`, `Updated`, `Deleted`, `OperationFailed` |
 
 ## See also
 

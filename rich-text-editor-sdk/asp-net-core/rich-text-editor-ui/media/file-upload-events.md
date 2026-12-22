@@ -16,12 +16,12 @@ N> The samples on this page assume the package, a theme and the component are se
 
 | Event | Raised | Cancelable |
 | --- | --- | --- |
-| `FileSelected` | When the user selects files | No |
-| `BeforeFileUpload` | Before a file is sent to `UploadUrl` | Yes |
-| `FileUploading` | While the file uploads. Use it to add request headers or form data | Yes |
-| `FileUploadSuccess` | After the server accepts the file | No |
-| `FileUploadFailed` | When the upload fails | No |
-| `FileRemoving` | Before an uploaded file is removed, either by revoking a Blob URL or by calling `RemoveUrl` | Yes |
+| [FileSelected](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_FileSelected) | When the user selects files | No |
+| [BeforeFileUpload](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_BeforeFileUpload) | Before a file is sent to `UploadUrl` | Yes |
+| [FileUploading](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_FileUploading) | While the file uploads. Use it to add request headers or form data | Yes |
+| [FileUploadSuccess](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_FileUploadSuccess) | After the server accepts the file | No |
+| [FileUploadFailed](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_FileUploadFailed) | When the upload fails | No |
+| [FileRemoving](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_FileRemoving) | Before an uploaded file is removed, either by revoking a Blob URL or by calling `RemoveUrl` | Yes |
 
 ## Cancel a file upload before it starts
 
