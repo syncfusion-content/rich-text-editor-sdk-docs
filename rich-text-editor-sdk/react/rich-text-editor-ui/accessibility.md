@@ -21,7 +21,7 @@ N> The samples on this page assume the package, a theme and the component are se
 * Find and replace options have their own shortcuts (Alt + C, Alt + W, Alt + L).
 * The History panel of version history supports the arrow keys, Home, End, Enter, F2 to rename, Delete and Shift + F10 for the menu.
 
-See [Keyboard shortcuts](./keyboard-shortcuts) for the full list, and change any shortcut with `keyBindings`.
+See [Keyboard shortcuts](./keyboard-shortcuts) for the full list, and change any shortcut with [`keyBindings`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#keybindings).
 
 ## WAI-ARIA support
 
@@ -34,7 +34,7 @@ The editor uses WAI-ARIA roles and attributes so assistive technologies can desc
 
 ## Screen reader support
 
-Use `htmlAttributes` to give the editor an accessible name that describes its purpose.
+Use [`htmlAttributes`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#htmlattributes) to give the editor an accessible name that describes its purpose.
 
 {% tabs %}
 {% highlight ts tabtitle="App.tsx" %}
@@ -51,7 +51,7 @@ Add alternative text to images with the `AltText` item of the image quick toolba
 
 ## Right-to-left and localization
 
-Set `enableRtl` and `locale` to support users who read right to left or in other languages. See [Globalization](./globalization).
+Set [`enableRtl`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#enablertl) and [`locale`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#locale) to support users who read right to left or in other languages. See [Globalization](./globalization).
 
 ## See also
 

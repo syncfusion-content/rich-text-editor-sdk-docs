@@ -60,7 +60,7 @@ Toolbar tooltips show the shortcut of each item.
 
 ## Change keyboard shortcuts
 
-Set `keyBindings` to an object of actions and key combinations. Keys are separated by `+` and are not case-sensitive. The rest of the defaults stay as they are.
+Set [`keyBindings`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#keybindings) to an object of actions and key combinations. Keys are separated by `+` and are not case-sensitive. The rest of the defaults stay as they are.
 
 {% tabs %}
 {% highlight ts tabtitle="App.tsx" %}

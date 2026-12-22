@@ -52,7 +52,7 @@ Video and audio links are checked by the editor before they can be inserted.
 
 ## Control file uploads
 
-Limit the files users can insert with `allowedTypes` and `maxFileSize` in `imageSettings`, `videoSettings` and `audioSettings`. Check the type and size again on your upload endpoint, and use `fileUploading` to send an authentication token. See [File upload events](./media/file-upload-events).
+Limit the files users can insert with [`allowedTypes`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/imagesettings#allowedtypes) and [`maxFileSize`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/imagesettings#maxfilesize) in [`imageSettings`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/imagesettings), `videoSettings` and `audioSettings`. Check the type and size again on your upload endpoint, and use `fileUploading` to send an authentication token. See [File upload events](./media/file-upload-events).
 
 ## Protect AI service keys
 

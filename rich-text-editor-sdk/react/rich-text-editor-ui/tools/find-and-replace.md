@@ -61,7 +61,7 @@ In a read-only editor, the dialog opens and searching works, but the Replace box
 
 ## Change the find and replace shortcuts
 
-Use `keyBindings` to change the shortcuts that open the dialog. In the following sample, Ctrl+Shift+F opens find and Ctrl+Shift+H opens replace.
+Use [`keyBindings`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#keybindings) to change the shortcuts that open the dialog. In the following sample, Ctrl+Shift+F opens find and Ctrl+Shift+H opens replace.
 
 {% tabs %}
 {% highlight ts tabtitle="App.tsx" %}

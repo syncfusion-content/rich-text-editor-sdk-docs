@@ -94,10 +94,10 @@ Content is set with the `value` property in the format named by `valueFormat`: `
 
 | Rich Text Editor | Modern Rich Text Editor |
 | --- | --- |
-| `insertImageSettings` | `imageSettings` |
-| `insertImageSettings.saveUrl` | `imageSettings.uploadUrl` |
+| `insertImageSettings` | [`imageSettings`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/imagesettings) |
+| `insertImageSettings.saveUrl` | [`imageSettings.uploadUrl`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/imagesettings#uploadurl) |
 | `insertImageSettings.path` | `imageSettings.imageUrl` |
-| `slashMenuSettings` | `slashCommandSettings` |
+| `slashMenuSettings` | [`slashCommandSettings`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/slashcommandsettings) |
 | `enableTabKey` | `interactionSettings.enableTabKeyIndent` |
 | `showCharCount`, `maxLength` | `counterExtension` with `counterSettings` |
 | `importWord`, `exportWord`, `exportPdf` | `importExportExtension` with `importExportSettings` |

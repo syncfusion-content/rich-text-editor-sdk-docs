@@ -16,12 +16,12 @@ N> The samples on this page assume the package, a theme and the component are se
 
 | Event | Raised | Cancelable |
 | --- | --- | --- |
-| `fileSelected` | When the user selects files | No |
-| `beforeFileUpload` | Before a file is sent to `uploadUrl` | Yes |
-| `fileUploading` | While the file uploads. Use it to add request headers or form data | Yes |
-| `fileUploadSuccess` | After the server accepts the file | No |
-| `fileUploadFailed` | When the upload fails | No |
-| `fileRemoving` | Before an uploaded file is removed, either by revoking a Blob URL or by calling `removeUrl` | Yes |
+| [`fileSelected`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#fileselected) | When the user selects files | No |
+| [`beforeFileUpload`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#beforefileupload) | Before a file is sent to `uploadUrl` | Yes |
+| [`fileUploading`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#fileuploading) | While the file uploads. Use it to add request headers or form data | Yes |
+| [`fileUploadSuccess`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#fileuploadsuccess) | After the server accepts the file | No |
+| [`fileUploadFailed`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#fileuploadfailed) | When the upload fails | No |
+| [`fileRemoving`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#fileremoving) | Before an uploaded file is removed, either by revoking a Blob URL or by calling `removeUrl` | Yes |
 
 ## Cancel a file upload before it starts
 

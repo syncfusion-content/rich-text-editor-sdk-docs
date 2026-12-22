@@ -10,7 +10,7 @@ domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 
 # Interaction Settings in React Modern Rich Text Editor
 
-The `interactionSettings` property controls how the editor reacts to typing shortcuts and the Tab key. It changes only editing behavior, not the saved content format.
+The [`interactionSettings`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/interactionsettings) property controls how the editor reacts to typing shortcuts and the Tab key. It changes only editing behavior, not the saved content format.
 
 N> The samples on this page assume the package, a theme and the component are set up. See [Prerequisites](./basic-setup#prerequisites).
 

@@ -86,7 +86,7 @@ Use `deniedTags` to remove elements, and `deniedAttrs` to remove attributes, fro
 
 ## Paste images from external sources
 
-Images in pasted content are kept when they are hosted on the web. Local images, for example from a Word document, are uploaded to `imageSettings.uploadUrl` or stored in the format set by `imageSettings.saveFormat`. The `afterPasteCleanup` event lists the images found and what happened to each.
+Images in pasted content are kept when they are hosted on the web. Local images, for example from a Word document, are uploaded to [`imageSettings.uploadUrl`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/imagesettings#uploadurl) or stored in the format set by [`imageSettings.saveFormat`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/imagesettings#saveformat). The `afterPasteCleanup` event lists the images found and what happened to each.
 
 ## Paste Markdown content
 

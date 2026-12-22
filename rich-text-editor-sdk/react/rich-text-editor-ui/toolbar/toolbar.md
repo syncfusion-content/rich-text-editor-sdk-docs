@@ -10,18 +10,18 @@ domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 
 # Toolbar in React Modern Rich Text Editor
 
-The toolbar gives users access to the editor's formatting and insert tools. Configure it with the `toolbarSettings` property.
+The toolbar gives users access to the editor's formatting and insert tools. Configure it with the [`toolbarSettings`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/toolbarsettings) property.
 
 N> The samples on this page assume the package, a theme and the component are set up. See [Prerequisites](../editor-configuration/basic-setup#prerequisites).
 
 | Property | Default | Description |
 | --- | --- | --- |
-| `enable` | `true` | Shows or hides the toolbar |
-| `items` | Basic preset items | The items shown in the toolbar, in order |
-| `type` | `'Auto'` | How items that don't fit are shown. See [Toolbar types](./toolbar-types) |
-| `position` | `'Top'` | Places the toolbar at the `'Top'` or `'Bottom'` of the editor |
-| `enableFloating` | `true` | Keeps the toolbar visible while the page scrolls |
-| `floatingOffset` | `0` | Distance in pixels from the top of the viewport for the floating toolbar |
+| [`enable`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/toolbarsettings#enable) | `true` | Shows or hides the toolbar |
+| [`items`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/toolbarsettings#items) | Basic preset items | The items shown in the toolbar, in order |
+| [`type`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/toolbarsettings#type) | `'Auto'` | How items that don't fit are shown. See [Toolbar types](./toolbar-types) |
+| [`position`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/toolbarsettings#position) | `'Top'` | Places the toolbar at the `'Top'` or `'Bottom'` of the editor |
+| [`enableFloating`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/toolbarsettings#enablefloating) | `true` | Keeps the toolbar visible while the page scrolls |
+| [`floatingOffset`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/toolbarsettings#floatingoffset) | `0` | Distance in pixels from the top of the viewport for the floating toolbar |
 
 ## Configure toolbar items
 
@@ -114,7 +114,7 @@ With `enableFloating` on, the toolbar stays at the top of the viewport while the
 
 ## Update toolbar items at runtime
 
-Use `updateToolbarItems()` to change the toolbar without re-rendering the editor. Pass a list of updates, each with an `action`.
+Use [`updateToolbarItems()`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#updatetoolbaritems) to change the toolbar without re-rendering the editor. Pass a list of updates, each with an `action`.
 
 | Action | Fields | Description |
 | --- | --- | --- |

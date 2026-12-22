@@ -59,16 +59,16 @@ Commands that are handled by the editor itself, such as `print`, `exportPdf`, `e
 
 | Group | Event | Raised |
 | --- | --- | --- |
-| Lifecycle | `created` | After the editor is rendered |
-| | `destroyed` | After the editor is destroyed |
-| Focus | `focus` | When focus enters the editor or its toolbar |
-| | `blur` | When focus leaves the editor |
+| Lifecycle | [`created`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#created) | After the editor is rendered |
+| | [`destroyed`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#destroyed) | After the editor is destroyed |
+| Focus | [`focus`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#focus) | When focus enters the editor or its toolbar |
+| | [`blur`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#blur) | When focus leaves the editor |
 | Commands | `beforeCommandExecute`, `commandExecuted` | Before and after every command |
 | | `beforeKeyAction` | Before Enter, Backspace or Delete is handled |
-| Content | `change` | After edits, once the `saveInterval` passes, or on blur |
+| Content | [`change`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#change) | After edits, once the `saveInterval` passes, or on blur |
 | | `selectionChanged` | Each time the selection moves |
-| Dialogs | `beforeDialogOpen`, `beforeDialogClose` | Before a dialog opens or closes |
-| Files | `fileSelected`, `beforeFileUpload`, `fileUploading`, `fileUploadSuccess`, `fileUploadFailed`, `fileRemoving` | During image, video and audio uploads |
+| Dialogs | [`beforeDialogOpen`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#beforedialogopen), [`beforeDialogClose`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#beforedialogclose) | Before a dialog opens or closes |
+| Files | [`fileSelected`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#fileselected), [`beforeFileUpload`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#beforefileupload), [`fileUploading`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#fileuploading), [`fileUploadSuccess`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#fileuploadsuccess), [`fileUploadFailed`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#fileuploadfailed), [`fileRemoving`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#fileremoving) | During image, video and audio uploads |
 | Paste | `beforePasteCleanup`, `afterPasteCleanup` | Before and after pasted content is cleaned |
 | Import and export | `wordImporting`, `documentExporting` | During Word import and Word or PDF export |
 | Resize | `resizeStart`, `resizing`, `resizeStop` | While the editor, an image or a video is resized |
@@ -80,10 +80,10 @@ Some features raise events from their settings object:
 
 | Settings | Events |
 | --- | --- |
-| `toolbarSettings` | `itemClicked`, `updatedToolbarStatus` |
-| `slashCommandSettings` | `itemSelect` |
+| `toolbarSettings` | [`itemClicked`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/toolbarsettings#itemclicked), [`updatedToolbarStatus`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/toolbarsettings#updatedtoolbarstatus) |
+| `slashCommandSettings` | [`itemSelect`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/slashcommandsettings#itemselect) |
 | `emojiSettings` | `itemSelect` |
-| `codeBlockSettings` | `languageChange` |
+| `codeBlockSettings` | [`languageChange`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/codeblocksettings#languagechange) |
 | `mentionSettings` | `filtering`, `mentionSelecting`, `mentionInserted`, `mentionClick` |
 | `commentSettings` | `commentChange`, `beforeCommentDelete`, `commentSyncStateChange` |
 | `trackChangesSettings` | `changeRecorded`, `changeResolving`, `changeResolved` |
