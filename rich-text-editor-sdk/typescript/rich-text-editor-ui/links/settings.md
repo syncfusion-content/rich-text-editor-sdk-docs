@@ -17,10 +17,10 @@ The **Link Settings** govern how hyperlinks are created, normalized, and validat
 
 | Property | Type | Default | Purpose |
 | --- | --- | --- | --- |
-| `linkOnPaste` | `boolean` | `true` | When `true`, pasting a URL over selected text converts it into a link. |
-| `defaultTarget` | `string` | `'_blank'` | Default `target` applied to newly created links (`''`, `'_self'`, `'_blank'`, `'_parent'`, `'_top'`). |
-| `autoPrependProtocol` | `boolean` | `true` | When `true`, prepends `defaultProtocol` to URLs that do not contain one. |
-| `defaultProtocol` | `string` | `'https'` | Protocol prepended when `autoPrependProtocol` is `true` and the URL has no protocol. Must be present in [`allowedProtocols`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/linksettings#allowedprotocols). |
+| [`linkOnPaste`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/linksettings#linkonpaste) | `boolean` | `true` | When `true`, pasting a URL over selected text converts it into a link. |
+| [`defaultTarget`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/linksettings#defaulttarget) | `string` | `'_blank'` | Default `target` applied to newly created links (`''`, `'_self'`, `'_blank'`, `'_parent'`, `'_top'`). |
+| [`autoPrependProtocol`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/linksettings#autoprependprotocol) | `boolean` | `true` | When `true`, prepends `defaultProtocol` to URLs that do not contain one. |
+| [`defaultProtocol`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/linksettings#defaultprotocol) | `string` | `'https'` | Protocol prepended when `autoPrependProtocol` is `true` and the URL has no protocol. Must be present in [`allowedProtocols`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/linksettings#allowedprotocols). |
 | `allowedProtocols` | `string[]` | `['http', 'https', 'mailto', 'tel']` | Allow-list for accepted URL protocols. URLs whose protocol is outside this list are rejected. |
 
 {% tabs %}
@@ -231,6 +231,6 @@ To restrict the editor to one protocol, list only that protocol in `allowedProto
 ## See also
 
 * [Link Quick Toolbar](link-quick-toolbar) — the contextual popup with Open / Copy / Edit / Remove that surfaces the most common link actions when the caret sits inside an `<a>` element.
-* [Quick Toolbar](../quick-toolbar) — the parent `quickToolbarSettings` surface and the other contextual popups (`text`, `image`, `table`).
+* [Quick Toolbar](../quick-toolbar) — the parent [`quickToolbarSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/quicktoolbarsettings) surface and the other contextual popups (`text`, `image`, `table`).
 * [Getting Started](../getting-started) — install the Modern Rich Text Editor and render your first `RichTextEditorUI` instance.
-* [Migration](../migration) — map legacy `RichTextEditor` properties over to `RichTextEditorUI` and the `commands()` builder.
+* [Migration](../migration) — map legacy `RichTextEditor` properties over to `RichTextEditorUI` and the [`commands()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#commands) builder.

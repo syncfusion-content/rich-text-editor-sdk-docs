@@ -41,7 +41,7 @@ You can add the `FontName` tool to the Modern Rich Text Editor toolbar using the
 
 ### Custom font family
 
-The Modern Rich Text Editor supports providing custom fonts along with the existing list. To add additional font names to the font dropdown, configure the `items` field of the [fontFamily](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/fontFamily#items) property.
+The Modern Rich Text Editor supports providing custom fonts along with the existing list. To add additional font names to the font dropdown, configure the [`items`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/fontfamily#items) field of the [fontFamily](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/fontFamily#items) property.
 
 {% tabs %}
 
@@ -118,7 +118,7 @@ You can add the `FontSize` tool to the Modern Rich Text Editor toolbar using the
 
 ### Custom font size
 
-The Modern Rich Text Editor supports providing custom sizes along with the existing list. To add additional sizes to the font size dropdown, configure the `items` field of the [fontSize](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/fontSize#items) property.
+The Modern Rich Text Editor supports providing custom sizes along with the existing list. To add additional sizes to the font size dropdown, configure the [`items`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/fontsize#items) field of the [fontSize](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/fontSize#items) property.
 
 {% tabs %}
 

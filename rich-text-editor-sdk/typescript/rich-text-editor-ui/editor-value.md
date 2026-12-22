@@ -60,7 +60,7 @@ Set `valueFormat` to `'html'` to load and save content as an HTML string. The fo
 
 ### Load content as Markdown
 
-Load `markdownExtension` before you set `valueFormat` to `markdown`. When you set the `extensions` property, list every extension you need: the example adds `basicExtension` so the default formatting tools stay available.
+Load `markdownExtension` before you set `valueFormat` to `markdown`. When you set the [`extensions`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#extensions) property, list every extension you need: the example adds `basicExtension` so the default formatting tools stay available.
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}
