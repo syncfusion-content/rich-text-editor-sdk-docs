@@ -36,7 +36,7 @@ editor.commands().audio().insertAudio({ src: 'https://example.com/podcast.mp3' }
 
 ## Configure audio settings
 
-Use `audioSettings` to control which audio files users can insert, how they are stored and displayed, and where they are uploaded.
+Use [`audioSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#audiosettings) to control which audio files users can insert, how they are stored and displayed, and where they are uploaded.
 
 | Property | Default | Description |
 | --- | --- | --- |

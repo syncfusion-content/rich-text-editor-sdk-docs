@@ -48,7 +48,7 @@ const editor: RichTextEditorUI = new RichTextEditorUI({ extensions: [standardExt
 
 ## Content loading
 
-Content is set with the `value` property in the format named by `valueFormat`: `'json'` (default), `'html'` or `'markdown'`. Content placed inside the host element is not loaded. See [Editor value](./editor-value).
+Content is set with the [`value`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#value) property in the format named by [`valueFormat`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#valueformat): `'json'` (default), `'html'` or `'markdown'`. Content placed inside the host element is not loaded. See [Editor value](./editor-value).
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}
@@ -93,21 +93,21 @@ Content is set with the `value` property in the format named by `valueFormat`: `
 
 | Rich Text Editor | Modern Rich Text Editor |
 | --- | --- |
-| `insertImageSettings` | `imageSettings` |
+| `insertImageSettings` | [`imageSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#imagesettings) |
 | `insertImageSettings.saveUrl` | `imageSettings.uploadUrl` |
 | `insertImageSettings.path` | `imageSettings.imageUrl` |
-| `slashMenuSettings` | `slashCommandSettings` |
+| `slashMenuSettings` | [`slashCommandSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#slashcommandsettings) |
 | `enableTabKey` | `interactionSettings.enableTabKeyIndent` |
 | `showCharCount`, `maxLength` | `counterExtension` with `counterSettings` |
-| `importWord`, `exportWord`, `exportPdf` | `importExportExtension` with `importExportSettings` |
+| `importWord`, `exportWord`, `exportPdf` | `importExportExtension` with [`importExportSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#importexportsettings) |
 | `quickToolbarSettings.showOnRightClick` | Not available |
 
 ## Event changes
 
 | Rich Text Editor | Modern Rich Text Editor |
 | --- | --- |
-| `actionBegin` | `beforeCommandExecute` |
-| `actionComplete` | `commandExecuted` |
+| `actionBegin` | [`beforeCommandExecute`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#beforecommandexecute) |
+| `actionComplete` | [`commandExecuted`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#commandexecuted) |
 | `change` | `change`, raised after `saveInterval` or on blur, with `value`, `action` and `affectedNodes` |
 
 See [Events](./events).

@@ -11,7 +11,7 @@ appliesto: UI Component Suite, Rich Text Editor SDK
 
 # Inline Format Options in JavaScript Modern Rich Text Editor
 
-The Modern Rich Text Editor exposes the configuration surface for inline formats through the `fontSize`, `fontFamily`, `fontColor`, and `backgroundColor` settings models. These options control which values appear in the toolbar dropdowns and Color Pickers and how those controls are rendered. For the full list of inline formats, see [Supported Formats](supported-formats). For runtime invocation of every inline format, see [Commands](commands).
+The Modern Rich Text Editor exposes the configuration surface for inline formats through the [`fontSize`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/fontsize), [`fontFamily`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/fontfamily), [`fontColor`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/fontcolor), and [`backgroundColor`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/backgroundcolor) settings models. These options control which values appear in the toolbar dropdowns and Color Pickers and how those controls are rendered. For the full list of inline formats, see [Supported Formats](supported-formats). For runtime invocation of every inline format, see [Commands](commands).
 
 ## Font family
 

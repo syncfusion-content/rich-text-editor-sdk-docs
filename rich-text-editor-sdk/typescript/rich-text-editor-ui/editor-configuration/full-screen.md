@@ -88,7 +88,7 @@ Press Ctrl + Shift + F (Cmd + Shift + F on macOS) to enter full screen and Esc t
 
 ## Prevent the editor from entering full screen
 
-Entering and leaving full screen run the `enterFullScreen` and `exitFullScreen` commands. Cancel them in `beforeCommandExecute`.
+Entering and leaving full screen run the `enterFullScreen` and `exitFullScreen` commands. Cancel them in [`beforeCommandExecute`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#beforecommandexecute).
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}

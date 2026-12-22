@@ -18,7 +18,7 @@ The JavaScript Modern Rich Text Editor is a WYSIWYG control for creating, editin
 * A code editor, such as Visual Studio Code.
 * A local web server to run the application, such as `npx http-server` or the Visual Studio Code Live Server extension.
 
-N> This guide applies to version `36.1.1` and later of `@syncfusion/ej2-richtexteditor-ui`. Earlier versions do not support the `extensions` property used in this guide.
+N> This guide applies to version `36.1.1` and later of `@syncfusion/ej2-richtexteditor-ui`. Earlier versions do not support the [`extensions`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#extensions) property used in this guide.
 
 ## Create a JavaScript application
 
@@ -99,7 +99,7 @@ Open the local URL that the server shows in the terminal. The Syncfusion<sup sty
 | --- | --- | --- |
 | The editor appears without styles | A theme style reference is missing or in the wrong order | Add the style references in the order shown in [Add the CSS reference](#add-the-css-reference) |
 | The console reports that `ej` or `ej.richtexteditorui` is not defined | A script reference is missing, in the wrong order, or loaded after **index.js** | Add the script references in the order shown in [Add the script references](#add-the-script-references), before **index.js** |
-| Nothing renders and the console shows an error from `appendTo` | No element with the ID `editor` exists in **index.html** | Add `<div id="editor"></div>` to the body of **index.html** |
+| Nothing renders and the console shows an error from [`appendTo`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#appendto) | No element with the ID `editor` exists in **index.html** | Add `<div id="editor"></div>` to the body of **index.html** |
 | The scripts don't load | The page is opened with `file://` | Run the page through a local web server |
 
 ## See also

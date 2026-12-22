@@ -73,7 +73,7 @@ The handle can't be changed after it is created; to change an extension, call `e
 
 ## Create a custom UI extension
 
-`editorDefineUIExtension()` takes a `name`, optional `defaultOptions` and a `create(editor, context, options)` function. `create` runs once when the editor renders, after the toolbar is built and before the `created` event. It returns an object with a `destroy()` method, which the editor calls when it is destroyed.
+`editorDefineUIExtension()` takes a `name`, optional `defaultOptions` and a `create(editor, context, options)` function. `create` runs once when the editor renders, after the toolbar is built and before the [`created`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#created) event. It returns an object with a `destroy()` method, which the editor calls when it is destroyed.
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}

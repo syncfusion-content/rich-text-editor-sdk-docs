@@ -40,7 +40,7 @@ editor.commands().image().insertImage({ src: 'https://example.com/photo.jpg', al
 
 ## Configure image settings
 
-Use `imageSettings` to control which images users can insert, how they are stored and how they are displayed.
+Use [`imageSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/imagesettings) to control which images users can insert, how they are stored and how they are displayed.
 
 | Property | Default | Description |
 | --- | --- | --- |

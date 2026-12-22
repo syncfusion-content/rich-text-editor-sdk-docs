@@ -13,14 +13,14 @@ appliesto: UI Component Suite, Rich Text Editor SDK
 
 The **Link Settings** govern how hyperlinks are created, normalized, and validated inside the editable area — covering automatic link creation when a URL is pasted over selected text, the default target applied to newly created links, protocol normalization for URLs that lack one, and the allow-list of accepted URL protocols.
 
-`linkSettings` is wired through `RichTextEditorUI.linkSettings` and has five properties:
+[`linkSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/linksettings) is wired through `RichTextEditorUI.linkSettings` and has five properties:
 
 | Property | Type | Default | Purpose |
 | --- | --- | --- | --- |
 | `linkOnPaste` | `boolean` | `true` | When `true`, pasting a URL over selected text converts it into a link. |
 | `defaultTarget` | `string` | `'_blank'` | Default `target` applied to newly created links (`''`, `'_self'`, `'_blank'`, `'_parent'`, `'_top'`). |
 | `autoPrependProtocol` | `boolean` | `true` | When `true`, prepends `defaultProtocol` to URLs that do not contain one. |
-| `defaultProtocol` | `string` | `'https'` | Protocol prepended when `autoPrependProtocol` is `true` and the URL has no protocol. Must be present in `allowedProtocols`. |
+| `defaultProtocol` | `string` | `'https'` | Protocol prepended when `autoPrependProtocol` is `true` and the URL has no protocol. Must be present in [`allowedProtocols`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/linksettings#allowedprotocols). |
 | `allowedProtocols` | `string[]` | `['http', 'https', 'mailto', 'tel']` | Allow-list for accepted URL protocols. URLs whose protocol is outside this list are rejected. |
 
 {% tabs %}

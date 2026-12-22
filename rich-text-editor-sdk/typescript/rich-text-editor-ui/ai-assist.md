@@ -109,7 +109,7 @@ Use the AI Assist events to check prompts before they are sent, handle failed re
 | --- | --- | --- |
 | `beforeAIPromptSend` | Before a prompt is sent. Set `cancel` to `true` to stop it | `prompt`, `context`, `skill`, `connectors`, `quickAction`, `cancel` |
 | `aiResponseError` | When a response fails | `messageId`, `prompt`, `error`, `code` |
-| `beforeCommandExecute` with `command` `'insertAIContent'` | Before a response is inserted. Set `cancel` to `true` to stop it | `command`, `value` (`content`, `mode` (`'Insert'` or `'Replace'`) and `messageId`), `cancel` |
+| [`beforeCommandExecute`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#beforecommandexecute) with `command` `'insertAIContent'` | Before a response is inserted. Set `cancel` to `true` to stop it | `command`, `value` (`content`, `mode` (`'Insert'` or `'Replace'`) and `messageId`), `cancel` |
 
 ```typescript
 import {

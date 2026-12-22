@@ -45,7 +45,7 @@ The Link Quick Toolbar accepts the `LinkQuickToolbarItem` union, which narrows t
 | `Edit` | Opens the Insert-Link dialog pre-filled with the link's current `href`, `text`, `title`, and `target` attributes. |
 | `Remove` | Unlinks the selection — removes the `<a>` wrapper but keeps the link's text content. |
 |  &#124; | Visual separator used to split action groups inside the popup. |
-| `CustomToolbarItem` | A user-defined item routed through `toolbarSettings.itemClicked`. |
+| `CustomToolbarItem` | A user-defined item routed through [`toolbarSettings.itemClicked`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings#itemclicked). |
 
 ### Default configuration
 
@@ -61,9 +61,9 @@ The order is significant — items render left-to-right in the array order, sepa
 
 The Link Quick Toolbar is **not** rendered until the caret enters an `<a>` element. The toolbar is governed by:
 
-- `quickToolbarSettings.enable` — master switch. When `false`, no quick toolbars (text, link, image, table) are rendered.
+- [`quickToolbarSettings.enable`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/quicktoolbarsettings#enable) — master switch. When `false`, no quick toolbars (text, link, image, table) are rendered.
 - `quickToolbarSettings.link` — the items array. When empty or `null`, the link quick toolbar is not instantiated.
-- `toolbarSettings.enable` — when `false`, the Link Quick Toolbar is also disabled (it requires the main toolbar subsystem to be enabled).
+- [`toolbarSettings.enable`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings#enable) — when `false`, the Link Quick Toolbar is also disabled (it requires the main toolbar subsystem to be enabled).
 
 ```javascript
 var editor = new ej.richtexteditorui.RichTextEditorUI({
