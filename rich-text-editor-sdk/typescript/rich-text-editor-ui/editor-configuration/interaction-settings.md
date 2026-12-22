@@ -16,8 +16,8 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 | Property | Default | Description |
 | --- | --- | --- |
-| `enableAutoFormat` | `true` | Turns Markdown-style typing shortcuts into formatting |
-| `enableTabKeyIndent` | `true` | Uses the Tab key for indentation inside the editor |
+| [`enableAutoFormat`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/interactionsettings#enableautoformat) | `true` | Turns Markdown-style typing shortcuts into formatting |
+| [`enableTabKeyIndent`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/interactionsettings#enabletabkeyindent) | `true` | Uses the Tab key for indentation inside the editor |
 
 ## Turn auto-format on or off
 

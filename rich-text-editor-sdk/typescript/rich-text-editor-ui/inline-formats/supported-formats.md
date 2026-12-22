@@ -11,7 +11,7 @@ appliesto: UI Component Suite, Rich Text Editor SDK
 
 # Inline Formats in TypeScript Modern Rich Text Editor
 
-The Modern Rich Text Editor ships a curated set of inline formats that apply character-level marks to the selected text without changing the surrounding block. The toolbar palette exposes these formats through built-in items, and the same formats are reachable from code through the fluent `commands()` builder.
+The Modern Rich Text Editor ships a curated set of inline formats that apply character-level marks to the selected text without changing the surrounding block. The toolbar palette exposes these formats through built-in items, and the same formats are reachable from code through the fluent [`commands()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#commands) builder.
 
 This page lists every inline format the component supports, the toolbar item that triggers it, and how it is exposed in code. For configuration of the inline dropdowns and color pickers, see [Options](options). For runtime invocation, see [Commands](commands).
 
@@ -68,5 +68,5 @@ The `ClearFormat` toolbar item strips every inline mark (bold, italic, underline
 
 ## See also
 
-* [Options](options) — property surface for `fontSize`, `fontFamily`, `fontColor`, and `backgroundColor`.
+* [Options](options) — property surface for [`fontSize`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/fontsize), [`fontFamily`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/fontfamily), [`fontColor`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/fontcolor), and [`backgroundColor`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/backgroundcolor).
 * [Commands](commands) — how to invoke every inline format from code.
