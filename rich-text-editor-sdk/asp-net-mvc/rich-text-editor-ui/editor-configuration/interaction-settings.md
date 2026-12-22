@@ -16,12 +16,12 @@ N> The samples on this page assume the package, a theme and the component are se
 
 | Property | Default | Description |
 | --- | --- | --- |
-| `EnableAutoFormat` | `true` | Turns Markdown-style typing shortcuts into formatting |
-| `EnableTabKeyIndent` | `true` | Uses the Tab key for indentation inside the editor |
+| [`EnableAutoFormat`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIInteractionSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIInteractionSettings_EnableAutoFormat) | `true` | Turns Markdown-style typing shortcuts into formatting |
+| [`EnableTabKeyIndent`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIInteractionSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIInteractionSettings_EnableTabKeyIndent) | `true` | Uses the Tab key for indentation inside the editor |
 
 ## Turn auto-format on or off
 
-With `EnableAutoFormat` on, typing a Markdown-style pattern applies formatting as you type. For example, `# ` at the start of a paragraph makes a heading, and `- ` starts a bulleted list. Set it to `false` to keep these characters as plain text.
+With [`EnableAutoFormat`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIInteractionSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIInteractionSettings_EnableAutoFormat) on, typing a Markdown-style pattern applies formatting as you type. For example, `# ` at the start of a paragraph makes a heading, and `- ` starts a bulleted list. Set it to `false` to keep these characters as plain text.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
@@ -34,7 +34,7 @@ With `EnableAutoFormat` on, typing a Markdown-style pattern applies formatting a
 
 ## Use the Tab key to indent content
 
-With `EnableTabKeyIndent` on, pressing Tab inside a paragraph inserts indentation instead of moving focus out of the editor. Set it to `false` to let Tab move focus to the next element on the page.
+With [`EnableTabKeyIndent`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIInteractionSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIInteractionSettings_EnableTabKeyIndent) on, pressing Tab inside a paragraph inserts indentation instead of moving focus out of the editor. Set it to `false` to let Tab move focus to the next element on the page.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
@@ -45,7 +45,7 @@ With `EnableTabKeyIndent` on, pressing Tab inside a paragraph inserts indentatio
 {% endhighlight %}
 {% endtabs %}
 
-N> Tab at the start of a list item still nests the item when `EnableTabKeyIndent` is `false`, because list indentation uses the `indents` and `outdents` keyboard shortcuts. To change that, set [`KeyBindings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_KeyBindings).
+N> Tab at the start of a list item still nests the item when [`EnableTabKeyIndent`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIInteractionSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIInteractionSettings_EnableTabKeyIndent) is `false`, because list indentation uses the `indents` and `outdents` keyboard shortcuts. To change that, set [`KeyBindings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_KeyBindings).
 
 ## Change interaction settings at runtime
 

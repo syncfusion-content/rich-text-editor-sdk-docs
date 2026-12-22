@@ -17,11 +17,11 @@ N> The samples on this page assume the package, a theme and the component are se
 | Property | Default | Description |
 | --- | --- | --- |
 | `Enable` | `true` | Shows or hides the toolbar |
-| `Items` | Basic preset items | The items shown in the toolbar, in order |
+| [`Items`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIToolbarSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIToolbarSettings_Items) | Basic preset items | The items shown in the toolbar, in order |
 | `Type` | `'Auto'` | How items that don't fit are shown. See [Toolbar types](./toolbar-types) |
 | `Position` | `'Top'` | Places the toolbar at the `'Top'` or `'Bottom'` of the editor |
-| `EnableFloating` | `true` | Keeps the toolbar visible while the page scrolls |
-| `FloatingOffset` | `0` | Distance in pixels from the top of the viewport for the floating toolbar |
+| [`EnableFloating`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIToolbarSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIToolbarSettings_EnableFloating) | `true` | Keeps the toolbar visible while the page scrolls |
+| [`FloatingOffset`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIToolbarSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIToolbarSettings_FloatingOffset) | `0` | Distance in pixels from the top of the viewport for the floating toolbar |
 
 ## Configure toolbar items
 
