@@ -29,7 +29,7 @@ The editor's toolbar tooltips, dialog labels, buttons and messages are in Englis
 
 {% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/globalization-localize-editor" %}
 
-Keys you don't translate fall back to English. You can change [`locale`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#locale) at runtime; the toolbar and quick toolbars update.
+Keys you don't translate fall back to English. You can change `locale` at runtime; the toolbar and quick toolbars update.
 
 ## Locale keys
 
@@ -37,7 +37,7 @@ Each built-in item and dialog has a key, for example `bold`, `insertImage`, `dia
 
 ## Right-to-left support
 
-Set [`enableRtl`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#enablertl) to `true` for right-to-left languages such as Arabic and Hebrew. The editor layout, toolbar and content direction are flipped.
+Set `enableRtl` to `true` for right-to-left languages such as Arabic and Hebrew. The editor layout, toolbar and content direction are flipped.
 
 {% tabs %}
 {% highlight ts tabtitle="App.tsx" %}

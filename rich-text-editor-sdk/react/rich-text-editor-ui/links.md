@@ -55,7 +55,7 @@ To change the items, set `quickToolbarSettings.link`.
 
 ## Configure link settings
 
-Use [`linkSettings`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/linksettings) to control how links are created, which target they open in and which protocols are accepted.
+Use `linkSettings` to control how links are created, which target they open in and which protocols are accepted.
 
 | Property | Default | Description |
 | --- | --- | --- |

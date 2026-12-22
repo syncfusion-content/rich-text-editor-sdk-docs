@@ -16,7 +16,7 @@ N> The samples on this page assume the package, a theme and the component are se
 
 ## Run editor commands with commands()
 
-[`commands()`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#commands) returns a command builder. Choose a command, set its options and call `apply()`. `apply()` returns a promise that resolves with the result of the command and never rejects.
+`commands()` returns a command builder. Choose a command, set its options and call `apply()`. `apply()` returns a promise that resolves with the result of the command and never rejects.
 
 ```typescript
 editor.commands().bold().apply();
@@ -60,11 +60,11 @@ Features that are not single commands have their own API on `editor.ui`. Each is
 
 | Method | Description |
 | --- | --- |
-| [`getDocument()`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#getdocument) | Returns the content as an `EditorDocument` object |
-| [`getHtml()`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#gethtml) | Returns the content as HTML |
-| [`getText()`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#gettext) | Returns the plain text |
+| `getDocument()` | Returns the content as an `EditorDocument` object |
+| `getHtml()` | Returns the content as HTML |
+| `getText()` | Returns the plain text |
 | `getMarkdown()` | Returns the content as Markdown. Requires `markdownExtension` |
-| [`save()`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#save) | Writes the current content to `value` without raising `change` |
+| `save()` | Writes the current content to `value` without raising `change` |
 | `reset()` | Restores the initial value |
 
 See [Editor value](./editor-value).
@@ -75,9 +75,9 @@ Use these methods to move focus into or out of the editor and to select content 
 
 | Method | Description |
 | --- | --- |
-| [`focusIn()`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#focusin) | Moves focus into the editor and raises `focus` |
-| [`focusOut()`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#focusout) | Removes focus from the editor, raises any pending `change` and raises `blur` |
-| [`selectRange(range)`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#selectrange) | Selects a DOM `Range` in the editor |
+| `focusIn()` | Moves focus into the editor and raises `focus` |
+| `focusOut()` | Removes focus from the editor, raises any pending `change` and raises `blur` |
+| `selectRange(range)` | Selects a DOM `Range` in the editor |
 
 ```typescript
 const paragraph: HTMLElement | null = editor.element.querySelector('p');
@@ -92,8 +92,8 @@ if (paragraph) {
 
 | Method | Description |
 | --- | --- |
-| [`updateToolbarItems(updates)`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#updatetoolbaritems) | Adds, removes, shows, hides, enables or disables toolbar items. See [Toolbar](./toolbar/toolbar) |
-| [`closeDialog(type)`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#closedialog) | Closes an insert dialog. See [Dialogs](./dialogs) |
+| `updateToolbarItems(updates)` | Adds, removes, shows, hides, enables or disables toolbar items. See [Toolbar](./toolbar/toolbar) |
+| `closeDialog(type)` | Closes an insert dialog. See [Dialogs](./dialogs) |
 | `executeAIPrompt(prompt, context?)` | Sends a prompt to AI Assist. See [AI Assist](./ai-assist) |
 | `destroy()` | Removes the editor and frees its resources |
 

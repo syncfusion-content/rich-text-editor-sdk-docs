@@ -16,7 +16,7 @@ N> The samples on this page assume the package, a theme and the component are se
 
 ## Add a custom toolbar item
 
-Add an object to [`toolbarSettings.items`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/toolbarsettings#items) with an `actionId` and the usual toolbar item fields, such as `tooltipText`, `prefixIcon` or `text`.
+Add an object to `toolbarSettings.items` with an `actionId` and the usual toolbar item fields, such as `tooltipText`, `prefixIcon` or `text`.
 
 {% tabs %}
 {% highlight ts tabtitle="App.tsx" %}

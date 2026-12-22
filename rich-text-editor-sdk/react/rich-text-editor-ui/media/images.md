@@ -40,7 +40,7 @@ editor.commands().image().insertImage({ src: 'https://example.com/photo.jpg', al
 
 ## Configure image settings
 
-Use [`imageSettings`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/imagesettings) to control which images users can insert, how they are stored and how they are displayed.
+Use `imageSettings` to control which images users can insert, how they are stored and how they are displayed.
 
 | Property | Default | Description |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ Use [`imageSettings`](https://ej2.syncfusion.com/react/documentation/api/richtex
 | `maxFileSize` | `30000000` (30 MB) | Largest file size, in bytes |
 | `saveFormat` | `'Blob'` | How local images are stored when no upload URL is set: `'Blob'` (object URL) or `'Base64'` (data URI) |
 | `display` | `'inline'` | Shows new images `'inline'` with the text or as a block (`'break'`) |
-| [`dimension`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/imagesettings#dimension) | `width: 'auto'`, `height: 'auto'` | Default `width`, `height` and their `min` and `max` limits |
+| `dimension` | `width: 'auto'`, `height: 'auto'` | Default `width`, `height` and their `min` and `max` limits |
 | `resize` | `true` | Lets users resize images with the handles |
 | `uploadUrl`, `removeUrl`, `imageUrl` | `null` | Server endpoints. See below |
 

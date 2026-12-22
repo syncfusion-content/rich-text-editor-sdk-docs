@@ -39,7 +39,7 @@ A selector that doesn't match an element falls back to the editor.
 
 ## Prevent a dialog from opening or closing
 
-[`beforeDialogOpen`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#beforedialogopen) and [`beforeDialogClose`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#beforedialogclose) fire before a dialog opens or closes. `args.source` names the feature, such as `Link`, `Image` or `Table`. Set `args.cancel` to `true` to stop the action.
+`beforeDialogOpen` and `beforeDialogClose` fire before a dialog opens or closes. `args.source` names the feature, such as `Link`, `Image` or `Table`. Set `args.cancel` to `true` to stop the action.
 
 {% tabs %}
 {% highlight ts tabtitle="App.tsx" %}
@@ -54,7 +54,7 @@ A selector that doesn't match an element falls back to the editor.
 
 ## Close a dialog programmatically
 
-[`closeDialog()`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#closedialog) closes an open insert dialog. Pass `InsertLink`, `InsertImage`, `InsertVideo`, `InsertAudio` or `InsertTable`.
+`closeDialog()` closes an open insert dialog. Pass `InsertLink`, `InsertImage`, `InsertVideo`, `InsertAudio` or `InsertTable`.
 
 ```typescript
 // `editor` is the RichTextEditorUIComponent instance (`editorRef.current`) created earlier on this page.

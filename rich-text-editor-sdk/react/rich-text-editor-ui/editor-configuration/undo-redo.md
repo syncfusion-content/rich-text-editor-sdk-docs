@@ -44,7 +44,7 @@ editor.commands().redo().apply();
 
 ## Set the undo history limit
 
-[`undoRedoSteps`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#undoredosteps) sets how many undo steps the editor keeps. The default is `30`.
+`undoRedoSteps` sets how many undo steps the editor keeps. The default is `30`.
 
 {% tabs %}
 {% highlight ts tabtitle="App.tsx" %}
@@ -59,7 +59,7 @@ editor.commands().redo().apply();
 
 ## Group quick changes into one undo step
 
-[`undoRedoTimer`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#undoredotimer) sets the time, in milliseconds, within which adjacent changes of the same kind are grouped into one undo step. The default is `300`. A larger value groups more typing into each step.
+`undoRedoTimer` sets the time, in milliseconds, within which adjacent changes of the same kind are grouped into one undo step. The default is `300`. A larger value groups more typing into each step.
 
 {% tabs %}
 {% highlight ts tabtitle="App.tsx" %}
@@ -74,7 +74,7 @@ editor.commands().redo().apply();
 
 ## Change the undo and redo shortcuts
 
-Use [`keyBindings`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#keybindings) to replace the default shortcuts.
+Use `keyBindings` to replace the default shortcuts.
 
 {% tabs %}
 {% highlight ts tabtitle="App.tsx" %}

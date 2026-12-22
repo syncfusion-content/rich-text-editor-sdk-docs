@@ -35,7 +35,7 @@ Click **Source Code** or press Ctrl + Shift + H (Cmd + Shift + H on macOS) to op
 
 The view shows the source in the format set by `valueFormat`:
 
-| [`valueFormat`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#valueformat) | Source shown |
+| `valueFormat` | Source shown |
 | --- | --- |
 | `json` (default) | Formatted JSON of the document |
 | `html` | Formatted HTML |

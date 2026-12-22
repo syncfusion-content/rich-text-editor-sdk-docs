@@ -16,7 +16,7 @@ N> The samples on this page assume the package, a theme and the component are se
 
 ## Choose a value format
 
-The [`valueFormat`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#valueformat) property sets the format of the [`value`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#value) property and of the `value` field in the [`change`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#change) event. The default format is `json`.
+The `valueFormat` property sets the format of the `value` property and of the `value` field in the `change` event. The default format is `json`.
 
 | `valueFormat` | Type of `value` | Requirement |
 | --- | --- | --- |
@@ -41,7 +41,7 @@ A JSON value is an `EditorDocument` object. Its `children` array holds the block
 
 {% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/editor-value-load-content-as-json" %}
 
-T> To get a valid JSON document for your own content, load it once as HTML and read it back with [`getDocument()`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#getdocument).
+T> To get a valid JSON document for your own content, load it once as HTML and read it back with `getDocument()`.
 
 ### Load content as HTML
 
@@ -104,7 +104,7 @@ The editor exposes one method per output format. Each method reads the current d
 
 ## Update the value property with the save method
 
-The `value` property is updated when the `change` event fires. To update `value` immediately, call [`save()`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#save). The method writes the current content to `value` in the configured format and does not raise `change`.
+The `value` property is updated when the `change` event fires. To update `value` immediately, call `save()`. The method writes the current content to `value` in the configured format and does not raise `change`.
 
 ```typescript
 // `editor` is the RichTextEditorUIComponent instance (`editorRef.current`) created earlier on this page.
@@ -114,7 +114,7 @@ console.log(editor.value);
 
 ## Show placeholder text
 
-Use the [`placeholder`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#placeholder) property to show hint text while the editor is empty. The text disappears when the user starts typing.
+Use the `placeholder` property to show hint text while the editor is empty. The text disappears when the user starts typing.
 
 {% tabs %}
 {% highlight ts tabtitle="App.tsx" %}
@@ -129,7 +129,7 @@ Use the [`placeholder`](https://ej2.syncfusion.com/react/documentation/api/richt
 
 ## Detect content changes with the change event
 
-The `change` event fires after the user stops editing for the time set in [`saveInterval`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#saveinterval). The default interval is `10000` milliseconds. Each new edit restarts the timer, so a burst of typing raises one event. When the editor loses focus, pending changes are raised at once.
+The `change` event fires after the user stops editing for the time set in `saveInterval`. The default interval is `10000` milliseconds. Each new edit restarts the timer, so a burst of typing raises one event. When the editor loses focus, pending changes are raised at once.
 
 | Argument | Description |
 | --- | --- |
@@ -176,7 +176,7 @@ The `selectionChanged` event fires every time the selection moves, including car
 
 ## Submit editor content with an HTML form
 
-Set [`enableFormSupport`](https://ej2.syncfusion.com/react/documentation/api/richtexteditor-ui/index-default#enableformsupport) to `true` to submit the editor content with a native HTML form. The editor then adds a hidden `<textarea>` that holds the content and updates it with every `change` event. Clicking a submit button moves focus out of the editor, so pending changes are written before the form is sent.
+Set `enableFormSupport` to `true` to submit the editor content with a native HTML form. The editor then adds a hidden `<textarea>` that holds the content and updates it with every `change` event. Clicking a submit button moves focus out of the editor, so pending changes are written before the form is sent.
 
 The textarea takes its `name` from `htmlAttributes.name`, then from the `name` attribute of the host element, then from the host element's `id`. In JSON format, the textarea holds the document as a JSON string.
 
