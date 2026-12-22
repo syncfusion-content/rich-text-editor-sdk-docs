@@ -42,7 +42,7 @@ editor.commands().redo().apply();
 
 ## Set the undo history limit
 
-`UndoRedoSteps` sets how many undo steps the editor keeps. The default is `30`.
+[`UndoRedoSteps`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_UndoRedoSteps) sets how many undo steps the editor keeps. The default is `30`.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
@@ -55,7 +55,7 @@ editor.commands().redo().apply();
 
 ## Group quick changes into one undo step
 
-`UndoRedoTimer` sets the time, in milliseconds, within which adjacent changes of the same kind are grouped into one undo step. The default is `300`. A larger value groups more typing into each step.
+[`UndoRedoTimer`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_UndoRedoTimer) sets the time, in milliseconds, within which adjacent changes of the same kind are grouped into one undo step. The default is `300`. A larger value groups more typing into each step.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
@@ -68,7 +68,7 @@ editor.commands().redo().apply();
 
 ## Change the undo and redo shortcuts
 
-Use `KeyBindings` to replace the default shortcuts.
+Use [`KeyBindings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_KeyBindings) to replace the default shortcuts.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}

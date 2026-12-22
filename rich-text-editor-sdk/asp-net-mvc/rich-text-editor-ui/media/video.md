@@ -34,7 +34,7 @@ editor.commands().video().insertVideo({ src: 'https://example.com/intro.mp4', wi
 
 ## Configure video settings
 
-Use `VideoSettings` to control which videos users can insert, how they are stored, displayed and played, and where they are uploaded.
+Use [`VideoSettings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIVideoSettings.html) to control which videos users can insert, how they are stored, displayed and played, and where they are uploaded.
 
 | Property | Default | Description |
 | --- | --- | --- |

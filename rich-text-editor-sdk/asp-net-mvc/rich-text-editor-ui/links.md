@@ -51,7 +51,7 @@ To change the items, set `QuickToolbarSettings.Link`.
 
 ## Configure link settings
 
-Use `LinkSettings` to control how links are created, which target they open in and which protocols are accepted.
+Use [`LinkSettings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUILinkSettings.html) to control how links are created, which target they open in and which protocols are accepted.
 
 | Property | Default | Description |
 | --- | --- | --- |
