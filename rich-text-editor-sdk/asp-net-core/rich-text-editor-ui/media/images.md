@@ -38,7 +38,7 @@ editor.commands().image().insertImage({ src: 'https://example.com/photo.jpg', al
 
 ## Configure image settings
 
-Use `ImageSettings` to control which images users can insert, how they are stored and how they are displayed.
+Use [ImageSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImageSettings.html) to control which images users can insert, how they are stored and how they are displayed.
 
 | Property | Default | Description |
 | --- | --- | --- |

@@ -37,7 +37,7 @@ Use [Theme Studio](https://ej2.syncfusion.com/themestudio/) to change theme colo
 
 ## Customize styles with CSS
 
-Add your own classes with `CssClass` and style the editor through them.
+Add your own classes with [CssClass](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_CssClass) and style the editor through them.
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}

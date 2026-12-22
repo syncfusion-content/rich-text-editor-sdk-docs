@@ -31,7 +31,7 @@ Click **Source Code** or press Ctrl + Shift + H (Cmd + Shift + H on macOS) to op
 
 ## Source format follows the value format
 
-The view shows the source in the format set by `ValueFormat`:
+The view shows the source in the format set by [ValueFormat](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_ValueFormat):
 
 | `ValueFormat` | Source shown |
 | --- | --- |
