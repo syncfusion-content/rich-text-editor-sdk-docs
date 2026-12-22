@@ -39,7 +39,7 @@ A selector that doesn't match an element falls back to the editor.
 
 ## Prevent a dialog from opening or closing
 
-`beforeDialogOpen` and `beforeDialogClose` fire before a dialog opens or closes. `args.source` names the feature, such as `Link`, `Image` or `Table`. Set `args.cancel` to `true` to stop the action.
+[`beforeDialogOpen`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#beforedialogopen) and [`beforeDialogClose`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#beforedialogclose) fire before a dialog opens or closes. `args.source` names the feature, such as `Link`, `Image` or `Table`. Set `args.cancel` to `true` to stop the action.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
@@ -54,7 +54,7 @@ A selector that doesn't match an element falls back to the editor.
 
 ## Close a dialog programmatically
 
-`closeDialog()` closes an open insert dialog. Pass `InsertLink`, `InsertImage`, `InsertVideo`, `InsertAudio` or `InsertTable`.
+[`closeDialog()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#closedialog) closes an open insert dialog. Pass `InsertLink`, `InsertImage`, `InsertVideo`, `InsertAudio` or `InsertTable`.
 
 ```javascript
 editor.closeDialog(ej.richtexteditorui.DialogType.InsertLink);

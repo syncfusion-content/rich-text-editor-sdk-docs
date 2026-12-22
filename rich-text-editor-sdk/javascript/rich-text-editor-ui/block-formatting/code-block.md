@@ -50,7 +50,7 @@ When `languages` is empty, the header shows the current language without a dropd
 
 ## Set the default code block language
 
-`codeBlockSettings.defaultLanguage` sets the language of new code blocks. The default is `'plaintext'`. Changing it does not affect existing code blocks.
+[`codeBlockSettings.defaultLanguage`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/codeblocksettings#defaultlanguage) sets the language of new code blocks. The default is `'plaintext'`. Changing it does not affect existing code blocks.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}

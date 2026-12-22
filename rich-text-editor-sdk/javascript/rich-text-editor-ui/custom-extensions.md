@@ -19,7 +19,7 @@ N> The samples on this page assume the package, a theme and a host element are s
 | Editor extension | `editorDefineExtension()` | New content types (nodes and marks), commands, input rules and keyboard shortcuts |
 | UI extension | `editorDefineUIExtension()` | UI around the editor, such as a status bar or a custom panel |
 
-Both return a handle that you list in the `extensions` property, like a built-in extension.
+Both return a handle that you list in the [`extensions`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#extensions) property, like a built-in extension.
 
 ## Create a custom editor extension
 
@@ -33,7 +33,7 @@ Both return a handle that you list in the `extensions` property, like a built-in
 | `marks` | Inline marks the extension adds |
 | `domSpecs` | How the nodes and marks are rendered to and parsed from HTML |
 | `nodeViews` | Custom renderers for nodes |
-| `commands` | Commands the extension provides |
+| [`commands`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#commands) | Commands the extension provides |
 | `inputRules` | Typing patterns that trigger formatting |
 | `keyboardShortcuts` | Keyboard shortcuts |
 

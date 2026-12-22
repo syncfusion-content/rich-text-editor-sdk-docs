@@ -33,7 +33,7 @@ import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
 
 ## Module injection is replaced by extensions
 
-The Modern Rich Text Editor does not use `RichTextEditor.Inject()`. Features are loaded with the `extensions` property instead. With no `extensions`, the editor loads the basic preset; use `standardExtension` for the full feature set. See [Extensions](./extensions).
+The Modern Rich Text Editor does not use `RichTextEditor.Inject()`. Features are loaded with the [`extensions`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#extensions) property instead. With no `extensions`, the editor loads the basic preset; use `standardExtension` for the full feature set. See [Extensions](./extensions).
 
 ```typescript
 // Before
@@ -94,10 +94,10 @@ Content is set with the [`value`](https://ej2.syncfusion.com/documentation/api/r
 | Rich Text Editor | Modern Rich Text Editor |
 | --- | --- |
 | `insertImageSettings` | [`imageSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#imagesettings) |
-| `insertImageSettings.saveUrl` | `imageSettings.uploadUrl` |
-| `insertImageSettings.path` | `imageSettings.imageUrl` |
+| `insertImageSettings.saveUrl` | [`imageSettings.uploadUrl`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/imagesettings#uploadurl) |
+| `insertImageSettings.path` | [`imageSettings.imageUrl`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/imagesettings#imageurl) |
 | `slashMenuSettings` | [`slashCommandSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#slashcommandsettings) |
-| `enableTabKey` | `interactionSettings.enableTabKeyIndent` |
+| `enableTabKey` | [`interactionSettings.enableTabKeyIndent`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/interactionsettings#enabletabkeyindent) |
 | `showCharCount`, `maxLength` | `counterExtension` with `counterSettings` |
 | `importWord`, `exportWord`, `exportPdf` | `importExportExtension` with [`importExportSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#importexportsettings) |
 | `quickToolbarSettings.showOnRightClick` | Not available |
@@ -108,13 +108,13 @@ Content is set with the [`value`](https://ej2.syncfusion.com/documentation/api/r
 | --- | --- |
 | `actionBegin` | [`beforeCommandExecute`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#beforecommandexecute) |
 | `actionComplete` | [`commandExecuted`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#commandexecuted) |
-| `change` | `change`, raised after `saveInterval` or on blur, with `value`, `action` and `affectedNodes` |
+| `change` | `change`, raised after [`saveInterval`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#saveinterval) or on blur, with `value`, `action` and `affectedNodes` |
 
 See [Events](./events).
 
 ## Running commands from code
 
-Use `commands()` instead of `executeCommand()`:
+Use [`commands()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#commands) instead of `executeCommand()`:
 
 ```typescript
 // `editor` is the RichTextEditorUI instance created earlier on this page.

@@ -37,7 +37,7 @@ Each built-in item and dialog has a key, for example `bold`, `insertImage`, `dia
 
 ## Right-to-left support
 
-Set `enableRtl` to `true` for right-to-left languages such as Arabic and Hebrew. The editor layout, toolbar and content direction are flipped.
+Set [`enableRtl`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#enablertl) to `true` for right-to-left languages such as Arabic and Hebrew. The editor layout, toolbar and content direction are flipped.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}

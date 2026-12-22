@@ -33,7 +33,7 @@ Click **Source Code** or press Ctrl + Shift + H (Cmd + Shift + H on macOS) to op
 
 ## Source format follows the value format
 
-The view shows the source in the format set by `valueFormat`:
+The view shows the source in the format set by [`valueFormat`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#valueformat):
 
 | `valueFormat` | Source shown |
 | --- | --- |

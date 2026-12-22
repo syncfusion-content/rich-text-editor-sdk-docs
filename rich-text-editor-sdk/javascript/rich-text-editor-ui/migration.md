@@ -33,7 +33,7 @@ var editor = new ej.richtexteditorui.RichTextEditorUI({});
 
 ## Module injection is replaced by extensions
 
-The Modern Rich Text Editor does not use `ej.richtexteditor.RichTextEditor.Inject()`. Features are loaded with the `extensions` property instead. With no `extensions`, the editor loads the basic preset; use `standardExtension` for the full feature set. See [Extensions](./extensions).
+The Modern Rich Text Editor does not use `ej.richtexteditor.RichTextEditor.Inject()`. Features are loaded with the [`extensions`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#extensions) property instead. With no `extensions`, the editor loads the basic preset; use `standardExtension` for the full feature set. See [Extensions](./extensions).
 
 ```javascript
 // Before
@@ -46,7 +46,7 @@ var editor = new ej.richtexteditorui.RichTextEditorUI({ extensions: [ej.richtext
 
 ## Content loading
 
-Content is set with the `value` property in the format named by `valueFormat`: `'json'` (default), `'html'` or `'markdown'`. Content placed inside the host element is not loaded. See [Editor value](./editor-value).
+Content is set with the `value` property in the format named by [`valueFormat`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#valueformat): `'json'` (default), `'html'` or `'markdown'`. Content placed inside the host element is not loaded. See [Editor value](./editor-value).
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
@@ -91,11 +91,11 @@ Content is set with the `value` property in the format named by `valueFormat`: `
 
 | Rich Text Editor | Modern Rich Text Editor |
 | --- | --- |
-| `insertImageSettings` | `imageSettings` |
-| `insertImageSettings.saveUrl` | `imageSettings.uploadUrl` |
-| `insertImageSettings.path` | `imageSettings.imageUrl` |
-| `slashMenuSettings` | `slashCommandSettings` |
-| `enableTabKey` | `interactionSettings.enableTabKeyIndent` |
+| `insertImageSettings` | [`imageSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/imagesettings) |
+| `insertImageSettings.saveUrl` | [`imageSettings.uploadUrl`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/imagesettings#uploadurl) |
+| `insertImageSettings.path` | [`imageSettings.imageUrl`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/imagesettings#imageurl) |
+| `slashMenuSettings` | [`slashCommandSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/slashcommandsettings) |
+| `enableTabKey` | [`interactionSettings.enableTabKeyIndent`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/interactionsettings#enabletabkeyindent) |
 | `showCharCount`, `maxLength` | `counterExtension` with `counterSettings` |
 | `importWord`, `exportWord`, `exportPdf` | `importExportExtension` with `importExportSettings` |
 | `quickToolbarSettings.showOnRightClick` | Not available |
@@ -104,9 +104,9 @@ Content is set with the `value` property in the format named by `valueFormat`: `
 
 | Rich Text Editor | Modern Rich Text Editor |
 | --- | --- |
-| `actionBegin` | `beforeCommandExecute` |
-| `actionComplete` | `commandExecuted` |
-| `change` | `change`, raised after `saveInterval` or on blur, with `value`, `action` and `affectedNodes` |
+| `actionBegin` | [`beforeCommandExecute`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#beforecommandexecute) |
+| `actionComplete` | [`commandExecuted`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#commandexecuted) |
+| `change` | `change`, raised after [`saveInterval`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#saveinterval) or on blur, with `value`, `action` and `affectedNodes` |
 
 See [Events](./events).
 

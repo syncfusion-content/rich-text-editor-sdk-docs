@@ -53,7 +53,7 @@ Users can also switch between the docked and floating views from the view menu i
 
 ## Prevent the sidebar from opening or closing
 
-The `beforeSidebarOpen` and `beforeSidebarClose` events are raised before a panel opens or closes. Set `args.cancel` to `true` to stop it. The following sample logs which panel is opening and in which layout.
+The [`beforeSidebarOpen`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#beforesidebaropen) and [`beforeSidebarClose`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#beforesidebarclose) events are raised before a panel opens or closes. Set `args.cancel` to `true` to stop it. The following sample logs which panel is opening and in which layout.
 
 | Event | Arguments |
 | --- | --- |
