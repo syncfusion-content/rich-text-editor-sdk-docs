@@ -76,10 +76,10 @@ Some features raise events from their settings object:
 
 | Settings | Events |
 | --- | --- |
-| [ToolbarSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIToolbarSettings.html) | `ItemClicked`, `UpdatedToolbarStatus` |
+| [ToolbarSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIToolbarSettings.html) | [ItemClicked](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIToolbarSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIToolbarSettings_ItemClicked), [UpdatedToolbarStatus](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIToolbarSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIToolbarSettings_UpdatedToolbarStatus) |
 | [SlashCommandSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUISlashCommandSettings.html) | `ItemSelect` |
 | [EmojiSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIEmojiSettings.html) | `ItemSelect` |
-| [CodeBlockSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUICodeBlockSettings.html) | `LanguageChange` |
+| [CodeBlockSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUICodeBlockSettings.html) | [LanguageChange](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUICodeBlockSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUICodeBlockSettings_LanguageChange) |
 | [MentionSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIMentionSettings.html) | `Filtering`, `MentionSelecting`, `MentionInserted`, `MentionClick` |
 | [CommentSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUICommentSettings.html) | `CommentChange`, `BeforeCommentDelete`, `CommentSyncStateChange` |
 | [TrackChangesSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUITrackChangesSettings.html) | `ChangeRecorded`, `ChangeResolving`, `ChangeResolved` |
