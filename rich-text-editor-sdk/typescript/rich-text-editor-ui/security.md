@@ -20,7 +20,7 @@ The editor stores content as a structured document. Only the nodes, marks and at
 
 ## Restrict link protocols
 
-`linkSettings.allowedProtocols` lists the protocols accepted for links. The default is `['http', 'https', 'mailto', 'tel']`, so links such as `javascript:` are rejected.
+[`linkSettings.allowedProtocols`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/linksettings#allowedprotocols) lists the protocols accepted for links. The default is `['http', 'https', 'mailto', 'tel']`, so links such as `javascript:` are rejected.
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}

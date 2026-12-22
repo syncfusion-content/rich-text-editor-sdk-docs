@@ -68,5 +68,5 @@ The `ClearFormat` toolbar item strips every inline mark (bold, italic, underline
 
 ## See also
 
-* [Options](options) — property surface for `fontSize`, `fontFamily`, `fontColor`, and `backgroundColor`.
+* [Options](options) — property surface for [`fontSize`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#fontsize), [`fontFamily`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#fontfamily), [`fontColor`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#fontcolor), and [`backgroundColor`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#backgroundcolor).
 * [Commands](commands) — how to invoke every inline format from code.

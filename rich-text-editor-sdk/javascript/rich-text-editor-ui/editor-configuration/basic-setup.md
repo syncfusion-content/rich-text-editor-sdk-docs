@@ -97,7 +97,7 @@ Use `cssClass` to add one or more space-separated CSS classes to the editor's ro
 
 ## Add HTML attributes to the editor
 
-Use `htmlAttributes` to set attributes on the editor's root element, such as `title`, `aria-label` or `name`.
+Use [`htmlAttributes`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#htmlattributes) to set attributes on the editor's root element, such as `title`, `aria-label` or `name`.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}

@@ -48,7 +48,7 @@ An item appears only when its extension is loaded.
 
 ## Configure slash command items
 
-Set `slashCommandSettings.items` to choose which items appear and in what order.
+Set [`slashCommandSettings.items`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/slashcommandsettings#items) to choose which items appear and in what order.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}

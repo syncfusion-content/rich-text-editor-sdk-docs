@@ -16,7 +16,7 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 ## Choose a value format
 
-The `valueFormat` property sets the format of the `value` property and of the `value` field in the `change` event. The default format is `json`.
+The [`valueFormat`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#valueformat) property sets the format of the `value` property and of the `value` field in the `change` event. The default format is `json`.
 
 | `valueFormat` | Type of `value` | Requirement |
 | --- | --- | --- |
@@ -41,7 +41,7 @@ A JSON value is an `EditorDocument` object. Its `children` array holds the block
 
 {% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/javascript/richtexteditor-ui/editor-value-load-content-as-json" %}
 
-T> To get a valid JSON document for your own content, load it once as HTML and read it back with `getDocument()`.
+T> To get a valid JSON document for your own content, load it once as HTML and read it back with [`getDocument()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#getdocument).
 
 ### Load content as HTML
 
@@ -60,7 +60,7 @@ Set `valueFormat` to `'html'` to load and save content as an HTML string. The fo
 
 ### Load content as Markdown
 
-Load `markdownExtension` before you set `valueFormat` to `markdown`. When you set the `extensions` property, list every extension you need: the example adds `basicExtension` so the default formatting tools stay available.
+Load `markdownExtension` before you set `valueFormat` to `markdown`. When you set the [`extensions`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#extensions) property, list every extension you need: the example adds `basicExtension` so the default formatting tools stay available.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
@@ -89,9 +89,9 @@ The editor exposes one method per output format. Each method reads the current d
 | Method | Returns |
 | --- | --- |
 | `getDocument()` | The content as an `EditorDocument` object, or `null` before the editor is rendered |
-| `getHtml()` | The content as an HTML string |
-| `getText()` | The plain text of the content, without markup |
-| `getMarkdown()` | The content as a Markdown string. Requires `markdownExtension` |
+| [`getHtml()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#gethtml) | The content as an HTML string |
+| [`getText()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#gettext) | The plain text of the content, without markup |
+| [`getMarkdown()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#getmarkdown) | The content as a Markdown string. Requires `markdownExtension` |
 
 ```javascript
 // `editor` is the RichTextEditorUI instance created earlier on this page.
@@ -130,7 +130,7 @@ Use the `placeholder` property to show hint text while the editor is empty. The 
 
 ## Detect content changes with the change event
 
-The `change` event fires after the user stops editing for the time set in `saveInterval`. The default interval is `10000` milliseconds. Each new edit restarts the timer, so a burst of typing raises one event. When the editor loses focus, pending changes are raised at once.
+The `change` event fires after the user stops editing for the time set in [`saveInterval`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#saveinterval). The default interval is `10000` milliseconds. Each new edit restarts the timer, so a burst of typing raises one event. When the editor loses focus, pending changes are raised at once.
 
 | Argument | Description |
 | --- | --- |
@@ -154,7 +154,7 @@ N> A `saveInterval` of zero, a negative number or `null` falls back to `10000` m
 
 ## Track selection changes with the selectionChanged event
 
-The `selectionChanged` event fires every time the selection moves, including caret moves that do not change the content. It also fires in read-only mode.
+The [`selectionChanged`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#selectionchanged) event fires every time the selection moves, including caret moves that do not change the content. It also fires in read-only mode.
 
 | Argument | Description |
 | --- | --- |
@@ -177,7 +177,7 @@ The `selectionChanged` event fires every time the selection moves, including car
 
 ## Submit editor content with an HTML form
 
-Set `enableFormSupport` to `true` to submit the editor content with a native HTML form. The editor then adds a hidden `<textarea>` that holds the content and updates it with every `change` event. Clicking a submit button moves focus out of the editor, so pending changes are written before the form is sent.
+Set [`enableFormSupport`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#enableformsupport) to `true` to submit the editor content with a native HTML form. The editor then adds a hidden `<textarea>` that holds the content and updates it with every `change` event. Clicking a submit button moves focus out of the editor, so pending changes are written before the form is sent.
 
 The textarea takes its `name` from `htmlAttributes.name`, then from the `name` attribute of the host element, then from the host element's `id`. In JSON format, the textarea holds the document as a JSON string.
 
@@ -206,7 +206,7 @@ document.getElementById('resetContent').addEventListener('click', function () {
 
 ## Keep content across page reloads
 
-Set `enablePersistence` to `true` to save the editor content in the browser's local storage and restore it when the page reloads. Give each editor host element a unique `id`.
+Set [`enablePersistence`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#enablepersistence) to `true` to save the editor content in the browser's local storage and restore it when the page reloads. Give each editor host element a unique `id`.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}

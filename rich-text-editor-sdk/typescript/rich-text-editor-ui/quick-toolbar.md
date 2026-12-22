@@ -23,7 +23,7 @@ N> The samples on this page assume the package, a theme and a host element are s
 | `table` | `['Row', 'Column', `&#124;`, 'CellBackgroundColor', 'Align', 'VerticalAlign', 'Styles', `&#124;`, 'Remove']` |
 | `video` | `['Caption', `&#124;`, 'Align', 'Display', 'WrapText', `&#124;`, 'Dimension', 'Replace', 'PlaybackSettings', `&#124;`, 'Remove']` |
 | `audio` | `['Caption', `&#124;`, 'Align', 'Display', 'WrapText', `&#124;`, 'Replace', 'PlaybackSettings', `&#124;`, 'Remove']` |
-| `enableAppendToBody` | `false` |
+| [`enableAppendToBody`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/quicktoolbarsettings#enableappendtobody) | `false` |
 
 ## Enable or disable the quick toolbar
 
