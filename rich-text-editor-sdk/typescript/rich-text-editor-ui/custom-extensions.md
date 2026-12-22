@@ -56,7 +56,7 @@ This extension adds a `note` block rendered as `<div class="e-note">`.
 
 ### Add a command and a keyboard shortcut
 
-An extension can register commands with `commands` and bind keys to them with `keyboardShortcuts`. In the following sample, the `blockCounter` extension adds a `countBlocks` command and runs it when the user presses Mod+Shift+Y (Ctrl+Shift+Y on Windows, Cmd+Shift+Y on macOS).
+An extension can register commands with [`commands`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#commands) and bind keys to them with `keyboardShortcuts`. In the following sample, the `blockCounter` extension adds a `countBlocks` command and runs it when the user presses Mod+Shift+Y (Ctrl+Shift+Y on Windows, Cmd+Shift+Y on macOS).
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}

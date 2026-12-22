@@ -46,7 +46,7 @@ var editor = new ej.richtexteditorui.RichTextEditorUI({ extensions: [ej.richtext
 
 ## Content loading
 
-Content is set with the `value` property in the format named by [`valueFormat`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#valueformat): `'json'` (default), `'html'` or `'markdown'`. Content placed inside the host element is not loaded. See [Editor value](./editor-value).
+Content is set with the [`value`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#value) property in the format named by [`valueFormat`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#valueformat): `'json'` (default), `'html'` or `'markdown'`. Content placed inside the host element is not loaded. See [Editor value](./editor-value).
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
@@ -97,7 +97,7 @@ Content is set with the `value` property in the format named by [`valueFormat`](
 | `slashMenuSettings` | [`slashCommandSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/slashcommandsettings) |
 | `enableTabKey` | [`interactionSettings.enableTabKeyIndent`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/interactionsettings#enabletabkeyindent) |
 | `showCharCount`, `maxLength` | `counterExtension` with `counterSettings` |
-| `importWord`, `exportWord`, `exportPdf` | `importExportExtension` with `importExportSettings` |
+| `importWord`, `exportWord`, `exportPdf` | `importExportExtension` with [`importExportSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#importexportsettings) |
 | `quickToolbarSettings.showOnRightClick` | Not available |
 
 ## Event changes
@@ -112,7 +112,7 @@ See [Events](./events).
 
 ## Running commands from code
 
-Use `commands()` instead of `executeCommand()`:
+Use [`commands()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#commands) instead of `executeCommand()`:
 
 ```javascript
 // `editor` is the RichTextEditorUI instance created earlier on this page.

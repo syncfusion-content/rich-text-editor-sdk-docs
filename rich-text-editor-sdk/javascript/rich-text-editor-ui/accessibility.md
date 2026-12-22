@@ -51,7 +51,7 @@ Add alternative text to images with the `AltText` item of the image quick toolba
 
 ## Right-to-left and localization
 
-Set [`enableRtl`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#enablertl) and `locale` to support users who read right to left or in other languages. See [Globalization](./globalization).
+Set [`enableRtl`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#enablertl) and [`locale`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#locale) to support users who read right to left or in other languages. See [Globalization](./globalization).
 
 ## See also
 

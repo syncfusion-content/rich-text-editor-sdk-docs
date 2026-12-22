@@ -97,7 +97,7 @@ if (paragraph) {
 | `executeAIPrompt(prompt, context?)` | Sends a prompt to AI Assist. See [AI Assist](./ai-assist) |
 | `destroy()` | Removes the editor and frees its resources |
 
-The editor also has the common Syncfusion component methods, such as [`appendTo()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#appendto), `dataBind()` and `refresh()`.
+The editor also has the common Syncfusion component methods, such as [`appendTo()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#appendto), [`dataBind()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#databind) and [`refresh()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#refresh).
 
 ## See also
 

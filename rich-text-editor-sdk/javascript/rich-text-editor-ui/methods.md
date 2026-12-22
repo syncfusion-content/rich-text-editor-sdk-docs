@@ -75,8 +75,8 @@ Use these methods to move focus into or out of the editor and to select content 
 
 | Method | Description |
 | --- | --- |
-| [`focusIn()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#focusin) | Moves focus into the editor and raises `focus` |
-| [`focusOut()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#focusout) | Removes focus from the editor, raises any pending `change` and raises `blur` |
+| [`focusIn()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#focusin) | Moves focus into the editor and raises [`focus`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#focus) |
+| [`focusOut()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#focusout) | Removes focus from the editor, raises any pending `change` and raises [`blur`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#blur) |
 | [`selectRange(range)`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#selectrange) | Selects a DOM `Range` in the editor |
 
 ```javascript

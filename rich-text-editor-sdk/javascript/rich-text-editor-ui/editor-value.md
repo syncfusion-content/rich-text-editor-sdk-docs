@@ -16,7 +16,7 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 ## Choose a value format
 
-The [`valueFormat`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#valueformat) property sets the format of the `value` property and of the `value` field in the `change` event. The default format is `json`.
+The [`valueFormat`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#valueformat) property sets the format of the [`value`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#value) property and of the `value` field in the [`change`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#change) event. The default format is `json`.
 
 | `valueFormat` | Type of `value` | Requirement |
 | --- | --- | --- |
@@ -105,7 +105,7 @@ document.getElementById('getContent').addEventListener('click', function () {
 
 ## Update the value property with the save method
 
-The `value` property is updated when the `change` event fires. To update `value` immediately, call `save()`. The method writes the current content to `value` in the configured format and does not raise `change`.
+The `value` property is updated when the `change` event fires. To update `value` immediately, call [`save()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#save). The method writes the current content to `value` in the configured format and does not raise `change`.
 
 ```javascript
 // `editor` is the RichTextEditorUI instance created earlier on this page.
@@ -115,7 +115,7 @@ console.log(editor.value);
 
 ## Show placeholder text
 
-Use the `placeholder` property to show hint text while the editor is empty. The text disappears when the user starts typing.
+Use the [`placeholder`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#placeholder) property to show hint text while the editor is empty. The text disappears when the user starts typing.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}

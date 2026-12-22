@@ -10,7 +10,7 @@ domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 
 # Toolbar in JavaScript Modern Rich Text Editor
 
-The toolbar gives users access to the editor's formatting and insert tools. Configure it with the `toolbarSettings` property.
+The toolbar gives users access to the editor's formatting and insert tools. Configure it with the [`toolbarSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings) property.
 
 N> The samples on this page assume the package, a theme and a host element are set up. See [Prerequisites](../editor-configuration/basic-setup#prerequisites).
 
