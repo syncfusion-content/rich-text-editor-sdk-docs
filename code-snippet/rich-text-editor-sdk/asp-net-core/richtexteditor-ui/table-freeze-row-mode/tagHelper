@@ -1,0 +1,6 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editor" height="400px"
+    extensions="@(new EditorExtension[] { EditorExtension.Basic, EditorExtension.Table })">
+    <e-richtexteditorui-tablesettings freeze-row-mode="pushOff"></e-richtexteditorui-tablesettings>
+</ejs-richtexteditorui>

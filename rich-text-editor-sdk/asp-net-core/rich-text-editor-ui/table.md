@@ -75,10 +75,11 @@ Row numbers display the row position alongside each table row without modifying 
 Set `TableSettings.ShowRowNumbers` to `true` to display row numbers in newly inserted tables. Row numbers are disabled by default.
 
 {% tabs %}
-{% highlight razor tabtitle="CSHTML" %}
-<ejs-richtexteditorui id="editor">
-    <e-richtexteditorui-tablesettings show-row-numbers="true"></e-richtexteditorui-tablesettings>
-</ejs-richtexteditorui>
+{% highlight cshtml tabtitle="CSHTML" %}
+{% include code-snippet/rich-text-editor-sdk/asp-net-core/richtexteditor-ui/table-show-row-numbers/tagHelper %}
+{% endhighlight %}
+{% highlight c# tabtitle="Controller.cs" %}
+{% include code-snippet/rich-text-editor-sdk/asp-net-core/richtexteditor-ui/table-show-row-numbers/controller.cs %}
 {% endhighlight %}
 {% endtabs %}
 
@@ -94,10 +95,11 @@ Configure `TableSettings.FreezeRowMode` to control freeze-row behavior. The defa
 * **none** disables freeze-row behavior.
 
 {% tabs %}
-{% highlight razor tabtitle="CSHTML" %}
-<ejs-richtexteditorui id="editor" height="400px">
-    <e-richtexteditorui-tablesettings freeze-row-mode="pushOff"></e-richtexteditorui-tablesettings>
-</ejs-richtexteditorui>
+{% highlight cshtml tabtitle="CSHTML" %}
+{% include code-snippet/rich-text-editor-sdk/asp-net-core/richtexteditor-ui/table-freeze-row-mode/tagHelper %}
+{% endhighlight %}
+{% highlight c# tabtitle="Controller.cs" %}
+{% include code-snippet/rich-text-editor-sdk/asp-net-core/richtexteditor-ui/table-freeze-row-mode/controller.cs %}
 {% endhighlight %}
 {% endtabs %}
 
