@@ -10,7 +10,7 @@ domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 
 # Dialogs in ASP.NET Core Modern Rich Text Editor
 
-The editor opens dialogs for links, images, video, audio, tables, find and replace, and paste options. [DialogSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIDialogSettings.html) controls where they appear and how they behave.
+The editor opens dialogs for links, images, video, audio, tables, find and replace, and paste options. [DialogSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIDialogSettingsBuilder.html) controls where they appear and how they behave.
 
 N> The samples on this page assume the package, a theme and the component are set up. See [Prerequisites](./editor-configuration/basic-setup#prerequisites).
 

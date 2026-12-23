@@ -34,18 +34,18 @@ editor.commands().video().insertVideo({ src: 'https://example.com/intro.mp4', wi
 
 ## Configure video settings
 
-Use [VideoSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIVideoSettings.html) to control which videos users can insert, how they are stored, displayed and played, and where they are uploaded.
+Use [VideoSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIVideoSettingsBuilder.html) to control which videos users can insert, how they are stored, displayed and played, and where they are uploaded.
 
 | Property | Default | Description |
 | --- | --- | --- |
-| [AllowedTypes](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIVideoSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIVideoSettings_AllowedTypes) | `['.mp4', '.mov', '.wmv', '.avi', '.webm', '.ogv']` | File types users can insert |
-| [MaxFileSize](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIVideoSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIVideoSettings_MaxFileSize) | `30000000` (30 MB) | Largest file size, in bytes |
+| [AllowedTypes](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIVideoSettingsBuilder.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIVideoSettingsBuilder_AllowedTypes_) | `['.mp4', '.mov', '.wmv', '.avi', '.webm', '.ogv']` | File types users can insert |
+| [MaxFileSize](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIVideoSettingsBuilder.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIVideoSettingsBuilder_MaxFileSize_) | `30000000` (30 MB) | Largest file size, in bytes |
 | `SaveFormat` | `'Blob'` | `'Blob'` or `'Base64'`, used when no upload URL is set |
 | `Display` | `'inline'` | Shows new videos inline or as a block |
 | `Dimension` | `width: 'auto'`, `height: 'auto'` | Default size and limits |
 | `Resize` | `true` | Lets users resize videos |
 | `Playback` | `controls: true`, others `false` | Default playback options |
-| [UploadUrl](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIVideoSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIVideoSettings_UploadUrl), [RemoveUrl](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIVideoSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIVideoSettings_RemoveUrl), `VideoUrl` | `null` | Server endpoints, as for images |
+| [UploadUrl](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIVideoSettingsBuilder.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIVideoSettingsBuilder_UploadUrl_), [RemoveUrl](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIVideoSettingsBuilder.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIVideoSettingsBuilder_RemoveUrl_), `VideoUrl` | `null` | Server endpoints, as for images |
 
 ```cshtml
 @using Syncfusion.EJ2.RichTextEditorUI

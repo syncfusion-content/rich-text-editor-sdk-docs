@@ -16,7 +16,7 @@ N> The samples on this page assume the package, a theme and the component are se
 
 ## Set up real-time collaboration with Yjs
 
-Install `yjs` and a provider, then pass the Yjs module and a shared XML fragment to [CollaborationSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUICollaborationSettings.html). Supported Yjs versions are `13.5.38` and later 13.x releases; Yjs 14 is not supported. The provider also needs a matching server, such as a `y-websocket` server; see your provider's documentation to run one.
+Install `yjs` and a provider, then pass the Yjs module and a shared XML fragment to [CollaborationSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUICollaborationSettingsBuilder.html). Supported Yjs versions are `13.5.38` and later 13.x releases; Yjs 14 is not supported. The provider also needs a matching server, such as a `y-websocket` server; see your provider's documentation to run one.
 
 ```bash
 npm install yjs y-websocket

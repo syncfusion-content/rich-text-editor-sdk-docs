@@ -86,7 +86,7 @@ editor.ui.trackChanges.acceptTrackedChanges(ids);
 
 ## Handle track changes events
 
-These events are set inside [TrackChangesSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUITrackChangesSettings.html).
+These events are set inside [TrackChangesSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUITrackChangesSettingsBuilder.html).
 
 | Event | Raised | Arguments |
 | --- | --- | --- |
