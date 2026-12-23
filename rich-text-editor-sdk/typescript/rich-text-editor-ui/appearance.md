@@ -36,7 +36,7 @@ Use [Theme Studio](https://ej2.syncfusion.com/themestudio/) to change theme colo
 
 ## Customize styles with CSS
 
-Add your own classes with `cssClass` and style the editor through them.
+Add your own classes with [`cssClass`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#cssclass) and style the editor through them.
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}

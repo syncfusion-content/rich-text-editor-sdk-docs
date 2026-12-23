@@ -33,7 +33,7 @@ Click **Source Code** or press Ctrl + Shift + H (Cmd + Shift + H on macOS) to op
 
 ## Source format follows the value format
 
-The view shows the source in the format set by `valueFormat`:
+The view shows the source in the format set by [`valueFormat`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#valueformat):
 
 | `valueFormat` | Source shown |
 | --- | --- |
@@ -61,7 +61,7 @@ editor.ui.sourceCode.hide();
 editor.ui.sourceCode.toggle();
 ```
 
-`editor.ui.sourceCode` is `undefined` when `sourceCodeExtension` is not loaded. Opening and closing the view run the `showSourceCode` and `hideSourceCode` commands, so you can cancel them in `beforeCommandExecute`.
+`editor.ui.sourceCode` is `undefined` when `sourceCodeExtension` is not loaded. Opening and closing the view run the `showSourceCode` and `hideSourceCode` commands, so you can cancel them in [`beforeCommandExecute`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#beforecommandexecute).
 
 ## See also
 

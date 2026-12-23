@@ -35,7 +35,7 @@ Type `:` at the start of a line or after a space, followed by part of a name, fo
 
 ## Insert emoji with slash commands
 
-When `slashCommandExtension` is also loaded, include `'Emoji'` in `slashCommandSettings.items` to open the picker from the slash command popup.
+When `slashCommandExtension` is also loaded, include `'Emoji'` in [`slashCommandSettings.items`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/slashcommandsettings#items) to open the picker from the slash command popup.
 
 ## Customize the emoji picker
 

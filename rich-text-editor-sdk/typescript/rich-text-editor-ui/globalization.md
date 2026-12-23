@@ -16,7 +16,7 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 ## Localize the editor
 
-The editor's toolbar tooltips, dialog labels, buttons and messages are in English by default. To show them in another language, load the translations with `L10n.load` under the `richtexteditor-ui` key, and set the `locale` property.
+The editor's toolbar tooltips, dialog labels, buttons and messages are in English by default. To show them in another language, load the translations with `L10n.load` under the `richtexteditor-ui` key, and set the [`locale`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#locale) property.
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}
@@ -37,7 +37,7 @@ Each built-in item and dialog has a key, for example `bold`, `insertImage`, `dia
 
 ## Right-to-left support
 
-Set `enableRtl` to `true` for right-to-left languages such as Arabic and Hebrew. The editor layout, toolbar and content direction are flipped.
+Set [`enableRtl`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#enablertl) to `true` for right-to-left languages such as Arabic and Hebrew. The editor layout, toolbar and content direction are flipped.
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}

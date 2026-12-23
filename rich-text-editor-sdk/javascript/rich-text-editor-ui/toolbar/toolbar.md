@@ -10,18 +10,18 @@ domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 
 # Toolbar in JavaScript Modern Rich Text Editor
 
-The toolbar gives users access to the editor's formatting and insert tools. Configure it with the `toolbarSettings` property.
+The toolbar gives users access to the editor's formatting and insert tools. Configure it with the [`toolbarSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings) property.
 
 N> The samples on this page assume the package, a theme and a host element are set up. See [Prerequisites](../editor-configuration/basic-setup#prerequisites).
 
 | Property | Default | Description |
 | --- | --- | --- |
 | `enable` | `true` | Shows or hides the toolbar |
-| `items` | Basic preset items | The items shown in the toolbar, in order |
+| [`items`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings#items) | Basic preset items | The items shown in the toolbar, in order |
 | `type` | `'Auto'` | How items that don't fit are shown. See [Toolbar types](./toolbar-types) |
 | `position` | `'Top'` | Places the toolbar at the `'Top'` or `'Bottom'` of the editor |
-| `enableFloating` | `true` | Keeps the toolbar visible while the page scrolls |
-| `floatingOffset` | `0` | Distance in pixels from the top of the viewport for the floating toolbar |
+| [`enableFloating`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings#enablefloating) | `true` | Keeps the toolbar visible while the page scrolls |
+| [`floatingOffset`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings#floatingoffset) | `0` | Distance in pixels from the top of the viewport for the floating toolbar |
 
 ## Configure toolbar items
 
@@ -114,7 +114,7 @@ With `enableFloating` on, the toolbar stays at the top of the viewport while the
 
 ## Update toolbar items at runtime
 
-Use `updateToolbarItems()` to change the toolbar without re-rendering the editor. Pass a list of updates, each with an `action`.
+Use [`updateToolbarItems()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#updatetoolbaritems) to change the toolbar without re-rendering the editor. Pass a list of updates, each with an `action`.
 
 | Action | Fields | Description |
 | --- | --- | --- |
@@ -136,7 +136,7 @@ editor.updateToolbarItems([
 
 ## Get the toolbar formatting status
 
-The `toolbarSettings.updatedToolbarStatus` event fires when the formatting at the cursor changes. Use it to keep your own UI in sync with the editor. The arguments report the active marks (such as bold and italic), the block formats (such as heading, list or alignment) and the styles (font color, background color, font size, font family and line height).
+The [`toolbarSettings.updatedToolbarStatus`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings#updatedtoolbarstatus) event fires when the formatting at the cursor changes. Use it to keep your own UI in sync with the editor. The arguments report the active marks (such as bold and italic), the block formats (such as heading, list or alignment) and the styles (font color, background color, font size, font family and line height).
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}

@@ -10,7 +10,7 @@ domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 
 # Sidebar in JavaScript Modern Rich Text Editor
 
-The sidebar is a panel at the side of the editor that hosts features such as AI Assist, comments, track changes and version history. The editor creates it when one of these features opens a panel; you configure its layout with `sidebarSettings`. Only one panel shows at a time, and the header shows the panel's title, a view menu and a close button.
+The sidebar is a panel at the side of the editor that hosts features such as AI Assist, comments, track changes and version history. The editor creates it when one of these features opens a panel; you configure its layout with [`sidebarSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#sidebarsettings). Only one panel shows at a time, and the header shows the panel's title, a view menu and a close button.
 
 N> The samples on this page assume the package, a theme and a host element are set up. See [Prerequisites](./editor-configuration/basic-setup#prerequisites).
 
@@ -53,7 +53,7 @@ Users can also switch between the docked and floating views from the view menu i
 
 ## Prevent the sidebar from opening or closing
 
-The `beforeSidebarOpen` and `beforeSidebarClose` events are raised before a panel opens or closes. Set `args.cancel` to `true` to stop it. The following sample logs which panel is opening and in which layout.
+The [`beforeSidebarOpen`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#beforesidebaropen) and [`beforeSidebarClose`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#beforesidebarclose) events are raised before a panel opens or closes. Set `args.cancel` to `true` to stop it. The following sample logs which panel is opening and in which layout.
 
 | Event | Arguments |
 | --- | --- |

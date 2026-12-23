@@ -10,7 +10,7 @@ domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 
 # Quick Toolbar in JavaScript Modern Rich Text Editor
 
-A quick toolbar is a small toolbar that pops up next to the content the user is working on, such as selected text, a link, an image or a table. It shows the tools for that content without moving to the main toolbar. Configure it with `quickToolbarSettings`.
+A quick toolbar is a small toolbar that pops up next to the content the user is working on, such as selected text, a link, an image or a table. It shows the tools for that content without moving to the main toolbar. Configure it with [`quickToolbarSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/quicktoolbarsettings).
 
 N> The samples on this page assume the package, a theme and a host element are set up. See [Prerequisites](./editor-configuration/basic-setup#prerequisites).
 
@@ -23,7 +23,7 @@ N> The samples on this page assume the package, a theme and a host element are s
 | `table` | `['Row', 'Column', `&#124;`, 'CellBackgroundColor', 'Align', 'VerticalAlign', 'Styles', `&#124;`, 'Remove']` |
 | `video` | `['Caption', `&#124;`, 'Align', 'Display', 'WrapText', `&#124;`, 'Dimension', 'Replace', 'PlaybackSettings', `&#124;`, 'Remove']` |
 | `audio` | `['Caption', `&#124;`, 'Align', 'Display', 'WrapText', `&#124;`, 'Replace', 'PlaybackSettings', `&#124;`, 'Remove']` |
-| `enableAppendToBody` | `false` |
+| [`enableAppendToBody`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/quicktoolbarsettings#enableappendtobody) | `false` |
 
 ## Enable or disable the quick toolbar
 

@@ -16,7 +16,7 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 ## Default keyboard shortcuts
 
-| Action (`keyBindings` key) | Default | Description |
+| Action ([`keyBindings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#keybindings) key) | Default | Description |
 | --- | --- | --- |
 | `toolbar-focus` | Alt + F10 | Moves focus to the toolbar |
 | `undo` | Ctrl + Z | Undo |

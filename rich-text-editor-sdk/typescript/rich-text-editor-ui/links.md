@@ -40,7 +40,7 @@ When the cursor is in a link, the link quick toolbar appears with these items:
 | `Edit` | Opens the link dialog |
 | `Remove` | Removes the link and keeps its text |
 
-To change the items, set `quickToolbarSettings.link`.
+To change the items, set [`quickToolbarSettings.link`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/quicktoolbarsettings#link).
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}
@@ -55,15 +55,15 @@ To change the items, set `quickToolbarSettings.link`.
 
 ## Configure link settings
 
-Use `linkSettings` to control how links are created, which target they open in and which protocols are accepted.
+Use [`linkSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/linksettings) to control how links are created, which target they open in and which protocols are accepted.
 
 | Property | Default | Description |
 | --- | --- | --- |
-| `linkOnPaste` | `true` | Pasting a URL over selected text turns the text into a link |
-| `defaultTarget` | `'_blank'` | Target of new links: `''`, `'_self'`, `'_blank'`, `'_parent'` or `'_top'` |
-| `autoPrependProtocol` | `true` | Adds a protocol to addresses that don't have one, such as `example.com` |
-| `defaultProtocol` | `'https'` | The protocol added by `autoPrependProtocol` |
-| `allowedProtocols` | `['http', 'https', 'mailto', 'tel']` | Protocols the editor accepts. Addresses with other protocols are rejected |
+| [`linkOnPaste`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/linksettings#linkonpaste) | `true` | Pasting a URL over selected text turns the text into a link |
+| [`defaultTarget`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/linksettings#defaulttarget) | `'_blank'` | Target of new links: `''`, `'_self'`, `'_blank'`, `'_parent'` or `'_top'` |
+| [`autoPrependProtocol`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/linksettings#autoprependprotocol) | `true` | Adds a protocol to addresses that don't have one, such as `example.com` |
+| [`defaultProtocol`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/linksettings#defaultprotocol) | `'https'` | The protocol added by `autoPrependProtocol` |
+| [`allowedProtocols`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/linksettings#allowedprotocols) | `['http', 'https', 'mailto', 'tel']` | Protocols the editor accepts. Addresses with other protocols are rejected |
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}

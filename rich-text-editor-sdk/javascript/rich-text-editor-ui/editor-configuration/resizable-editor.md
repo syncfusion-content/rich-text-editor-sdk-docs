@@ -63,9 +63,9 @@ Use `minWidth`, `maxWidth`, `minHeight` and `maxHeight` to limit how far the edi
 
 | Event | Raised | Arguments |
 | --- | --- | --- |
-| `resizeStart` | When the user starts resizing. Set `args.cancel` to `true` to stop the resize | `element`, `width`, `height`, `cancel` |
-| `resizing` | Continuously while the user drags | `element`, `width`, `height`, `originalWidth`, `originalHeight` |
-| `resizeStop` | After the user finishes resizing | `element`, `width`, `height`, `originalWidth`, `originalHeight` |
+| [`resizeStart`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#resizestart) | When the user starts resizing. Set `args.cancel` to `true` to stop the resize | `element`, `width`, `height`, `cancel` |
+| [`resizing`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#resizing) | Continuously while the user drags | `element`, `width`, `height`, `originalWidth`, `originalHeight` |
+| [`resizeStop`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#resizestop) | After the user finishes resizing | `element`, `width`, `height`, `originalWidth`, `originalHeight` |
 
 `width` and `height` are the current size in pixels; `originalWidth` and `originalHeight` are the size when the resize started.
 

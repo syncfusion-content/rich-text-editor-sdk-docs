@@ -28,7 +28,7 @@ editor.appendTo('#editor');
 
 By default, `quickToolbarSettings.link` is set to `['Open', 'Copy', 'Edit', 'Remove']`. To disable the Link Quick Toolbar without disabling the rest of the quick toolbar system, set `link: []` or `link: null` — the toolbar is only instantiated when `link` is a non-empty array.
 
-> See [Quick Toolbar](../quick-toolbar) for the parent `quickToolbarSettings` shape, the `enable` master switch, and `enableAppendToBody` for clipping inside narrow containers.
+> See [Quick Toolbar](../quick-toolbar) for the parent [`quickToolbarSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/quicktoolbarsettings) shape, the `enable` master switch, and [`enableAppendToBody`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/quicktoolbarsettings#enableappendtobody) for clipping inside narrow containers.
 
 ---
 
@@ -45,7 +45,7 @@ The Link Quick Toolbar accepts the `LinkQuickToolbarItem` union, which narrows t
 | `Edit` | Opens the Insert-Link dialog pre-filled with the link's current `href`, `text`, `title`, and `target` attributes. |
 | `Remove` | Unlinks the selection — removes the `<a>` wrapper but keeps the link's text content. |
 |  &#124; | Visual separator used to split action groups inside the popup. |
-| `CustomToolbarItem` | A user-defined item routed through `toolbarSettings.itemClicked`. |
+| `CustomToolbarItem` | A user-defined item routed through [`toolbarSettings.itemClicked`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings#itemclicked). |
 
 ### Default configuration
 
@@ -61,9 +61,9 @@ The order is significant — items render left-to-right in the array order, sepa
 
 The Link Quick Toolbar is **not** rendered until the caret enters an `<a>` element. The toolbar is governed by:
 
-- `quickToolbarSettings.enable` — master switch. When `false`, no quick toolbars (text, link, image, table) are rendered.
+- [`quickToolbarSettings.enable`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/quicktoolbarsettings#enable) — master switch. When `false`, no quick toolbars (text, link, image, table) are rendered.
 - `quickToolbarSettings.link` — the items array. When empty or `null`, the link quick toolbar is not instantiated.
-- `toolbarSettings.enable` — when `false`, the Link Quick Toolbar is also disabled (it requires the main toolbar subsystem to be enabled).
+- [`toolbarSettings.enable`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings#enable) — when `false`, the Link Quick Toolbar is also disabled (it requires the main toolbar subsystem to be enabled).
 
 ```javascript
 var editor = new ej.richtexteditorui.RichTextEditorUI({
@@ -136,6 +136,6 @@ editor.appendTo('#editor');
 ## See also
 
 * [Quick Toolbar](../quick-toolbar) — the parent `quickToolbarSettings` surface and the four built-in sub-arrays (`text`, `image`, `link`, `table`) the Link Quick Toolbar is part of.
-* [Link Settings](settings) — `linkSettings` controls how links are created, normalized, validated, and given a default `target` when the Insert-Link dialog opens over them.
+* [Link Settings](settings) — [`linkSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/linksettings) controls how links are created, normalized, validated, and given a default `target` when the Insert-Link dialog opens over them.
 * [Getting Started](../getting-started) — install the Modern Rich Text Editor and render your first `RichTextEditorUI` instance.
-* [Migration](../migration) — map legacy `RichTextEditor` properties over to `RichTextEditorUI` and the `commands()` builder.
+* [Migration](../migration) — map legacy `RichTextEditor` properties over to `RichTextEditorUI` and the [`commands()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#commands) builder.

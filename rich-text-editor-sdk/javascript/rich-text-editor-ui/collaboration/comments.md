@@ -149,7 +149,7 @@ editor.ui.comment.addThread({ format: 'text', value: 'Please check this figure.'
 
 ## Handle comment events
 
-These events are set inside `commentSettings`.
+These events are set inside [`commentSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#commentsettings).
 
 | Event | Raised | Arguments |
 | --- | --- | --- |
@@ -170,7 +170,7 @@ These events are set inside `commentSettings`.
 
 ## Using comments with collaboration
 
-With [real-time collaboration](./real-time-collaboration), set `comments` to `true` in `collaborationSettings` to share comments with every collaborator. Each user still needs `commentsExtension` and their own `commentSettings.user`.
+With [real-time collaboration](./real-time-collaboration), set `comments` to `true` in [`collaborationSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#collaborationsettings) to share comments with every collaborator. Each user still needs `commentsExtension` and their own `commentSettings.user`.
 
 ```javascript
 var doc = new Y.Doc();

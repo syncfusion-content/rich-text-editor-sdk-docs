@@ -45,7 +45,7 @@ N> Browsers open the print window only in response to a user action. The editor 
 
 ## Cancel printing
 
-Printing runs the `print` command. Cancel it in `beforeCommandExecute`.
+Printing runs the `print` command. Cancel it in [`beforeCommandExecute`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#beforecommandexecute).
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}

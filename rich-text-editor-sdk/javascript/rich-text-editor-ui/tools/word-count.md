@@ -31,7 +31,7 @@ Load `counterExtension` to show the number of words and characters at the bottom
 
 ## Configure the counter
 
-`counterSettings` has a `characters` and a `words` setting. Each takes:
+[`counterSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#countersettings) has a `characters` and a `words` setting. Each takes:
 
 | Field | Default | Description |
 | --- | --- | --- |

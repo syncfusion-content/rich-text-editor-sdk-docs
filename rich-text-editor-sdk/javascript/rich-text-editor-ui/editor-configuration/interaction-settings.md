@@ -10,14 +10,14 @@ domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 
 # Interaction Settings in JavaScript Modern Rich Text Editor
 
-The `interactionSettings` property controls how the editor reacts to typing shortcuts and the Tab key. It changes only editing behavior, not the saved content format.
+The [`interactionSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#interactionsettings) property controls how the editor reacts to typing shortcuts and the Tab key. It changes only editing behavior, not the saved content format.
 
 N> The samples on this page assume the package, a theme and a host element are set up. See [Prerequisites](./basic-setup#prerequisites).
 
 | Property | Default | Description |
 | --- | --- | --- |
-| `enableAutoFormat` | `true` | Turns Markdown-style typing shortcuts into formatting |
-| `enableTabKeyIndent` | `true` | Uses the Tab key for indentation inside the editor |
+| [`enableAutoFormat`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/interactionsettings#enableautoformat) | `true` | Turns Markdown-style typing shortcuts into formatting |
+| [`enableTabKeyIndent`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/interactionsettings#enabletabkeyindent) | `true` | Uses the Tab key for indentation inside the editor |
 
 ## Turn auto-format on or off
 
@@ -49,7 +49,7 @@ With `enableTabKeyIndent` on, pressing Tab inside a paragraph inserts indentatio
 
 {% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/javascript/richtexteditor-ui/interaction-settings-use-tab-key-indent-content" %}
 
-N> Tab at the start of a list item still nests the item when `enableTabKeyIndent` is `false`, because list indentation uses the `indents` and `outdents` keyboard shortcuts. To change that, set `keyBindings`.
+N> Tab at the start of a list item still nests the item when `enableTabKeyIndent` is `false`, because list indentation uses the `indents` and `outdents` keyboard shortcuts. To change that, set [`keyBindings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#keybindings).
 
 ## Change interaction settings at runtime
 

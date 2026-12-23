@@ -16,7 +16,7 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 ## Add a custom toolbar item
 
-Add an object to `toolbarSettings.items` with an `actionId` and the usual toolbar item fields, such as `tooltipText`, `prefixIcon` or `text`.
+Add an object to [`toolbarSettings.items`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings#items) with an `actionId` and the usual toolbar item fields, such as `tooltipText`, `prefixIcon` or `text`.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
@@ -31,7 +31,7 @@ Add an object to `toolbarSettings.items` with an `actionId` and the usual toolba
 
 ## Handle custom toolbar item clicks
 
-The `toolbarSettings.itemClicked` event fires when the user clicks any toolbar item. Check the item's `id` to run your action. The editor gives a custom item the `actionId` as its `id` when you don't set one.
+The [`toolbarSettings.itemClicked`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings#itemclicked) event fires when the user clicks any toolbar item. Check the item's `id` to run your action. The editor gives a custom item the `actionId` as its `id` when you don't set one.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
@@ -44,7 +44,7 @@ The `toolbarSettings.itemClicked` event fires when the user clicks any toolbar i
 
 {% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/javascript/richtexteditor-ui/custom-toolbar-items-handle-custom-toolbar-item" %}
 
-N> `itemClicked` reports the click; it cannot cancel built-in items. To stop a built-in action, cancel its command in `beforeCommandExecute`.
+N> `itemClicked` reports the click; it cannot cancel built-in items. To stop a built-in action, cancel its command in [`beforeCommandExecute`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#beforecommandexecute).
 
 ## Add custom items to quick toolbars
 

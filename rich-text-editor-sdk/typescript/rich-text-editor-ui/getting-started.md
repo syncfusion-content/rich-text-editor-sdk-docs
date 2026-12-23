@@ -20,7 +20,7 @@ The TypeScript Modern Rich Text Editor is a WYSIWYG control for creating, editin
 
 This guide uses Vite as the bundler and development server. For more information about Vite, see the [Vite documentation](https://vite.dev).
 
-N> This guide applies to version `36.1.1` and later of `@syncfusion/ej2-richtexteditor-ui`. Earlier versions do not support the `extensions` property used in this guide.
+N> This guide applies to version `36.1.1` and later of `@syncfusion/ej2-richtexteditor-ui`. Earlier versions do not support the [`extensions`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#extensions) property used in this guide.
 
 ## Create a TypeScript application
 

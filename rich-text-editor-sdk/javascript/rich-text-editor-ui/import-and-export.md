@@ -25,7 +25,7 @@ The `Import` and `Export` items show all formats in one dropdown each.
 
 ## Add import and export toolbar items
 
-Load `importExportExtension`, set the service URL of each conversion in `importExportSettings`, and add the `Import` and `Export` toolbar items. Word import and Word and PDF export need a server that converts the content, so the following sample uses placeholder URLs; replace them with your service endpoints.
+Load `importExportExtension`, set the service URL of each conversion in [`importExportSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#importexportsettings), and add the `Import` and `Export` toolbar items. Word import and Word and PDF export need a server that converts the content, so the following sample uses placeholder URLs; replace them with your service endpoints.
 
 ```javascript
 var editor = new ej.richtexteditorui.RichTextEditorUI({
@@ -97,7 +97,7 @@ editor.ui.importExport.exportMarkdown();
 
 ## Add authentication headers to import and export requests
 
-`wordImporting` fires while the Word file uploads; set `args.cancel` to `true` to stop it. `documentExporting` fires before the export request is sent; add headers with `args.currentRequest` and form fields with `args.customFormData`.
+[`wordImporting`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#wordimporting) fires while the Word file uploads; set `args.cancel` to `true` to stop it. [`documentExporting`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#documentexporting) fires before the export request is sent; add headers with `args.currentRequest` and form fields with `args.customFormData`.
 
 ```javascript
 var editor = new ej.richtexteditorui.RichTextEditorUI({
@@ -115,7 +115,7 @@ editor.appendTo('#editor');
 
 ## Cancel or change an import or export
 
-Every import and export runs a command: `importWord`, `importHtml`, `importMarkdown`, `exportWord`, `exportPdf`, `exportHtml` or `exportMarkdown`. In `beforeCommandExecute` you can cancel it, or change the exported `html` (or `markdown`) and `fileName` in `args.value`.
+Every import and export runs a command: `importWord`, `importHtml`, `importMarkdown`, `exportWord`, `exportPdf`, `exportHtml` or `exportMarkdown`. In [`beforeCommandExecute`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#beforecommandexecute) you can cancel it, or change the exported `html` (or `markdown`) and `fileName` in `args.value`.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}

@@ -11,7 +11,7 @@ appliesto: UI Component Suite, Rich Text Editor SDK
 
 # Toolbar Types in JavaScript Modern Rich Text Editor
 
-The main toolbar is the primary interaction surface for formatting commands, and its layout and contents are fully configurable through `toolbarSettings`.
+The main toolbar is the primary interaction surface for formatting commands, and its layout and contents are fully configurable through [`toolbarSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings).
 
 ## Items & Types
 

@@ -89,7 +89,7 @@ editor.appendTo('#editor');
 
 ## Secure image upload with authentication
 
-You can add additional data with the image uploaded from the JavaScript Modern Rich Text Editor on the client side, which can even be received on the server side. By using the `fileUploading` event and its arguments you can access the current request and set the request header within this event. On the server side, you can fetch the custom headers by accessing the form collection from the current request, which retrieves the values sent using the POST method.
+You can add additional data with the image uploaded from the JavaScript Modern Rich Text Editor on the client side, which can even be received on the server side. By using the [`fileUploading`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#fileuploading) event and its arguments you can access the current request and set the request header within this event. On the server side, you can fetch the custom headers by accessing the form collection from the current request, which retrieves the values sent using the POST method.
 
 ### Client-Side Configuration
 
