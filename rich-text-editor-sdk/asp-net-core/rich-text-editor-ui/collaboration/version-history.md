@@ -114,7 +114,7 @@ editor.ui.versionHistory.getVersions({ limit: 10, namedOnly: true }).then(functi
 
 ## Handle version history events
 
-These events are set inside [VersionHistorySettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIVersionHistorySettingsBuilder.html).
+These events are set inside [VersionHistorySettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIVersionHistorySettings.html).
 
 | Event | Raised | Arguments |
 | --- | --- | --- |

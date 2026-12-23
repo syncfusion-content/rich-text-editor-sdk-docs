@@ -96,10 +96,10 @@ The following extensions are not part of either preset. Add them to `Extensions`
 
 | Extension | Feature | Settings property |
 | --- | --- | --- |
-| `EditorExtension.Comments` | Comments and comment threads | [CommentSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUICommentSettingsBuilder.html) |
-| `EditorExtension.TrackChanges` | Track changes with accept and reject | [TrackChangesSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUITrackChangesSettingsBuilder.html) |
-| `EditorExtension.VersionHistory` | Saved versions with view and restore | [VersionHistorySettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIVersionHistorySettingsBuilder.html) |
-| `EditorExtension.Collaboration` | Real-time collaboration with Yjs | [CollaborationSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUICollaborationSettingsBuilder.html) |
+| `EditorExtension.Comments` | Comments and comment threads | [CommentSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUICommentSettings.html) |
+| `EditorExtension.TrackChanges` | Track changes with accept and reject | [TrackChangesSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUITrackChangesSettings.html) |
+| `EditorExtension.VersionHistory` | Saved versions with view and restore | [VersionHistorySettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIVersionHistorySettings.html) |
+| `EditorExtension.Collaboration` | Real-time collaboration with Yjs | [CollaborationSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUICollaborationSettings.html) |
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}
@@ -172,7 +172,7 @@ An editor initializes only the features of the extensions it loads. To keep the 
 | --- | --- |
 | A toolbar, quick toolbar or slash command item doesn't appear | Its extension is not loaded. Check the browser console for the warning that names the extension, and add it to `Extensions` |
 | A command from `commands()` or a feature API does nothing | The extension that owns the command is not loaded. Load it |
-| A feature's settings, such as [TableSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUITableSettingsBuilder.html), have no effect | Settings are used only when their extension is loaded |
+| A feature's settings, such as [TableSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUITableSettings.html), have no effect | Settings are used only when their extension is loaded |
 | The console warns that `Extensions` is empty and `EditorExtension.Basic` is not loaded | No extensions are loaded and the default preset is not available. Set `Extensions` to `EditorExtension.Basic`, a preset or the extensions you need |
 
 ## See also
