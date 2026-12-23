@@ -76,9 +76,10 @@ Set `TableSettings.ShowRowNumbers` to `true` to display row numbers in newly ins
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
-@Html.EJS().RichTextEditorUI("editor")
-    .TableSettings(e => e.ShowRowNumbers(true))
-    .Render()
+{% include code-snippet/rich-text-editor-sdk/asp-net-mvc/richtexteditor-ui/table-show-row-numbers/razor %}
+{% endhighlight %}
+{% highlight c# tabtitle="Controller.cs" %}
+{% include code-snippet/rich-text-editor-sdk/asp-net-mvc/richtexteditor-ui/table-show-row-numbers/controller.cs %}
 {% endhighlight %}
 {% endtabs %}
 
@@ -95,10 +96,10 @@ Configure `TableSettings.FreezeRowMode` to control freeze-row behavior. The defa
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
-@Html.EJS().RichTextEditorUI("editor")
-    .Height("400px")
-    .TableSettings(e => e.FreezeRowMode("pushOff"))
-    .Render()
+{% include code-snippet/rich-text-editor-sdk/asp-net-mvc/richtexteditor-ui/table-freeze-row-mode/razor %}
+{% endhighlight %}
+{% highlight c# tabtitle="Controller.cs" %}
+{% include code-snippet/rich-text-editor-sdk/asp-net-mvc/richtexteditor-ui/table-freeze-row-mode/controller.cs %}
 {% endhighlight %}
 {% endtabs %}
 
