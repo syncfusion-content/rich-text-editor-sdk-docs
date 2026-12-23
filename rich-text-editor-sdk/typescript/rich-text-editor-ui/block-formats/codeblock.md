@@ -15,7 +15,7 @@ A code block inserts a `<pre>` element at the current selection and tags it with
 
 ## Commands support
 
-The `codeBlock` command accepts a `CodeBlockCommand` payload (`{ language: string }`). The `language` value is the language identifier applied to the block — common values include `"javascript"`, `"typescript"`, `"html"`, `"css"`, `"python"`, and `"plaintext"`. An empty string applies a plain code block with no specific language annotation.
+The `codeBlock` command accepts a [`CodeBlockCommand`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/codeblockcommandbuilder) payload (`{ language: string }`). The `language` value is the language identifier applied to the block — common values include `"javascript"`, `"typescript"`, `"html"`, `"css"`, `"python"`, and `"plaintext"`. An empty string applies a plain code block with no specific language annotation.
 
 | Command | Payload | Toolbar item | Keyboard shortcut |
 | --- | --- | --- | --- |
