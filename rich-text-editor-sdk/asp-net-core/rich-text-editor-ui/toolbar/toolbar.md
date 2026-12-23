@@ -10,7 +10,7 @@ domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 
 # Toolbar in ASP.NET Core Modern Rich Text Editor
 
-The toolbar gives users access to the editor's formatting and insert tools. Configure it with the `ToolbarSettings` property.
+The toolbar gives users access to the editor's formatting and insert tools. Configure it with the [ToolbarSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIToolbarSettings.html) property.
 
 N> The samples on this page assume the package, a theme and the component are set up. See [Prerequisites](../editor-configuration/basic-setup#prerequisites).
 
@@ -20,8 +20,8 @@ N> The samples on this page assume the package, a theme and the component are se
 | `Items` | Basic preset items | The items shown in the toolbar, in order |
 | `Type` | `'Auto'` | How items that don't fit are shown. See [Toolbar types](./toolbar-types) |
 | `Position` | `'Top'` | Places the toolbar at the `'Top'` or `'Bottom'` of the editor |
-| `EnableFloating` | `true` | Keeps the toolbar visible while the page scrolls |
-| `FloatingOffset` | `0` | Distance in pixels from the top of the viewport for the floating toolbar |
+| [EnableFloating](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIToolbarSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIToolbarSettings_EnableFloating) | `true` | Keeps the toolbar visible while the page scrolls |
+| [FloatingOffset](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIToolbarSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIToolbarSettings_FloatingOffset) | `0` | Distance in pixels from the top of the viewport for the floating toolbar |
 
 ## Configure toolbar items
 
@@ -53,7 +53,7 @@ new string[] { "Undo", "Redo", "|", "Bold", "Italic", "Underline", "Strikethroug
 | --- | --- |
 | History | `Undo`, `Redo` |
 | Text styles | `Bold`, `Italic`, `Underline`, `Strikethrough`, `Subscript`, `Superscript`, `InlineCode`, `UpperCase`, `LowerCase` |
-| Fonts and colors | `FontName`, `FontSize`, `FontColor`, `BackgroundColor`, `LineHeight` |
+| Fonts and colors | `FontName`, [FontSize](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_FontSize), [FontColor](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_FontColor), [BackgroundColor](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_BackgroundColor), [LineHeight](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_LineHeight) |
 | Formatting tools | `ClearFormat`, `FormatPainter` |
 | Block formats | `Formats`, `Paragraph`, `Heading 1`, `Heading 2`, `Heading 3`, `Heading 4`, `Quote`, `CodeBlock`, `Collapsible`, `HorizontalLine` |
 | Callouts | `Callout`, `CalloutInfo`, `CalloutSuccess`, `CalloutWarning`, `CalloutError`, `CalloutNote` |

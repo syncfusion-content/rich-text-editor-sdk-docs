@@ -53,7 +53,7 @@ The `BulletFormatList` dropdown offers Disc, Circle and Square.
 
 ## Customize list style items
 
-Use `listSettings.numberFormatListItems` and `listSettings.bulletFormatListItems` to choose the styles in each dropdown. Each item has an `id`, the `text` shown, the `command` (`'setListStyle'`) and the CSS `listType`.
+Use [`listSettings.numberFormatListItems`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/listsettings#numberformatlistitems) and [`listSettings.bulletFormatListItems`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/listsettings#bulletformatlistitems) to choose the styles in each dropdown. Each item has an `id`, the `text` shown, the `command` (`'setListStyle'`) and the CSS `listType`.
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}

@@ -51,7 +51,7 @@ The `BulletFormatList` dropdown offers Disc, Circle and Square.
 
 ## Customize list style items
 
-Use `ListSettings.NumberFormatListItems` and `ListSettings.BulletFormatListItems` to choose the styles in each dropdown. Each item has an `id`, the `text` shown, the `command` (`'setListStyle'`) and the CSS `listType`.
+Use [`ListSettings.NumberFormatListItems`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIListSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIListSettings_NumberFormatListItems) and [`ListSettings.BulletFormatListItems`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIListSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIListSettings_BulletFormatListItems) to choose the styles in each dropdown. Each item has an `id`, the `text` shown, the `command` (`'setListStyle'`) and the CSS `listType`.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
@@ -77,7 +77,7 @@ A checklist shows a checkbox before each item. Users click a checkbox to mark th
 
 ### Change the checklist marker style
 
-`ListSettings.ChecklistType` sets the checkbox shape: `'Square'` (default) or `'Circle'`.
+[`ListSettings.ChecklistType`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIListSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIListSettings_ChecklistType) sets the checkbox shape: `'Square'` (default) or `'Circle'`.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}

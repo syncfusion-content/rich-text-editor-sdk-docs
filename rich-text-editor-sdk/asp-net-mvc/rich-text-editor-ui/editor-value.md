@@ -16,7 +16,7 @@ N> The samples on this page assume the package, a theme and the component are se
 
 ## Choose a value format
 
-The `ValueFormat` property sets the format of the `Value` property and of the `value` field in the `Change` event. The default format is `json`.
+The [`ValueFormat`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_ValueFormat) property sets the format of the [`Value`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Value) property and of the `value` field in the [`Change`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Change) event. The default format is `json`.
 
 | `ValueFormat` | Type of `Value` | Requirement |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ Set `ValueFormat` to `'html'` to load and save content as an HTML string. The fo
 
 ### Load content as Markdown
 
-Load `EditorExtension.Markdown` before you set `ValueFormat` to `markdown`. When you set the `Extensions` property, list every extension you need: the example adds `EditorExtension.Basic` so the default formatting tools stay available.
+Load `EditorExtension.Markdown` before you set `ValueFormat` to `markdown`. When you set the [`Extensions`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Extensions) property, list every extension you need: the example adds `EditorExtension.Basic` so the default formatting tools stay available.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
@@ -109,7 +109,7 @@ console.log(editor.value);
 
 ## Show placeholder text
 
-Use the `Placeholder` property to show hint text while the editor is empty. The text disappears when the user starts typing.
+Use the [`Placeholder`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Placeholder) property to show hint text while the editor is empty. The text disappears when the user starts typing.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
@@ -122,7 +122,7 @@ Use the `Placeholder` property to show hint text while the editor is empty. The 
 
 ## Detect content changes with the change event
 
-The `Change` event fires after the user stops editing for the time set in `SaveInterval`. The default interval is `10000` milliseconds. Each new edit restarts the timer, so a burst of typing raises one event. When the editor loses focus, pending changes are raised at once.
+The `Change` event fires after the user stops editing for the time set in [`SaveInterval`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_SaveInterval). The default interval is `10000` milliseconds. Each new edit restarts the timer, so a burst of typing raises one event. When the editor loses focus, pending changes are raised at once.
 
 | Argument | Description |
 | --- | --- |
@@ -144,7 +144,7 @@ N> A `SaveInterval` of zero, a negative number or `null` falls back to `10000` m
 
 ## Track selection changes with the selectionChanged event
 
-The `SelectionChanged` event fires every time the selection moves, including caret moves that do not change the content. It also fires in read-only mode.
+The [`SelectionChanged`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_SelectionChanged) event fires every time the selection moves, including caret moves that do not change the content. It also fires in read-only mode.
 
 | Argument | Description |
 | --- | --- |
@@ -165,7 +165,7 @@ The `SelectionChanged` event fires every time the selection moves, including car
 
 ## Submit editor content with an HTML form
 
-Set `EnableFormSupport` to `true` to submit the editor content with a native HTML form. The editor then adds a hidden `<textarea>` that holds the content and updates it with every `Change` event. Clicking a submit button moves focus out of the editor, so pending changes are written before the form is sent.
+Set [`EnableFormSupport`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_EnableFormSupport) to `true` to submit the editor content with a native HTML form. The editor then adds a hidden `<textarea>` that holds the content and updates it with every `Change` event. Clicking a submit button moves focus out of the editor, so pending changes are written before the form is sent.
 
 The textarea takes its `name` from `HtmlAttributes.name`, then from the `name` attribute of the host element, then from the host element's `id`. In JSON format, the textarea holds the document as a JSON string.
 
@@ -192,7 +192,7 @@ document.getElementById('resetContent').addEventListener('click', function () {
 
 ## Keep content across page reloads
 
-Set `EnablePersistence` to `true` to save the editor content in the browser's local storage and restore it when the page reloads. Give each editor host element a unique `id`.
+Set [`EnablePersistence`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_EnablePersistence) to `true` to save the editor content in the browser's local storage and restore it when the page reloads. Give each editor host element a unique `id`.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}

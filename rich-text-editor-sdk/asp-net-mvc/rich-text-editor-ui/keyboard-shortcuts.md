@@ -16,7 +16,7 @@ N> The samples on this page assume the package, a theme and the component are se
 
 ## Default keyboard shortcuts
 
-| Action (`KeyBindings` key) | Default | Description |
+| Action ([`KeyBindings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_KeyBindings) key) | Default | Description |
 | --- | --- | --- |
 | `toolbar-focus` | Alt + F10 | Moves focus to the toolbar |
 | `undo` | Ctrl + Z | Undo |

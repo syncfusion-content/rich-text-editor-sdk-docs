@@ -31,7 +31,7 @@ The default list contains Default, 1, 1.15, 1.5, 2, 2.5 and 3. A number is a mul
 
 ## Customize line height items
 
-Use the `LineHeight` property to replace the values in the dropdown. The following sample offers named values such as **Single**, **Relaxed** and **Double**.
+Use the [`LineHeight`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_LineHeight) property to replace the values in the dropdown. The following sample offers named values such as **Single**, **Relaxed** and **Double**.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}

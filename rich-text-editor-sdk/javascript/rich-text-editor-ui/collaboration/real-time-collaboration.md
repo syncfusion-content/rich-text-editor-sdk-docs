@@ -16,7 +16,7 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 ## Set up real-time collaboration with Yjs
 
-Install `yjs` and a provider, then pass the Yjs module and a shared XML fragment to `collaborationSettings`. Supported Yjs versions are `13.5.38` and later 13.x releases; Yjs 14 is not supported. The provider also needs a matching server, such as a `y-websocket` server; see your provider's documentation to run one.
+Install `yjs` and a provider, then pass the Yjs module and a shared XML fragment to [`collaborationSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#collaborationsettings). Supported Yjs versions are `13.5.38` and later 13.x releases; Yjs 14 is not supported. The provider also needs a matching server, such as a `y-websocket` server; see your provider's documentation to run one.
 
 ```bash
 npm install yjs y-websocket

@@ -20,7 +20,7 @@ The editor stores content as a structured document. Only the nodes, marks and at
 
 ## Restrict link protocols
 
-`linkSettings.allowedProtocols` lists the protocols accepted for links. The default is `['http', 'https', 'mailto', 'tel']`, so links such as `javascript:` are rejected.
+[`linkSettings.allowedProtocols`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/linksettings#allowedprotocols) lists the protocols accepted for links. The default is `['http', 'https', 'mailto', 'tel']`, so links such as `javascript:` are rejected.
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}
@@ -52,7 +52,7 @@ Video and audio links are checked by the editor before they can be inserted.
 
 ## Control file uploads
 
-Limit the files users can insert with `allowedTypes` and `maxFileSize` in `imageSettings`, `videoSettings` and `audioSettings`. Check the type and size again on your upload endpoint, and use `fileUploading` to send an authentication token. See [File upload events](./media/file-upload-events).
+Limit the files users can insert with [`allowedTypes`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/imagesettings#allowedtypes) and [`maxFileSize`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/imagesettings#maxfilesize) in [`imageSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/imagesettings), [`videoSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#videosettings) and [`audioSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#audiosettings). Check the type and size again on your upload endpoint, and use [`fileUploading`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#fileuploading) to send an authentication token. See [File upload events](./media/file-upload-events).
 
 ## Protect AI service keys
 

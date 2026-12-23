@@ -10,7 +10,7 @@ domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 
 # Dialogs in ASP.NET Core Modern Rich Text Editor
 
-The editor opens dialogs for links, images, video, audio, tables, find and replace, and paste options. `DialogSettings` controls where they appear and how they behave.
+The editor opens dialogs for links, images, video, audio, tables, find and replace, and paste options. [DialogSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIDialogSettings.html) controls where they appear and how they behave.
 
 N> The samples on this page assume the package, a theme and the component are set up. See [Prerequisites](./editor-configuration/basic-setup#prerequisites).
 
@@ -37,7 +37,7 @@ A selector that doesn't match an element falls back to the editor.
 
 ## Prevent a dialog from opening or closing
 
-`BeforeDialogOpen` and `BeforeDialogClose` fire before a dialog opens or closes. `args.source` names the feature, such as `Link`, `Image` or `Table`. Set `args.cancel` to `true` to stop the action.
+[BeforeDialogOpen](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_BeforeDialogOpen) and [BeforeDialogClose](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_BeforeDialogClose) fire before a dialog opens or closes. `args.source` names the feature, such as `Link`, `Image` or `Table`. Set `args.cancel` to `true` to stop the action.
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}

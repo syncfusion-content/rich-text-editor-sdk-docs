@@ -139,8 +139,8 @@ Use the AI Assist events to check prompts before they are sent, handle failed re
 
 | Event | Raised | Arguments |
 | --- | --- | --- |
-| `BeforeAIPromptSend` | Before a prompt is sent. Set `cancel` to `true` to stop it | `prompt`, `context`, `skill`, `connectors`, `quickAction`, `cancel` |
-| `AiResponseError` | When a response fails | `messageId`, `prompt`, `error`, `code` |
+| [BeforeAIPromptSend](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_BeforeAIPromptSend) | Before a prompt is sent. Set `cancel` to `true` to stop it | `prompt`, `context`, `skill`, `connectors`, `quickAction`, `cancel` |
+| [AiResponseError](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_AiResponseError) | When a response fails | `messageId`, `prompt`, `error`, `code` |
 | `BeforeCommandExecute` with `command` `'insertAIContent'` | Before a response is inserted. Set `cancel` to `true` to stop it | `command`, `value` (`content`, `mode` (`'Insert'` or `'Replace'`) and `messageId`), `cancel` |
 
 ```cshtml

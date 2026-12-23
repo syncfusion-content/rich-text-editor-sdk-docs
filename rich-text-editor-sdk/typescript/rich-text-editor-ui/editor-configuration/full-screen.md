@@ -33,7 +33,7 @@ Clicking the item enters full screen; clicking it again, or pressing Esc, leaves
 
 ## Choose a full-screen layout
 
-`fullScreenMode` sets the layout of the editor in full screen.
+[`fullScreenMode`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#fullscreenmode) sets the layout of the editor in full screen.
 
 | Value | Layout |
 | --- | --- |
@@ -88,7 +88,7 @@ Press Ctrl + Shift + F (Cmd + Shift + F on macOS) to enter full screen and Esc t
 
 ## Prevent the editor from entering full screen
 
-Entering and leaving full screen run the `enterFullScreen` and `exitFullScreen` commands. Cancel them in `beforeCommandExecute`.
+Entering and leaving full screen run the `enterFullScreen` and `exitFullScreen` commands. Cancel them in [`beforeCommandExecute`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#beforecommandexecute).
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}

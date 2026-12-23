@@ -23,7 +23,7 @@ Callouts highlight a block of text with a status indicator. The Modern Rich Text
 | Error | `Error` |
 | Note | `Note` |
 
-All five variants funnel through the same `callout` command with a `CalloutCommand` payload (`{ callout: 'info' | 'success' | 'warning' | 'error' | 'note' }`).
+All five variants funnel through the same `callout` command with a [`CalloutCommand`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/calloutcommandbuilder) payload (`{ callout: 'info' | 'success' | 'warning' | 'error' | 'note' }`).
 
 ## Configuring callouts
 
