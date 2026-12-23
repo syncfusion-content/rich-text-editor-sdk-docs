@@ -1,7 +1,7 @@
 ---
 layout: post
 title: AI Assist in React Modern Rich Text Editor | Syncfusion
-description: Learn how to use AI chat, quick actions, prompt suggestions, skills, connectors, conversation history and file uploads in the React Modern Rich Text Editor, and connect it to your AI provider.
+description: Use AI chat, quick actions, prompt suggestions, skills, connectors and history in the React Modern Rich Text Editor, and connect an AI provider.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor
 documentation: ug
@@ -171,7 +171,7 @@ The `context` property decides which editor content is sent with a prompt.
 
 When you select text, the selection appears as a quote above the prompt box, so you can see what will be sent. Quick actions with `'Selection'` context are disabled in the menu until you select text. The menu checks the selection each time it opens.
 
-For `executeAIPrompt`, the default context is `'Auto'`. See [Send prompts programmatically](#send-prompts-programmatically).
+For `executeAIPrompt`, the default context is `'Auto'`.
 
 Use `beforeAIPromptSend` to change or remove the content that is sent. See [Handle AI Assist events](#handle-ai-assist-events).
 
@@ -203,7 +203,7 @@ To hide the suggestions, set `promptSuggestions` to an empty array, `[]`.
 
 {% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-prompt-suggestions" %}
 
-The default suggestions are localized. To change them, see [Localization](#localization).
+The default suggestions are localized.
 
 ## Model configuration
 
@@ -283,7 +283,7 @@ A custom connector is described by these properties. They are the details the co
 | Property | Required | Description |
 | --- | --- | --- |
 | `name` | Yes | Name of the connector |
-| `serverUrl` | Yes | Address of the remote MCP server. The server can use Streamable HTTP or SSE |
+| `serverUrl` | Yes | Address of the remote MCP server. The server can use HTTP streaming or SSE |
 | `authorization` | No | Bearer token the server needs to accept requests. Kept in memory only |
 | `description` | No | Short text that explains what the connector does |
 

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: AI Assist in ASP.NET Core Modern Rich Text Editor | Syncfusion
-description: Learn how to use AI chat, quick actions, prompt suggestions, skills, connectors, conversation history and file uploads in the ASP.NET Core Modern Rich Text Editor, and connect it to your AI provider.
+description: Use AI chat, quick actions, prompt suggestions, skills, connectors and history in the ASP.NET Core Modern Rich Text Editor, and connect an AI provider.
 platform: rich-text-editor-sdk
 control: Modern Rich Text Editor
 documentation: ug
@@ -272,7 +272,7 @@ A custom connector is described by these properties. They are the details the co
 | Property | Required | Description |
 | --- | --- | --- |
 | `name` | Yes | Name of the connector |
-| `serverUrl` | Yes | Address of the remote MCP server. The server can use Streamable HTTP or SSE |
+| `serverUrl` | Yes | Address of the remote MCP server. The server can use HTTP streaming or SSE |
 | `authorization` | No | Bearer token the server needs to accept requests. Kept in memory only |
 | `description` | No | Short text that explains what the connector does |
 
