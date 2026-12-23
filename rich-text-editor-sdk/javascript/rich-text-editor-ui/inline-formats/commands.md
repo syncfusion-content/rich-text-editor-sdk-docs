@@ -36,7 +36,7 @@ editor.commands().lowercase().apply();
 
 ## Color commands
 
-Both color commands share the `ColorCommand { color: string }` payload. An empty string removes the corresponding mark from the selection.
+Both color commands share the [`ColorCommand { color: string }`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/colorcommandbuilder) payload. An empty string removes the corresponding mark from the selection.
 
 ### Apply a color
 
