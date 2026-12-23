@@ -86,7 +86,7 @@ Use `deniedTags` to remove elements, and `deniedAttrs` to remove attributes, fro
 
 ## Paste images from external sources
 
-Images in pasted content are kept when they are hosted on the web. Local images, for example from a Word document, are uploaded to `imageSettings.uploadUrl` or stored in the format set by `imageSettings.saveFormat`. The `afterPasteCleanup` event lists the images found and what happened to each.
+Images in pasted content are kept when they are hosted on the web. Local images, for example from a Word document, are uploaded to [`imageSettings.uploadUrl`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/imagesettings#uploadurl) or stored in the format set by [`imageSettings.saveFormat`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/imagesettings#saveformat). The [`afterPasteCleanup`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#afterpastecleanup) event lists the images found and what happened to each.
 
 ## Paste Markdown content
 
@@ -96,8 +96,8 @@ When `markdownExtension` is loaded, Markdown text pasted into the editor is conv
 
 | Event | Raised | Arguments |
 | --- | --- | --- |
-| `beforePasteCleanup` | Before the content is cleaned. Set `args.value` to replace it | `value`, `pasteSource`, `mode` |
-| `afterPasteCleanup` | After the content is cleaned and before it is inserted. Set `args.value` to replace it | `value`, `pasteSource`, `mode`, `images`, `filesData` |
+| [`beforePasteCleanup`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#beforepastecleanup) | Before the content is cleaned. Set `args.value` to replace it | `value`, `pasteSource`, `mode` |
+| [`afterPasteCleanup`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#afterpastecleanup) | After the content is cleaned and before it is inserted. Set `args.value` to replace it | `value`, `pasteSource`, `mode`, `images`, `filesData` |
 
 Both events are raised for HTML pastes. A plain-text paste raises neither.
 

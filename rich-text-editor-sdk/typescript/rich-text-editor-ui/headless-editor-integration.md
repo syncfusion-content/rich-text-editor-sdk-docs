@@ -33,11 +33,11 @@ The Modern Rich Text Editor turns these into features: each built-in extension p
 
 ## How settings reach the Headless Editor
 
-Several editor properties are passed to the Headless Editor when it is created, such as `interactionSettings`, `undoRedoSteps` and `undoRedoTimer`, and the collaboration, comment, track changes and version history settings. Commands you run with `commands()` and from the UI go through the Headless Editor and raise `beforeCommandExecute` and `commandExecuted`.
+Several editor properties are passed to the Headless Editor when it is created, such as [`interactionSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/interactionsettings), [`undoRedoSteps`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#undoredosteps) and [`undoRedoTimer`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#undoredotimer), and the collaboration, comment, track changes and version history settings. Commands you run with [`commands()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#commands) and from the UI go through the Headless Editor and raise [`beforeCommandExecute`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#beforecommandexecute) and [`commandExecuted`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#commandexecuted).
 
 ## Use Headless Editor extensions in the Modern Rich Text Editor
 
-You can list a Headless Editor extension definition in `extensions` next to the built-in extensions. The editor passes it to the Headless Editor unchanged. For extensions you write yourself, prefer `editorDefineExtension()`, which checks the fields; see [Custom extensions](./custom-extensions).
+You can list a Headless Editor extension definition in [`extensions`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#extensions) next to the built-in extensions. The editor passes it to the Headless Editor unchanged. For extensions you write yourself, prefer `editorDefineExtension()`, which checks the fields; see [Custom extensions](./custom-extensions).
 
 ## Choose between the Modern Rich Text Editor and the Headless Editor
 

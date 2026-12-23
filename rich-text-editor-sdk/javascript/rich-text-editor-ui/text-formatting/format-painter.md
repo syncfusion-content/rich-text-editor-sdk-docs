@@ -46,7 +46,7 @@ Double-click **Format Painter** to keep it on (sticky mode). You can then apply 
 
 ## Choose which formats the format painter copies
 
-`formatPainterSettings` sets which marks, blocks and attributes are copied, with `include` and `exclude` lists. The settings are read when the editor is created.
+[`formatPainterSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#formatpaintersettings) sets which marks, blocks and attributes are copied, with `include` and `exclude` lists. The settings are read when the editor is created.
 
 | Field | Description |
 | --- | --- |
@@ -91,8 +91,8 @@ Use the format painter events to track its mode and react when formatting is app
 
 | Event | Raised | Arguments |
 | --- | --- | --- |
-| `formatPainterStateChange` | When the mode changes between `idle`, `once` and `sticky` | `previousMode`, `mode`, `hasCopiedFormat` |
-| `formatPainted` | After the copied formatting is applied | `ranges`, `marks`, `blockApplied`, `mode` |
+| [`formatPainterStateChange`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#formatpainterstatechange) | When the mode changes between `idle`, `once` and `sticky` | `previousMode`, `mode`, `hasCopiedFormat` |
+| [`formatPainted`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#formatpainted) | After the copied formatting is applied | `ranges`, `marks`, `blockApplied`, `mode` |
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}

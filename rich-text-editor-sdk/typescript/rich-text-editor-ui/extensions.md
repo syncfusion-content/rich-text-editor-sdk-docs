@@ -10,7 +10,7 @@ domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 
 # Extensions in TypeScript Modern Rich Text Editor
 
-In the Modern Rich Text Editor, each feature, such as tables, images or the emoji picker, ships as an extension. You choose the features an editor has by listing their extensions in the `extensions` property. Features you don't list are not loaded, and their toolbar and slash command items are not shown.
+In the Modern Rich Text Editor, each feature, such as tables, images or the emoji picker, ships as an extension. You choose the features an editor has by listing their extensions in the [`extensions`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#extensions) property. Features you don't list are not loaded, and their toolbar and slash command items are not shown.
 
 N> The samples on this page assume the package, a theme and a host element are set up. See [Prerequisites](./editor-configuration/basic-setup#prerequisites).
 
@@ -70,7 +70,7 @@ The basic preset contains bold, italic, underline, strikethrough, headings and p
 
 {% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-use-standard-extension-preset" %}
 
-N> A preset loads features, but it does not change the toolbar. Add the items you want with `toolbarSettings.items`.
+N> A preset loads features, but it does not change the toolbar. Add the items you want with [`toolbarSettings.items`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings#items).
 
 ## Combine a preset with individual extensions
 
@@ -94,8 +94,8 @@ When you list extensions without a preset, the editor loads only those extension
 Some features are part of the editor core and load whatever you put in `extensions`:
 
 * Paragraphs and line breaks
-* Undo and redo, configured with `undoRedoSteps` and `undoRedoTimer`
-* Placeholder text, configured with `placeholder`
+* Undo and redo, configured with [`undoRedoSteps`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#undoredosteps) and [`undoRedoTimer`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#undoredotimer)
+* Placeholder text, configured with [`placeholder`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#placeholder)
 * Inline styles kept from loaded or pasted content
 
 ## Load optional extensions
@@ -104,10 +104,10 @@ The following extensions are not part of either preset. Add them to `extensions`
 
 | Extension | Feature | Settings property |
 | --- | --- | --- |
-| `commentsExtension` | Comments and comment threads | `commentSettings` |
-| `trackChangesExtension` | Track changes with accept and reject | `trackChangesSettings` |
-| `versionHistoryExtension` | Saved versions with view and restore | `versionHistorySettings` |
-| `collaborationExtension` | Real-time collaboration with Yjs | `collaborationSettings` |
+| `commentsExtension` | Comments and comment threads | [`commentSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#commentsettings) |
+| `trackChangesExtension` | Track changes with accept and reject | [`trackChangesSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#trackchangessettings) |
+| `versionHistoryExtension` | Saved versions with view and restore | [`versionHistorySettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#versionhistorysettings) |
+| `collaborationExtension` | Real-time collaboration with Yjs | [`collaborationSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#collaborationsettings) |
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}
@@ -181,8 +181,8 @@ An editor initializes only the features of the extensions it loads. To keep the 
 | Problem | Cause and fix |
 | --- | --- |
 | A toolbar, quick toolbar or slash command item doesn't appear | Its extension is not loaded. Check the browser console for the warning that names the extension, and add it to `extensions` |
-| A command from `commands()` or a feature API does nothing | The extension that owns the command is not loaded. Load it |
-| A feature's settings, such as `tableSettings`, have no effect | Settings are used only when their extension is loaded |
+| A command from [`commands()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#commands) or a feature API does nothing | The extension that owns the command is not loaded. Load it |
+| A feature's settings, such as [`tableSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#tablesettings), have no effect | Settings are used only when their extension is loaded |
 | The console warns that `extensions` is empty and `basicExtension` is not loaded | No extensions are loaded and the default preset is not available. Set `extensions` to `basicExtension`, a preset or the extensions you need |
 
 ## See also
