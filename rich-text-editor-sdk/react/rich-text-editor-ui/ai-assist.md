@@ -16,7 +16,7 @@ N> The samples on this page assume the package, a theme and the component are se
 
 ## Connect an AI provider
 
-Set `aiAssistSettings.provider` to a provider from `@syncfusion/ej2-interactive-chat`, such as `OpenAIProvider`, that points to your AI endpoint. Without a provider, prompts fail.
+Set `aiAssistSettings.provider` to a provider, such as `OpenAIProvider`, that points to your AI endpoint. Without a provider, prompts fail.
 
 {% tabs %}
 {% highlight ts tabtitle="App.tsx" %}
