@@ -74,11 +74,13 @@ Row numbers display the row position alongside each table row without modifying 
 
 Set `TableSettings.ShowRowNumbers` to `true` to display row numbers in newly inserted tables. Row numbers are disabled by default.
 
-```razor
+{% tabs %}
+{% highlight razor tabtitle="CSHTML" %}
 @Html.EJS().RichTextEditorUI("editor")
     .TableSettings(e => e.ShowRowNumbers(true))
     .Render()
-```
+{% endhighlight %}
+{% endtabs %}
 
 Changing `TableSettings.ShowRowNumbers` at runtime applies to tables inserted after the change.
 
@@ -91,12 +93,14 @@ Configure `TableSettings.FreezeRowMode` to control freeze-row behavior. The defa
 * **pushOff** keeps designated header rows visible during scrolling. The next header row pushes the previous header away, and the frozen header moves out of view when the table ends.
 * **none** disables freeze-row behavior.
 
-```razor
+{% tabs %}
+{% highlight razor tabtitle="CSHTML" %}
 @Html.EJS().RichTextEditorUI("editor")
     .Height("400px")
     .TableSettings(e => e.FreezeRowMode("pushOff"))
     .Render()
-```
+{% endhighlight %}
+{% endtabs %}
 
 > Freeze Row works when the editor has a fixed height and an internally scrollable content area. It does not activate when the editor expands with its content, such as with `Height` set to `auto` or `100%` in an unconstrained layout. The `FreezeRowMode` setting is applied during editor initialization.
 
