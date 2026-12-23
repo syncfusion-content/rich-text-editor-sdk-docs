@@ -16,7 +16,7 @@ N> The samples on this page assume the package, a theme and the component are se
 
 ## Connect an AI provider
 
-Set `aiAssistSettings.provider` to a provider, such as `OpenAIProvider`, that points to your AI endpoint. Without a provider, prompts fail.
+Set `aiAssistSettings.provider` to a provider from `@syncfusion/ej2-interactive-chat`, such as `OpenAIProvider`, that points to your AI endpoint. Without a provider, prompts fail.
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
@@ -44,8 +44,8 @@ N> Keep your AI service keys on your server. Point the provider to a server endp
 | `provider` | `null` | The AI provider. Required |
 | `models`, `selectedModel` | `[]`, `''` | Models offered in the model picker, and the model used for new prompts. See [Model configuration](#model-configuration) |
 | `promptSuggestions` | `null` (built-in suggestions) | Suggestions shown above the prompt box in a new chat. `[]` shows none. See [Prompt suggestions](#prompt-suggestions) |
-| `promptPlaceholder` | `''` (localized default) | Placeholder of the prompt box |
-| `disclaimerContent` | `''` (localized default) | Text under the prompt box |
+| `promptPlaceholder` | `''` | Placeholder of the prompt box |
+| `disclaimerContent` | `''` | Text under the prompt box |
 | `enableSpeechToText` | `false` | Shows a dictation button in the prompt box |
 | `enableHistory` | `true` | Shows the History button and the conversation history view. See [Conversation history](#conversation-history) |
 | `persistenceAdapter` | `null` | Where conversations, drafts and preferences are stored. See [Persistence](#persistence) |

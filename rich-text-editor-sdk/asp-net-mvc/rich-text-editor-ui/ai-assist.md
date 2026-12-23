@@ -43,8 +43,8 @@ N> Keep your AI service keys on your server. Point the provider to a server endp
 | `Provider` | `null` | The AI provider, set in script. Required |
 | `Models`, `SelectedModel` | `[]`, `''` | Models offered in the model picker, and the model used for new prompts. See [Model configuration](#model-configuration) |
 | `PromptSuggestions` | `null` (built-in suggestions) | Suggestions shown above the prompt box in a new chat. `[]` shows none. See [Prompt suggestions](#prompt-suggestions) |
-| `PromptPlaceholder` | `''` (localized default) | Placeholder of the prompt box |
-| `DisclaimerContent` | `''` (localized default) | Text under the prompt box |
+| `PromptPlaceholder` | `''` | Placeholder of the prompt box |
+| `DisclaimerContent` | `''` | Text under the prompt box |
 | `EnableSpeechToText` | `false` | Shows a dictation button in the prompt box |
 | `EnableHistory` | `true` | Shows the History button and the conversation history view. See [Conversation history](#conversation-history) |
 | `PersistenceAdapter` | `null` | Where conversations, drafts and preferences are stored. Set in script. See [Persistence](#persistence) |
