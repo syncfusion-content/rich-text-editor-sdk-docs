@@ -29,7 +29,7 @@ Load `EditorExtension.Counter` to show the number of words and characters at the
 
 ## Configure the counter
 
-[CounterSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUICounterSettingsBuilder.html) has a `Characters` and a `Words` setting. Each takes:
+[CounterSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUICounterSettings.html) has a `Characters` and a `Words` setting. Each takes:
 
 | Field | Default | Description |
 | --- | --- | --- |

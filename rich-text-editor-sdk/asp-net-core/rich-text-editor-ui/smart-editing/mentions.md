@@ -10,7 +10,7 @@ domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 
 # Mentions in ASP.NET Core Modern Rich Text Editor
 
-Mentions let users tag people by typing `@` and choosing from a list. Each mention is stored in the content with the person's ID and name. Load `EditorExtension.Mention`, which is also part of `EditorExtension.Standard`, and configure it with [MentionSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIMentionSettingsBuilder.html).
+Mentions let users tag people by typing `@` and choosing from a list. Each mention is stored in the content with the person's ID and name. Load `EditorExtension.Mention`, which is also part of `EditorExtension.Standard`, and configure it with [MentionSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIMentionSettings.html).
 
 N> The samples on this page assume the package, a theme and the component are set up. See [Prerequisites](../editor-configuration/basic-setup#prerequisites).
 

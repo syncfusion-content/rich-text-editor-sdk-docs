@@ -10,14 +10,14 @@ domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 
 # Interaction Settings in ASP.NET Core Modern Rich Text Editor
 
-The [InteractionSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIInteractionSettingsBuilder.html) property controls how the editor reacts to typing shortcuts and the Tab key. It changes only editing behavior, not the saved content format.
+The [InteractionSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIInteractionSettings.html) property controls how the editor reacts to typing shortcuts and the Tab key. It changes only editing behavior, not the saved content format.
 
 N> The samples on this page assume the package, a theme and the component are set up. See [Prerequisites](./basic-setup#prerequisites).
 
 | Property | Default | Description |
 | --- | --- | --- |
-| [EnableAutoFormat](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIInteractionSettingsBuilder.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIInteractionSettingsBuilder_EnableAutoFormat_) | `true` | Turns Markdown-style typing shortcuts into formatting |
-| [EnableTabKeyIndent](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIInteractionSettingsBuilder.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIInteractionSettingsBuilder_EnableTabKeyIndent_) | `true` | Uses the Tab key for indentation inside the editor |
+| [EnableAutoFormat](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIInteractionSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIInteractionSettings_EnableAutoFormat) | `true` | Turns Markdown-style typing shortcuts into formatting |
+| [EnableTabKeyIndent](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIInteractionSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIInteractionSettings_EnableTabKeyIndent) | `true` | Uses the Tab key for indentation inside the editor |
 
 ## Turn auto-format on or off
 

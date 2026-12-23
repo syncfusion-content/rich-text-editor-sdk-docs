@@ -40,7 +40,7 @@ The `ToolbarSettings.ItemClicked` event fires when the user clicks any toolbar i
 {% endhighlight %}
 {% endtabs %}
 
-N> [ItemClicked](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIToolbarSettingsBuilder.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIToolbarSettingsBuilder_ItemClicked_) reports the click; it cannot cancel built-in items. To stop a built-in action, cancel its command in `BeforeCommandExecute`.
+N> [ItemClicked](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIToolbarSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIToolbarSettings_ItemClicked) reports the click; it cannot cancel built-in items. To stop a built-in action, cancel its command in `BeforeCommandExecute`.
 
 ## Add custom items to quick toolbars
 

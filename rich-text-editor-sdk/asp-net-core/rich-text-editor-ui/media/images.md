@@ -38,17 +38,17 @@ editor.commands().image().insertImage({ src: 'https://example.com/photo.jpg', al
 
 ## Configure image settings
 
-Use [ImageSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImageSettingsBuilder.html) to control which images users can insert, how they are stored and how they are displayed.
+Use [ImageSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImageSettings.html) to control which images users can insert, how they are stored and how they are displayed.
 
 | Property | Default | Description |
 | --- | --- | --- |
-| [AllowedTypes](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImageSettingsBuilder.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIImageSettingsBuilder_AllowedTypes_) | `['.jpg', '.jpeg', '.png', '.gif', '.bmp', '.webp']` | File types users can insert |
-| [MaxFileSize](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImageSettingsBuilder.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIImageSettingsBuilder_MaxFileSize_) | `30000000` (30 MB) | Largest file size, in bytes |
+| [AllowedTypes](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImageSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIImageSettings_AllowedTypes) | `['.jpg', '.jpeg', '.png', '.gif', '.bmp', '.webp']` | File types users can insert |
+| [MaxFileSize](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImageSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIImageSettings_MaxFileSize) | `30000000` (30 MB) | Largest file size, in bytes |
 | `SaveFormat` | `'Blob'` | How local images are stored when no upload URL is set: `'Blob'` (object URL) or `'Base64'` (data URI) |
 | `Display` | `'inline'` | Shows new images `'inline'` with the text or as a block (`'break'`) |
 | `Dimension` | `width: 'auto'`, `height: 'auto'` | Default `width`, `height` and their `min` and `max` limits |
 | `Resize` | `true` | Lets users resize images with the handles |
-| [UploadUrl](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImageSettingsBuilder.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIImageSettingsBuilder_UploadUrl_), [RemoveUrl](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImageSettingsBuilder.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIImageSettingsBuilder_RemoveUrl_), [ImageUrl](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImageSettingsBuilder.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIImageSettingsBuilder_ImageUrl_) | `null` | Server endpoints. See below |
+| [UploadUrl](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImageSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIImageSettings_UploadUrl), [RemoveUrl](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImageSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIImageSettings_RemoveUrl), [ImageUrl](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImageSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIImageSettings_ImageUrl) | `null` | Server endpoints. See below |
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}
