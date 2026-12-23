@@ -91,10 +91,10 @@ Content is set with the [`Value`](https://help.syncfusion.com/cr/aspnetmvc-js2/S
 | Rich Text Editor | Modern Rich Text Editor |
 | --- | --- |
 | `insertImageSettings` | [`ImageSettings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImageSettings.html) |
-| `insertImageSettings.saveUrl` | `ImageSettings.UploadUrl` |
-| `insertImageSettings.path` | `ImageSettings.ImageUrl` |
+| `insertImageSettings.saveUrl` | [`ImageSettings.UploadUrl`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImageSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIImageSettings_UploadUrl) |
+| `insertImageSettings.path` | [`ImageSettings.ImageUrl`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImageSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIImageSettings_ImageUrl) |
 | `slashMenuSettings` | [`SlashCommandSettings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUISlashCommandSettings.html) |
-| `enableTabKey` | `InteractionSettings.EnableTabKeyIndent` |
+| `enableTabKey` | [`InteractionSettings.EnableTabKeyIndent`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIInteractionSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIInteractionSettings_EnableTabKeyIndent) |
 | `showCharCount`, `maxLength` | `EditorExtension.Counter` with [`CounterSettings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUICounterSettings.html) |
 | `importWord`, `exportWord`, `exportPdf` | `EditorExtension.ImportExport` with [`ImportExportSettings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImportExportSettings.html) |
 | `quickToolbarSettings.showOnRightClick` | Not available |
