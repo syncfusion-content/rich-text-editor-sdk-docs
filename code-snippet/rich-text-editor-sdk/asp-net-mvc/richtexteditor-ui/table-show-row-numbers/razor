@@ -1,6 +1,0 @@
-@using Syncfusion.EJ2.RichTextEditorUI
-
-@Html.EJS().RichTextEditorUI("editor")
-    .Extensions(new EditorExtension[] { EditorExtension.Basic, EditorExtension.Table })
-    .TableSettings(e => e.ShowRowNumbers(true))
-    .Render()

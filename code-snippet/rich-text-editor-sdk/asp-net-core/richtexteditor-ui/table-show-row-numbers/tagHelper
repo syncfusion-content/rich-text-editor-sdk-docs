@@ -1,6 +1,0 @@
-@using Syncfusion.EJ2.RichTextEditorUI
-
-<ejs-richtexteditorui id="editor"
-    extensions="@(new EditorExtension[] { EditorExtension.Basic, EditorExtension.Table })">
-    <e-richtexteditorui-tablesettings show-row-numbers="true"></e-richtexteditorui-tablesettings>
-</ejs-richtexteditorui>
