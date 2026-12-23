@@ -27,7 +27,7 @@ All five entries funnel through the `collapsible` command with a `ToggleCollapsi
 
 ## Configuring collapsible headings
 
-Enable `slashCommandSettings` and list the five collapsible entries in `slashCommandSettings.items` to expose them through the popup. Each entry is a string identifier from `SlashCommandItems`.
+Enable [`slashCommandSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#slashcommandsettings) and list the five collapsible entries in [`slashCommandSettings.items`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/slashcommandsettings#items) to expose them through the popup. Each entry is a string identifier from `SlashCommandItems`.
 
 {% tabs %}
 

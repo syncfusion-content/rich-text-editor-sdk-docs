@@ -16,7 +16,7 @@ N> The samples on this page assume the package, a theme and the component are se
 
 ## Localize the editor
 
-The editor's toolbar tooltips, dialog labels, buttons and messages are in English by default. To show them in another language, load the translations with `L10n.load` under the `richtexteditor-ui` key, and set the `Locale` property.
+The editor's toolbar tooltips, dialog labels, buttons and messages are in English by default. To show them in another language, load the translations with `L10n.load` under the `richtexteditor-ui` key, and set the [Locale](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Locale) property.
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}
@@ -35,7 +35,7 @@ Each built-in item and dialog has a key, for example `bold`, `insertImage`, `dia
 
 ## Right-to-left support
 
-Set `EnableRtl` to `true` for right-to-left languages such as Arabic and Hebrew. The editor layout, toolbar and content direction are flipped.
+Set [EnableRtl](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_EnableRtl) to `true` for right-to-left languages such as Arabic and Hebrew. The editor layout, toolbar and content direction are flipped.
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}

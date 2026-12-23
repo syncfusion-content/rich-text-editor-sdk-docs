@@ -32,7 +32,7 @@ Every sample in this guide assumes the following setup. To create a new project 
 
 ## Set the editor width and height
 
-Use `width` and `height` to size the editor. Both accept pixels, percentages or any CSS unit. A number is treated as pixels. By default the editor fills the width of its container (`'100%'`) and grows with its content (`height: 'auto'`).
+Use [`width`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#width) and [`height`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#height) to size the editor. Both accept pixels, percentages or any CSS unit. A number is treated as pixels. By default the editor fills the width of its container (`'100%'`) and grows with its content (`height: 'auto'`).
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
@@ -62,7 +62,7 @@ Set `enabled` to `false` to disable the editor. A disabled editor ignores input,
 
 ## Make the editor read-only
 
-Set `readOnly` to `true` to let users read and select content without changing it. Toolbar items that change content are disabled.
+Set [`readOnly`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#readonly) to `true` to let users read and select content without changing it. Toolbar items that change content are disabled.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
@@ -79,7 +79,7 @@ Some tools still work in read-only mode because they do not change content: for 
 
 ## Add custom CSS classes
 
-Use `cssClass` to add one or more space-separated CSS classes to the editor's root element, and style the editor through them.
+Use [`cssClass`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#cssclass) to add one or more space-separated CSS classes to the editor's root element, and style the editor through them.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
@@ -97,7 +97,7 @@ Use `cssClass` to add one or more space-separated CSS classes to the editor's ro
 
 ## Add HTML attributes to the editor
 
-Use `htmlAttributes` to set attributes on the editor's root element, such as `title`, `aria-label` or `name`.
+Use [`htmlAttributes`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#htmlattributes) to set attributes on the editor's root element, such as `title`, `aria-label` or `name`.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}

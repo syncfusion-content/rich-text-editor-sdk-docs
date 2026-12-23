@@ -33,7 +33,7 @@ The default list contains Default, 1, 1.15, 1.5, 2, 2.5 and 3. A number is a mul
 
 ## Customize line height items
 
-Use the `lineHeight` property to replace the values in the dropdown. The following sample offers named values such as **Single**, **Relaxed** and **Double**.
+Use the [`lineHeight`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#lineheight) property to replace the values in the dropdown. The following sample offers named values such as **Single**, **Relaxed** and **Double**.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}

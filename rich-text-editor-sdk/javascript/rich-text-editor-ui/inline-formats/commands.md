@@ -11,9 +11,9 @@ appliesto: UI Component Suite, Rich Text Editor SDK
 
 # Inline Format Commands in JavaScript Modern Rich Text Editor
 
-The Modern Rich Text Editor exposes every inline format through two equivalent surfaces — a toolbar click and the fluent `editor.commands().<builder>().<setter>().apply()` chain. Both routes converge on the same [`actionBegin`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#actionbegin) / [`actionComplete`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#actionComplete) pipeline and share identical cancellation and history semantics.
+The Modern Rich Text Editor exposes every inline format through two equivalent surfaces — a toolbar click and the fluent `editor.commands().<builder>().<setter>().apply()` chain. Both routes converge on the same `actionBegin` / `actionComplete` pipeline and share identical cancellation and history semantics.
 
-The set of available inline formats is on [Supported Formats](supported-formats). The configuration surface (`fontSize`, `fontFamily`, `fontColor`, `backgroundColor`) is on [Options](options).
+The set of available inline formats is on [Supported Formats](supported-formats). The configuration surface ([`fontSize`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/fontsize), [`fontFamily`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/fontfamily), [`fontColor`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/fontcolor), [`backgroundColor`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/backgroundcolor)) is on [Options](options).
 
 ## Toggle text-style commands
 
@@ -36,7 +36,7 @@ editor.commands().lowercase().apply();
 
 ## Color commands
 
-Both color commands share the `ColorCommand { color: string }` payload. An empty string removes the corresponding mark from the selection.
+Both color commands share the [`ColorCommand { color: string }`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/colorcommandbuilder) payload. An empty string removes the corresponding mark from the selection.
 
 ### Apply a color
 

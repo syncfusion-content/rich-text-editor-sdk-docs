@@ -221,8 +221,8 @@ The following sample registers the extension and exports HTML with the default s
 {% highlight html tabtitle="app.html" %}
 {% include code-snippet/rich-text-editor-sdk/angular/headless-editor/content-and-data/html-content-inline-styles/src/app.html %}
 {% endhighlight %}
-{% highlight css tabtitle="app.style.css" %}
-{% include code-snippet/rich-text-editor-sdk/angular/headless-editor/content-and-data/html-content-inline-styles/src/app.style.css %}
+{% highlight css tabtitle="style.css" %}
+{% include code-snippet/rich-text-editor-sdk/angular/headless-editor/content-and-data/html-content-inline-styles/src/style.css %}
 {% endhighlight %}
 {% endtabs %}
 

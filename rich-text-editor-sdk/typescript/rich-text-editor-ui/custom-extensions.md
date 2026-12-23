@@ -19,7 +19,7 @@ N> The samples on this page assume the package, a theme and a host element are s
 | Editor extension | `editorDefineExtension()` | New content types (nodes and marks), commands, input rules and keyboard shortcuts |
 | UI extension | `editorDefineUIExtension()` | UI around the editor, such as a status bar or a custom panel |
 
-Both return a handle that you list in the `extensions` property, like a built-in extension.
+Both return a handle that you list in the [`extensions`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#extensions) property, like a built-in extension.
 
 ## Create a custom editor extension
 
@@ -56,7 +56,7 @@ This extension adds a `note` block rendered as `<div class="e-note">`.
 
 ### Add a command and a keyboard shortcut
 
-An extension can register commands with `commands` and bind keys to them with `keyboardShortcuts`. In the following sample, the `blockCounter` extension adds a `countBlocks` command and runs it when the user presses Mod+Shift+Y (Ctrl+Shift+Y on Windows, Cmd+Shift+Y on macOS).
+An extension can register commands with [`commands`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#commands) and bind keys to them with `keyboardShortcuts`. In the following sample, the `blockCounter` extension adds a `countBlocks` command and runs it when the user presses Mod+Shift+Y (Ctrl+Shift+Y on Windows, Cmd+Shift+Y on macOS).
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}
@@ -73,7 +73,7 @@ The handle can't be changed after it is created; to change an extension, call `e
 
 ## Create a custom UI extension
 
-`editorDefineUIExtension()` takes a `name`, optional `defaultOptions` and a `create(editor, context, options)` function. `create` runs once when the editor renders, after the toolbar is built and before the `created` event. It returns an object with a `destroy()` method, which the editor calls when it is destroyed.
+`editorDefineUIExtension()` takes a `name`, optional `defaultOptions` and a `create(editor, context, options)` function. `create` runs once when the editor renders, after the toolbar is built and before the [`created`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#created) event. It returns an object with a `destroy()` method, which the editor calls when it is destroyed.
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}

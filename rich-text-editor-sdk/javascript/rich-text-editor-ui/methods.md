@@ -16,7 +16,7 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 ## Run editor commands with commands()
 
-`commands()` returns a command builder. Choose a command, set its options and call `apply()`. `apply()` returns a promise that resolves with the result of the command and never rejects.
+[`commands()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#commands) returns a command builder. Choose a command, set its options and call `apply()`. `apply()` returns a promise that resolves with the result of the command and never rejects.
 
 ```javascript
 editor.commands().bold().apply();
@@ -60,11 +60,11 @@ Features that are not single commands have their own API on `editor.ui`. Each is
 
 | Method | Description |
 | --- | --- |
-| `getDocument()` | Returns the content as an `EditorDocument` object |
-| `getHtml()` | Returns the content as HTML |
-| `getText()` | Returns the plain text |
-| `getMarkdown()` | Returns the content as Markdown. Requires `markdownExtension` |
-| `save()` | Writes the current content to `value` without raising `change` |
+| [`getDocument()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#getdocument) | Returns the content as an `EditorDocument` object |
+| [`getHtml()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#gethtml) | Returns the content as HTML |
+| [`getText()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#gettext) | Returns the plain text |
+| [`getMarkdown()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#getmarkdown) | Returns the content as Markdown. Requires `markdownExtension` |
+| [`save()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#save) | Writes the current content to `value` without raising `change` |
 | `reset()` | Restores the initial value |
 
 See [Editor value](./editor-value).
@@ -75,9 +75,9 @@ Use these methods to move focus into or out of the editor and to select content 
 
 | Method | Description |
 | --- | --- |
-| `focusIn()` | Moves focus into the editor and raises `focus` |
-| `focusOut()` | Removes focus from the editor, raises any pending `change` and raises `blur` |
-| `selectRange(range)` | Selects a DOM `Range` in the editor |
+| [`focusIn()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#focusin) | Moves focus into the editor and raises [`focus`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#focus) |
+| [`focusOut()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#focusout) | Removes focus from the editor, raises any pending `change` and raises [`blur`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#blur) |
+| [`selectRange(range)`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#selectrange) | Selects a DOM `Range` in the editor |
 
 ```javascript
 var paragraph = editor.element.querySelector('p');
@@ -92,12 +92,12 @@ if (paragraph) {
 
 | Method | Description |
 | --- | --- |
-| `updateToolbarItems(updates)` | Adds, removes, shows, hides, enables or disables toolbar items. See [Toolbar](./toolbar/toolbar) |
-| `closeDialog(type)` | Closes an insert dialog. See [Dialogs](./dialogs) |
-| `executeAIPrompt(prompt, context?)` | Sends a prompt to AI Assist. See [AI Assist](./ai-assist) |
+| [`updateToolbarItems(updates)`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#updatetoolbaritems) | Adds, removes, shows, hides, enables or disables toolbar items. See [Toolbar](./toolbar/toolbar) |
+| [`closeDialog(type)`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#closedialog) | Closes an insert dialog. See [Dialogs](./dialogs) |
+| [`executeAIPrompt(prompt, context?)`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#executeaiprompt) | Sends a prompt to AI Assist. See [AI Assist](./ai-assist) |
 | `destroy()` | Removes the editor and frees its resources |
 
-The editor also has the common Syncfusion component methods, such as `appendTo()`, `dataBind()` and `refresh()`.
+The editor also has the common Syncfusion component methods, such as [`appendTo()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#appendto), [`dataBind()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#databind) and [`refresh()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#refresh).
 
 ## See also
 

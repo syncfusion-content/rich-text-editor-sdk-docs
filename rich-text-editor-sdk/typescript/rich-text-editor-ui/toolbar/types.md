@@ -11,13 +11,13 @@ appliesto: UI Component Suite, Rich Text Editor SDK
 
 # Toolbar Types in TypeScript Modern Rich Text Editor
 
-The main toolbar is the primary interaction surface for formatting commands, and its layout and contents are fully configurable through `toolbarSettings`.
+The main toolbar is the primary interaction surface for formatting commands, and its layout and contents are fully configurable through [`toolbarSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings).
 
 ## Items & Types
 
 ### Toolbar items
 
-Set `toolbarSettings.items` to the ordered list of buttons (and `'|'` separators) you want to show. The default set already covers the common cases, so you only need to set this when you want to trim it down or add other built-in tools.
+Set [`toolbarSettings.items`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings#items) to the ordered list of buttons (and `'|'` separators) you want to show. The default set already covers the common cases, so you only need to set this when you want to trim it down or add other built-in tools.
 
 If you don't want a toolbar at all — for example, when the editor is driven entirely by your own UI, as in the [ribbon sample](../toolbar/custom-toolbar-items#updatedtoolbarstatus-event) — set `toolbarSettings.enable` to `false` and no toolbar is rendered; the editor stays fully usable programmatically.
 

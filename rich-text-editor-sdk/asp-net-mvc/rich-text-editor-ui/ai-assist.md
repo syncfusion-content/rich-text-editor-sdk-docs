@@ -404,8 +404,8 @@ Use the AI Assist events to check prompts before they are sent, handle failed re
 
 | Event | Raised | Arguments |
 | --- | --- | --- |
-| `BeforeAIPromptSend` | Before a prompt is sent. Set `cancel` to `true` to stop it | `prompt`, `context` (`type` and `content`), `skill`, `connectors`, `quickAction`, `cancel` |
-| `AiResponseError` | When a response fails | `messageId`, `prompt`, `error`, `code` |
+| [`BeforeAIPromptSend`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_BeforeAIPromptSend) | Before a prompt is sent. Set `cancel` to `true` to stop it | `prompt`, `context` (`type` and `content`), `skill`, `connectors`, `quickAction`, `cancel` |
+| [`AiResponseError`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_AiResponseError) | When a response fails | `messageId`, `prompt`, `error`, `code` |
 | `BeforeCommandExecute` with `command` `'insertAIContent'` | Before a response is inserted. Set `cancel` to `true` to stop it | `command`, `value` (`content`, `mode` (`'Insert'` or `'Replace'`) and `messageId`), `cancel` |
 
 `context.content` holds the text that is sent. Change it in `beforeAIPromptSend`, or set `context.type` to `'None'` to send no content. `skill` is the id of the skill that is used, or an empty string. `connectors` lists the ids of the connectors that are on. `quickAction` is the id of the quick action that sent the prompt, or an empty string when the user typed it.

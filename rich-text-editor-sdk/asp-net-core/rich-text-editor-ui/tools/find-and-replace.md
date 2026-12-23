@@ -59,7 +59,7 @@ In a read-only editor, the dialog opens and searching works, but the Replace box
 
 ## Change the find and replace shortcuts
 
-Use `KeyBindings` to change the shortcuts that open the dialog. In the following sample, Ctrl+Shift+F opens find and Ctrl+Shift+H opens replace.
+Use [KeyBindings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_KeyBindings) to change the shortcuts that open the dialog. In the following sample, Ctrl+Shift+F opens find and Ctrl+Shift+H opens replace.
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}
@@ -72,7 +72,7 @@ Use `KeyBindings` to change the shortcuts that open the dialog. In the following
 
 ## Prevent the dialog from opening or closing
 
-The dialog raises `BeforeDialogOpen` and `BeforeDialogClose` with `source` set to `FindReplace`. Set `args.cancel` to `true` to keep it closed or open.
+The dialog raises [BeforeDialogOpen](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_BeforeDialogOpen) and [BeforeDialogClose](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_BeforeDialogClose) with `source` set to `FindReplace`. Set `args.cancel` to `true` to keep it closed or open.
 
 ## See also
 

@@ -31,7 +31,7 @@ With [auto-format](../editor-configuration/interaction-settings#turn-auto-format
 
 ## Customize the Formats dropdown
 
-Use the `Format` property to set the dropdown items and width. Each item has an `id`, the `text` shown and the `command` it runs.
+Use the [Format](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Format) property to set the dropdown items and width. Each item has an `id`, the `text` shown and the `command` it runs.
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}

@@ -79,7 +79,7 @@ Load `subscriptExtension` and `superscriptExtension`, and add the `Subscript` an
 
 ## Apply inline formats programmatically
 
-Use `commands()` to apply a format to the current selection. Each command returns a promise that resolves when the command finishes.
+Use [`commands()`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#commands) to apply a format to the current selection. Each command returns a promise that resolves when the command finishes.
 
 ```javascript
 // `editor` is the RichTextEditorUI instance created earlier on this page.

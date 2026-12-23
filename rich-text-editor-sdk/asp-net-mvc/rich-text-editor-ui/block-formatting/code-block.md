@@ -31,7 +31,7 @@ Users can also press Ctrl + Shift + B (Cmd + Shift + B on macOS). With [auto-for
 
 ## Configure code block languages
 
-`CodeBlockSettings.Languages` sets the options of the language dropdown in each code block header. Each option has a `label` shown to the user and a `language` value stored in the content. The `codeBlockList` export holds a ready-made list of 15 languages, such as C#, JavaScript, Python and SQL.
+[`CodeBlockSettings.Languages`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUICodeBlockSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUICodeBlockSettings_Languages) sets the options of the language dropdown in each code block header. Each option has a `label` shown to the user and a `language` value stored in the content. The `codeBlockList` export holds a ready-made list of 15 languages, such as C#, JavaScript, Python and SQL.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
@@ -46,7 +46,7 @@ When `Languages` is empty, the header shows the current language without a dropd
 
 ## Set the default code block language
 
-`CodeBlockSettings.DefaultLanguage` sets the language of new code blocks. The default is `'plaintext'`. Changing it does not affect existing code blocks.
+[`CodeBlockSettings.DefaultLanguage`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUICodeBlockSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUICodeBlockSettings_DefaultLanguage) sets the language of new code blocks. The default is `'plaintext'`. Changing it does not affect existing code blocks.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
@@ -70,7 +70,7 @@ Click the copy button in the code block header to copy its code to the clipboard
 
 ## Add syntax highlighting to code blocks
 
-The editor does not color code itself. Use `CodeBlockSettings.LanguageChange` to run a highlighting library, such as Prism or highlight.js, when a code block's language changes. The event fires after a change made from the dropdown, from code or by undo and redo.
+The editor does not color code itself. Use [`CodeBlockSettings.LanguageChange`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUICodeBlockSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUICodeBlockSettings_LanguageChange) to run a highlighting library, such as Prism or highlight.js, when a code block's language changes. The event fires after a change made from the dropdown, from code or by undo and redo.
 
 | Argument | Description |
 | --- | --- |

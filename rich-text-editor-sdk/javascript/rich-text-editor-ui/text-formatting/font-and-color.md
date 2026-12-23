@@ -16,10 +16,10 @@ N> The samples on this page assume the package, a theme and a host element are s
 
 | Tool | Toolbar item | Extension | Settings property |
 | --- | --- | --- | --- |
-| Font family | `FontName` | `fontFamilyExtension` | `fontFamily` |
-| Font size | `FontSize` | `fontSizeExtension` | `fontSize` |
-| Font color | `FontColor` | `fontColorExtension` | `fontColor` |
-| Background color | `BackgroundColor` | `backgroundColorExtension` | `backgroundColor` |
+| Font family | `FontName` | `fontFamilyExtension` | [`fontFamily`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#fontfamily) |
+| Font size | `FontSize` | `fontSizeExtension` | [`fontSize`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#fontsize) |
+| Font color | `FontColor` | `fontColorExtension` | [`fontColor`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#fontcolor) |
+| Background color | `BackgroundColor` | `backgroundColorExtension` | [`backgroundColor`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#backgroundcolor) |
 
 ## Change the font family
 
@@ -40,7 +40,7 @@ The default list contains Default, Arial, Helvetica, Times New Roman and Courier
 
 ## Customize font family items
 
-Set `fontFamily.items` to the fonts you want. Each item has a `text` shown in the dropdown and a `value` applied to the text. Use `fontFamily.width` to set the dropdown width.
+Set [`fontFamily.items`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/fontfamily#items) to the fonts you want. Each item has a `text` shown in the dropdown and a `value` applied to the text. Use [`fontFamily.width`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/fontfamily#width) to set the dropdown width.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
@@ -100,7 +100,7 @@ Use the `fontSize` property to replace the sizes in the dropdown and set its wid
 | `columns` | `5` | Number of swatches per row in the palette |
 | `preset` | 25 built-in colors | Custom palettes, as an object of named color lists |
 | `modeSwitcher` | `false` | Shows a button to switch between palette and picker |
-| `showRecentColors` | `true` | Shows the colors the user picked recently |
+| [`showRecentColors`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/fontcolor#showrecentcolors) | `true` | Shows the colors the user picked recently |
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}

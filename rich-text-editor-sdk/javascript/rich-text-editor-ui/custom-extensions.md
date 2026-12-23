@@ -19,7 +19,7 @@ N> The samples on this page assume the package, a theme and a host element are s
 | Editor extension | `editorDefineExtension()` | New content types (nodes and marks), commands, input rules and keyboard shortcuts |
 | UI extension | `editorDefineUIExtension()` | UI around the editor, such as a status bar or a custom panel |
 
-Both return a handle that you list in the `extensions` property, like a built-in extension.
+Both return a handle that you list in the [`extensions`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#extensions) property, like a built-in extension.
 
 ## Create a custom editor extension
 
@@ -33,7 +33,7 @@ Both return a handle that you list in the `extensions` property, like a built-in
 | `marks` | Inline marks the extension adds |
 | `domSpecs` | How the nodes and marks are rendered to and parsed from HTML |
 | `nodeViews` | Custom renderers for nodes |
-| `commands` | Commands the extension provides |
+| [`commands`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#commands) | Commands the extension provides |
 | `inputRules` | Typing patterns that trigger formatting |
 | `keyboardShortcuts` | Keyboard shortcuts |
 
@@ -73,7 +73,7 @@ The handle can't be changed after it is created; to change an extension, call `e
 
 ## Create a custom UI extension
 
-`editorDefineUIExtension()` takes a `name`, optional `defaultOptions` and a `create(editor, context, options)` function. `create` runs once when the editor renders, after the toolbar is built and before the `created` event. It returns an object with a `destroy()` method, which the editor calls when it is destroyed.
+`editorDefineUIExtension()` takes a `name`, optional `defaultOptions` and a `create(editor, context, options)` function. `create` runs once when the editor renders, after the toolbar is built and before the [`created`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#created) event. It returns an object with a `destroy()` method, which the editor calls when it is destroyed.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}

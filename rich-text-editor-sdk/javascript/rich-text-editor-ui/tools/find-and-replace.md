@@ -61,7 +61,7 @@ In a read-only editor, the dialog opens and searching works, but the Replace box
 
 ## Change the find and replace shortcuts
 
-Use `keyBindings` to change the shortcuts that open the dialog. In the following sample, Ctrl+Shift+F opens find and Ctrl+Shift+H opens replace.
+Use [`keyBindings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#keybindings) to change the shortcuts that open the dialog. In the following sample, Ctrl+Shift+F opens find and Ctrl+Shift+H opens replace.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
@@ -76,7 +76,7 @@ Use `keyBindings` to change the shortcuts that open the dialog. In the following
 
 ## Prevent the dialog from opening or closing
 
-The dialog raises `beforeDialogOpen` and `beforeDialogClose` with `source` set to `FindReplace`. Set `args.cancel` to `true` to keep it closed or open.
+The dialog raises [`beforeDialogOpen`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#beforedialogopen) and [`beforeDialogClose`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#beforedialogclose) with `source` set to `FindReplace`. Set `args.cancel` to `true` to keep it closed or open.
 
 ## See also
 

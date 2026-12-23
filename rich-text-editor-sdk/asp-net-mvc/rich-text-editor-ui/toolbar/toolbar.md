@@ -10,18 +10,18 @@ domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 
 # Toolbar in ASP.NET MVC Modern Rich Text Editor
 
-The toolbar gives users access to the editor's formatting and insert tools. Configure it with the `ToolbarSettings` property.
+The toolbar gives users access to the editor's formatting and insert tools. Configure it with the [`ToolbarSettings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIToolbarSettings.html) property.
 
 N> The samples on this page assume the package, a theme and the component are set up. See [Prerequisites](../editor-configuration/basic-setup#prerequisites).
 
 | Property | Default | Description |
 | --- | --- | --- |
 | `Enable` | `true` | Shows or hides the toolbar |
-| `Items` | Basic preset items | The items shown in the toolbar, in order |
+| [`Items`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIToolbarSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIToolbarSettings_Items) | Basic preset items | The items shown in the toolbar, in order |
 | `Type` | `'Auto'` | How items that don't fit are shown. See [Toolbar types](./toolbar-types) |
 | `Position` | `'Top'` | Places the toolbar at the `'Top'` or `'Bottom'` of the editor |
-| `EnableFloating` | `true` | Keeps the toolbar visible while the page scrolls |
-| `FloatingOffset` | `0` | Distance in pixels from the top of the viewport for the floating toolbar |
+| [`EnableFloating`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIToolbarSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIToolbarSettings_EnableFloating) | `true` | Keeps the toolbar visible while the page scrolls |
+| [`FloatingOffset`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIToolbarSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIToolbarSettings_FloatingOffset) | `0` | Distance in pixels from the top of the viewport for the floating toolbar |
 
 ## Configure toolbar items
 

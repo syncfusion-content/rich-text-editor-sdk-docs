@@ -151,7 +151,7 @@ editor.ui.comment.addThread({ format: 'text', value: 'Please check this figure.'
 
 ## Handle comment events
 
-These events are set inside `CommentSettings`.
+These events are set inside [`CommentSettings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUICommentSettings.html).
 
 | Event | Raised | Arguments |
 | --- | --- | --- |
@@ -170,7 +170,7 @@ These events are set inside `CommentSettings`.
 
 ## Using comments with collaboration
 
-With [real-time collaboration](./real-time-collaboration), set `Comments` to `true` in `CollaborationSettings` to share comments with every collaborator. Each user still needs `EditorExtension.Comments` and their own `CommentSettings.User`.
+With [real-time collaboration](./real-time-collaboration), set `Comments` to `true` in [`CollaborationSettings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUICollaborationSettings.html) to share comments with every collaborator. Each user still needs `EditorExtension.Comments` and their own `CommentSettings.User`.
 
 ```cshtml
 @using Syncfusion.EJ2.RichTextEditorUI

@@ -59,7 +59,7 @@ Set `SlashCommandSettings.Items` to choose which items appear and in what order.
 
 ## Add custom slash command items
 
-Add an object with `text`, `command`, `iconCss`, `type` and an optional `description`. Handle it in the `ItemSelect` event.
+Add an object with `text`, `command`, `iconCss`, `type` and an optional `description`. Handle it in the [`ItemSelect`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUISlashCommandSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUISlashCommandSettings_ItemSelect) event.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
@@ -72,7 +72,7 @@ Add an object with `text`, `command`, `iconCss`, `type` and an optional `descrip
 
 ## Handle slash command selection
 
-`SlashCommandSettings.ItemSelect` fires when the user picks an item. Set `args.cancel` to `true` to stop a built-in item from running.
+[`SlashCommandSettings.ItemSelect`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUISlashCommandSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUISlashCommandSettings_ItemSelect) fires when the user picks an item. Set `args.cancel` to `true` to stop a built-in item from running.
 
 | Argument | Description |
 | --- | --- |
@@ -84,7 +84,7 @@ Add an object with `text`, `command`, `iconCss`, `type` and an optional `descrip
 
 ## Set the slash command popup size
 
-`PopupWidth` (default `'300px'`) and `PopupHeight` (default `'320px'`) accept pixels, numbers or percentages.
+[`PopupWidth`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUISlashCommandSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUISlashCommandSettings_PopupWidth) (default `'300px'`) and [`PopupHeight`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUISlashCommandSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUISlashCommandSettings_PopupHeight) (default `'320px'`) accept pixels, numbers or percentages.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}

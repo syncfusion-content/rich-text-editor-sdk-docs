@@ -10,7 +10,7 @@ domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 
 # Mentions in TypeScript Modern Rich Text Editor
 
-Mentions let users tag people by typing `@` and choosing from a list. Each mention is stored in the content with the person's ID and name. Load `mentionExtension`, which is also part of `standardExtension`, and configure it with `mentionSettings`.
+Mentions let users tag people by typing `@` and choosing from a list. Each mention is stored in the content with the person's ID and name. Load `mentionExtension`, which is also part of `standardExtension`, and configure it with [`mentionSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#mentionsettings).
 
 N> The samples on this page assume the package, a theme and a host element are set up. See [Prerequisites](../editor-configuration/basic-setup#prerequisites).
 
