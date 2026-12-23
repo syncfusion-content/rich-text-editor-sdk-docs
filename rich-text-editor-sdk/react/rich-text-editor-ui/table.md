@@ -72,6 +72,33 @@ editor.commands().table().toggleHeaderRow().apply();
 editor.commands().table().toggleHeaderColumn().apply();
 ```
 
+## Show or hide table row numbers
+
+Row numbers display the row position alongside each table row without modifying the table content. Use the **Row Numbers** switch in the `Row` dropdown of the table quick toolbar to show or hide row numbers.
+
+Set `tableSettings.showRowNumbers` to `true` to display row numbers in newly inserted tables. Row numbers are disabled by default.
+
+```typescript
+<RichTextEditorUIComponent tableSettings={{ showRowNumbers: true }} />
+```
+
+Changing `tableSettings.showRowNumbers` at runtime applies to tables inserted after the change.
+
+## Freeze table header rows
+
+Freeze Row keeps table header rows visible while scrolling through long tables in the editor.
+
+Configure `tableSettings.freezeRowMode` to control freeze-row behavior. The default value is `pushOff`.
+
+* **pushOff** keeps designated header rows visible during scrolling. The next header row pushes the previous header away, and the frozen header moves out of view when the table ends.
+* **none** disables freeze-row behavior.
+
+```typescript
+<RichTextEditorUIComponent height="400px" tableSettings={{ freezeRowMode: 'pushOff' }} />
+```
+
+> Freeze Row works when the editor has a fixed height and an internally scrollable content area. It does not activate when the editor expands with its content, such as with `height: 'auto'` or `height: '100%'` in an unconstrained layout. The `freezeRowMode` setting is applied during editor initialization.
+
 ## Merge and split table cells
 
 The `MergeCells` item merges the selected cells. Its dropdown also merges the current cell with the cell above, to the right, below or to the left, and splits a merged cell horizontally or vertically. An option is disabled when the cells can't be merged or split.
