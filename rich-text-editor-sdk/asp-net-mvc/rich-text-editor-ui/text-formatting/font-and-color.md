@@ -38,7 +38,7 @@ The default list contains Default, Arial, Helvetica, Times New Roman and Courier
 
 ## Customize font family items
 
-Set `FontFamily.Items` to the fonts you want. Each item has a `text` shown in the dropdown and a `value` applied to the text. Use `FontFamily.Width` to set the dropdown width.
+Set [`FontFamily.Items`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIFontFamily.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIFontFamily_Items) to the fonts you want. Each item has a `text` shown in the dropdown and a `value` applied to the text. Use [`FontFamily.Width`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIFontFamily.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIFontFamily_Width) to set the dropdown width.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
@@ -92,7 +92,7 @@ Use the `FontSize` property to replace the sizes in the dropdown and set its wid
 | `Columns` | `5` | Number of swatches per row in the palette |
 | `Preset` | 25 built-in colors | Custom palettes, as an object of named color lists |
 | `ModeSwitcher` | `false` | Shows a button to switch between palette and picker |
-| `ShowRecentColors` | `true` | Shows the colors the user picked recently |
+| [`ShowRecentColors`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIFontColor.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIFontColor_ShowRecentColors) | `true` | Shows the colors the user picked recently |
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}

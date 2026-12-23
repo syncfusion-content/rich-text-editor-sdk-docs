@@ -64,7 +64,7 @@ new string[] { "Undo", "Redo", "|", "Bold", "Italic", "Underline", "Strikethroug
 {% endhighlight %}
 {% endtabs %}
 
-N> A preset loads features, but it does not change the toolbar. Add the items you want with `ToolbarSettings.Items`.
+N> A preset loads features, but it does not change the toolbar. Add the items you want with [`ToolbarSettings.Items`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIToolbarSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIToolbarSettings_Items).
 
 ## Combine a preset with individual extensions
 
@@ -160,7 +160,7 @@ The following extensions are not part of either preset. Add them to `Extensions`
 
 Each toolbar, quick toolbar and slash command item belongs to an extension. If an item's extension is not loaded, the editor leaves the item out and logs a warning in the browser console that names the missing extension. Undo, Redo, separators and custom items don't need an extension and are always shown.
 
-For example, `'Table'` in `ToolbarSettings.Items` is shown only when `EditorExtension.Table` or `EditorExtension.Standard` is loaded.
+For example, `'Table'` in [`ToolbarSettings.Items`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIToolbarSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIToolbarSettings_Items) is shown only when `EditorExtension.Table` or `EditorExtension.Standard` is loaded.
 
 ## Load only the extensions you need
 
