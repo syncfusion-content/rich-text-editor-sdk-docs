@@ -74,11 +74,14 @@ Row numbers display the row position alongside each table row without modifying 
 
 Set `TableSettings.ShowRowNumbers` to `true` to display row numbers in newly inserted tables. Row numbers are disabled by default.
 
-```cshtml
-<ejs-richtexteditorui id="editor">
-    <e-richtexteditorui-tablesettings show-row-numbers="true"></e-richtexteditorui-tablesettings>
-</ejs-richtexteditorui>
-```
+{% tabs %}
+{% highlight cshtml tabtitle="CSHTML" %}
+{% include code-snippet/rich-text-editor-sdk/asp-net-core/richtexteditor-ui/table-show-row-numbers/tagHelper %}
+{% endhighlight %}
+{% highlight c# tabtitle="Controller.cs" %}
+{% include code-snippet/rich-text-editor-sdk/asp-net-core/richtexteditor-ui/table-show-row-numbers/controller.cs %}
+{% endhighlight %}
+{% endtabs %}
 
 Changing `TableSettings.ShowRowNumbers` at runtime applies to tables inserted after the change.
 
@@ -91,11 +94,14 @@ Configure `TableSettings.FreezeRowMode` to control freeze-row behavior. The defa
 * **pushOff** keeps designated header rows visible during scrolling. The next header row pushes the previous header away, and the frozen header moves out of view when the table ends.
 * **none** disables freeze-row behavior.
 
-```cshtml
-<ejs-richtexteditorui id="editor" height="400px">
-    <e-richtexteditorui-tablesettings freeze-row-mode="pushOff"></e-richtexteditorui-tablesettings>
-</ejs-richtexteditorui>
-```
+{% tabs %}
+{% highlight cshtml tabtitle="CSHTML" %}
+{% include code-snippet/rich-text-editor-sdk/asp-net-core/richtexteditor-ui/table-freeze-row-mode/tagHelper %}
+{% endhighlight %}
+{% highlight c# tabtitle="Controller.cs" %}
+{% include code-snippet/rich-text-editor-sdk/asp-net-core/richtexteditor-ui/table-freeze-row-mode/controller.cs %}
+{% endhighlight %}
+{% endtabs %}
 
 > Freeze Row works when the editor has a fixed height and an internally scrollable content area. It does not activate when the editor expands with its content, such as with `Height` set to `auto` or `100%` in an unconstrained layout. The `FreezeRowMode` setting is applied during editor initialization.
 
