@@ -90,13 +90,13 @@ Content is set with the [Value](https://help.syncfusion.com/cr/aspnetcore-js2/Sy
 
 | Rich Text Editor | Modern Rich Text Editor |
 | --- | --- |
-| `insertImageSettings` | [ImageSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImageSettings.html) |
+| `insertImageSettings` | [ImageSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImageSettingsBuilder.html) |
 | `insertImageSettings.saveUrl` | `ImageSettings.UploadUrl` |
 | `insertImageSettings.path` | `ImageSettings.ImageUrl` |
-| `slashMenuSettings` | [SlashCommandSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUISlashCommandSettings.html) |
+| `slashMenuSettings` | [SlashCommandSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUISlashCommandSettingsBuilder.html) |
 | `enableTabKey` | `InteractionSettings.EnableTabKeyIndent` |
-| `showCharCount`, `maxLength` | `EditorExtension.Counter` with [CounterSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUICounterSettings.html) |
-| `importWord`, `exportWord`, `exportPdf` | `EditorExtension.ImportExport` with [ImportExportSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImportExportSettings.html) |
+| `showCharCount`, `maxLength` | `EditorExtension.Counter` with [CounterSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUICounterSettingsBuilder.html) |
+| `importWord`, `exportWord`, `exportPdf` | `EditorExtension.ImportExport` with [ImportExportSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImportExportSettingsBuilder.html) |
 | `quickToolbarSettings.showOnRightClick` | Not available |
 
 ## Event changes

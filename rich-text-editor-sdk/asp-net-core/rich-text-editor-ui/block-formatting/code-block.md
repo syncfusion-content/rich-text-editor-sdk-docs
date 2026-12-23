@@ -42,7 +42,7 @@ Users can also press Ctrl + Shift + B (Cmd + Shift + B on macOS). With [auto-for
 {% endhighlight %}
 {% endtabs %}
 
-When [Languages](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUICodeBlockSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUICodeBlockSettings_Languages) is empty, the header shows the current language without a dropdown. A language value that is not in the list, for example from loaded content, is kept.
+When [Languages](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUICodeBlockSettingsBuilder.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUICodeBlockSettingsBuilder_Languages_) is empty, the header shows the current language without a dropdown. A language value that is not in the list, for example from loaded content, is kept.
 
 ## Set the default code block language
 

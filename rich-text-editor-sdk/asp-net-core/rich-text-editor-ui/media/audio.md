@@ -34,16 +34,16 @@ editor.commands().audio().insertAudio({ src: 'https://example.com/podcast.mp3' }
 
 ## Configure audio settings
 
-Use [AudioSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIAudioSettings.html) to control which audio files users can insert, how they are stored and displayed, and where they are uploaded.
+Use [AudioSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIAudioSettingsBuilder.html) to control which audio files users can insert, how they are stored and displayed, and where they are uploaded.
 
 | Property | Default | Description |
 | --- | --- | --- |
-| [AllowedTypes](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIAudioSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIAudioSettings_AllowedTypes) | `['.wav', '.mp3', '.m4a', '.wma']` | File types users can insert |
-| [MaxFileSize](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIAudioSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIAudioSettings_MaxFileSize) | `30000000` (30 MB) | Largest file size, in bytes |
+| [AllowedTypes](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIAudioSettingsBuilder.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIAudioSettingsBuilder_AllowedTypes_) | `['.wav', '.mp3', '.m4a', '.wma']` | File types users can insert |
+| [MaxFileSize](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIAudioSettingsBuilder.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIAudioSettingsBuilder_MaxFileSize_) | `30000000` (30 MB) | Largest file size, in bytes |
 | `SaveFormat` | `'Blob'` | `'Blob'` or `'Base64'`, used when no upload URL is set |
 | `LayoutOption` | `'Inline'` | Shows new audio `'Inline'` or as a block (`'Break'`) |
 | `Playback` | All `false` | Default `autoplay`, `loop` and `muted` options |
-| [UploadUrl](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIAudioSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIAudioSettings_UploadUrl), [RemoveUrl](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIAudioSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIAudioSettings_RemoveUrl), `AudioUrl` | `null` | Server endpoints, as for images |
+| [UploadUrl](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIAudioSettingsBuilder.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIAudioSettingsBuilder_UploadUrl_), [RemoveUrl](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIAudioSettingsBuilder.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIAudioSettingsBuilder_RemoveUrl_), `AudioUrl` | `null` | Server endpoints, as for images |
 
 ```cshtml
 @using Syncfusion.EJ2.RichTextEditorUI

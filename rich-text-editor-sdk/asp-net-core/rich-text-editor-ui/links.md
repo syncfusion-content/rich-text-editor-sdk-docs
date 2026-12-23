@@ -51,15 +51,15 @@ To change the items, set `QuickToolbarSettings.Link`.
 
 ## Configure link settings
 
-Use [LinkSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUILinkSettings.html) to control how links are created, which target they open in and which protocols are accepted.
+Use [LinkSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUILinkSettingsBuilder.html) to control how links are created, which target they open in and which protocols are accepted.
 
 | Property | Default | Description |
 | --- | --- | --- |
-| [LinkOnPaste](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUILinkSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUILinkSettings_LinkOnPaste) | `true` | Pasting a URL over selected text turns the text into a link |
-| [DefaultTarget](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUILinkSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUILinkSettings_DefaultTarget) | `'_blank'` | Target of new links: `''`, `'_self'`, `'_blank'`, `'_parent'` or `'_top'` |
-| [AutoPrependProtocol](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUILinkSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUILinkSettings_AutoPrependProtocol) | `true` | Adds a protocol to addresses that don't have one, such as `example.com` |
-| [DefaultProtocol](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUILinkSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUILinkSettings_DefaultProtocol) | `'https'` | The protocol added by `AutoPrependProtocol` |
-| [AllowedProtocols](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUILinkSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUILinkSettings_AllowedProtocols) | `['http', 'https', 'mailto', 'tel']` | Protocols the editor accepts. Addresses with other protocols are rejected |
+| [LinkOnPaste](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUILinkSettingsBuilder.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUILinkSettingsBuilder_LinkOnPaste_) | `true` | Pasting a URL over selected text turns the text into a link |
+| [DefaultTarget](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUILinkSettingsBuilder.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUILinkSettingsBuilder_DefaultTarget_) | `'_blank'` | Target of new links: `''`, `'_self'`, `'_blank'`, `'_parent'` or `'_top'` |
+| [AutoPrependProtocol](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUILinkSettingsBuilder.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUILinkSettingsBuilder_AutoPrependProtocol_) | `true` | Adds a protocol to addresses that don't have one, such as `example.com` |
+| [DefaultProtocol](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUILinkSettingsBuilder.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUILinkSettingsBuilder_DefaultProtocol_) | `'https'` | The protocol added by `AutoPrependProtocol` |
+| [AllowedProtocols](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUILinkSettingsBuilder.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUILinkSettingsBuilder_AllowedProtocols_) | `['http', 'https', 'mailto', 'tel']` | Protocols the editor accepts. Addresses with other protocols are rejected |
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}

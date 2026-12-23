@@ -44,7 +44,7 @@ Double-click **Format Painter** to keep it on (sticky mode). You can then apply 
 
 ## Choose which formats the format painter copies
 
-[FormatPainterSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIFormatPainterSettings.html) sets which marks, blocks and attributes are copied, with `Include` and `Exclude` lists. The settings are read when the editor is created.
+[FormatPainterSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIFormatPainterSettingsBuilder.html) sets which marks, blocks and attributes are copied, with `Include` and `Exclude` lists. The settings are read when the editor is created.
 
 | Field | Description |
 | --- | --- |

@@ -25,7 +25,7 @@ The `Import` and `Export` items show all formats in one dropdown each.
 
 ## Add import and export toolbar items
 
-Load `EditorExtension.ImportExport`, set the service URL of each conversion in [ImportExportSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImportExportSettings.html), and add the `Import` and `Export` toolbar items. Word import and Word and PDF export need a server that converts the content, so the following sample uses placeholder URLs; replace them with your service endpoints.
+Load `EditorExtension.ImportExport`, set the service URL of each conversion in [ImportExportSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImportExportSettingsBuilder.html), and add the `Import` and `Export` toolbar items. Word import and Word and PDF export need a server that converts the content, so the following sample uses placeholder URLs; replace them with your service endpoints.
 
 ```cshtml
 @using Syncfusion.EJ2.RichTextEditorUI
