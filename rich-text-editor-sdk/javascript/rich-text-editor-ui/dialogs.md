@@ -10,7 +10,7 @@ domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 
 # Dialogs in JavaScript Modern Rich Text Editor
 
-The editor opens dialogs for links, images, video, audio, tables, find and replace, and paste options. `dialogSettings` controls where they appear and how they behave.
+The editor opens dialogs for links, images, video, audio, tables, find and replace, and paste options. [`dialogSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#dialogsettings) controls where they appear and how they behave.
 
 N> The samples on this page assume the package, a theme and a host element are set up. See [Prerequisites](./editor-configuration/basic-setup#prerequisites).
 

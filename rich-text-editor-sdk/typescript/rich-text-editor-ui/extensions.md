@@ -105,9 +105,9 @@ The following extensions are not part of either preset. Add them to `extensions`
 | Extension | Feature | Settings property |
 | --- | --- | --- |
 | `commentsExtension` | Comments and comment threads | [`commentSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#commentsettings) |
-| `trackChangesExtension` | Track changes with accept and reject | `trackChangesSettings` |
-| `versionHistoryExtension` | Saved versions with view and restore | `versionHistorySettings` |
-| `collaborationExtension` | Real-time collaboration with Yjs | `collaborationSettings` |
+| `trackChangesExtension` | Track changes with accept and reject | [`trackChangesSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#trackchangessettings) |
+| `versionHistoryExtension` | Saved versions with view and restore | [`versionHistorySettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#versionhistorysettings) |
+| `collaborationExtension` | Real-time collaboration with Yjs | [`collaborationSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#collaborationsettings) |
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}

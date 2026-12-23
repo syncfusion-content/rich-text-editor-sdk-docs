@@ -38,7 +38,7 @@ editor.commands().clearFormat().apply();
 
 ## Configure what clear format removes
 
-`clearFormatSettings` controls which formatting is removed. The editor reads it each time the command runs, so changes apply at once.
+[`clearFormatSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#clearformatsettings) controls which formatting is removed. The editor reads it each time the command runs, so changes apply at once.
 
 | Property | Default | Removes |
 | --- | --- | --- |
