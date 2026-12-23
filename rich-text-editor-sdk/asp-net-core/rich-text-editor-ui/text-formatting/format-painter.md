@@ -44,7 +44,7 @@ Double-click **Format Painter** to keep it on (sticky mode). You can then apply 
 
 ## Choose which formats the format painter copies
 
-`FormatPainterSettings` sets which marks, blocks and attributes are copied, with `Include` and `Exclude` lists. The settings are read when the editor is created.
+[FormatPainterSettings](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIFormatPainterSettings.html) sets which marks, blocks and attributes are copied, with `Include` and `Exclude` lists. The settings are read when the editor is created.
 
 | Field | Description |
 | --- | --- |
@@ -87,8 +87,8 @@ Use the format painter events to track its mode and react when formatting is app
 
 | Event | Raised | Arguments |
 | --- | --- | --- |
-| `FormatPainterStateChange` | When the mode changes between `idle`, `once` and `sticky` | `previousMode`, `mode`, `hasCopiedFormat` |
-| `FormatPainted` | After the copied formatting is applied | `ranges`, `marks`, `blockApplied`, `mode` |
+| [FormatPainterStateChange](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_FormatPainterStateChange) | When the mode changes between `idle`, `once` and `sticky` | `previousMode`, `mode`, `hasCopiedFormat` |
+| [FormatPainted](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_FormatPainted) | After the copied formatting is applied | `ranges`, `marks`, `blockApplied`, `mode` |
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}

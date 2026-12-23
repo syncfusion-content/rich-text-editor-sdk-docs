@@ -34,7 +34,7 @@ Every sample in this guide assumes the following setup. To create a new project 
 
 ## Set the editor width and height
 
-Use `Width` and `Height` to size the editor. Both accept pixels, percentages or any CSS unit. A number is treated as pixels. By default the editor fills the width of its container (`'100%'`) and grows with its content (`height: 'auto'`).
+Use [Width](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Width) and [Height](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Height) to size the editor. Both accept pixels, percentages or any CSS unit. A number is treated as pixels. By default the editor fills the width of its container (`'100%'`) and grows with its content (`height: 'auto'`).
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}
@@ -47,7 +47,7 @@ Use `Width` and `Height` to size the editor. Both accept pixels, percentages or 
 
 ## Enable or disable the editor
 
-Set `Enabled` to `false` to disable the editor. A disabled editor ignores input, and all toolbar items are disabled.
+Set [Enabled](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Enabled) to `false` to disable the editor. A disabled editor ignores input, and all toolbar items are disabled.
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}
@@ -60,7 +60,7 @@ Set `Enabled` to `false` to disable the editor. A disabled editor ignores input,
 
 ## Make the editor read-only
 
-Set `ReadOnly` to `true` to let users read and select content without changing it. Toolbar items that change content are disabled.
+Set [ReadOnly](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_ReadOnly) to `true` to let users read and select content without changing it. Toolbar items that change content are disabled.
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}
@@ -75,7 +75,7 @@ Some tools still work in read-only mode because they do not change content: for 
 
 ## Add custom CSS classes
 
-Use `CssClass` to add one or more space-separated CSS classes to the editor's root element, and style the editor through them.
+Use [CssClass](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_CssClass) to add one or more space-separated CSS classes to the editor's root element, and style the editor through them.
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}
@@ -88,7 +88,7 @@ Use `CssClass` to add one or more space-separated CSS classes to the editor's ro
 
 ## Add HTML attributes to the editor
 
-Use `HtmlAttributes` to set attributes on the editor's root element, such as `title`, `aria-label` or `name`.
+Use [HtmlAttributes](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_HtmlAttributes) to set attributes on the editor's root element, such as `title`, `aria-label` or `name`.
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}

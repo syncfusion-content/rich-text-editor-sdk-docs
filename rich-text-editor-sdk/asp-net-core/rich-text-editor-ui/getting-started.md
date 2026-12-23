@@ -13,7 +13,7 @@ appliesto: UI Component Suite, Rich Text Editor SDK
 
 This section explains how to include the ASP.NET Core Modern Rich Text Editor control in an ASP.NET Core application using [Visual Studio](https://visualstudio.microsoft.com/vs/) or Visual Studio Code.
 
-N> This guide applies to version `36.1.1` and later of `Syncfusion.AspNetCore.RichTextEditorUI`. Earlier versions do not support the `Extensions` property used in this guide.
+N> This guide applies to version `36.1.1` and later of `Syncfusion.AspNetCore.RichTextEditorUI`. Earlier versions do not support the [Extensions](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Extensions) property used in this guide.
 
 ## Create an ASP.NET Core Web App with Razor Pages
 
