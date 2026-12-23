@@ -98,7 +98,7 @@ Content is set with the [`value`](https://ej2.syncfusion.com/documentation/api/r
 | `insertImageSettings.path` | [`imageSettings.imageUrl`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/imagesettings#imageurl) |
 | `slashMenuSettings` | [`slashCommandSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#slashcommandsettings) |
 | `enableTabKey` | [`interactionSettings.enableTabKeyIndent`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/interactionsettings#enabletabkeyindent) |
-| `showCharCount`, `maxLength` | `counterExtension` with `counterSettings` |
+| `showCharCount`, `maxLength` | `counterExtension` with [`counterSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#countersettings) |
 | `importWord`, `exportWord`, `exportPdf` | `importExportExtension` with [`importExportSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#importexportsettings) |
 | `quickToolbarSettings.showOnRightClick` | Not available |
 

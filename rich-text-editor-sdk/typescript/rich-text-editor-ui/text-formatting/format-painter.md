@@ -46,7 +46,7 @@ Double-click **Format Painter** to keep it on (sticky mode). You can then apply 
 
 ## Choose which formats the format painter copies
 
-`formatPainterSettings` sets which marks, blocks and attributes are copied, with `include` and `exclude` lists. The settings are read when the editor is created.
+[`formatPainterSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#formatpaintersettings) sets which marks, blocks and attributes are copied, with `include` and `exclude` lists. The settings are read when the editor is created.
 
 | Field | Description |
 | --- | --- |

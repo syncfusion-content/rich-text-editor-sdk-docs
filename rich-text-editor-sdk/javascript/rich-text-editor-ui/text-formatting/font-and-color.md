@@ -100,7 +100,7 @@ Use the `fontSize` property to replace the sizes in the dropdown and set its wid
 | `columns` | `5` | Number of swatches per row in the palette |
 | `preset` | 25 built-in colors | Custom palettes, as an object of named color lists |
 | `modeSwitcher` | `false` | Shows a button to switch between palette and picker |
-| `showRecentColors` | `true` | Shows the colors the user picked recently |
+| [`showRecentColors`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/fontcolor#showrecentcolors) | `true` | Shows the colors the user picked recently |
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
