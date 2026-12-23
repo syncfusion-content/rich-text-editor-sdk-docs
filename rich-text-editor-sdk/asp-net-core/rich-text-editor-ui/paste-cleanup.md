@@ -78,7 +78,7 @@ Use `DeniedTags` to remove elements, and `DeniedAttrs` to remove attributes, fro
 
 ## Paste images from external sources
 
-Images in pasted content are kept when they are hosted on the web. Local images, for example from a Word document, are uploaded to `ImageSettings.UploadUrl` or stored in the format set by `ImageSettings.SaveFormat`. The `AfterPasteCleanup` event lists the images found and what happened to each.
+Images in pasted content are kept when they are hosted on the web. Local images, for example from a Word document, are uploaded to `ImageSettings.UploadUrl` or stored in the format set by `ImageSettings.SaveFormat`. The [AfterPasteCleanup](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_AfterPasteCleanup) event lists the images found and what happened to each.
 
 ## Paste Markdown content
 
@@ -88,7 +88,7 @@ When `EditorExtension.Markdown` is loaded, Markdown text pasted into the editor 
 
 | Event | Raised | Arguments |
 | --- | --- | --- |
-| `BeforePasteCleanup` | Before the content is cleaned. Set `args.value` to replace it | `value`, `pasteSource`, `mode` |
+| [BeforePasteCleanup](https://help.syncfusion.com/cr/aspnetcore-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_BeforePasteCleanup) | Before the content is cleaned. Set `args.value` to replace it | `value`, `pasteSource`, `mode` |
 | `AfterPasteCleanup` | After the content is cleaned and before it is inserted. Set `args.value` to replace it | `value`, `pasteSource`, `mode`, `images`, `filesData` |
 
 Both events are raised for HTML pastes. A plain-text paste raises neither.
