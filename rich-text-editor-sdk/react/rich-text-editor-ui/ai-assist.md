@@ -16,7 +16,7 @@ N> The samples on this page assume the package, a theme and the component are se
 
 ## Connect an AI provider
 
-Set `aiAssistSettings.provider` to a provider, such as `OpenAIProvider`, that points to your AI endpoint. Without a provider, prompts fail.
+Set `aiAssistSettings.provider` to a provider from `@syncfusion/ej2-interactive-chat`, such as `OpenAIProvider`, that points to your AI endpoint. Without a provider, prompts fail.
 
 {% tabs %}
 {% highlight ts tabtitle="App.tsx" %}
@@ -43,8 +43,8 @@ N> Keep your AI service keys on your server. Point the provider to a server endp
 | `provider` | `null` | The AI provider. Required |
 | `models`, `selectedModel` | `[]`, `''` | Models offered in the model picker, and the model used for new prompts. See [Model configuration](#model-configuration) |
 | `promptSuggestions` | `null` (built-in suggestions) | Suggestions shown above the prompt box in a new chat. `[]` shows none. See [Prompt suggestions](#prompt-suggestions) |
-| `promptPlaceholder` | `''` (localized default) | Placeholder of the prompt box |
-| `disclaimerContent` | `''` (localized default) | Text under the prompt box |
+| `promptPlaceholder` | `''` | Placeholder of the prompt box |
+| `disclaimerContent` | `''` | Text under the prompt box |
 | `enableSpeechToText` | `false` | Shows a dictation button in the prompt box |
 | `enableHistory` | `true` | Shows the History button and the conversation history view. See [Conversation history](#conversation-history) |
 | `persistenceAdapter` | `null` | Where conversations, drafts and preferences are stored. See [Persistence](#persistence) |
@@ -187,13 +187,6 @@ Set `readOnly` or `enabled` back to `false` or `true` to enable inserting again.
 ## Prompt suggestions
 
 When you start a new chat, AI Assist shows a few suggested prompts above the prompt box. They help users see what the assistant can do. Clicking a suggestion sends it as a prompt.
-
-By default, the chat shows these suggestions:
-
-* Summarize this page
-* Translate this page
-* Analyze for insights
-* Create a task tracker
 
 Set `promptSuggestions` to an array of strings to show your own suggestions for your users. Each string appears as the suggestion text and is sent as the prompt. Use short, clear wording that tells users what the assistant will do.
 
@@ -353,17 +346,6 @@ By default, the data is saved in the browser's local storage. The storage key co
 
 To save the data on your server, or to use another storage, set `persistenceAdapter` to an object that implements the `PersistenceAdapter` interface. The adapter has these methods:
 
-| Method | Purpose |
-| --- | --- |
-| `loadThreads()` | Returns the saved conversations |
-| `saveThread(thread)` | Saves a conversation |
-| `deleteThread(id)` | Deletes a conversation |
-| `deleteAll()` | Deletes every conversation |
-| `loadPreferences()` | Returns the saved preferences |
-| `savePreferences(preferences)` | Saves the preferences |
-| `loadDraft(threadId)` | Returns the unsent text of a conversation, or `null` |
-| `saveDraft(threadId, draft)` | Saves the unsent text of a conversation, or clears it when `draft` is `null` |
-
 To keep the default browser storage under a different name, use `LocalPersistence`:
 
 {% tabs %}
@@ -378,43 +360,6 @@ To keep the default browser storage under a different name, use `LocalPersistenc
 {% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-persistence" %}
 
 N> Conversations saved in the browser stay on that device and in that browser. Clearing the browser's data deletes them.
-
-## Localization
-
-AI Assist strings are part of the editor's `richtexteditor-ui` locale. They are in English by default, and any key you do not translate falls back to English. Load your translations with `L10n.load` and set `locale`, as described in [Globalization](./globalization).
-
-{% tabs %}
-{% highlight ts tabtitle="App.tsx" %}
-{% include code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-localization/app/App.tsx %}
-{% endhighlight %}
-{% highlight js tabtitle="App.jsx" %}
-{% include code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-localization/app/App.jsx %}
-{% endhighlight %}
-{% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/ai-assist-localization" %}
-
-The following keys are used by AI Assist:
-
-| Area | Keys |
-| --- | --- |
-| Toolbar and panel | `aiAssist`, `aiQuickActions`, `aiChat`, `aiNewChat`, `aiHistory`, `aiSkillsConnectors`, `aiManageSkillsConnectors`, `aiBack` |
-| Prompt box | `aiPromptPlaceholder`, `aiDisclaimer`, `aiWelcome` |
-| Prompt suggestions | `aiSuggestSummarize`, `aiSuggestTranslate`, `aiSuggestAnalyze`, `aiSuggestTasks` |
-| Response actions | `aiInsert`, `aiReplace`, `aiCopy`, `aiRegenerate`, `aiReadAloud` |
-| Conversation history | `aiHistorySearch`, `aiHistoryEmpty`, `aiHistoryNoMatch`, `aiRenameChat`, `aiDeleteChat`, `aiClearAll`, `aiClearAllTitle`, `aiClearAllContent`, `aiCancel`, `aiToday`, `aiYesterday`, `aiPrevious7Days`, `aiOlder`, `aiSavedInBrowser`, `aiMessageCount`, `aiMessageCountOne` |
-| Quick actions | `aiAskAI`, `aiChatCommands`, `aiSummarize`, `aiExplain`, `aiActionItems`, `aiSuggestTitle`, `aiImproveWriting`, `aiContinueWriting`, `aiFixGrammar`, `aiAdjustLength`, `aiMakeShorter`, `aiMakeLonger`, `aiChangeTone`, `aiToneProfessional`, `aiToneCasual`, `aiToneFriendly`, `aiToneConfident`, `aiTranslate`, `aiLanguageEnglish`, `aiLanguageFrench`, `aiLanguageGerman`, `aiLanguageSpanish`, `aiLanguageJapanese`, `aiLanguageHindi` |
-
-N> The built-in quick action prompts are written in English. The tone and language names inside them come from the locale. To change a prompt, define the action in `quickActions`.
-
-## Send prompts programmatically
-
-`executeAIPrompt(prompt, context?)` opens AI Chat and sends the prompt. The context defaults to `'Auto'`. It does nothing when `aiAssistExtension` is not loaded.
-
-```typescript
-// `editor` is the RichTextEditorUIComponent instance (`editorRef.current`) created earlier on this page.
-editor.executeAIPrompt('Fix grammar and spelling', 'Selection');
-```
 
 ## Handle AI Assist events
 
