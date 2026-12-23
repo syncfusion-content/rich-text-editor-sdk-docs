@@ -48,7 +48,7 @@ Video and audio links are checked by the editor before they can be inserted.
 
 ## Control file uploads
 
-Limit the files users can insert with `AllowedTypes` and `MaxFileSize` in `ImageSettings`, `VideoSettings` and `AudioSettings`. Check the type and size again on your upload endpoint, and use `FileUploading` to send an authentication token. See [File upload events](./media/file-upload-events).
+Limit the files users can insert with [`AllowedTypes`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImageSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIImageSettings_AllowedTypes) and [`MaxFileSize`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImageSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIImageSettings_MaxFileSize) in [`ImageSettings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImageSettings.html), [`VideoSettings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIVideoSettings.html) and [`AudioSettings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIAudioSettings.html). Check the type and size again on your upload endpoint, and use [`FileUploading`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_FileUploading) to send an authentication token. See [File upload events](./media/file-upload-events).
 
 ## Protect AI service keys
 

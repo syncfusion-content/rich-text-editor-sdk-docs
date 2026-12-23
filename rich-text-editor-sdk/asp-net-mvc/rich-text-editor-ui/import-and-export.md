@@ -25,7 +25,7 @@ The `Import` and `Export` items show all formats in one dropdown each.
 
 ## Add import and export toolbar items
 
-Load `EditorExtension.ImportExport`, set the service URL of each conversion in `ImportExportSettings`, and add the `Import` and `Export` toolbar items. Word import and Word and PDF export need a server that converts the content, so the following sample uses placeholder URLs; replace them with your service endpoints.
+Load `EditorExtension.ImportExport`, set the service URL of each conversion in [`ImportExportSettings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIImportExportSettings.html), and add the `Import` and `Export` toolbar items. Word import and Word and PDF export need a server that converts the content, so the following sample uses placeholder URLs; replace them with your service endpoints.
 
 ```cshtml
 @using Syncfusion.EJ2.RichTextEditorUI
@@ -96,7 +96,7 @@ editor.ui.importExport.exportMarkdown();
 
 ## Add authentication headers to import and export requests
 
-`WordImporting` fires while the Word file uploads; set `args.cancel` to `true` to stop it. `DocumentExporting` fires before the export request is sent; add headers with `args.currentRequest` and form fields with `args.customFormData`.
+[`WordImporting`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_WordImporting) fires while the Word file uploads; set `args.cancel` to `true` to stop it. [`DocumentExporting`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_DocumentExporting) fires before the export request is sent; add headers with `args.currentRequest` and form fields with `args.customFormData`.
 
 ```cshtml
 @using Syncfusion.EJ2.RichTextEditorUI
