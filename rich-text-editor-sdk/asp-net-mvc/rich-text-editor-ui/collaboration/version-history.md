@@ -114,11 +114,11 @@ editor.ui.versionHistory.getVersions({ limit: 10, namedOnly: true }).then(functi
 
 ## Handle version history events
 
-These events are set inside `VersionHistorySettings`.
+These events are set inside [`VersionHistorySettings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIVersionHistorySettings.html).
 
 | Event | Raised | Arguments |
 | --- | --- | --- |
-| `Created` | After a version is saved | `version`, `origin`, `isInteracted` |
+| [`Created`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIVersionHistorySettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIVersionHistorySettings_Created) | After a version is saved | `version`, `origin`, `isInteracted` |
 | `Restoring` | Before a restore. Set `cancel` to `true` to stop | `id`, `version`, `isInteracted`, `cancel` |
 | `Restored` | After a restore | `version`, `backup`, `isInteracted` |
 | `Updated` | After a version is renamed or pinned | `version`, `changes`, `origin`, `isInteracted` |
@@ -190,7 +190,7 @@ Use the same `DocumentId` for every collaborator of a document. When `VersionHis
 
 * Version history waits for `Synced` before it saves, lists or restores versions. Set `Synced` so that versions aren't taken from a document that hasn't loaded yet.
 * Only one collaborator saves automatic versions at a time (`autoSnapshot.writer: 'auto'`), so several users editing don't create duplicate versions. Named versions can be saved by any user.
-* A version saved by another user appears in the list at once, and `Created` is raised with `origin: 'peer'`. Renames, pins and deletions by others raise `Updated` and `Deleted` the same way.
+* A version saved by another user appears in the list at once, and [`Created`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIVersionHistorySettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIVersionHistorySettings_Created) is raised with `origin: 'peer'`. Renames, pins and deletions by others raise `Updated` and `Deleted` the same way.
 * While a snapshot is still queued offline, only the user who saved it sees the version, marked as pending. Others see it once the snapshot reaches the server.
 * Restoring a version replaces the document for everyone, because the restored content synchronizes like any other edit.
 * Undo doesn't bring back a deleted version or reverse a rename.

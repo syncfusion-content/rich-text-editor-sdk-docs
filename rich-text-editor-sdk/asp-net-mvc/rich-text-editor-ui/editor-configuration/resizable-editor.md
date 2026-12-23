@@ -57,11 +57,11 @@ Use `MinWidth`, `MaxWidth`, `MinHeight` and `MaxHeight` to limit how far the edi
 
 | Event | Raised | Arguments |
 | --- | --- | --- |
-| `ResizeStart` | When the user starts resizing. Set `args.cancel` to `true` to stop the resize | `element`, `width`, `height`, `cancel` |
-| `Resizing` | Continuously while the user drags | `element`, `width`, `height`, `originalWidth`, `originalHeight` |
-| `ResizeStop` | After the user finishes resizing | `element`, `width`, `height`, `originalWidth`, `originalHeight` |
+| [`ResizeStart`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_ResizeStart) | When the user starts resizing. Set `args.cancel` to `true` to stop the resize | `element`, `width`, `height`, `cancel` |
+| [`Resizing`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Resizing) | Continuously while the user drags | `element`, `width`, `height`, `originalWidth`, `originalHeight` |
+| [`ResizeStop`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_ResizeStop) | After the user finishes resizing | `element`, `width`, `height`, `originalWidth`, `originalHeight` |
 
-`Width` and `Height` are the current size in pixels; `originalWidth` and `originalHeight` are the size when the resize started.
+[`Width`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Width) and [`Height`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Height) are the current size in pixels; `originalWidth` and `originalHeight` are the size when the resize started.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}

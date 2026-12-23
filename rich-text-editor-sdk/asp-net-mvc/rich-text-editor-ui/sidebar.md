@@ -10,7 +10,7 @@ domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 
 # Sidebar in ASP.NET MVC Modern Rich Text Editor
 
-The sidebar is a panel at the side of the editor that hosts features such as AI Assist, comments, track changes and version history. The editor creates it when one of these features opens a panel; you configure its layout with `SidebarSettings`. Only one panel shows at a time, and the header shows the panel's title, a view menu and a close button.
+The sidebar is a panel at the side of the editor that hosts features such as AI Assist, comments, track changes and version history. The editor creates it when one of these features opens a panel; you configure its layout with [`SidebarSettings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUISidebarSettings.html). Only one panel shows at a time, and the header shows the panel's title, a view menu and a close button.
 
 N> The samples on this page assume the package, a theme and the component are set up. See [Prerequisites](./editor-configuration/basic-setup#prerequisites).
 
@@ -51,7 +51,7 @@ Users can also switch between the docked and floating views from the view menu i
 
 ## Prevent the sidebar from opening or closing
 
-The `BeforeSidebarOpen` and `BeforeSidebarClose` events are raised before a panel opens or closes. Set `args.cancel` to `true` to stop it. The following sample logs which panel is opening and in which layout.
+The [`BeforeSidebarOpen`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_BeforeSidebarOpen) and [`BeforeSidebarClose`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_BeforeSidebarClose) events are raised before a panel opens or closes. Set `args.cancel` to `true` to stop it. The following sample logs which panel is opening and in which layout.
 
 | Event | Arguments |
 | --- | --- |

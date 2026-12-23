@@ -10,7 +10,7 @@ domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 
 # Quick Toolbar in ASP.NET MVC Modern Rich Text Editor
 
-A quick toolbar is a small toolbar that pops up next to the content the user is working on, such as selected text, a link, an image or a table. It shows the tools for that content without moving to the main toolbar. Configure it with `QuickToolbarSettings`.
+A quick toolbar is a small toolbar that pops up next to the content the user is working on, such as selected text, a link, an image or a table. It shows the tools for that content without moving to the main toolbar. Configure it with [`QuickToolbarSettings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIQuickToolbarSettings.html).
 
 N> The samples on this page assume the package, a theme and the component are set up. See [Prerequisites](./editor-configuration/basic-setup#prerequisites).
 
@@ -23,7 +23,7 @@ N> The samples on this page assume the package, a theme and the component are se
 | `Table` | `['Row', 'Column', `&#124;`, 'CellBackgroundColor', 'Align', 'VerticalAlign', 'Styles', `&#124;`, 'Remove']` |
 | `Video` | `['Caption', `&#124;`, 'Align', 'Display', 'WrapText', `&#124;`, 'Dimension', 'Replace', 'PlaybackSettings', `&#124;`, 'Remove']` |
 | `Audio` | `['Caption', `&#124;`, 'Align', 'Display', 'WrapText', `&#124;`, 'Replace', 'PlaybackSettings', `&#124;`, 'Remove']` |
-| `EnableAppendToBody` | `false` |
+| [`EnableAppendToBody`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIQuickToolbarSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIQuickToolbarSettings_EnableAppendToBody) | `false` |
 
 ## Enable or disable the quick toolbar
 
@@ -115,7 +115,7 @@ Set any quick toolbar list to the items you want, in order. Use `'|'` for separa
 
 ## Append the quick toolbar to the document body
 
-When the editor sits in a narrow or scrollable container, the quick toolbar can be clipped. Set `EnableAppendToBody` to `true` to mount it on `document.body`.
+When the editor sits in a narrow or scrollable container, the quick toolbar can be clipped. Set [`EnableAppendToBody`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIQuickToolbarSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIQuickToolbarSettings_EnableAppendToBody) to `true` to mount it on `document.body`.
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}

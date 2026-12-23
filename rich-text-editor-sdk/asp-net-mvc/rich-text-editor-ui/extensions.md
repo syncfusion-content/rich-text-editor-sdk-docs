@@ -10,7 +10,7 @@ domainurl: https://help.syncfusion.com/rich-text-editor-sdk/
 
 # Extensions in ASP.NET MVC Modern Rich Text Editor
 
-In the Modern Rich Text Editor, each feature, such as tables, images or the emoji picker, ships as an extension. You choose the features an editor has by listing their extensions in the `Extensions` property. Features you don't list are not loaded, and their toolbar and slash command items are not shown.
+In the Modern Rich Text Editor, each feature, such as tables, images or the emoji picker, ships as an extension. You choose the features an editor has by listing their extensions in the [`Extensions`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Extensions) property. Features you don't list are not loaded, and their toolbar and slash command items are not shown.
 
 N> The samples on this page assume the package, a theme and the component are set up. See [Prerequisites](./editor-configuration/basic-setup#prerequisites).
 
@@ -64,7 +64,7 @@ new string[] { "Undo", "Redo", "|", "Bold", "Italic", "Underline", "Strikethroug
 {% endhighlight %}
 {% endtabs %}
 
-N> A preset loads features, but it does not change the toolbar. Add the items you want with `ToolbarSettings.Items`.
+N> A preset loads features, but it does not change the toolbar. Add the items you want with [`ToolbarSettings.Items`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIToolbarSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIToolbarSettings_Items).
 
 ## Combine a preset with individual extensions
 
@@ -86,8 +86,8 @@ When you list extensions without a preset, the editor loads only those extension
 Some features are part of the editor core and load whatever you put in `Extensions`:
 
 * Paragraphs and line breaks
-* Undo and redo, configured with `UndoRedoSteps` and `UndoRedoTimer`
-* Placeholder text, configured with `Placeholder`
+* Undo and redo, configured with [`UndoRedoSteps`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_UndoRedoSteps) and [`UndoRedoTimer`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_UndoRedoTimer)
+* Placeholder text, configured with [`Placeholder`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUI.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUI_Placeholder)
 * Inline styles kept from loaded or pasted content
 
 ## Load optional extensions
@@ -96,10 +96,10 @@ The following extensions are not part of either preset. Add them to `Extensions`
 
 | Extension | Feature | Settings property |
 | --- | --- | --- |
-| `EditorExtension.Comments` | Comments and comment threads | `CommentSettings` |
-| `EditorExtension.TrackChanges` | Track changes with accept and reject | `TrackChangesSettings` |
-| `EditorExtension.VersionHistory` | Saved versions with view and restore | `VersionHistorySettings` |
-| `EditorExtension.Collaboration` | Real-time collaboration with Yjs | `CollaborationSettings` |
+| `EditorExtension.Comments` | Comments and comment threads | [`CommentSettings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUICommentSettings.html) |
+| `EditorExtension.TrackChanges` | Track changes with accept and reject | [`TrackChangesSettings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUITrackChangesSettings.html) |
+| `EditorExtension.VersionHistory` | Saved versions with view and restore | [`VersionHistorySettings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIVersionHistorySettings.html) |
+| `EditorExtension.Collaboration` | Real-time collaboration with Yjs | [`CollaborationSettings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUICollaborationSettings.html) |
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
@@ -160,7 +160,7 @@ The following extensions are not part of either preset. Add them to `Extensions`
 
 Each toolbar, quick toolbar and slash command item belongs to an extension. If an item's extension is not loaded, the editor leaves the item out and logs a warning in the browser console that names the missing extension. Undo, Redo, separators and custom items don't need an extension and are always shown.
 
-For example, `'Table'` in `ToolbarSettings.Items` is shown only when `EditorExtension.Table` or `EditorExtension.Standard` is loaded.
+For example, `'Table'` in [`ToolbarSettings.Items`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUIToolbarSettings.html#Syncfusion_EJ2_RichTextEditorUI_RichTextEditorUIToolbarSettings_Items) is shown only when `EditorExtension.Table` or `EditorExtension.Standard` is loaded.
 
 ## Load only the extensions you need
 
@@ -172,7 +172,7 @@ An editor initializes only the features of the extensions it loads. To keep the 
 | --- | --- |
 | A toolbar, quick toolbar or slash command item doesn't appear | Its extension is not loaded. Check the browser console for the warning that names the extension, and add it to `Extensions` |
 | A command from `commands()` or a feature API does nothing | The extension that owns the command is not loaded. Load it |
-| A feature's settings, such as `TableSettings`, have no effect | Settings are used only when their extension is loaded |
+| A feature's settings, such as [`TableSettings`](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.RichTextEditorUI.RichTextEditorUITableSettings.html), have no effect | Settings are used only when their extension is loaded |
 | The console warns that `Extensions` is empty and `EditorExtension.Basic` is not loaded | No extensions are loaded and the default preset is not available. Set `Extensions` to `EditorExtension.Basic`, a preset or the extensions you need |
 
 ## See also
