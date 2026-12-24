@@ -1,0 +1,20 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editor"
+    extensions="@(new EditorExtension[] { EditorExtension.Basic, EditorExtension.AiAssist })"
+    created="onCreated">
+    <e-richtexteditorui-aiassistsettings promptSuggestions="@(new string[] {
+        "Summarize the selected text in three bullet points",
+        "Check this document for passive voice",
+        "Draft a short meeting agenda from these notes"
+    })"></e-richtexteditorui-aiassistsettings>
+    <e-richtexteditorui-toolbarsettings items="@(new string[] { "AIAssist" })"></e-richtexteditorui-toolbarsettings>
+</ejs-richtexteditorui>
+
+<script>
+    function onCreated() {
+        var editor = document.getElementById('editor').ej2_instances[0];
+        editor.aiAssistSettings.provider = new ej.interactivechat.OpenAIProvider({ url: 'https://example.com/api/chat' });
+        editor.dataBind();
+    }
+</script>

@@ -1,0 +1,16 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editor")
+    .Extensions(new EditorExtension[] { EditorExtension.Basic, EditorExtension.AiAssist })
+    .AiAssistSettings(e => e.SelectedModel("gpt-4o"))
+    .ToolbarSettings(e => e.Items(new string[] { "Bold", "Italic", "|", "AIAssist", "AIQuickActions" }))
+    .Created("onCreated")
+    .Render()
+
+<script>
+    function onCreated() {
+        var editor = document.getElementById('editor').ej2_instances[0];
+        editor.aiAssistSettings.provider = new ej.interactivechat.OpenAIProvider({ url: 'https://example.com/api/chat' });
+        editor.dataBind();
+    }
+</script>

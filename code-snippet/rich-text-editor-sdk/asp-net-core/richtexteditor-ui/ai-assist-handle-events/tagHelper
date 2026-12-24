@@ -1,0 +1,25 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editor"
+    extensions="@(new EditorExtension[] { EditorExtension.Basic, EditorExtension.AiAssist })"
+    beforeAIPromptSend="onBeforeAIPromptSend"
+    aiResponseError="onAiResponseError"
+    created="onCreated">
+    <e-richtexteditorui-toolbarsettings items="@(new string[] { "AIAssist" })"></e-richtexteditorui-toolbarsettings>
+</ejs-richtexteditorui>
+
+<script>
+    function onBeforeAIPromptSend(args) {
+        console.log('Prompt sent: ' + args.prompt);
+    }
+
+    function onAiResponseError(args) {
+        console.log('Response failed for prompt: ' + args.prompt);
+    }
+
+    function onCreated() {
+        var editor = document.getElementById('editor').ej2_instances[0];
+        editor.aiAssistSettings.provider = new ej.interactivechat.OpenAIProvider({ url: 'https://example.com/api/chat' });
+        editor.dataBind();
+    }
+</script>

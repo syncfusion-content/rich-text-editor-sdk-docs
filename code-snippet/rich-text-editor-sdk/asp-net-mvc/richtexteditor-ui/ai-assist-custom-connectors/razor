@@ -1,0 +1,27 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editor")
+    .Extensions(new EditorExtension[] { EditorExtension.Basic, EditorExtension.AiAssist })
+    .AiAssistSettings(e => e
+        .AllowCustomConnectors(true)
+        .Connectors(new object[] {
+            new {
+                id = "docs-search",
+                name = "Docs search",
+                description = "Searches the product documentation",
+                tools = new object[] {
+                    new { id = "search", description = "Searches the documentation" }
+                }
+            }
+        }))
+    .ToolbarSettings(e => e.Items(new string[] { "AIAssist" }))
+    .Created("onCreated")
+    .Render()
+
+<script>
+    function onCreated() {
+        var editor = document.getElementById('editor').ej2_instances[0];
+        editor.aiAssistSettings.provider = new ej.interactivechat.OpenAIProvider({ url: 'https://example.com/api/chat' });
+        editor.dataBind();
+    }
+</script>
