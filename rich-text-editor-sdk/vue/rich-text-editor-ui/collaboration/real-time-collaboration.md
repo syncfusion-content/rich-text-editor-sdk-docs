@@ -111,7 +111,7 @@ Set `synced` when you use comments or version history: comments can't be changed
 
 ## Additional Resources
 
-- GitHub Repository: [Vue Rich Text Editor real-time collaboration sample](https://github.com/syncfusion/ej2-showcase-vue-modern-rte-collaborative-editing)
+- GitHub Repository: [Vue Modern Rich Text Editor real-time collaboration sample](https://github.com/syncfusion/ej2-showcase-vue-modern-rte-collaborative-editing)
 
 ## See also
 

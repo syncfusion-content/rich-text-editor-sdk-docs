@@ -93,7 +93,7 @@ Set `synced` when you use comments or version history: comments can't be changed
 
 ## Additional Resources
 
-- GitHub Repository: [JavaScript Rich Text Editor real-time collaboration sample](https://github.com/syncfusion/ej2-showcase-js-modern-rte-collaborative-editing)
+- GitHub Repository: [JavaScript Modern Rich Text Editor real-time collaboration sample](https://github.com/syncfusion/ej2-showcase-js-modern-rte-collaborative-editing)
 
 ## See also
 
