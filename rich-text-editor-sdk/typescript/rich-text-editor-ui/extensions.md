@@ -55,6 +55,8 @@ The basic preset contains bold, italic, underline, strikethrough, headings and p
  'NumberFormatList', 'BulletFormatList', '|', 'Link', '|', 'HorizontalLine', 'InlineCode']
 ```
 
+N> The editor shows the same default toolbar with every preset. Loading an extension makes a feature available, but does not add its button. To show the button, add the item to [`toolbarSettings.items`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings#items).
+
 ## Use the standard extension preset
 
 `standardExtension` loads everything in the basic preset plus the full set of built-in editing features, such as tables, images, video, audio, font and color tools, code blocks, callouts, find and replace, import and export, and AI Assist. Use it when you want a full-featured editor without listing each extension.
@@ -70,7 +72,7 @@ The basic preset contains bold, italic, underline, strikethrough, headings and p
 
 {% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-use-standard-extension-preset" %}
 
-N> A preset loads features, but it does not change the toolbar. Add the items you want with [`toolbarSettings.items`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings#items).
+N> The editor shows the same default toolbar with every preset. Loading an extension makes a feature available, but does not add its button. To show the button, add the item to [`toolbarSettings.items`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings#items).
 
 ## Combine a preset with individual extensions
 
@@ -104,10 +106,10 @@ The following extensions are not part of either preset. Add them to `extensions`
 
 | Extension | Feature | Settings property |
 | --- | --- | --- |
-| `commentsExtension` | Comments and comment threads | [`commentSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#commentsettings) |
-| `trackChangesExtension` | Track changes with accept and reject | [`trackChangesSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#trackchangessettings) |
-| `versionHistoryExtension` | Saved versions with view and restore | [`versionHistorySettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#versionhistorysettings) |
-| `collaborationExtension` | Real-time collaboration with Yjs | [`collaborationSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#collaborationsettings) |
+| [`commentsExtension`](./collaboration/comments) | Comments and comment threads | [`commentSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#commentsettings) |
+| [`trackChangesExtension`](./collaboration/track-changes) | Track changes with accept and reject | [`trackChangesSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#trackchangessettings) |
+| [`versionHistoryExtension`](./collaboration/version-history) | Saved versions with view and restore | [`versionHistorySettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#versionhistorysettings) |
+| [`collaborationExtension`](./collaboration/real-time-collaboration) | Real-time collaboration with Yjs | [`collaborationSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#collaborationsettings) |
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}
@@ -124,47 +126,47 @@ The following extensions are not part of either preset. Add them to `extensions`
 
 | Extension | Feature | Preset |
 | --- | --- | --- |
-| `boldExtension`, `italicExtension`, `underlineExtension`, `strikeThroughExtension` | Basic text styles | Basic |
-| `formatsExtension` | Paragraph and Heading 1–4 formats | Basic |
-| `quoteExtension` | Blockquote | Basic |
-| `linkExtension` | Hyperlinks | Basic |
-| `listExtension` | Numbered and bulleted lists | Basic |
-| `inlineCodeExtension` | Inline code | Basic |
-| `horizontalRuleExtension` | Horizontal line | Basic |
-| `subscriptExtension`, `superscriptExtension` | Subscript and superscript | Standard |
-| `toUpperCaseExtension`, `toLowerCaseExtension` | Change text case | Standard |
-| `fontFamilyExtension`, `fontSizeExtension` | Font family and font size | Standard |
-| `fontColorExtension`, `backgroundColorExtension` | Font color and background color | Standard |
-| `lineHeightExtension` | Line height | Standard |
-| `alignmentExtension` | Text alignment | Standard |
-| `indentOutdentExtension` | Indent and outdent | Standard |
-| `checklistExtension` | Checklists | Standard |
-| `calloutExtension` | Callout blocks | Standard |
-| `codeBlockExtension` | Code blocks | Standard |
-| `collapsibleExtension` | Collapsible headings and paragraphs | Standard |
-| `clearFormatExtension` | Clear formatting | Standard |
-| `formatPainterExtension` | Format painter | Standard |
-| `imageExtension` | Images | Standard |
-| `videoExtension` | Video | Standard |
-| `audioExtension` | Audio | Standard |
-| `tableExtension` | Tables | Standard |
-| `slashCommandExtension` | Slash commands | Standard |
-| `emojiExtension` | Emoji picker and special characters | Standard |
-| `mentionExtension` | Mentions | Standard |
-| `pasteCleanupExtension` | Paste cleanup | Standard |
-| `markdownExtension` | Markdown value format | Standard |
-| `findReplaceExtension` | Find and replace | Standard |
-| `sourceCodeExtension` | Source code view | Standard |
-| `counterExtension` | Word and character count | Standard |
-| `resizeExtension` | Resizable editor | Standard |
-| `fullScreenExtension` | Full-screen mode | Standard |
-| `printExtension` | Print | Standard |
-| `importExportExtension` | Import and export (Word, PDF, HTML, Markdown) | Standard |
-| `aiAssistExtension` | AI Assist | Standard |
-| `commentsExtension` | Comments | Optional |
-| `trackChangesExtension` | Track changes | Optional |
-| `versionHistoryExtension` | Version history | Optional |
-| `collaborationExtension` | Real-time collaboration | Optional |
+| [`boldExtension`](./text-formatting/inline-formats), [`italicExtension`](./text-formatting/inline-formats), [`underlineExtension`](./text-formatting/inline-formats), [`strikeThroughExtension`](./text-formatting/inline-formats) | Basic text styles | Basic |
+| [`formatsExtension`](./block-formats/text-formats) | Paragraph and Heading 1–4 formats | Basic |
+| [`quoteExtension`](./block-formats/blockquote) | Blockquote | Basic |
+| [`linkExtension`](./links/settings) | Hyperlinks | Basic |
+| [`listExtension`](./lists) | Numbered and bulleted lists | Basic |
+| [`inlineCodeExtension`](./text-formatting/inline-formats) | Inline code | Basic |
+| [`horizontalRuleExtension`](./block-formatting/text-formats#insert-a-horizontal-line) | Horizontal line | Basic |
+| [`subscriptExtension`](./text-formatting/inline-formats), [`superscriptExtension`](./text-formatting/inline-formats) | Subscript and superscript | Standard |
+| [`toUpperCaseExtension`](./text-formatting/inline-formats#change-text-case-to-uppercase-or-lowercase), [`toLowerCaseExtension`](./text-formatting/inline-formats#change-text-case-to-uppercase-or-lowercase) | Change text case | Standard |
+| [`fontFamilyExtension`](./text-formatting/font-and-color), [`fontSizeExtension`](./text-formatting/font-and-color) | Font family and font size | Standard |
+| [`fontColorExtension`](./text-formatting/font-and-color), [`backgroundColorExtension`](./text-formatting/font-and-color) | Font color and background color | Standard |
+| [`lineHeightExtension`](./text-formatting/line-height) | Line height | Standard |
+| [`alignmentExtension`](./block-formatting/text-formats#align-text) | Text alignment | Standard |
+| [`indentOutdentExtension`](./block-formatting/text-formats#increase-and-decrease-indentation) | Indent and outdent | Standard |
+| [`checklistExtension`](./list/checklist) | Checklists | Standard |
+| [`calloutExtension`](./block-formats/callout) | Callout blocks | Standard |
+| [`codeBlockExtension`](./block-formats/codeblock) | Code blocks | Standard |
+| [`collapsibleExtension`](./block-formats/collapsable-heading) | Collapsible headings and paragraphs | Standard |
+| [`clearFormatExtension`](./text-formatting/clear-format) | Clear formatting | Standard |
+| [`formatPainterExtension`](./text-formatting/format-painter) | Format painter | Standard |
+| [`imageExtension`](./media/images) | Images | Standard |
+| [`videoExtension`](./media/video) | Video | Standard |
+| [`audioExtension`](./media/audio) | Audio | Standard |
+| [`tableExtension`](./table) | Tables | Standard |
+| [`slashCommandExtension`](./slash-command) | Slash commands | Standard |
+| [`emojiExtension`](./smart-editing/emoji-picker) | Emoji picker and special characters | Standard |
+| [`mentionExtension`](./smart-editing/mentions) | Mentions | Standard |
+| [`pasteCleanupExtension`](./paste-cleanup) | Paste cleanup | Standard |
+| [`markdownExtension`](./editor-value) | Markdown value format | Standard |
+| [`findReplaceExtension`](./tools/find-and-replace) | Find and replace | Standard |
+| [`sourceCodeExtension`](./tools/source-code-view) | Source code view | Standard |
+| [`counterExtension`](./tools/word-count) | Word and character count | Standard |
+| [`resizeExtension`](./editor-configuration/resizable-editor) | Resizable editor | Standard |
+| [`fullScreenExtension`](./editor-configuration/full-screen) | Full-screen mode | Standard |
+| [`printExtension`](./tools/print) | Print | Standard |
+| [`importExportExtension`](./import-and-export) | Import and export (Word, PDF, HTML, Markdown) | Standard |
+| [`aiAssistExtension`](./ai-assist) | AI Assist | Standard |
+| [`commentsExtension`](./collaboration/comments) | Comments | Optional |
+| [`trackChangesExtension`](./collaboration/track-changes) | Track changes | Optional |
+| [`versionHistoryExtension`](./collaboration/version-history) | Version history | Optional |
+| [`collaborationExtension`](./collaboration/real-time-collaboration) | Real-time collaboration | Optional |
 
 ## Toolbar and slash command items need their extension
 
@@ -175,6 +177,14 @@ For example, `'Table'` in `toolbarSettings.items` is shown only when `tableExten
 ## Load only the extensions you need
 
 An editor initializes only the features of the extensions it loads. To keep the editor light, start from `basicExtension` and add individual extensions instead of loading `standardExtension` when you need only a few features.
+
+The following table lists the minified and gzipped size of each setup. Sizes are measured with [Bundlejs](https://bundlejs.com) for `@syncfusion/ej2-richtexteditor-ui@36.1.30`. The last row loads `standardExtension` with `trackChangesExtension`, `versionHistoryExtension`, `commentsExtension`, `aiAssistExtension` and `collaborationExtension`.
+
+| Setup | Minified | Gzipped |
+| --- | --- | --- |
+| `basicExtension` | 712 kB | 200 kB |
+| `standardExtension` | 3.15 MB | 825 kB |
+| `standardExtension` and all optional extensions | 3.76 MB | 989 kB |
 
 ## Troubleshoot extensions
 

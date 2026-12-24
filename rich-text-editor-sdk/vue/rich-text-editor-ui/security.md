@@ -16,7 +16,7 @@ N> The samples on this page assume the package, a theme and the component are se
 
 ## Content is limited to the editor schema
 
-The editor stores content as a structured document. Only the nodes, marks and attributes defined by the loaded extensions are kept, so unknown elements and attributes in loaded or pasted HTML are dropped. Content edited in the [source code view](./tools/source-code-view) is checked the same way: `<script>` tags, `on*` event attributes and `javascript:` links are removed.
+The editor stores content as a structured document. When you load HTML through the `value` property, the editor parses it into that document and does not insert the HTML into the page. Only the nodes, marks and attributes defined by the loaded extensions are kept, so unknown elements and attributes are dropped. For example, `<script>` tags and event-handler attributes such as `onclick`, `onmouseover` and `onerror` are not kept. This is schema-based HTML filtering, not a complete HTML sanitizer. Pasted content is cleaned separately, as described in [Clean pasted content](#clean-pasted-content). Content edited in the [source code view](./tools/source-code-view) is checked the same way: `<script>` tags, `on*` event attributes and `javascript:` links are removed.
 
 ## Restrict link protocols
 
