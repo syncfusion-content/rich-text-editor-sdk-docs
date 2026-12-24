@@ -178,13 +178,13 @@ For example, `'Table'` in `toolbarSettings.items` is shown only when `tableExten
 
 An editor initializes only the features of the extensions it loads. To keep the editor light, start from `basicExtension` and add individual extensions instead of loading `standardExtension` when you need only a few features.
 
-The following table lists the minified and gzipped size of each setup. Sizes are measured from a production build.
+The following table lists the minified and gzipped size of each setup. Sizes are measured with [Bundlejs](https://bundlejs.com) for `@syncfusion/ej2-richtexteditor-ui@36.1.30`. The last row loads `standardExtension` with `trackChangesExtension`, `versionHistoryExtension`, `commentsExtension`, `aiAssistExtension` and `collaborationExtension`.
 
 | Setup | Minified | Gzipped |
 | --- | --- | --- |
-| `basicExtension` | | |
-| `standardExtension` | | |
-| `standardExtension` and all optional extensions | | |
+| `basicExtension` | 712 kB | 200 kB |
+| `standardExtension` | 3.15 MB | 825 kB |
+| `standardExtension` and all optional extensions | 3.76 MB | 989 kB |
 
 ## Troubleshoot extensions
 

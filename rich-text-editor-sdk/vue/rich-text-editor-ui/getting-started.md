@@ -120,21 +120,11 @@ To load or save content in other formats, see [Editor value](./editor-value).
 
 ## Use the editor in Nuxt
 
-The editor reads the browser DOM, so render it on the client only. In Nuxt 3, wrap the editor in the built-in `<ClientOnly>` component, as shown in **pages/index.vue**. Install the packages and add the theme as described above.
+The editor reads the browser DOM, so render it on the client only. The editor shown below runs in a Nuxt application, inside the built-in `<ClientOnly>` component.
 
-```vue
-<template>
-    <ClientOnly>
-        <ejs-richtexteditor-ui :extensions="extensions"></ejs-richtexteditor-ui>
-    </ClientOnly>
-</template>
+![Syncfusion Vue Modern Rich Text Editor in a Nuxt application](images/nuxt-getting-started.png)
 
-<script setup>
-import { RichTextEditorUIComponent as EjsRichtexteditorUi, basicExtension } from '@syncfusion/ej2-vue-richtexteditor-ui';
-
-const extensions = [basicExtension];
-</script>
-```
+For the complete steps, including the `<ClientOnly>` page and the theme import, see [Use the Vue Modern Rich Text Editor in Nuxt](./getting-started/nuxt).
 
 ## Troubleshoot getting started
 

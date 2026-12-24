@@ -129,22 +129,11 @@ To load or save content in other formats, see [Editor value](./editor-value).
 
 ## Use the editor in Next.js
 
-The editor uses browser APIs, so render it only in a client component. In Next.js with the App Router, create the app with `npx create-next-app@latest`, install the packages from [Install the Modern Rich Text Editor package](#install-the-modern-rich-text-editor-package), and add the theme import to **app/globals.css**:
+The editor uses browser APIs, so render it only in a client component. The editor shown below runs in a Next.js application with the App Router.
 
-```css
-@import '../node_modules/@syncfusion/ej2-tailwind3-theme/styles/richtexteditor-ui/index.css';
-```
+![Syncfusion React Modern Rich Text Editor in a Next.js application](images/nextjs-getting-started.png)
 
-Then add the `'use client'` directive and render the editor in **app/page.tsx**:
-
-```tsx
-'use client';
-import { RichTextEditorUIComponent, basicExtension } from '@syncfusion/ej2-react-richtexteditor-ui';
-
-export default function Home() {
-    return <RichTextEditorUIComponent extensions={[basicExtension]} />;
-}
-```
+For the complete steps, including the theme import and the client component, see [Use the React Modern Rich Text Editor in Next.js](./getting-started/nextjs).
 
 ## Troubleshoot getting started
 
