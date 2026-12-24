@@ -1,9 +1,11 @@
 <template>
-    <ejs-richtexteditor-ui></ejs-richtexteditor-ui>
+    <ejs-richtexteditor-ui :extensions="extensions"></ejs-richtexteditor-ui>
 </template>
 
 <script setup>
-import { RichTextEditorUIComponent as EjsRichtexteditorUi } from '@syncfusion/ej2-vue-richtexteditor-ui';
+import { RichTextEditorUIComponent as EjsRichtexteditorUi, basicExtension } from '@syncfusion/ej2-vue-richtexteditor-ui';
+
+const extensions = [basicExtension];
 </script>
 
 <style>
