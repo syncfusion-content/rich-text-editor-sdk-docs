@@ -1,0 +1,27 @@
+<template>
+    <ejs-richtexteditor-ui
+        :extensions="extensions"
+        :aiAssistSettings="aiAssistSettings"
+        :toolbarSettings="toolbarSettings">
+    </ejs-richtexteditor-ui>
+</template>
+
+<script setup>
+import {
+    RichTextEditorUIComponent as EjsRichtexteditorUi, basicExtension, aiAssistExtension
+} from '@syncfusion/ej2-vue-richtexteditor-ui';
+import { OpenAIProvider } from '@syncfusion/ej2-interactive-chat';
+
+const extensions = [basicExtension, aiAssistExtension];
+
+const aiAssistSettings = {
+    provider: new OpenAIProvider({ url: 'https://example.com/api/chat' }),
+    selectedModel: 'gpt-4o'
+};
+
+const toolbarSettings = { items: ['Bold', 'Italic', '|', 'AIAssist', 'AIQuickActions'] };
+</script>
+
+<style>
+@import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/richtexteditor-ui/index.css";
+</style>
