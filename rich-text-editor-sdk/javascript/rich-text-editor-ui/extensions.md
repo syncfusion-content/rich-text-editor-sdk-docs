@@ -124,41 +124,41 @@ The following extensions are not part of either preset. Add them to `extensions`
 
 | Extension | Feature | Preset |
 | --- | --- | --- |
-| `boldExtension`, `italicExtension`, `underlineExtension`, `strikeThroughExtension` | Basic text styles | Basic |
-| `formatsExtension` | Paragraph and Heading 1–4 formats | Basic |
-| `quoteExtension` | Blockquote | Basic |
-| `linkExtension` | Hyperlinks | Basic |
-| `listExtension` | Numbered and bulleted lists | Basic |
-| `inlineCodeExtension` | Inline code | Basic |
+| [`boldExtension`](./text-formatting/inline-formats), [`italicExtension`](./text-formatting/inline-formats), [`underlineExtension`](./text-formatting/inline-formats), [`strikeThroughExtension`](./text-formatting/inline-formats) | Basic text styles | Basic |
+| [`formatsExtension`](./block-formats/text-formats) | Paragraph and Heading 1–4 formats | Basic |
+| [`quoteExtension`](./block-formats/blockquote) | Blockquote | Basic |
+| [`linkExtension`](./links/settings) | Hyperlinks | Basic |
+| [`listExtension`](./lists) | Numbered and bulleted lists | Basic |
+| [`inlineCodeExtension`](./text-formatting/inline-formats) | Inline code | Basic |
 | `horizontalRuleExtension` | Horizontal line | Basic |
-| `subscriptExtension`, `superscriptExtension` | Subscript and superscript | Standard |
+| [`subscriptExtension`](./text-formatting/inline-formats), [`superscriptExtension`](./text-formatting/inline-formats) | Subscript and superscript | Standard |
 | `toUpperCaseExtension`, `toLowerCaseExtension` | Change text case | Standard |
-| `fontFamilyExtension`, `fontSizeExtension` | Font family and font size | Standard |
-| `fontColorExtension`, `backgroundColorExtension` | Font color and background color | Standard |
-| `lineHeightExtension` | Line height | Standard |
+| [`fontFamilyExtension`](./text-formatting/font-and-color), [`fontSizeExtension`](./text-formatting/font-and-color) | Font family and font size | Standard |
+| [`fontColorExtension`](./text-formatting/font-and-color), [`backgroundColorExtension`](./text-formatting/font-and-color) | Font color and background color | Standard |
+| [`lineHeightExtension`](./text-formatting/line-height) | Line height | Standard |
 | `alignmentExtension` | Text alignment | Standard |
 | `indentOutdentExtension` | Indent and outdent | Standard |
-| `checklistExtension` | Checklists | Standard |
-| `calloutExtension` | Callout blocks | Standard |
-| `codeBlockExtension` | Code blocks | Standard |
-| `collapsibleExtension` | Collapsible headings and paragraphs | Standard |
-| `clearFormatExtension` | Clear formatting | Standard |
-| `formatPainterExtension` | Format painter | Standard |
-| `imageExtension` | Images | Standard |
-| `videoExtension` | Video | Standard |
-| `audioExtension` | Audio | Standard |
-| `tableExtension` | Tables | Standard |
-| `slashCommandExtension` | Slash commands | Standard |
+| [`checklistExtension`](./list/checklist) | Checklists | Standard |
+| [`calloutExtension`](./block-formats/callout) | Callout blocks | Standard |
+| [`codeBlockExtension`](./block-formats/codeblock) | Code blocks | Standard |
+| [`collapsibleExtension`](./block-formats/collapsable-heading) | Collapsible headings and paragraphs | Standard |
+| [`clearFormatExtension`](./text-formatting/clear-format) | Clear formatting | Standard |
+| [`formatPainterExtension`](./text-formatting/format-painter) | Format painter | Standard |
+| [`imageExtension`](./media/images) | Images | Standard |
+| [`videoExtension`](./media/video) | Video | Standard |
+| [`audioExtension`](./media/audio) | Audio | Standard |
+| [`tableExtension`](./table) | Tables | Standard |
+| [`slashCommandExtension`](./slash-command) | Slash commands | Standard |
 | `emojiExtension` | Emoji picker and special characters | Standard |
 | `mentionExtension` | Mentions | Standard |
-| `pasteCleanupExtension` | Paste cleanup | Standard |
+| [`pasteCleanupExtension`](./paste-cleanup) | Paste cleanup | Standard |
 | `markdownExtension` | Markdown value format | Standard |
-| `findReplaceExtension` | Find and replace | Standard |
-| `sourceCodeExtension` | Source code view | Standard |
-| `counterExtension` | Word and character count | Standard |
+| [`findReplaceExtension`](./tools/find-and-replace) | Find and replace | Standard |
+| [`sourceCodeExtension`](./tools/source-code-view) | Source code view | Standard |
+| [`counterExtension`](./tools/word-count) | Word and character count | Standard |
 | `resizeExtension` | Resizable editor | Standard |
 | `fullScreenExtension` | Full-screen mode | Standard |
-| `printExtension` | Print | Standard |
+| [`printExtension`](./tools/print) | Print | Standard |
 | [`importExportExtension`](./import-and-export) | Import and export (Word, PDF, HTML, Markdown) | Standard |
 | [`aiAssistExtension`](./ai-assist) | AI Assist | Standard |
 | [`commentsExtension`](./collaboration/comments) | Comments | Optional |
