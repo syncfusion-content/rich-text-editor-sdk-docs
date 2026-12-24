@@ -129,7 +129,7 @@ To load or save content in other formats, see [Editor value](./editor-value).
 
 ## Use the editor in Next.js
 
-The editor uses browser APIs, so render it only in a client component. For the Next.js steps, see the Next.js guide under See also.
+Next.js renders components on the server by default, but the editor needs the browser. Render it in a client component that starts with `'use client'`. For the full setup, see the [Next.js guide](./getting-started/nextjs).
 
 ## Troubleshoot getting started
 

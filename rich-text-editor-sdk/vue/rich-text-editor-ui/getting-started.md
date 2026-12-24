@@ -120,7 +120,7 @@ To load or save content in other formats, see [Editor value](./editor-value).
 
 ## Use the editor in Nuxt
 
-The editor reads the browser DOM, so render it on the client only, inside the built-in `<ClientOnly>` component. For the Nuxt steps, see the Nuxt guide under See also.
+Nuxt renders pages on the server by default, but the editor needs the browser. Wrap the editor in the built-in `<ClientOnly>` component. For the full setup, see the [Nuxt guide](./getting-started/nuxt).
 
 ## Troubleshoot getting started
 
