@@ -120,11 +120,7 @@ To load or save content in other formats, see [Editor value](./editor-value).
 
 ## Use the editor in Nuxt
 
-The editor reads the browser DOM, so render it on the client only. The editor shown below runs in a Nuxt application, inside the built-in `<ClientOnly>` component.
-
-![Syncfusion Vue Modern Rich Text Editor in a Nuxt application](images/nuxt-getting-started.png)
-
-For the complete steps, including the `<ClientOnly>` page and the theme import, see [Use the Vue Modern Rich Text Editor in Nuxt](./getting-started/nuxt).
+The editor reads the browser DOM, so render it on the client only, inside the built-in `<ClientOnly>` component. For the Nuxt steps, see the Nuxt guide under See also.
 
 ## Troubleshoot getting started
 
@@ -142,3 +138,4 @@ For the complete steps, including the `<ClientOnly>` page and the theme import, 
 * [Toolbar](./toolbar/toolbar)
 * [Editor value](./editor-value)
 * [Appearance](./appearance)
+* [Use in Nuxt](./getting-started/nuxt)

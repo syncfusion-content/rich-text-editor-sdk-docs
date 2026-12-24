@@ -129,11 +129,7 @@ To load or save content in other formats, see [Editor value](./editor-value).
 
 ## Use the editor in Next.js
 
-The editor uses browser APIs, so render it only in a client component. The editor shown below runs in a Next.js application with the App Router.
-
-![Syncfusion React Modern Rich Text Editor in a Next.js application](images/nextjs-getting-started.png)
-
-For the complete steps, including the theme import and the client component, see [Use the React Modern Rich Text Editor in Next.js](./getting-started/nextjs).
+The editor uses browser APIs, so render it only in a client component. For the Next.js steps, see the Next.js guide under See also.
 
 ## Troubleshoot getting started
 
@@ -151,3 +147,4 @@ For the complete steps, including the theme import and the client component, see
 * [Toolbar](./toolbar/toolbar)
 * [Editor value](./editor-value)
 * [Appearance](./appearance)
+* [Use in Next.js](./getting-started/nextjs)
