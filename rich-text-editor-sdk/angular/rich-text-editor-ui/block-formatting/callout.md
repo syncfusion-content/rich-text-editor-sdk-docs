@@ -28,8 +28,6 @@ Add the `Callout` item to show a dropdown of all callout types, or add the type 
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/callout-insert-callout-block" %}
-
 ## Callout types
 
 The editor offers five callout types, each with its own toolbar item and slash command item. The following sample adds three of them to the toolbar.
@@ -51,8 +49,6 @@ The editor offers five callout types, each with its own toolbar item and slash c
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/callout-callout-types/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/callout-callout-types" %}
 
 ## Insert a callout programmatically
 

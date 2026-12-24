@@ -28,8 +28,6 @@ Load `versionHistoryExtension` and set a storage in `versionHistorySettings.stor
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/version-history-enable-version-history" %}
-
 The `VersionHistory` toolbar item opens the History panel. Its dropdown offers **Save current revision** and **Open version history**.
 
 ## Choose a version history storage
@@ -82,8 +80,6 @@ editor.ui.versionHistory.createVersion({ name: 'Draft 1' });
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/version-history-limit-how-many-versions-are-kept" %}
-
 ## View and restore a version
 
 Select a version in the History panel to view it. While viewing, users can move between the changes. **Restore** replaces the document with the version in one undo step. With `backupBeforeRestore` set to `true` (default), the current document is saved as a version first.
@@ -107,8 +103,6 @@ From a version's menu, users can rename, pin or delete it.
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/version-history-control-version-history-permissi/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/version-history-control-version-history-permissi" %}
 
 ## Manage versions programmatically
 

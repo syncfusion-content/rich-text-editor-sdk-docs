@@ -28,8 +28,6 @@ The following sample loads `resizeExtension`. Drag the resize handle to change t
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/resizable-editor-enable-editor-resizing" %}
-
 ## Set the resize direction
 
 `resizeSettings.direction` sets which way the editor can be resized: `'vertical'` (default), `'horizontal'` or `'both'`.
@@ -44,8 +42,6 @@ The following sample loads `resizeExtension`. Drag the resize handle to change t
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/resizable-editor-set-resize-direction" %}
-
 ## Set the minimum and maximum editor size
 
 Use `minWidth`, `maxWidth`, `minHeight` and `maxHeight` to limit how far the editor can be resized. Each accepts a number in pixels or a CSS size string.
@@ -59,8 +55,6 @@ Use `minWidth`, `maxWidth`, `minHeight` and `maxHeight` to limit how far the edi
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/resizable-editor-set-minimum-maximum-editor-size/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/resizable-editor-set-minimum-maximum-editor-size" %}
 
 ## Handle editor resize events
 
@@ -81,8 +75,6 @@ Use `minWidth`, `maxWidth`, `minHeight` and `maxHeight` to limit how far the edi
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/resizable-editor-handle-editor-resize-events/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/resizable-editor-handle-editor-resize-events" %}
 
 N> The same events are raised when the user resizes an image or a video in the editor.
 

@@ -37,8 +37,6 @@ List the items you want in `toolbarSettings.items`. Use `'|'` to add a separator
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/toolbar-configure-toolbar-items" %}
-
 N> An item is shown only when its extension is loaded. See [Extensions](../extensions).
 
 ## Default toolbar items
@@ -82,8 +80,6 @@ Set `toolbarSettings.enable` to `false` to hide the toolbar. The quick toolbar, 
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/toolbar-show-hide-toolbar" %}
-
 ## Set the toolbar position
 
 Use `toolbarSettings.position` to show the toolbar at the `'Top'` (default) or `'Bottom'` of the editor. The following sample places it at the bottom.
@@ -98,8 +94,6 @@ Use `toolbarSettings.position` to show the toolbar at the `'Top'` (default) or `
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/toolbar-set-toolbar-position" %}
-
 ## Enable a floating toolbar
 
 With `enableFloating` on, the toolbar stays at the top of the viewport while the user scrolls through a long document. Use `floatingOffset` to leave space for a fixed page header.
@@ -113,8 +107,6 @@ With `enableFloating` on, the toolbar stays at the top of the viewport while the
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/toolbar-enable-floating-toolbar/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/toolbar-enable-floating-toolbar" %}
 
 ## Update toolbar items at runtime
 
@@ -151,8 +143,6 @@ The `toolbarSettings.updatedToolbarStatus` event fires when the formatting at th
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/toolbar-get-toolbar-formatting-status/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/toolbar-get-toolbar-formatting-status" %}
 
 ## Navigate the toolbar with the keyboard
 

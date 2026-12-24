@@ -28,8 +28,6 @@ Load `fullScreenExtension` and add the `FullScreen` item to the toolbar to let u
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/full-screen-add-full-screen-toolbar-item" %}
-
 Clicking the item enters full screen; clicking it again, or pressing Esc, leaves it. The content, the selection and the undo history are kept. While full screen is active, the page behind the editor does not scroll.
 
 ## Choose a full-screen layout
@@ -50,8 +48,6 @@ Clicking the item enters full screen; clicking it again, or pressing Esc, leaves
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/full-screen-choose-full-screen-layout/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/full-screen-choose-full-screen-layout" %}
 
 You can change `fullScreenMode` while the editor is in full screen; the layout updates without leaving full screen.
 
@@ -87,8 +83,6 @@ Press Ctrl + Shift + F (Cmd + Shift + F on macOS) to enter full screen and Esc t
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/full-screen-full-screen-keyboard-shortcut" %}
-
 ## Prevent the editor from entering full screen
 
 Entering and leaving full screen run the `enterFullScreen` and `exitFullScreen` commands. Cancel them in `beforeCommandExecute`.
@@ -102,8 +96,6 @@ Entering and leaving full screen run the `enterFullScreen` and `exitFullScreen` 
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/full-screen-prevent-editor-entering-full-screen/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/full-screen-prevent-editor-entering-full-screen" %}
 
 ## See also
 

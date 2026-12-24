@@ -33,8 +33,6 @@ Undo and redo are part of the basic extension, so they work without extra config
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/undo-redo-undo-redo-changes" %}
-
 To undo or redo from code, use the command API:
 
 ```typescript
@@ -57,8 +55,6 @@ editor.commands().redo().apply();
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/undo-redo-set-undo-history-limit" %}
-
 ## Group quick changes into one undo step
 
 `undoRedoTimer` sets the time, in milliseconds, within which adjacent changes of the same kind are grouped into one undo step. The default is `300`. A larger value groups more typing into each step.
@@ -73,8 +69,6 @@ editor.commands().redo().apply();
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/undo-redo-group-quick-changes-into-one-undo-step" %}
-
 ## Change the undo and redo shortcuts
 
 Use `keyBindings` to replace the default shortcuts.
@@ -88,8 +82,6 @@ Use `keyBindings` to replace the default shortcuts.
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/undo-redo-change-undo-redo-shortcuts/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/undo-redo-change-undo-redo-shortcuts" %}
 
 ## See also
 

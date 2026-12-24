@@ -28,8 +28,6 @@ The format painter is part of `standardExtension`. Add the `FormatPainter` item 
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/format-painter-copy-apply-formatting-format-pain" %}
-
 1. Place the cursor in text that has the formatting you want.
 2. Click **Format Painter**.
 3. Select the text to format. The formatting is applied, and the format painter turns off.
@@ -64,8 +62,6 @@ Double-click **Format Painter** to keep it on (sticky mode). You can then apply 
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/format-painter-choose-which-formats-format-paint/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/format-painter-choose-which-formats-format-paint" %}
 
 N> Links, comments and tracked deletions are never copied.
 
@@ -105,8 +101,6 @@ Use the format painter events to track its mode and react when formatting is app
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/format-painter-handle-format-painter-events/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/format-painter-handle-format-painter-events" %}
 
 ## See also
 

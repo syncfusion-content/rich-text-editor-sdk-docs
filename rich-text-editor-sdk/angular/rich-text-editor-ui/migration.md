@@ -69,8 +69,6 @@ Content is set with the `value` property in the format named by `valueFormat`: `
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/migration-content-loading" %}
-
 ## Toolbar item name changes
 
 | Rich Text Editor | Modern Rich Text Editor |

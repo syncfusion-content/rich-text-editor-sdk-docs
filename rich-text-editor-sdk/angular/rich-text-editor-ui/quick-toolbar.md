@@ -39,8 +39,6 @@ Set `quickToolbarSettings.enable` to `false` to turn off every quick toolbar.
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/quick-toolbar-enable-disable-quick-toolbar" %}
-
 ## Text quick toolbar
 
 The text quick toolbar opens when the user selects text. It is off by default; set `text` to the items you want. It accepts any main toolbar item.
@@ -54,8 +52,6 @@ The text quick toolbar opens when the user selects text. It is off by default; s
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/quick-toolbar-text-quick-toolbar/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/quick-toolbar-text-quick-toolbar" %}
 
 ## Link quick toolbar
 
@@ -120,8 +116,6 @@ Set any quick toolbar list to the items you want, in order. Use `'|'` for separa
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/quick-toolbar-customize-quick-toolbar-items" %}
-
 ## Append the quick toolbar to the document body
 
 When the editor sits in a narrow or scrollable container, the quick toolbar can be clipped. Set `enableAppendToBody` to `true` to mount it on `document.body`.
@@ -135,8 +129,6 @@ When the editor sits in a narrow or scrollable container, the quick toolbar can 
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/quick-toolbar-append-quick-toolbar-document-body/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/quick-toolbar-append-quick-toolbar-document-body" %}
 
 ## See also
 

@@ -28,8 +28,6 @@ Place the cursor in a paragraph and click **Quote**. Click it again to turn the 
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/blockquote-insert-blockquote" %}
-
 With [auto-format](../editor-configuration/interaction-settings#turn-auto-format-on-or-off) on, typing `> ` at the start of a paragraph creates a blockquote.
 
 ## Insert a blockquote with slash commands
