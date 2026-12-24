@@ -28,8 +28,6 @@ Load `printExtension` and add the `Print` item to the toolbar. Clicking it opens
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/print-add-print-toolbar-item" %}
-
 ## Print editor content programmatically
 
 Call `editor.ui.print()` from a click or another user action. It works in read-only and disabled editors too.
@@ -57,8 +55,6 @@ Printing runs the `print` command. Cancel it in `beforeCommandExecute`.
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/print-cancel-printing/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/print-cancel-printing" %}
 
 ## See also
 

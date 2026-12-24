@@ -53,8 +53,6 @@ This extension adds a `note` block rendered as `<div class="e-note">`.
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/custom-extensions-add-custom-node" %}
-
 ### Add a command and a keyboard shortcut
 
 An extension can register commands with `commands` and bind keys to them with `keyboardShortcuts`. In the following sample, the `blockCounter` extension adds a `countBlocks` command and runs it when the user presses Mod+Shift+Y (Ctrl+Shift+Y on Windows, Cmd+Shift+Y on macOS).
@@ -68,8 +66,6 @@ An extension can register commands with `commands` and bind keys to them with `k
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/custom-extensions-add-command-keyboard-shortcut/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/custom-extensions-add-command-keyboard-shortcut" %}
 
 The handle can't be changed after it is created; to change an extension, call `editorDefineExtension()` again. You can list the same handle in several editors.
 
@@ -86,8 +82,6 @@ The handle can't be changed after it is created; to change an extension, call `e
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/custom-extensions-create-custom-ui-extension/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/custom-extensions-create-custom-ui-extension" %}
 
 ### Render templates in a UI extension
 

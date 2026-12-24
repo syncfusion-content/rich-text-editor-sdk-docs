@@ -28,8 +28,6 @@ The `Collapsible` toolbar item opens a dropdown with Paragraph and Heading 1 to 
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/collapsible-blocks-insert-collapsible-block" %}
-
 The toolbar icon shows the type of the collapsible block that contains the cursor.
 
 ## Insert collapsible blocks with slash commands

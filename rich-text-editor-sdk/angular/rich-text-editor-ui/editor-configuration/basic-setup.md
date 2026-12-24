@@ -44,8 +44,6 @@ Use `width` and `height` to size the editor. Both accept pixels, percentages or 
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/basic-setup-set-editor-width-height" %}
-
 ## Enable or disable the editor
 
 Set `enabled` to `false` to disable the editor. A disabled editor ignores input, and all toolbar items are disabled.
@@ -60,8 +58,6 @@ Set `enabled` to `false` to disable the editor. A disabled editor ignores input,
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/basic-setup-enable-disable-editor" %}
-
 ## Make the editor read-only
 
 Set `readOnly` to `true` to let users read and select content without changing it. Toolbar items that change content are disabled.
@@ -75,8 +71,6 @@ Set `readOnly` to `true` to let users read and select content without changing i
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/basic-setup-make-editor-read-only/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/basic-setup-make-editor-read-only" %}
 
 Some tools still work in read-only mode because they do not change content: for example, the source code view opens in read-only mode, and find and replace can search but not replace.
 
@@ -98,8 +92,6 @@ Use `cssClass` to add one or more space-separated CSS classes to the editor's ro
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/basic-setup-add-custom-css-classes" %}
-
 ## Add HTML attributes to the editor
 
 Use `htmlAttributes` to set attributes on the editor's root element, such as `title`, `aria-label` or `name`.
@@ -113,8 +105,6 @@ Use `htmlAttributes` to set attributes on the editor's root element, such as `ti
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/basic-setup-add-html-attributes-editor/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/basic-setup-add-html-attributes-editor" %}
 
 ## See also
 

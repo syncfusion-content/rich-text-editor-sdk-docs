@@ -28,8 +28,6 @@ Load `trackChangesExtension`, set the current user in `trackChangesSettings.user
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/track-changes-enable-track-changes" %}
-
 The `TrackChanges` toolbar item opens a menu with:
 
 * A **Track Changes** switch that turns recording on or off. Shortcut: Ctrl + Shift + Y (Cmd + Shift + Y on macOS).
@@ -87,8 +85,6 @@ editor.ui.trackChanges.acceptTrackedChanges(ids);
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/track-changes-control-who-can-resolve-changes/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/track-changes-control-who-can-resolve-changes" %}
 
 ## Handle track changes events
 

@@ -28,8 +28,6 @@ Clicking **Image**, or pressing Ctrl + Shift + I (Cmd + Shift + I on macOS), ope
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/images-insert-image" %}
-
 Users can also drag image files into the editor, paste images from the clipboard, or choose **Image** in the slash command popup.
 
 To insert an image from code:
@@ -62,8 +60,6 @@ Use `imageSettings` to control which images users can insert, how they are store
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/images-configure-image-settings/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/images-configure-image-settings" %}
 
 N> When you change `dimension` at runtime, assign the whole object.
 

@@ -37,8 +37,6 @@ Stop bold only when it comes from a keyboard shortcut:
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/events-cancel-track-editor-commands" %}
-
 Commands that are handled by the editor itself, such as `print`, `exportPdf`, `exportHtml`, `showSourceCode`, `enterFullScreen` and `insertAIContent`, also let you change `args.value` in `beforeCommandExecute`.
 
 ## Intercept Enter, Backspace and Delete
@@ -54,8 +52,6 @@ Commands that are handled by the editor itself, such as `print`, `exportPdf`, `e
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/events-intercept-enter-backspace-delete/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/events-intercept-enter-backspace-delete" %}
 
 ## Events reference
 

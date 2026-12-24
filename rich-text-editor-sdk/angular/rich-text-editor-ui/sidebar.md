@@ -39,8 +39,6 @@ Use `sidebarSettings` to set where the sidebar opens, how it is laid out and how
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/sidebar-configure-sidebar-settings" %}
-
 ## Choose a sidebar layout
 
 | `type` | Layout |
@@ -70,8 +68,6 @@ The `beforeSidebarOpen` and `beforeSidebarClose` events are raised before a pane
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/sidebar-prevent-sidebar-opening-closing/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/sidebar-prevent-sidebar-opening-closing" %}
 
 ## See also
 

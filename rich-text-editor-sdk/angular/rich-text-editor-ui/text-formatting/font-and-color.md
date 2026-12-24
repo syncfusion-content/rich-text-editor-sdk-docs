@@ -35,8 +35,6 @@ Load `fontFamilyExtension` and `fontSizeExtension`, and add the `FontName` and `
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/font-color-change-font-family" %}
-
 The default list contains Default, Arial, Helvetica, Times New Roman and Courier New. `Default` removes the font family so the text uses the editor's font.
 
 ## Customize font family items
@@ -52,8 +50,6 @@ Set `fontFamily.items` to the fonts you want. Each item has a `text` shown in th
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/font-color-customize-font-family-items/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/font-color-customize-font-family-items" %}
 
 N> To use a web font, load it on the page (for example with a Google Fonts link) before you add it to the list.
 
@@ -75,8 +71,6 @@ Use the `fontSize` property to replace the sizes in the dropdown and set its wid
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/font-color-customize-font-size-items" %}
-
 ## Change the font color and background color
 
 `FontColor` changes the color of the text, and `BackgroundColor` highlights it. Both open a color picker. The default font color is `#DC2626` and the default background color is `#FFF7C7`; clicking the main part of the button applies the current color.
@@ -90,8 +84,6 @@ Use the `fontSize` property to replace the sizes in the dropdown and set its wid
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/font-color-change-font-color-background-color/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/font-color-change-font-color-background-color" %}
 
 ## Customize the color picker
 
@@ -115,8 +107,6 @@ Use the `fontSize` property to replace the sizes in the dropdown and set its wid
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/font-color-customize-color-picker/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/font-color-customize-color-picker" %}
 
 ## Apply fonts and colors programmatically
 

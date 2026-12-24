@@ -28,8 +28,6 @@ Add the `EmojiPicker` toolbar item. The picker groups emoji by category and has 
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/emoji-picker-insert-emoji-toolbar" %}
-
 ## Insert emoji by typing a colon
 
 Type `:` at the start of a line or after a space, followed by part of a name, for example `:smile`. A popup shows the matching emoji. Use the arrow keys to choose one and Enter to insert it.
@@ -60,8 +58,6 @@ Each custom item has a `value` (the character inserted), a `name`, optional `key
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/emoji-picker-customize-emoji-picker" %}
-
 ## Handle emoji selection
 
 `emojiSettings.itemSelect` fires before an emoji is inserted. Set `args.cancel` to `true` to stop the insertion; `args.item` is the selected item.
@@ -75,8 +71,6 @@ Each custom item has a `value` (the character inserted), a `name`, optional `key
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/emoji-picker-handle-emoji-selection/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/emoji-picker-handle-emoji-selection" %}
 
 ## See also
 
