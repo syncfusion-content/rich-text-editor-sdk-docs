@@ -137,7 +137,7 @@ The following extensions are not part of either preset. Add them to `extensions`
 | [`inlineCodeExtension`](./text-formatting/inline-formats) | Inline code | Basic |
 | [`horizontalRuleExtension`](./block-formatting/text-formats#insert-a-horizontal-line) | Horizontal line | Basic |
 | [`subscriptExtension`](./text-formatting/inline-formats), [`superscriptExtension`](./text-formatting/inline-formats) | Subscript and superscript | Standard |
-| `toUpperCaseExtension`, `toLowerCaseExtension` | Change text case | Standard |
+| [`toUpperCaseExtension`](./text-formatting/inline-formats#change-text-case-to-uppercase-or-lowercase), [`toLowerCaseExtension`](./text-formatting/inline-formats#change-text-case-to-uppercase-or-lowercase) | Change text case | Standard |
 | [`fontFamilyExtension`](./text-formatting/font-and-color), [`fontSizeExtension`](./text-formatting/font-and-color) | Font family and font size | Standard |
 | [`fontColorExtension`](./text-formatting/font-and-color), [`backgroundColorExtension`](./text-formatting/font-and-color) | Font color and background color | Standard |
 | [`lineHeightExtension`](./text-formatting/line-height) | Line height | Standard |
