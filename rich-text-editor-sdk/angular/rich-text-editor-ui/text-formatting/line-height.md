@@ -28,8 +28,6 @@ Load `lineHeightExtension` and add the `LineHeight` toolbar item. Place the curs
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/line-height-set-line-height-paragraphs" %}
-
 The default list contains Default, 1, 1.15, 1.5, 2, 2.5 and 3. A number is a multiplier of the font size, as in CSS. `Default` removes the line height so the paragraph uses the editor's style.
 
 ## Customize line height items
@@ -46,8 +44,6 @@ Use the `lineHeight` property to replace the values in the dropdown. The followi
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/line-height-customize-line-height-items" %}
-
 ## Allow custom line height values
 
 Content loaded or pasted into the editor can use line heights that are not in the list. With `supportAllValues` set to `true`, the dropdown shows such a value as a custom entry, so the user can see and keep it.
@@ -61,8 +57,6 @@ Content loaded or pasted into the editor can use line heights that are not in th
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/line-height-allow-custom-line-height-values/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/line-height-allow-custom-line-height-values" %}
 
 ## Set the line height programmatically
 

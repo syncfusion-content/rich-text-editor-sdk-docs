@@ -36,8 +36,6 @@ Add the `NumberFormatList` and `BulletFormatList` toolbar items to let users tur
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/lists-create-numbered-list" %}
-
 Keyboard shortcut: Ctrl + Shift + O (Cmd + Shift + O on macOS). With [auto-format](./editor-configuration/interaction-settings#turn-auto-format-on-or-off) on, typing `1. ` at the start of a paragraph starts a numbered list.
 
 ### Change the number format style
@@ -66,8 +64,6 @@ Use `listSettings.numberFormatListItems` and `listSettings.bulletFormatListItems
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/lists-customize-list-style-items" %}
-
 ## Insert a checklist
 
 A checklist shows a checkbox before each item. Users click a checkbox to mark the item done; pressing Enter adds a new unchecked item.
@@ -82,8 +78,6 @@ A checklist shows a checkbox before each item. Users click a checkbox to mark th
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/lists-insert-checklist" %}
-
 ### Change the checklist marker style
 
 `listSettings.checklistType` sets the checkbox shape: `'Square'` (default) or `'Circle'`.
@@ -97,8 +91,6 @@ A checklist shows a checkbox before each item. Users click a checkbox to mark th
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/lists-change-checklist-marker-style/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/lists-change-checklist-marker-style" %}
 
 ## Create nested lists
 

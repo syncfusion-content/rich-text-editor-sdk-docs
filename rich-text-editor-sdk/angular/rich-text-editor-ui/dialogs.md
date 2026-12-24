@@ -34,8 +34,6 @@ When the editor is small or inside a scrolling container, place dialogs on the p
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/dialogs-set-dialog-container" %}
-
 A selector that doesn't match an element falls back to the editor.
 
 ## Prevent a dialog from opening or closing
@@ -51,8 +49,6 @@ A selector that doesn't match an element falls back to the editor.
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/dialogs-prevent-dialog-opening-closing/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/dialogs-prevent-dialog-opening-closing" %}
 
 ## Close a dialog programmatically
 

@@ -28,8 +28,6 @@ Load `sourceCodeExtension` and add the `SourceCode` item to the toolbar to let u
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/source-code-view-open-source-code-view" %}
-
 Click **Source Code** or press Ctrl + Shift + H (Cmd + Shift + H on macOS) to open the view, and do the same to return to the editor.
 
 ## Source format follows the value format

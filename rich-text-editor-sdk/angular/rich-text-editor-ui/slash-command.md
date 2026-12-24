@@ -28,8 +28,6 @@ Load `slashCommandExtension`, which is also part of `standardExtension`.
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/slash-command-enable-slash-commands" %}
-
 ## Available slash command items
 
 | Item | Inserts | Extension |
@@ -61,8 +59,6 @@ Set `slashCommandSettings.items` to choose which items appear and in what order.
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/slash-command-configure-slash-command-items" %}
-
 ## Add custom slash command items
 
 Add an object with `text`, `command`, `iconCss`, `type` and an optional `description`. Handle it in the `itemSelect` event.
@@ -76,8 +72,6 @@ Add an object with `text`, `command`, `iconCss`, `type` and an optional `descrip
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/slash-command-add-custom-slash-command-items/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/slash-command-add-custom-slash-command-items" %}
 
 ## Handle slash command selection
 
@@ -104,8 +98,6 @@ Add an object with `text`, `command`, `iconCss`, `type` and an optional `descrip
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/slash-command-set-slash-command-popup-size/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/slash-command-set-slash-command-popup-size" %}
 
 ## See also
 

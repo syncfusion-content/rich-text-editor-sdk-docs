@@ -28,8 +28,6 @@ Clicking **Video**, or pressing Ctrl + Alt + V (Cmd + Option + V on macOS), open
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/video-insert-video" %}
-
 ```typescript
 // `editor` is the RichTextEditorUIComponent instance (`this.editorObj`) created earlier on this page.
 editor.commands().video().insertVideo({ src: 'https://example.com/intro.mp4', width: 640 }).apply();

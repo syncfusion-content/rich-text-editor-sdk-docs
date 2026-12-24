@@ -28,8 +28,6 @@ The `Formats` dropdown turns the current block into a paragraph or a heading (He
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/text-formats-apply-heading-paragraph-formats" %}
-
 With [auto-format](../editor-configuration/interaction-settings#turn-auto-format-on-or-off) on, typing `# `, `## `, `### ` or `#### ` at the start of a paragraph creates a heading.
 
 ## Customize the Formats dropdown
@@ -45,8 +43,6 @@ Use the `format` property to set the dropdown items and width. Each item has an 
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/text-formats-customize-formats-dropdown/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/text-formats-customize-formats-dropdown" %}
 
 To apply a format from code:
 
@@ -70,8 +66,6 @@ Load `alignmentExtension`, which is also part of `standardExtension`. Add the `A
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/text-formats-align-text" %}
-
 ```typescript
 // `editor` is the RichTextEditorUIComponent instance (`this.editorObj`) created earlier on this page.
 editor.commands().setTextAlign().align('center').apply();
@@ -90,8 +84,6 @@ Load `indentOutdentExtension`, which is also part of `standardExtension`, and ad
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/text-formats-increase-decrease-indentation/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/text-formats-increase-decrease-indentation" %}
 
 ```typescript
 // `editor` is the RichTextEditorUIComponent instance (`this.editorObj`) created earlier on this page.

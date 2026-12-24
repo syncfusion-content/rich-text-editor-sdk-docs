@@ -35,8 +35,6 @@ Set `type` to `'Auto'`, the default, to let the editor choose the layout for the
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/toolbar-types-auto-toolbar" %}
-
 ## Expanded toolbar
 
 Set `type` to `'Expanded'` to show the items that fit in the toolbar and move the rest into a panel that opens below it from the overflow button.
@@ -50,8 +48,6 @@ Set `type` to `'Expanded'` to show the items that fit in the toolbar and move th
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/toolbar-types-expanded-toolbar/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/toolbar-types-expanded-toolbar" %}
 
 ## Multi-row toolbar
 
@@ -67,8 +63,6 @@ Set `type` to `'MultiRow'` to wrap items onto as many rows as needed, so every i
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/toolbar-types-multi-row-toolbar" %}
-
 ## Scrollable toolbar
 
 Set `type` to `'Scrollable'` to keep all items in one row and let users scroll the row horizontally.
@@ -82,8 +76,6 @@ Set `type` to `'Scrollable'` to keep all items in one row and let users scroll t
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/toolbar-types-scrollable-toolbar/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/toolbar-types-scrollable-toolbar" %}
 
 You can change `type` at runtime; the toolbar re-renders with the new layout.
 
