@@ -179,7 +179,7 @@ For example, `'Table'` in `toolbarSettings.items` is shown only when `tableExten
 
 ## Load only the extensions you need
 
-An editor initializes only the features of the extensions it loads. To keep the editor light, start from `basicExtension` and add individual extensions instead of loading `standardExtension` when you need only a few features.
+An editor initializes only the features of the extensions it loads. To keep the editor light, start from `basicExtension` and add individual extensions instead of loading `standardExtension` when you need only a few features. See [Bundle size and performance](./performance) for a comparison.
 
 ## Troubleshoot extensions
 
@@ -195,3 +195,4 @@ An editor initializes only the features of the extensions it loads. To keep the 
 * [Toolbar](./toolbar/toolbar)
 * [Slash commands](./slash-command)
 * [Create custom extensions](./custom-extensions)
+* [Bundle size and performance](./performance)
