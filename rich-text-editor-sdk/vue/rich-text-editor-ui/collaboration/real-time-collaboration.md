@@ -109,6 +109,10 @@ Set `synced` when you use comments or version history: comments can't be changed
 | Cursors or the collaborators bar don't appear | `awareness` or `cursor` is not set |
 | Comments can't be added, or versions aren't listed | `synced` hasn't resolved. Check that the provider connects and raises its sync event |
 
+## Additional Resources
+
+- GitHub Repository: [Vue Rich Text Editor real-time collaboration sample](https://github.com/syncfusion/ej2-showcase-vue-modern-rte-collaborative-editing)
+
 ## See also
 
 * [Comments](./comments)
