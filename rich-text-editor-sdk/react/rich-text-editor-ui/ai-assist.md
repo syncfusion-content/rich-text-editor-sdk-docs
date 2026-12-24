@@ -41,15 +41,15 @@ N> Keep your AI service keys on your server. Point the provider to a server endp
 | Property | Default | Description |
 | --- | --- | --- |
 | `provider` | `null` | The AI provider. Required |
-| `models`, `selectedModel` | Empty array, `''` | Models offered in the model picker, and the model used for new prompts. See [Model configuration](#model-configuration) |
-| `promptSuggestions` | `null` (built-in suggestions) | Suggestions shown above the prompt box in a new chat. An empty array shows none. See [Prompt suggestions](#prompt-suggestions) |
+| `models`, `selectedModel` | `''` | Models offered in the model picker, and the model used for new prompts. See [Model configuration](#model-configuration) |
+| `promptSuggestions` | `null` (built-in suggestions) | Suggestions shown above the prompt box in a new chat. shows none. See [Prompt suggestions](#prompt-suggestions) |
 | `promptPlaceholder` | `''` | Placeholder of the prompt box |
 | `disclaimerContent` | `''` | Text under the prompt box |
 | `enableSpeechToText` | `false` | Shows a dictation button in the prompt box |
 | `enableHistory` | `true` | Shows the History button and the conversation history view. See [Conversation history](#conversation-history) |
 | `persistenceAdapter` | `null` | Where conversations, drafts and preferences are stored. See [Persistence](#persistence) |
 | `quickActions` | `null` (built-in actions) | Items of the AI quick actions menu. See [Customize AI quick actions](#customize-ai-quick-actions) |
-| `skills`, `connectors` | Empty array | Skills and connectors the user can choose from. See [Skills and connectors](#skills-and-connectors) |
+| `skills`, `connectors` |  | Skills and connectors the user can choose from. See [Skills and connectors](#skills-and-connectors) |
 | `allowCustomConnectors` | `false` | Lets users add their own remote MCP servers as connectors |
 | `attachmentSettings` | `enable: true`, 20 MB, 5 files | Rules for files attached to prompts. See [Attach files to prompts](#attach-files-to-prompts) |
 
