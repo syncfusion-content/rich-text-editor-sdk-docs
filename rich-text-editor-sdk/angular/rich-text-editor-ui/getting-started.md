@@ -71,6 +71,18 @@ The theme package includes an `index.css` file for the editor that imports the s
 @import '../node_modules/@syncfusion/ej2-tailwind3-theme/styles/richtexteditor-ui/index.css';
 ```
 
+## Register the license key
+
+Register your Syncfusion license key once, before the editor is created. To generate a key, see [How to generate a license key](https://help.syncfusion.com/common/essential-studio/licensing/how-to-generate). A free Community License is also available. Check its eligibility terms on the same page.
+
+Add the following code to **src/main.ts**, above the bootstrap call, and replace `YOUR_LICENSE_KEY` with your key.
+
+```ts
+import { registerLicense } from '@syncfusion/ej2-base';
+
+registerLicense('YOUR_LICENSE_KEY');
+```
+
 ## Add the Modern Rich Text Editor
 
 Replace the contents of **src/app/app.ts** with the following code. The **src/app/app.ts** file imports `RichTextEditorUIModule` and renders the editor with the `<ejs-richtexteditor-ui>` tag.
@@ -86,7 +98,7 @@ Replace the contents of **src/app/app.ts** with the following code. The **src/ap
 {% endhighlight %}
 {% endtabs %}
 
-The editor is created with no options, so it loads `basicExtension`, the default set of features, and shows the default toolbar. To add features such as tables, images or comments, see [Extensions](./extensions).
+The `extensions` property loads `basicExtension`, the default set of features, and the editor shows the default toolbar. To add features such as tables, images or comments, see [Extensions](./extensions).
 
 ## Run the application
 
@@ -99,6 +111,17 @@ ng serve --open
 The browser opens the local URL that the Angular CLI shows in the terminal, such as `http://localhost:4200`. The Syncfusion<sup style="font-size:70%">&reg;</sup> Angular Modern Rich Text Editor is displayed in the browser as shown below.
 
 ![Syncfusion Angular Modern Rich Text Editor output](images/getting-started.png)
+
+## Get the editor content
+
+Call the editor's methods to read its content. `getHtml()` returns the content as an HTML string, and `getDocument()` returns it as a document object. Call them on the editor instance, for example through a `@ViewChild` reference.
+
+```ts
+const html: string = editor.getHtml();       // HTML string
+const documentJson = editor.getDocument();   // Document object
+```
+
+To load or save content in other formats, see [Editor value](./editor-value).
 
 ## Troubleshoot getting started
 

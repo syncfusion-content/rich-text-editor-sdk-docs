@@ -55,6 +55,8 @@ The basic preset contains bold, italic, underline, strikethrough, headings and p
  'NumberFormatList', 'BulletFormatList', '|', 'Link', '|', 'HorizontalLine', 'InlineCode']
 ```
 
+N> The editor shows the same default toolbar with every preset. Loading an extension makes a feature available, but does not add its button. To show the button, add the item to [`toolbarSettings.items`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings#items).
+
 ## Use the standard extension preset
 
 `standardExtension` loads everything in the basic preset plus the full set of built-in editing features, such as tables, images, video, audio, font and color tools, code blocks, callouts, find and replace, import and export, and AI Assist. Use it when you want a full-featured editor without listing each extension.
@@ -70,7 +72,7 @@ The basic preset contains bold, italic, underline, strikethrough, headings and p
 
 {% previewsample "https://help.syncfusion.com/code-snippet/rich-text-editor-sdk/typescript/richtexteditor-ui/extensions-use-standard-extension-preset" %}
 
-N> A preset loads features, but it does not change the toolbar. Add the items you want with [`toolbarSettings.items`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings#items).
+N> The editor shows the same default toolbar with every preset. Loading an extension makes a feature available, but does not add its button. To show the button, add the item to [`toolbarSettings.items`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/toolbarsettings#items).
 
 ## Combine a preset with individual extensions
 
@@ -104,10 +106,10 @@ The following extensions are not part of either preset. Add them to `extensions`
 
 | Extension | Feature | Settings property |
 | --- | --- | --- |
-| `commentsExtension` | Comments and comment threads | [`commentSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#commentsettings) |
-| `trackChangesExtension` | Track changes with accept and reject | [`trackChangesSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#trackchangessettings) |
-| `versionHistoryExtension` | Saved versions with view and restore | [`versionHistorySettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#versionhistorysettings) |
-| `collaborationExtension` | Real-time collaboration with Yjs | [`collaborationSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#collaborationsettings) |
+| [`commentsExtension`](./collaboration/comments) | Comments and comment threads | [`commentSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#commentsettings) |
+| [`trackChangesExtension`](./collaboration/track-changes) | Track changes with accept and reject | [`trackChangesSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#trackchangessettings) |
+| [`versionHistoryExtension`](./collaboration/version-history) | Saved versions with view and restore | [`versionHistorySettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#versionhistorysettings) |
+| [`collaborationExtension`](./collaboration/real-time-collaboration) | Real-time collaboration with Yjs | [`collaborationSettings`](https://ej2.syncfusion.com/documentation/api/richtexteditor-ui/index-default#collaborationsettings) |
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}
@@ -159,12 +161,12 @@ The following extensions are not part of either preset. Add them to `extensions`
 | `resizeExtension` | Resizable editor | Standard |
 | `fullScreenExtension` | Full-screen mode | Standard |
 | `printExtension` | Print | Standard |
-| `importExportExtension` | Import and export (Word, PDF, HTML, Markdown) | Standard |
-| `aiAssistExtension` | AI Assist | Standard |
-| `commentsExtension` | Comments | Optional |
-| `trackChangesExtension` | Track changes | Optional |
-| `versionHistoryExtension` | Version history | Optional |
-| `collaborationExtension` | Real-time collaboration | Optional |
+| [`importExportExtension`](./import-and-export) | Import and export (Word, PDF, HTML, Markdown) | Standard |
+| [`aiAssistExtension`](./ai-assist) | AI Assist | Standard |
+| [`commentsExtension`](./collaboration/comments) | Comments | Optional |
+| [`trackChangesExtension`](./collaboration/track-changes) | Track changes | Optional |
+| [`versionHistoryExtension`](./collaboration/version-history) | Version history | Optional |
+| [`collaborationExtension`](./collaboration/real-time-collaboration) | Real-time collaboration | Optional |
 
 ## Toolbar and slash command items need their extension
 
@@ -175,6 +177,14 @@ For example, `'Table'` in `toolbarSettings.items` is shown only when `tableExten
 ## Load only the extensions you need
 
 An editor initializes only the features of the extensions it loads. To keep the editor light, start from `basicExtension` and add individual extensions instead of loading `standardExtension` when you need only a few features.
+
+The following table lists the minified and gzipped size of each setup. Sizes are measured from a production build.
+
+| Setup | Minified | Gzipped |
+| --- | --- | --- |
+| `basicExtension` | | |
+| `standardExtension` | | |
+| `standardExtension` and all optional extensions | | |
 
 ## Troubleshoot extensions
 

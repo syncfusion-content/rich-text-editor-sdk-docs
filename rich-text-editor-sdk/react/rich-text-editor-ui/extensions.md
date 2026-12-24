@@ -104,10 +104,10 @@ The following extensions are not part of either preset. Add them to `extensions`
 
 | Extension | Feature | Settings property |
 | --- | --- | --- |
-| `commentsExtension` | Comments and comment threads | `commentSettings` |
-| `trackChangesExtension` | Track changes with accept and reject | `trackChangesSettings` |
-| `versionHistoryExtension` | Saved versions with view and restore | `versionHistorySettings` |
-| `collaborationExtension` | Real-time collaboration with Yjs | `collaborationSettings` |
+| [`commentsExtension`](./collaboration/comments) | Comments and comment threads | `commentSettings` |
+| [`trackChangesExtension`](./collaboration/track-changes) | Track changes with accept and reject | `trackChangesSettings` |
+| [`versionHistoryExtension`](./collaboration/version-history) | Saved versions with view and restore | `versionHistorySettings` |
+| [`collaborationExtension`](./collaboration/real-time-collaboration) | Real-time collaboration with Yjs | `collaborationSettings` |
 
 {% tabs %}
 {% highlight ts tabtitle="App.tsx" %}
@@ -159,12 +159,12 @@ The following extensions are not part of either preset. Add them to `extensions`
 | `resizeExtension` | Resizable editor | Standard |
 | `fullScreenExtension` | Full-screen mode | Standard |
 | `printExtension` | Print | Standard |
-| `importExportExtension` | Import and export (Word, PDF, HTML, Markdown) | Standard |
-| `aiAssistExtension` | AI Assist | Standard |
-| `commentsExtension` | Comments | Optional |
-| `trackChangesExtension` | Track changes | Optional |
-| `versionHistoryExtension` | Version history | Optional |
-| `collaborationExtension` | Real-time collaboration | Optional |
+| [`importExportExtension`](./import-and-export) | Import and export (Word, PDF, HTML, Markdown) | Standard |
+| [`aiAssistExtension`](./ai-assist) | AI Assist | Standard |
+| [`commentsExtension`](./collaboration/comments) | Comments | Optional |
+| [`trackChangesExtension`](./collaboration/track-changes) | Track changes | Optional |
+| [`versionHistoryExtension`](./collaboration/version-history) | Version history | Optional |
+| [`collaborationExtension`](./collaboration/real-time-collaboration) | Real-time collaboration | Optional |
 
 ## Toolbar and slash command items need their extension
 

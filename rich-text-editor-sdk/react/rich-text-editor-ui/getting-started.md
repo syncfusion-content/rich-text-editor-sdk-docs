@@ -71,6 +71,18 @@ The theme package includes an `index.css` file for the editor that imports the s
 @import '../node_modules/@syncfusion/ej2-tailwind3-theme/styles/richtexteditor-ui/index.css';
 ```
 
+## Register the license key
+
+Register your Syncfusion license key once, before the editor is created. To generate a key, see [How to generate a license key](https://help.syncfusion.com/common/essential-studio/licensing/how-to-generate). A free Community License is also available. Check its eligibility terms on the same page.
+
+Add the following code to **src/main.tsx**, above the code that renders `App`, and replace `YOUR_LICENSE_KEY` with your key.
+
+```tsx
+import { registerLicense } from '@syncfusion/ej2-base';
+
+registerLicense('YOUR_LICENSE_KEY');
+```
+
 ## Add the Modern Rich Text Editor
 
 Replace the contents of **src/App.tsx** with the following code. The **src/App.tsx** file imports **App.css** and renders the editor with `RichTextEditorUIComponent`.
@@ -89,7 +101,7 @@ Replace the contents of **src/App.tsx** with the following code. The **src/App.t
 {% endhighlight %}
 {% endtabs %}
 
-The editor is created with no options, so it loads `basicExtension`, the default set of features, and shows the default toolbar. To add features such as tables, images or comments, see [Extensions](./extensions).
+The `extensions` property loads `basicExtension`, the default set of features, and the editor shows the default toolbar. To add features such as tables, images or comments, see [Extensions](./extensions).
 
 ## Run the application
 
@@ -102,6 +114,17 @@ npm run dev
 Open the local URL that Vite shows in the terminal, such as `http://localhost:5173`. The Syncfusion<sup style="font-size:70%">&reg;</sup> React Modern Rich Text Editor is displayed in the browser as shown below.
 
 ![Syncfusion React Modern Rich Text Editor output](images/cli-rte.png)
+
+## Get the editor content
+
+Call the editor's methods to read its content. `getHtml()` returns the content as an HTML string, and `getDocument()` returns it as a document object. Call them on the editor instance, for example through a `ref`.
+
+```ts
+const html: string = editor.getHtml();       // HTML string
+const documentJson = editor.getDocument();   // Document object
+```
+
+To load or save content in other formats, see [Editor value](./editor-value).
 
 ## Troubleshoot getting started
 
