@@ -130,14 +130,14 @@ The following extensions are not part of either preset. Add them to `extensions`
 | [`linkExtension`](./links) | Hyperlinks | Basic |
 | [`listExtension`](./lists) | Numbered and bulleted lists | Basic |
 | [`inlineCodeExtension`](./text-formatting/inline-formats) | Inline code | Basic |
-| `horizontalRuleExtension` | Horizontal line | Basic |
+| [`horizontalRuleExtension`](./block-formatting/text-formats#insert-a-horizontal-line) | Horizontal line | Basic |
 | [`subscriptExtension`](./text-formatting/inline-formats), [`superscriptExtension`](./text-formatting/inline-formats) | Subscript and superscript | Standard |
 | `toUpperCaseExtension`, `toLowerCaseExtension` | Change text case | Standard |
 | [`fontFamilyExtension`](./text-formatting/font-and-color), [`fontSizeExtension`](./text-formatting/font-and-color) | Font family and font size | Standard |
 | [`fontColorExtension`](./text-formatting/font-and-color), [`backgroundColorExtension`](./text-formatting/font-and-color) | Font color and background color | Standard |
 | [`lineHeightExtension`](./text-formatting/line-height) | Line height | Standard |
-| `alignmentExtension` | Text alignment | Standard |
-| `indentOutdentExtension` | Indent and outdent | Standard |
+| [`alignmentExtension`](./block-formatting/text-formats#align-text) | Text alignment | Standard |
+| [`indentOutdentExtension`](./block-formatting/text-formats#increase-and-decrease-indentation) | Indent and outdent | Standard |
 | [`checklistExtension`](./lists) | Checklists | Standard |
 | [`calloutExtension`](./block-formatting/callout) | Callout blocks | Standard |
 | [`codeBlockExtension`](./block-formatting/code-block) | Code blocks | Standard |
@@ -149,15 +149,15 @@ The following extensions are not part of either preset. Add them to `extensions`
 | [`audioExtension`](./media/audio) | Audio | Standard |
 | [`tableExtension`](./table) | Tables | Standard |
 | [`slashCommandExtension`](./slash-command) | Slash commands | Standard |
-| `emojiExtension` | Emoji picker and special characters | Standard |
-| `mentionExtension` | Mentions | Standard |
+| [`emojiExtension`](./smart-editing/emoji-picker) | Emoji picker and special characters | Standard |
+| [`mentionExtension`](./smart-editing/mentions) | Mentions | Standard |
 | [`pasteCleanupExtension`](./paste-cleanup) | Paste cleanup | Standard |
-| `markdownExtension` | Markdown value format | Standard |
+| [`markdownExtension`](./editor-value) | Markdown value format | Standard |
 | [`findReplaceExtension`](./tools/find-and-replace) | Find and replace | Standard |
 | [`sourceCodeExtension`](./tools/source-code-view) | Source code view | Standard |
 | [`counterExtension`](./tools/word-count) | Word and character count | Standard |
-| `resizeExtension` | Resizable editor | Standard |
-| `fullScreenExtension` | Full-screen mode | Standard |
+| [`resizeExtension`](./editor-configuration/resizable-editor) | Resizable editor | Standard |
+| [`fullScreenExtension`](./editor-configuration/full-screen) | Full-screen mode | Standard |
 | [`printExtension`](./tools/print) | Print | Standard |
 | [`importExportExtension`](./import-and-export) | Import and export (Word, PDF, HTML, Markdown) | Standard |
 | [`aiAssistExtension`](./ai-assist) | AI Assist | Standard |
