@@ -32,8 +32,6 @@ The editor stores content as a structured document. Only the nodes, marks and at
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/security-restrict-link-protocols" %}
-
 Video and audio links are checked by the editor before they can be inserted.
 
 ## Clean pasted content
@@ -49,8 +47,6 @@ Video and audio links are checked by the editor before they can be inserted.
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/security-clean-pasted-content/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/security-clean-pasted-content" %}
 
 ## Control file uploads
 

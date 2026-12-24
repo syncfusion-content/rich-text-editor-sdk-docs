@@ -28,8 +28,6 @@ Load `clearFormatExtension` and add the `ClearFormat` toolbar item. Select forma
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/clear-format-clear-formatting-selected-text" %}
-
 The keyboard shortcut is Ctrl + Shift + R (Cmd + Shift + R on macOS). To clear formatting from code, call:
 
 ```typescript
@@ -56,8 +54,6 @@ editor.commands().clearFormat().apply();
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/clear-format-configure-what-clear-format-removes/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/clear-format-configure-what-clear-format-removes" %}
 
 ## See also
 

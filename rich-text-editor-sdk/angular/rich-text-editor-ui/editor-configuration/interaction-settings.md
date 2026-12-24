@@ -33,8 +33,6 @@ With `enableAutoFormat` on, typing a Markdown-style pattern applies formatting a
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/interaction-settings-turn-auto-format-off" %}
-
 ## Use the Tab key to indent content
 
 With `enableTabKeyIndent` on, pressing Tab inside a paragraph inserts indentation instead of moving focus out of the editor. Set it to `false` to let Tab move focus to the next element on the page.
@@ -48,8 +46,6 @@ With `enableTabKeyIndent` on, pressing Tab inside a paragraph inserts indentatio
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/interaction-settings-use-tab-key-indent-content/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/interaction-settings-use-tab-key-indent-content" %}
 
 N> Tab at the start of a list item still nests the item when `enableTabKeyIndent` is `false`, because list indentation uses the `indents` and `outdents` keyboard shortcuts. To change that, set `keyBindings`.
 

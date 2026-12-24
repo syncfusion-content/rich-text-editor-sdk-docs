@@ -28,8 +28,6 @@ Import the extensions you need from `@syncfusion/ej2-richtexteditor-ui` and pass
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/extensions-load-extensions-extensions-property" %}
-
 N> Set `extensions` when you create the editor. Changing it after the editor is rendered has no effect.
 
 If the same extension appears more than once, for example on its own and inside a preset, the editor loads it once.
@@ -47,8 +45,6 @@ If the same extension appears more than once, for example on its own and inside 
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/extensions-use-basic-extension-preset/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/extensions-use-basic-extension-preset" %}
 
 The basic preset contains bold, italic, underline, strikethrough, headings and paragraph formats, blockquote, links, numbered and bulleted lists, inline code and horizontal line. Its default toolbar is:
 
@@ -71,8 +67,6 @@ The basic preset contains bold, italic, underline, strikethrough, headings and p
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/extensions-use-standard-extension-preset" %}
-
 N> A preset loads features, but it does not change the toolbar. Add the items you want with `toolbarSettings.items`.
 
 ## Combine a preset with individual extensions
@@ -88,8 +82,6 @@ List a preset and individual extensions together to start from the preset and ad
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/extensions-combine-preset-individual-extensions/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/extensions-combine-preset-individual-extensions" %}
 
 When you list extensions without a preset, the editor loads only those extensions. For example, `extensions: [boldExtension]` gives an editor with bold formatting only.
 
@@ -122,8 +114,6 @@ The following extensions are not part of either preset. Add them to `extensions`
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/extensions-load-optional-extensions/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/extensions-load-optional-extensions" %}
 
 ## Built-in extensions reference
 

@@ -28,8 +28,6 @@ Load `commentsExtension`, set the current user in `commentSettings.user`, and ad
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/comments-enable-comments" %}
-
 | Toolbar item | Action |
 | --- | --- |
 | `AddComment` | Opens the comment box for the selected text. Shortcut: Ctrl + Alt + M (Cmd + Option + M on macOS) |
@@ -143,8 +141,6 @@ When a provider call fails, the editor keeps the user's changes and raises `comm
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/comments-control-comment-permissions" %}
-
 ## Manage comments programmatically
 
 Use `editor.ui.comment` when `commentsExtension` is loaded. Message content is an object with a `format` (`'text'` or `'html'`) and a `value`.
@@ -183,8 +179,6 @@ These events are set inside `commentSettings`.
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/comments-handle-comment-events/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/comments-handle-comment-events" %}
 
 ## Using comments with collaboration
 

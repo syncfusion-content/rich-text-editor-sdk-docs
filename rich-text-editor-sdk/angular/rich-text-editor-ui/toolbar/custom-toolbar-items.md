@@ -28,8 +28,6 @@ Add an object to `toolbarSettings.items` with an `actionId` and the usual toolba
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/custom-toolbar-items-add-custom-toolbar-item" %}
-
 ## Handle custom toolbar item clicks
 
 The `toolbarSettings.itemClicked` event fires when the user clicks any toolbar item. Check the item's `id` to run your action. The editor gives a custom item the `actionId` as its `id` when you don't set one.
@@ -43,8 +41,6 @@ The `toolbarSettings.itemClicked` event fires when the user clicks any toolbar i
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/custom-toolbar-items-handle-custom-toolbar-item/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/custom-toolbar-items-handle-custom-toolbar-item" %}
 
 N> `itemClicked` reports the click; it cannot cancel built-in items. To stop a built-in action, cancel its command in `beforeCommandExecute`.
 
@@ -61,8 +57,6 @@ The quick toolbars accept custom items in the same way. Add an object with an `a
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/custom-toolbar-items-add-custom-items-quick-tool/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/custom-toolbar-items-add-custom-items-quick-tool" %}
 
 ## See also
 

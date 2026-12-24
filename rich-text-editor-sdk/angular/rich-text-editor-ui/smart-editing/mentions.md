@@ -28,8 +28,6 @@ Set `dataSource` to the list of people, and `fields` to the names of the ID and 
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/mentions-enable-mentions-data-source" %}
-
 ## Map mention data fields
 
 | Field | Description |
@@ -69,8 +67,6 @@ The template is for display only; it is not stored in the content.
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/mentions-customize-mention-items-templates/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/mentions-customize-mention-items-templates" %}
 
 ## Load suggestions from a server
 
@@ -127,8 +123,6 @@ Use the mention events to react to searching, inserting and clicking mentions. T
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/mentions-handle-mention-events/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/mentions-handle-mention-events" %}
 
 N> To notify the people mentioned, read the mention IDs from the saved content on your server. Use `mentionInserted` only for UI hints.
 

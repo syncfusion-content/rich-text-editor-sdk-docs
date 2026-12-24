@@ -24,8 +24,6 @@ N> The samples on this page assume the package, a theme and the component are se
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/paste-cleanup-paste-cleanup" %}
-
 ## Configure paste cleanup settings
 
 | Property | Default | Description |
@@ -54,8 +52,6 @@ With `prompt` set to `true`, a dialog asks the user how to paste:
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/paste-cleanup-show-paste-options-prompt" %}
-
 ## Paste as plain text
 
 Set `plainText` to `true` to always paste plain text. Users can also paste plain text once with Ctrl + Shift + V (Cmd + Shift + V on macOS).
@@ -70,8 +66,6 @@ Set `plainText` to `true` to always paste plain text. Users can also paste plain
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/paste-cleanup-paste-as-plain-text" %}
-
 ## Remove denied tags and attributes
 
 Use `deniedTags` to remove elements, and `deniedAttrs` to remove attributes, from content pasted from other sources. In the following sample, pasted `iframe`, `object` and `form` elements are removed, and the `class`, `id` and `title` attributes are stripped from the rest.
@@ -85,8 +79,6 @@ Use `deniedTags` to remove elements, and `deniedAttrs` to remove attributes, fro
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/paste-cleanup-remove-denied-tags-attributes/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/paste-cleanup-remove-denied-tags-attributes" %}
 
 ## Paste images from external sources
 
@@ -114,8 +106,6 @@ Both events are raised for HTML pastes. A plain-text paste raises neither.
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/paste-cleanup-customize-pasted-content-paste-cle/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/paste-cleanup-customize-pasted-content-paste-cle" %}
 
 N> Pasting a URL over selected text creates a link. See [Links](./links).
 

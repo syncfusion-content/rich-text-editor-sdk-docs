@@ -52,8 +52,6 @@ Add your own classes with `cssClass` and style the editor through them.
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/appearance-customize-styles-css" %}
-
 ## Use the editor with Tailwind CSS
 
 Tailwind's base styles (Preflight) reset list markers, headings, and other elements that the editor content relies on. If lists or headings appear without their expected styles in the editor, exclude the editor content from Preflight or restore those styles inside the editor.
