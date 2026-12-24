@@ -1,0 +1,25 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+@Html.EJS().RichTextEditorUI("editor")
+    .Locale("en-US")
+    .Extensions(new EditorExtension[] { EditorExtension.Basic, EditorExtension.AiAssist })
+    .ToolbarSettings(e => e.Items(new string[] { "AIAssist" }))
+    .Created("onCreated")
+    .Render()
+
+<script>
+    ej.base.L10n.load({
+        'en-US': {
+            'richtexteditor-ui': {
+                aiAssist: 'Ask our assistant',
+                aiPromptPlaceholder: 'Ask about this article'
+            }
+        }
+    });
+
+    function onCreated() {
+        var editor = document.getElementById('editor').ej2_instances[0];
+        editor.aiAssistSettings.provider = new ej.interactivechat.OpenAIProvider({ url: 'https://example.com/api/chat' });
+        editor.dataBind();
+    }
+</script>

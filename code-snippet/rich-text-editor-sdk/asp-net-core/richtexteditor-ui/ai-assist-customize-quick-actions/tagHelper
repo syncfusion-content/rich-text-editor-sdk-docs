@@ -1,0 +1,35 @@
+@using Syncfusion.EJ2.RichTextEditorUI
+
+<ejs-richtexteditorui id="editor"
+    extensions="@(new EditorExtension[] { EditorExtension.Basic, EditorExtension.AiAssist })"
+    created="onCreated">
+    <e-richtexteditorui-aiassistsettings quickActions="@(new object[] {
+        new {
+            id = "fix",
+            text = "Fix grammar",
+            prompt = "Fix the grammar and spelling of the text",
+            context = "Selection"
+        },
+        new {
+            id = "formal",
+            text = "Make formal",
+            prompt = "Rewrite the text in a formal tone",
+            context = "Selection"
+        },
+        new {
+            id = "summary",
+            text = "Summarize document",
+            prompt = "Summarize the document in three bullet points",
+            context = "Document"
+        }
+    })"></e-richtexteditorui-aiassistsettings>
+    <e-richtexteditorui-toolbarsettings items="@(new string[] { "AIQuickActions" })"></e-richtexteditorui-toolbarsettings>
+</ejs-richtexteditorui>
+
+<script>
+    function onCreated() {
+        var editor = document.getElementById('editor').ej2_instances[0];
+        editor.aiAssistSettings.provider = new ej.interactivechat.OpenAIProvider({ url: 'https://example.com/api/chat' });
+        editor.dataBind();
+    }
+</script>
