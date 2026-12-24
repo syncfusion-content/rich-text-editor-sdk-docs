@@ -66,6 +66,16 @@ Add the following scripts to **index.html**, before **index.js**. Keep the order
 <script src="https://cdn.syncfusion.com/ej2/{{site.ej2version}}/ej2-richtexteditor-ui/dist/global/ej2-richtexteditor-ui.min.js" type="text/javascript"></script>
 ```
 
+## Register the license key
+
+Register your Syncfusion license key once, before the editor is created. To generate a key, see [How to generate a license key](https://help.syncfusion.com/common/essential-studio/licensing/how-to-generate). A free Community License is also available. Check its eligibility terms on the same page.
+
+Add the following code to **index.js**, above the editor code, and replace `YOUR_LICENSE_KEY` with your key.
+
+```js
+ej.base.registerLicense('YOUR_LICENSE_KEY');
+```
+
 ## Add the Modern Rich Text Editor
 
 Add a host element to **index.html**, and add the following code to **index.js**. The **index.js** file creates the editor and renders it into the `#editor` element of **index.html**.
@@ -92,6 +102,17 @@ npx http-server
 Open the local URL that the server shows in the terminal. The Syncfusion<sup style="font-size:70%">&reg;</sup> JavaScript Modern Rich Text Editor is displayed in the browser as shown below.
 
 ![Syncfusion JavaScript Modern Rich Text Editor output](images/getting-started.png)
+
+## Get the editor content
+
+Call the editor's methods to read its content. `getHtml()` returns the content as an HTML string, and `getDocument()` returns it as a document object.
+
+```js
+var html = editor.getHtml();          // HTML string
+var documentJson = editor.getDocument(); // Document object
+```
+
+To load or save content in other formats, see [Editor value](./editor-value).
 
 ## Troubleshoot getting started
 

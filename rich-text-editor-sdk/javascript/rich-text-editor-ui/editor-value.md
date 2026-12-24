@@ -221,6 +221,9 @@ Set [`enablePersistence`](https://ej2.syncfusion.com/documentation/api/richtexte
 
 ## See also
 
+* [Getting started](./getting-started)
 * [Extensions](./extensions)
 * [Events](./events)
 * [Methods](./methods)
+* [Migration](./migration)
+* [Prerequisites](./editor-configuration/basic-setup#prerequisites)
