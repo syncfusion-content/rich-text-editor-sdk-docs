@@ -108,7 +108,7 @@ Set `synced` when you use comments or version history: comments can't be changed
 
 ## Additional Resources
 
-- GitHub Repository: [React Rich Text Editor real-time collaboration sample](https://github.com/syncfusion/ej2-showcase-react-modern-rte-collaborative-editing)
+- GitHub Repository: [React Modern Rich Text Editor real-time collaboration sample](https://github.com/syncfusion/ej2-showcase-react-modern-rte-collaborative-editing)
 
 ## See also
 
