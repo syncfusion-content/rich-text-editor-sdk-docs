@@ -28,8 +28,6 @@ Add the `FindReplace` toolbar item, or press Ctrl + F or Ctrl + H (Cmd + F or Cm
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/find-replace-open-find-replace-dialog" %}
-
 ## Find text and move between matches
 
 Type the text and press Enter. Every match is highlighted and the counter shows the active match, such as "1 of 5".
@@ -73,8 +71,6 @@ Use `keyBindings` to change the shortcuts that open the dialog. In the following
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/find-replace-change-find-replace-shortcuts/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/find-replace-change-find-replace-shortcuts" %}
 
 ## Prevent the dialog from opening or closing
 

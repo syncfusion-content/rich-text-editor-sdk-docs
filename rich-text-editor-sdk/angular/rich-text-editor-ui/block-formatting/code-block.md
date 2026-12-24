@@ -28,8 +28,6 @@ Load `codeBlockExtension`, set the languages users can choose from, and add the 
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/code-block-insert-code-block" %}
-
 Users can also press Ctrl + Shift + B (Cmd + Shift + B on macOS). With [auto-format](../editor-configuration/interaction-settings#turn-auto-format-on-or-off) on, typing three backticks at the start of a paragraph creates a code block.
 
 ## Configure code block languages
@@ -46,8 +44,6 @@ Users can also press Ctrl + Shift + B (Cmd + Shift + B on macOS). With [auto-for
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/code-block-configure-code-block-languages" %}
-
 When `languages` is empty, the header shows the current language without a dropdown. A language value that is not in the list, for example from loaded content, is kept.
 
 ## Set the default code block language
@@ -63,8 +59,6 @@ When `languages` is empty, the header shows the current language without a dropd
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/code-block-set-default-code-block-language/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/code-block-set-default-code-block-language" %}
 
 To insert a code block or change its language from code:
 
@@ -97,8 +91,6 @@ The editor does not color code itself. Use `codeBlockSettings.languageChange` to
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/code-block-add-syntax-highlighting-code-blocks/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/code-block-add-syntax-highlighting-code-blocks" %}
 
 ## See also
 

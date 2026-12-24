@@ -28,8 +28,6 @@ The editor's toolbar tooltips, dialog labels, buttons and messages are in Englis
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/globalization-localize-editor" %}
-
 Keys you don't translate fall back to English. You can change `locale` at runtime; the toolbar and quick toolbars update.
 
 ## Locale keys
@@ -49,8 +47,6 @@ Set `enableRtl` to `true` for right-to-left languages such as Arabic and Hebrew.
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/globalization-right-left-support/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/globalization-right-left-support" %}
 
 ## See also
 

@@ -28,8 +28,6 @@ Select text and click **Link**, or press Ctrl + K (Cmd + K on macOS). The link d
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/links-insert-hyperlink" %}
-
 ## Edit, open, copy and remove a link
 
 When the cursor is in a link, the link quick toolbar appears with these items:
@@ -53,8 +51,6 @@ To change the items, set `quickToolbarSettings.link`.
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/links-edit-open-copy-remove-link" %}
-
 ## Configure link settings
 
 Use `linkSettings` to control how links are created, which target they open in and which protocols are accepted.
@@ -76,8 +72,6 @@ Use `linkSettings` to control how links are created, which target they open in a
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/links-configure-link-settings/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/links-configure-link-settings" %}
 
 N> `allowedProtocols` protects your content from unsafe addresses such as `javascript:` links. Relative addresses, query strings and fragments are always allowed.
 

@@ -28,8 +28,6 @@ Set `aiAssistSettings.provider` to a provider from `@syncfusion/ej2-interactive-
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/ai-assist-connect-provider" %}
-
 N> Keep your AI service keys on your server. Point the provider to a server endpoint that calls the AI service.
 
 | Toolbar item | Action |
@@ -137,8 +135,6 @@ Set `quickActions` to replace the built-in actions. Set it to `[]` to show an em
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/ai-assist-customize-quick-actions" %}
-
 ### Built-in quick actions
 
 Quick actions are one-click writing tasks. When you open the `AIQuickActions` menu, you choose a task such as fixing grammar or translating, and AI Assist sends it to the AI with your text. The result appears in the AI Chat panel, where you can insert it into the document.
@@ -211,8 +207,6 @@ To hide the suggestions, set `promptSuggestions` to an empty array, `[]`.
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/ai-assist-prompt-suggestions" %}
-
 The default suggestions are localized. To change them, see [Localization](#localization).
 
 ## Model configuration
@@ -233,8 +227,6 @@ Use `models` to offer a list of models in the model picker of the prompt box, an
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/ai-assist-model-configuration/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/ai-assist-model-configuration" %}
 
 Users can change the model in the picker. Their choice is saved with the preferences. See [Persistence](#persistence).
 
@@ -310,8 +302,6 @@ The tools of the server are found when the AI first uses the connector.
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/ai-assist-custom-connectors" %}
-
 To manage a custom connector, open the Skills & connectors view. Users can turn it on or off, or remove it from the list.
 
 Custom connectors are saved with the user's preferences, but the bearer token is not. It is kept in memory only, so users enter it again after they reload the page. See [Persistence](#persistence).
@@ -381,8 +371,6 @@ To keep the default browser storage under a different name, use `LocalPersistenc
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/ai-assist-persistence" %}
-
 N> Conversations saved in the browser stay on that device and in that browser. Clearing the browser's data deletes them.
 
 ## Localization
@@ -398,8 +386,6 @@ AI Assist strings are part of the editor's `richtexteditor-ui` locale. They are 
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/ai-assist-localization/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/ai-assist-localization" %}
 
 The following keys are used by AI Assist:
 
@@ -478,8 +464,6 @@ Use the AI Assist events to check prompts before they are sent, handle failed re
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/ai-assist-handle-events/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/ai-assist-handle-events" %}
 
 ## See also
 

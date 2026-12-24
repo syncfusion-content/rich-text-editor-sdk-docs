@@ -143,8 +143,6 @@ Set `args.cancel` to `true` in `fileRemoving` to keep the file. The Blob URL is 
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/file-upload-events-keep-uploaded-file-when-it-re" %}
-
 ## See also
 
 * [Images](./images)

@@ -28,8 +28,6 @@ Clicking **Table** opens a grid. The user points to the number of columns and ro
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/table-insert-table" %}
-
 To insert a table from code:
 
 ```typescript
@@ -50,8 +48,6 @@ When the cursor is in a table, the table quick toolbar appears. Its default item
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/table-edit-tables-table-quick-toolbar/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/table-edit-tables-table-quick-toolbar" %}
 
 ## Insert and delete rows and columns
 
@@ -163,8 +159,6 @@ Users can drag column borders to resize columns. Set `tableSettings.resize` to `
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/table-resize-table-columns/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/table-resize-table-columns" %}
 
 ## Delete a table
 

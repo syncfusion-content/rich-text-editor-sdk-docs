@@ -42,8 +42,6 @@ These formats are part of the basic preset, so the default editor already has th
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/inline-formats-apply-bold-italic-underline-strik" %}
-
 ## Apply subscript and superscript
 
 Load `subscriptExtension` and `superscriptExtension`, and add the `Subscript` and `Superscript` toolbar items. Select text and click an item to lower or raise it, as in H₂O or x².
@@ -57,8 +55,6 @@ Load `subscriptExtension` and `superscriptExtension`, and add the `Subscript` an
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/inline-formats-apply-subscript-superscript/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/inline-formats-apply-subscript-superscript" %}
 
 ## Format text as inline code
 
@@ -77,8 +73,6 @@ Load `subscriptExtension` and `superscriptExtension`, and add the `Subscript` an
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/inline-formats-change-text-case-uppercase-lowerc/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/inline-formats-change-text-case-uppercase-lowerc" %}
 
 ## Apply inline formats programmatically
 

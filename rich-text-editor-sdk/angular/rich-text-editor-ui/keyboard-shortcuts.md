@@ -72,8 +72,6 @@ Set `keyBindings` to an object of actions and key combinations. Keys are separat
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/keyboard-shortcuts-change-keyboard-shortcuts" %}
-
 ## Remove a keyboard shortcut
 
 Set an action to an empty string to remove its shortcut.
@@ -87,8 +85,6 @@ Set an action to an empty string to remove its shortcut.
 {% include code-snippet/rich-text-editor-sdk/angular/richtexteditor-ui/keyboard-shortcuts-remove-keyboard-shortcut/src/main.ts %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/keyboard-shortcuts-remove-keyboard-shortcut" %}
 
 ## Keyboard shortcuts on macOS
 

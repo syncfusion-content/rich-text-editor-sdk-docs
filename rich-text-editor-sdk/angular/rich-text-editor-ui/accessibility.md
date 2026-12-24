@@ -46,8 +46,6 @@ Use `htmlAttributes` to give the editor an accessible name that describes its pu
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/accessibility-screen-reader-support" %}
-
 Add alternative text to images with the `AltText` item of the image quick toolbar so screen reader users get the same information.
 
 ## Right-to-left and localization

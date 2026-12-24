@@ -181,8 +181,6 @@ Every import and export runs a command: `importWord`, `importHtml`, `importMarkd
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/import-export-cancel-change-import-export" %}
-
 ## See also
 
 * [Print](./tools/print)

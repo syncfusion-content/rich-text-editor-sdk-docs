@@ -28,8 +28,6 @@ Clicking **Audio**, or pressing Ctrl + Shift + A (Cmd + Shift + A on macOS), ope
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/samples/rich-text-editor-sdk/angular/richtexteditor-ui/audio-insert-audio" %}
-
 ```typescript
 // `editor` is the RichTextEditorUIComponent instance (`this.editorObj`) created earlier on this page.
 editor.commands().audio().insertAudio({ src: 'https://example.com/podcast.mp3' }).apply();
