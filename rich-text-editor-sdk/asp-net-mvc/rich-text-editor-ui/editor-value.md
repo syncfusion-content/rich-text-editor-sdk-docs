@@ -43,7 +43,7 @@ T> To get a valid JSON document for your own content, load it once as HTML and r
 
 ### Load content as HTML
 
-Set `ValueFormat` to `'html'` to load and save content as an HTML string. The following sample loads a heading and a paragraph from HTML.
+Set `ValueFormat` to `'html'` to load and save content as an HTML string. The following sample loads a heading and a paragraph from HTML. The editor parses the HTML into its own document and does not render it directly. See [Content is limited to the editor schema](./security#content-is-limited-to-the-editor-schema).
 
 {% tabs %}
 {% highlight razor tabtitle="CSHTML" %}
