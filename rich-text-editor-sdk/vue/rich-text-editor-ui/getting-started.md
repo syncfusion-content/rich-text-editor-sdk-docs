@@ -16,6 +16,7 @@ The Vue Modern Rich Text Editor is a WYSIWYG control for creating, editing and f
 ## Prerequisites
 
 * Node.js `24.13.0` or later, which includes npm.
+* Vue `3` or later, with the Vite `vue-ts` template used on this page.
 * A terminal to run the commands on this page.
 
 This guide uses Vite as the bundler and development server. For more information about Vite, see the [Vite documentation](https://vite.dev).
@@ -61,10 +62,22 @@ Run the following command to install the [Tailwind 3](https://www.npmjs.com/pack
 npm install @syncfusion/ej2-tailwind3-theme
 ```
 
-The theme package includes an `index.css` file for the editor that imports the styles of the controls the editor uses. Remove the default styles from **src/style.css**, and add the following import to the `<style>` block of **src/App.vue**.
+The theme package includes an `index.css` file for the editor that imports the styles of the controls the editor uses. Clear the default styles in **src/style.css** so they do not affect the editor. Then import the theme in the `<style>` section of **src/App.vue**.
 
 ```css
 @import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/richtexteditor-ui/index.css";
+```
+
+## Register the license key
+
+Register your Syncfusion license key once, before the editor is created. To generate a key, see [How to generate a license key](https://help.syncfusion.com/common/essential-studio/licensing/how-to-generate). A free Community License is also available. Check its eligibility terms on the same page.
+
+Add the following code to **src/main.ts**, above the code that creates the app, and replace `YOUR_LICENSE_KEY` with your key.
+
+```ts
+import { registerLicense } from '@syncfusion/ej2-base';
+
+registerLicense('YOUR_LICENSE_KEY');
 ```
 
 ## Add the Modern Rich Text Editor
@@ -80,7 +93,7 @@ Replace the contents of **src/App.vue** with the following code. The **src/App.v
 {% endhighlight %}
 {% endtabs %}
 
-The editor is created with no options, so it loads `basicExtension`, the default set of features, and shows the default toolbar. To add features such as tables, images or comments, see [Extensions](./extensions).
+The `extensions` property loads `basicExtension`, the default set of features, and the editor shows the default toolbar. To add features such as tables, images or comments, see [Extensions](./extensions).
 
 ## Run the application
 
@@ -93,6 +106,21 @@ npm run dev
 Open the local URL that Vite shows in the terminal, such as `http://localhost:5173`. The Syncfusion<sup style="font-size:70%">&reg;</sup> Vue Modern Rich Text Editor is displayed in the browser as shown below.
 
 ![Syncfusion Vue Modern Rich Text Editor output](images/getting-started.png)
+
+## Get the editor content
+
+Call the editor's methods to read its content. `getHtml()` returns the content as an HTML string, and `getDocument()` returns it as a document object. Call them on the editor instance, for example through a template `ref`.
+
+```ts
+const html: string = editor.getHtml();       // HTML string
+const documentJson = editor.getDocument();   // Document object
+```
+
+To load or save content in other formats, see [Editor value](./editor-value).
+
+## Use the editor in Nuxt
+
+Nuxt renders pages on the server by default, but the editor needs the browser. Wrap the editor in the built-in `<ClientOnly>` component. For the full setup, see the [Nuxt guide](./getting-started/nuxt).
 
 ## Troubleshoot getting started
 
@@ -110,3 +138,4 @@ Open the local URL that Vite shows in the terminal, such as `http://localhost:51
 * [Toolbar](./toolbar/toolbar)
 * [Editor value](./editor-value)
 * [Appearance](./appearance)
+* [Use in Nuxt](./getting-started/nuxt)

@@ -64,7 +64,7 @@ Load `subscriptExtension` and `superscriptExtension`, and add the `Subscript` an
 
 ## Change text case to uppercase or lowercase
 
-`UpperCase` and `LowerCase` change the letters of the selected text. Unlike a style, the change is made to the text itself.
+`UpperCase` and `LowerCase` change the letters of the selected text. Unlike a style, the change is made to the text itself. These commands come from `toUpperCaseExtension` and `toLowerCaseExtension`, which are included in `standardExtension`. To load them on their own, add them to the `extensions` array.
 
 {% tabs %}
 {% highlight ts tabtitle="App.tsx" %}
