@@ -16,6 +16,7 @@ The React Modern Rich Text Editor is a WYSIWYG control for creating, editing and
 ## Prerequisites
 
 * Node.js `24.13.0` or later, which includes npm.
+* React `18` or later.
 * A terminal to run the commands on this page.
 
 This guide uses Vite as the bundler and development server. For more information about Vite, see the [Vite documentation](https://vite.dev).
@@ -125,6 +126,25 @@ const documentJson = editor.getDocument();   // Document object
 ```
 
 To load or save content in other formats, see [Editor value](./editor-value).
+
+## Use the editor in Next.js
+
+The editor uses browser APIs, so render it only in a client component. In Next.js with the App Router, create the app with `npx create-next-app@latest`, install the packages from [Install the Modern Rich Text Editor package](#install-the-modern-rich-text-editor-package), and add the theme import to **app/globals.css**:
+
+```css
+@import '../node_modules/@syncfusion/ej2-tailwind3-theme/styles/richtexteditor-ui/index.css';
+```
+
+Then add the `'use client'` directive and render the editor in **app/page.tsx**:
+
+```tsx
+'use client';
+import { RichTextEditorUIComponent, basicExtension } from '@syncfusion/ej2-react-richtexteditor-ui';
+
+export default function Home() {
+    return <RichTextEditorUIComponent extensions={[basicExtension]} />;
+}
+```
 
 ## Troubleshoot getting started
 

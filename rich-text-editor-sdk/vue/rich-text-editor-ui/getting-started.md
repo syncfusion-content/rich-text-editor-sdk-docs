@@ -16,6 +16,7 @@ The Vue Modern Rich Text Editor is a WYSIWYG control for creating, editing and f
 ## Prerequisites
 
 * Node.js `24.13.0` or later, which includes npm.
+* Vue `3` or later, with the Vite `vue-ts` template used on this page.
 * A terminal to run the commands on this page.
 
 This guide uses Vite as the bundler and development server. For more information about Vite, see the [Vite documentation](https://vite.dev).
@@ -116,6 +117,24 @@ const documentJson = editor.getDocument();   // Document object
 ```
 
 To load or save content in other formats, see [Editor value](./editor-value).
+
+## Use the editor in Nuxt
+
+The editor reads the browser DOM, so render it on the client only. In Nuxt 3, wrap the editor in the built-in `<ClientOnly>` component, as shown in **pages/index.vue**. Install the packages and add the theme as described above.
+
+```vue
+<template>
+    <ClientOnly>
+        <ejs-richtexteditor-ui :extensions="extensions"></ejs-richtexteditor-ui>
+    </ClientOnly>
+</template>
+
+<script setup>
+import { RichTextEditorUIComponent as EjsRichtexteditorUi, basicExtension } from '@syncfusion/ej2-vue-richtexteditor-ui';
+
+const extensions = [basicExtension];
+</script>
+```
 
 ## Troubleshoot getting started
 

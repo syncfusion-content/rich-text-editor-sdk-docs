@@ -16,6 +16,7 @@ The Angular Modern Rich Text Editor is a WYSIWYG control for creating, editing a
 ## Prerequisites
 
 * Node.js `24.13.0` or later, which includes npm.
+* Angular `14` or later, which supports standalone components.
 * A terminal to run the commands on this page.
 
 This guide uses the Angular CLI to create and run the application. For more information about the Angular CLI, see the [Angular CLI documentation](https://angular.dev/tools/cli).
@@ -35,7 +36,7 @@ The command asks which stylesheet format to use. Select **CSS**.
 
 ![Angular CLI prompt to choose the stylesheet format](images/Initial-setup.png)
 
-The command then asks whether to enable Server-Side Rendering (SSR) and Static Site Generation (SSG), and which AI tools to configure. Select the options that suit your project.
+The command then asks whether to enable Server-Side Rendering (SSR) and Static Site Generation (SSG), and which AI tools to configure. Select **No** for Server-Side Rendering (SSR) and Static Site Generation (SSG), which is the setup this guide uses. The editor reads the browser DOM, so if you choose SSR, render the editor only in the browser.
 
 ![Angular CLI prompt for Server-Side Rendering](images/SSR.png)
 
