@@ -11,7 +11,7 @@ appliesto: UI Component Suite, Rich Text Editor SDK
 
 # Content Styles in TypeScript Headless Editor
 
-The Headless Editor theme provides separate CSS entry points for displaying document content and for the interactive editor. Use the content styles when rendering editor-generated HTML outside the editor, such as in a read-only view or published page. The content styles format the document elements without adding the interactive editor behavior and UI.
+The Headless Editor theme provides separate CSS entry points for displaying document content and for the interactive editor. Use the content styles when rendering editor-generated HTML outside the editor, such as in a read-only view or published page. The content styles format the document elements without adding the interactive editor behavior and UI. For exporting HTML with inline styles, see [HTML Content](html-content).
 
 ## Load the content styles
 
