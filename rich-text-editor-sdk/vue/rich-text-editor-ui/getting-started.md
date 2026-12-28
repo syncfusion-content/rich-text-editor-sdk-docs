@@ -68,10 +68,6 @@ The theme package includes an `index.css` file for the editor that imports the s
 @import "../node_modules/@syncfusion/ej2-tailwind3-theme/styles/richtexteditor-ui/index.css";
 ```
 
-## Register the license key
-
-Register your Syncfusion license key once, before the editor is created. To generate a key, see [How to generate a license key](https://help.syncfusion.com/common/essential-studio/licensing/how-to-generate). A free Community License is also available. Check its eligibility terms on the same page.
-
 ## Add the Modern Rich Text Editor
 
 Replace the contents of **src/App.vue** with the following code. The **src/App.vue** file imports `RichTextEditorUIComponent`, renders the editor with the `<ejs-richtexteditor-ui>` tag and imports the theme.
