@@ -172,7 +172,7 @@ const html: string = await editor.getHtmlWithInlineStyles({
 
 ### Using Custom Inline CSS
 
-Pass CSS rules as a string in `inlineCss`. For the available `--editor-content-*` variables, see [Content Styles](../content-styles).
+Pass CSS rules as a string in `inlineCss`. For the available `--editor-content-*` variables, see [Content Styles](content-styles).
 
 ```ts
 const html: string = await editor.getHtmlWithInlineStyles({
