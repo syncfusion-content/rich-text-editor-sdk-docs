@@ -104,10 +104,10 @@ The following extensions are not part of either preset. Add them to `extensions`
 
 | Extension | Feature | Settings property |
 | --- | --- | --- |
-| `commentsExtension` | Comments and comment threads | `commentSettings` |
-| `trackChangesExtension` | Track changes with accept and reject | `trackChangesSettings` |
-| `versionHistoryExtension` | Saved versions with view and restore | `versionHistorySettings` |
-| `collaborationExtension` | Real-time collaboration with Yjs | `collaborationSettings` |
+| [`commentsExtension`](./collaboration/comments) | Comments and comment threads | `commentSettings` |
+| [`trackChangesExtension`](./collaboration/track-changes) | Track changes with accept and reject | `trackChangesSettings` |
+| [`versionHistoryExtension`](./collaboration/version-history) | Saved versions with view and restore | `versionHistorySettings` |
+| [`collaborationExtension`](./collaboration/real-time-collaboration) | Real-time collaboration with Yjs | `collaborationSettings` |
 
 {% tabs %}
 {% highlight ts tabtitle="App.tsx" %}
@@ -124,47 +124,47 @@ The following extensions are not part of either preset. Add them to `extensions`
 
 | Extension | Feature | Preset |
 | --- | --- | --- |
-| `boldExtension`, `italicExtension`, `underlineExtension`, `strikeThroughExtension` | Basic text styles | Basic |
-| `formatsExtension` | Paragraph and Heading 1–4 formats | Basic |
-| `quoteExtension` | Blockquote | Basic |
-| `linkExtension` | Hyperlinks | Basic |
-| `listExtension` | Numbered and bulleted lists | Basic |
-| `inlineCodeExtension` | Inline code | Basic |
-| `horizontalRuleExtension` | Horizontal line | Basic |
-| `subscriptExtension`, `superscriptExtension` | Subscript and superscript | Standard |
-| `toUpperCaseExtension`, `toLowerCaseExtension` | Change text case | Standard |
-| `fontFamilyExtension`, `fontSizeExtension` | Font family and font size | Standard |
-| `fontColorExtension`, `backgroundColorExtension` | Font color and background color | Standard |
-| `lineHeightExtension` | Line height | Standard |
-| `alignmentExtension` | Text alignment | Standard |
-| `indentOutdentExtension` | Indent and outdent | Standard |
-| `checklistExtension` | Checklists | Standard |
-| `calloutExtension` | Callout blocks | Standard |
-| `codeBlockExtension` | Code blocks | Standard |
-| `collapsibleExtension` | Collapsible headings and paragraphs | Standard |
-| `clearFormatExtension` | Clear formatting | Standard |
-| `formatPainterExtension` | Format painter | Standard |
-| `imageExtension` | Images | Standard |
-| `videoExtension` | Video | Standard |
-| `audioExtension` | Audio | Standard |
-| `tableExtension` | Tables | Standard |
-| `slashCommandExtension` | Slash commands | Standard |
-| `emojiExtension` | Emoji picker and special characters | Standard |
-| `mentionExtension` | Mentions | Standard |
-| `pasteCleanupExtension` | Paste cleanup | Standard |
-| `markdownExtension` | Markdown value format | Standard |
-| `findReplaceExtension` | Find and replace | Standard |
-| `sourceCodeExtension` | Source code view | Standard |
-| `counterExtension` | Word and character count | Standard |
-| `resizeExtension` | Resizable editor | Standard |
-| `fullScreenExtension` | Full-screen mode | Standard |
-| `printExtension` | Print | Standard |
-| `importExportExtension` | Import and export (Word, PDF, HTML, Markdown) | Standard |
-| `aiAssistExtension` | AI Assist | Standard |
-| `commentsExtension` | Comments | Optional |
-| `trackChangesExtension` | Track changes | Optional |
-| `versionHistoryExtension` | Version history | Optional |
-| `collaborationExtension` | Real-time collaboration | Optional |
+| [`boldExtension`](./text-formatting/inline-formats), [`italicExtension`](./text-formatting/inline-formats), [`underlineExtension`](./text-formatting/inline-formats), [`strikeThroughExtension`](./text-formatting/inline-formats) | Basic text styles | Basic |
+| [`formatsExtension`](./block-formatting/text-formats) | Paragraph and Heading 1–4 formats | Basic |
+| [`quoteExtension`](./block-formatting/blockquote) | Blockquote | Basic |
+| [`linkExtension`](./links) | Hyperlinks | Basic |
+| [`listExtension`](./lists) | Numbered and bulleted lists | Basic |
+| [`inlineCodeExtension`](./text-formatting/inline-formats) | Inline code | Basic |
+| [`horizontalRuleExtension`](./block-formatting/text-formats#insert-a-horizontal-line) | Horizontal line | Basic |
+| [`subscriptExtension`](./text-formatting/inline-formats), [`superscriptExtension`](./text-formatting/inline-formats) | Subscript and superscript | Standard |
+| [`toUpperCaseExtension`](./text-formatting/inline-formats#change-text-case-to-uppercase-or-lowercase), [`toLowerCaseExtension`](./text-formatting/inline-formats#change-text-case-to-uppercase-or-lowercase) | Change text case | Standard |
+| [`fontFamilyExtension`](./text-formatting/font-and-color), [`fontSizeExtension`](./text-formatting/font-and-color) | Font family and font size | Standard |
+| [`fontColorExtension`](./text-formatting/font-and-color), [`backgroundColorExtension`](./text-formatting/font-and-color) | Font color and background color | Standard |
+| [`lineHeightExtension`](./text-formatting/line-height) | Line height | Standard |
+| [`alignmentExtension`](./block-formatting/text-formats#align-text) | Text alignment | Standard |
+| [`indentOutdentExtension`](./block-formatting/text-formats#increase-and-decrease-indentation) | Indent and outdent | Standard |
+| [`checklistExtension`](./lists) | Checklists | Standard |
+| [`calloutExtension`](./block-formatting/callout) | Callout blocks | Standard |
+| [`codeBlockExtension`](./block-formatting/code-block) | Code blocks | Standard |
+| [`collapsibleExtension`](./block-formatting/collapsible-blocks) | Collapsible headings and paragraphs | Standard |
+| [`clearFormatExtension`](./text-formatting/clear-format) | Clear formatting | Standard |
+| [`formatPainterExtension`](./text-formatting/format-painter) | Format painter | Standard |
+| [`imageExtension`](./media/images) | Images | Standard |
+| [`videoExtension`](./media/video) | Video | Standard |
+| [`audioExtension`](./media/audio) | Audio | Standard |
+| [`tableExtension`](./table) | Tables | Standard |
+| [`slashCommandExtension`](./slash-command) | Slash commands | Standard |
+| [`emojiExtension`](./smart-editing/emoji-picker) | Emoji picker and special characters | Standard |
+| [`mentionExtension`](./smart-editing/mentions) | Mentions | Standard |
+| [`pasteCleanupExtension`](./paste-cleanup) | Paste cleanup | Standard |
+| [`markdownExtension`](./editor-value) | Markdown value format | Standard |
+| [`findReplaceExtension`](./tools/find-and-replace) | Find and replace | Standard |
+| [`sourceCodeExtension`](./tools/source-code-view) | Source code view | Standard |
+| [`counterExtension`](./tools/word-count) | Word and character count | Standard |
+| [`resizeExtension`](./editor-configuration/resizable-editor) | Resizable editor | Standard |
+| [`fullScreenExtension`](./editor-configuration/full-screen) | Full-screen mode | Standard |
+| [`printExtension`](./tools/print) | Print | Standard |
+| [`importExportExtension`](./import-and-export) | Import and export (Word, PDF, HTML, Markdown) | Standard |
+| [`aiAssistExtension`](./ai-assist) | AI Assist | Standard |
+| [`commentsExtension`](./collaboration/comments) | Comments | Optional |
+| [`trackChangesExtension`](./collaboration/track-changes) | Track changes | Optional |
+| [`versionHistoryExtension`](./collaboration/version-history) | Version history | Optional |
+| [`collaborationExtension`](./collaboration/real-time-collaboration) | Real-time collaboration | Optional |
 
 ## Toolbar and slash command items need their extension
 
