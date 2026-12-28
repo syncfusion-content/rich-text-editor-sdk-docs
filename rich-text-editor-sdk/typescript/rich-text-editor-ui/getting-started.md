@@ -79,10 +79,9 @@ Replace the contents of **src/main.ts** and **index.html** with the following co
 {% highlight ts tabtitle="main.ts" %}
 
 import './style.css';
-import { RichTextEditorUI, basicExtension } from '@syncfusion/ej2-richtexteditor-ui';
+import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
 
 const editor: RichTextEditorUI = new RichTextEditorUI({
-    extensions: [basicExtension]
 });
 
 editor.appendTo('#editor');

@@ -1,6 +1,2 @@
-ej.base.registerLicense('YOUR_LICENSE_KEY');
-
-var editor = new ej.richtexteditorui.RichTextEditorUI({
-    extensions: [ej.richtexteditorui.basicExtension]
-});
+var editor = new ej.richtexteditorui.RichTextEditorUI({});
 editor.appendTo('#editor');
