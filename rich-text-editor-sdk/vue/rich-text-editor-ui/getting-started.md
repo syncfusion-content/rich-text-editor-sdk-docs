@@ -72,14 +72,6 @@ The theme package includes an `index.css` file for the editor that imports the s
 
 Register your Syncfusion license key once, before the editor is created. To generate a key, see [How to generate a license key](https://help.syncfusion.com/common/essential-studio/licensing/how-to-generate). A free Community License is also available. Check its eligibility terms on the same page.
 
-Add the following code to **src/main.ts**, above the code that creates the app, and replace `YOUR_LICENSE_KEY` with your key.
-
-```ts
-import { registerLicense } from '@syncfusion/ej2-base';
-
-registerLicense('YOUR_LICENSE_KEY');
-```
-
 ## Add the Modern Rich Text Editor
 
 Replace the contents of **src/App.vue** with the following code. The **src/App.vue** file imports `RichTextEditorUIComponent`, renders the editor with the `<ejs-richtexteditor-ui>` tag and imports the theme.

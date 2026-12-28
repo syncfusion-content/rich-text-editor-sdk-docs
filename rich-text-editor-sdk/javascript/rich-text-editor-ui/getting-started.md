@@ -70,12 +70,6 @@ Add the following scripts to **index.html**, before **index.js**. Keep the order
 
 Register your Syncfusion license key once, before the editor is created. To generate a key, see [How to generate a license key](https://help.syncfusion.com/common/essential-studio/licensing/how-to-generate). A free Community License is also available. Check its eligibility terms on the same page.
 
-Add the following code to **index.js**, above the editor code, and replace `YOUR_LICENSE_KEY` with your key.
-
-```js
-ej.base.registerLicense('YOUR_LICENSE_KEY');
-```
-
 ## Add the Modern Rich Text Editor
 
 Add a host element to **index.html**, and add the following code to **index.js**. The **index.js** file creates the editor and renders it into the `#editor` element of **index.html**.
