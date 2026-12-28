@@ -93,6 +93,17 @@ Open the local URL that the server shows in the terminal. The Syncfusion<sup sty
 
 ![Syncfusion JavaScript Modern Rich Text Editor output](images/getting-started.png)
 
+## Get the editor content
+
+Call the editor's methods to read its content. `getHtml()` returns the content as an HTML string, and `getDocument()` returns it as a document object.
+
+```js
+var html = editor.getHtml();          // HTML string
+var documentJson = editor.getDocument(); // Document object
+```
+
+To load or save content in other formats, see [Editor value](./editor-value).
+
 ## Troubleshoot getting started
 
 | Problem | Cause | Solution |

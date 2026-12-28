@@ -77,7 +77,8 @@ Replace the contents of **src/main.ts** and **index.html** with the following co
 import './style.css';
 import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
 
-const editor: RichTextEditorUI = new RichTextEditorUI({});
+const editor: RichTextEditorUI = new RichTextEditorUI({
+});
 
 editor.appendTo('#editor');
 
@@ -110,7 +111,7 @@ editor.appendTo('#editor');
 {% endhighlight %}
 {% endtabs %}
 
-The editor is created with no options, so it loads `basicExtension`, the default set of features, and shows the default toolbar. To add features such as tables, images or comments, see [Extensions](./extensions).
+The `extensions` property loads `basicExtension`, the default set of features, and the editor shows the default toolbar. To add features such as tables, images or comments, see [Extensions](./extensions).
 
 ## Run the application
 
@@ -123,6 +124,17 @@ npm run dev
 Open the local URL that Vite shows in the terminal, such as `http://localhost:5173`. The Syncfusion<sup style="font-size:70%">&reg;</sup> TypeScript Modern Rich Text Editor is displayed in the browser as shown below.
 
 ![Syncfusion TypeScript Modern Rich Text Editor output](images/getting-started.png)
+
+## Get the editor content
+
+Call the editor's methods to read its content. `getHtml()` returns the content as an HTML string, and `getDocument()` returns it as a document object.
+
+```ts
+const html: string = editor.getHtml();       // HTML string
+const documentJson = editor.getDocument();   // Document object
+```
+
+To load or save content in other formats, see [Editor value](./editor-value).
 
 ## Troubleshoot getting started
 
