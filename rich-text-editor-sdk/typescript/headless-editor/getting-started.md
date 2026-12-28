@@ -58,6 +58,8 @@ To apply the [Tailwind 3](https://www.npmjs.com/package/@syncfusion/ej2-tailwind
 npm install @syncfusion/ej2-tailwind3-theme --save
 ```
 
+The `styles/headless-editor/index.css` entry point includes both the interactive editor styles and the document content styles. If you only need to display document content outside an editor, use the standalone `styles/content-styles/index.css` entry point. See [Content Styles](content-styles) for the available CSS variables and customization examples.
+
 Then add the following CSS reference to the `src/style.css` file:
 
 {% tabs %}
