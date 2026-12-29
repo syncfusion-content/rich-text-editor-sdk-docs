@@ -78,9 +78,11 @@ Row numbers display the row position alongside each table row without modifying 
 
 Set `tableSettings.showRowNumbers` to `true` to display row numbers in newly inserted tables. Row numbers are disabled by default.
 
+{% raw %}
 ```typescript
 <RichTextEditorUIComponent tableSettings={{ showRowNumbers: true }} />
 ```
+{% endraw %}
 
 Changing `tableSettings.showRowNumbers` at runtime applies to tables inserted after the change.
 
@@ -93,9 +95,11 @@ Configure `tableSettings.freezeRowMode` to control freeze-row behavior. The defa
 * **pushOff** keeps designated header rows visible during scrolling. The next header row pushes the previous header away, and the frozen header moves out of view when the table ends.
 * **none** disables freeze-row behavior.
 
+{% raw %}
 ```typescript
 <RichTextEditorUIComponent height="400px" tableSettings={{ freezeRowMode: 'pushOff' }} />
 ```
+{% endraw %}
 
 > Freeze Row works when the editor has a fixed height and an internally scrollable content area. It does not activate when the editor expands with its content, such as with `height: 'auto'` or `height: '100%'` in an unconstrained layout. The `freezeRowMode` setting is applied during editor initialization.
 

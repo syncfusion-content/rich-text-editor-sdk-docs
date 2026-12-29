@@ -41,7 +41,7 @@ npm install @syncfusion/ej2-vue-richtexteditor-ui @syncfusion/ej2-tailwind3-them
 Nuxt renders the page in **app.vue**. Replace the content of the file with the following code so that it renders the page in **pages/index.vue**.
 
 {% tabs %}
-{% highlight vue tabtitle="app.vue" %}
+{% highlight html tabtitle="app.vue" %}
 {% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/getting-started-nuxt/app.vue %}
 {% endhighlight %}
 {% endtabs %}
@@ -51,7 +51,7 @@ Nuxt renders the page in **app.vue**. Replace the content of the file with the f
 Create **pages/index.vue** with the following code. The `<ClientOnly>` component renders the editor in the browser only, and the `<style>` block imports the theme.
 
 {% tabs %}
-{% highlight vue tabtitle="pages/index.vue" %}
+{% highlight html tabtitle="pages/index.vue" %}
 {% include code-snippet/rich-text-editor-sdk/vue/richtexteditor-ui/getting-started-nuxt/pages/index.vue %}
 {% endhighlight %}
 {% endtabs %}
