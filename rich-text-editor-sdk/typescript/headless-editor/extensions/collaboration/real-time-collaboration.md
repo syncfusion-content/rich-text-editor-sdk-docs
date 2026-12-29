@@ -15,11 +15,11 @@ The `collaborationExtension` synchronizes the editor document between several cl
 
 The editor does not bundle Yjs. You install `yjs`, create the document, and pass the `yjs` module to the extension, so the editor, your document, and your network provider all use one Yjs runtime. The extension does not provide a network provider. Use any Yjs provider, such as `y-websocket`.
 
-## Network providers
+## Connection providers
 
-The collaboration extension can be used with Yjs network providers, including:
+The collaboration extension can be used with Yjs connection providers, including:
 
-| Provider | Documentation |
+| Connection provider | Documentation |
 |---|---|
 | y-websocket | [Yjs documentation](https://docs.yjs.dev/ecosystem/connection-provider/y-websocket) |
 | y-webrtc | [GitHub repository](https://github.com/yjs/y-webrtc) |
