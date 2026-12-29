@@ -50,7 +50,7 @@ The file is imported by **app/layout.tsx**, so the theme applies to every page.
 Replace the content of **app/page.tsx** with the following code. The `'use client'` directive makes the page a client component, so the editor runs in the browser.
 
 {% tabs %}
-{% highlight tsx tabtitle="app/page.tsx" %}
+{% highlight ts tabtitle="app/page.tsx" %}
 {% include code-snippet/rich-text-editor-sdk/react/richtexteditor-ui/getting-started-nextjs/app/page.tsx %}
 {% endhighlight %}
 {% endtabs %}
