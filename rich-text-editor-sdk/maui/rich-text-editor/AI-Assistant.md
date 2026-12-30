@@ -12,7 +12,7 @@ appliesto: UI Component Suite, Rich Text Editor SDK
 
 The [.NET MAUI Rich Text Editor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html) includes an AI Assistant panel. Users can improve, shorten, elaborate, summarize, proofread, restyle and translate content, or send a free-form prompt, and then insert the response into the document.
 
-The editor does not call an AI service. It builds the request and raises `RequestCommand`. Your application calls the AI service and adds the response to the conversation.
+The editor does not call an AI service. It builds the request and raises [RequestCommand](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorAIAssistantSettings.html#Syncfusion_Maui_RichTextEditor_RichTextEditorAIAssistantSettings_RequestCommand). Your application calls the AI service and adds the response to the conversation.
 
 > **Note:** The AI Assistant panel uses the Syncfusion® .NET MAUI AI AssistView control. `AssistItems` holds `IAssistItem` objects from the `Syncfusion.Maui.AIAssistView` namespace.
 
@@ -42,6 +42,7 @@ using Syncfusion.Maui.RichTextEditor;
 SfRichTextEditor richTextEditor = new SfRichTextEditor { ShowToolbar = true };
 richTextEditor.ToolbarItems.Add(new RichTextToolbarItem { Type = RichTextToolbarOptions.AICommands });
 richTextEditor.ToolbarItems.Add(new RichTextToolbarItem { Type = RichTextToolbarOptions.AIQuery });
+
 {% endhighlight %}
 
 {% endtabs %}

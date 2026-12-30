@@ -14,6 +14,19 @@ The [.NET MAUI Rich Text Editor](https://help.syncfusion.com/cr/maui/Syncfusion.
 
 N> The editor does not create the PDF on the device. You must provide the service URL, and the full content is sent to that service. Use a service that you trust and control.
 
+## Enable File Access Permission
+
+On MacCatalyst devices, you need to enable file access for PDF export operations by adding the required permission in the platform specific `Entitlements.plist` file located under Platforms → MacCatalyst → Entitlements.plist in your .NET MAUI project, as illustrated in the following code snippet.
+
+{% tabs %}
+{% highlight C# tabtitle="Entitlements.plist" %}
+
+<key>com.apple.security.files.user-selected.read-write</key>
+<true/>
+
+{% endhighlight %}
+{% endtabs %}
+
 ## PDF export settings
 
 Set [ExportPdfSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_ExportPdfSettings) of type [RichTextEditorExportPdfSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorExportPdfSettings.html) to configure the service. PDF export does not use `WordSettings`.
