@@ -16,6 +16,7 @@ The Angular Modern Rich Text Editor is a WYSIWYG control for creating, editing a
 ## Prerequisites
 
 * Node.js `24.13.0` or later, which includes npm.
+* Angular `14` or later, which supports standalone components.
 * A terminal to run the commands on this page.
 
 This guide uses the Angular CLI to create and run the application. For more information about the Angular CLI, see the [Angular CLI documentation](https://angular.dev/tools/cli).
@@ -35,7 +36,7 @@ The command asks which stylesheet format to use. Select **CSS**.
 
 ![Angular CLI prompt to choose the stylesheet format](images/Initial-setup.png)
 
-The command then asks whether to enable Server-Side Rendering (SSR) and Static Site Generation (SSG), and which AI tools to configure. Select the options that suit your project.
+The command then asks whether to enable Server-Side Rendering (SSR) and Static Site Generation (SSG), and which AI tools to configure. Select **No** for Server-Side Rendering (SSR) and Static Site Generation (SSG), which is the setup this guide uses. The editor reads the browser DOM, so if you choose SSR, render the editor only in the browser.
 
 ![Angular CLI prompt for Server-Side Rendering](images/SSR.png)
 
@@ -86,7 +87,7 @@ Replace the contents of **src/app/app.ts** with the following code. The **src/ap
 {% endhighlight %}
 {% endtabs %}
 
-The editor is created with no options, so it loads `basicExtension`, the default set of features, and shows the default toolbar. To add features such as tables, images or comments, see [Extensions](./extensions).
+The `extensions` property loads `basicExtension`, the default set of features, and the editor shows the default toolbar. To add features such as tables, images or comments, see [Extensions](./extensions).
 
 ## Run the application
 
@@ -99,6 +100,17 @@ ng serve --open
 The browser opens the local URL that the Angular CLI shows in the terminal, such as `http://localhost:4200`. The Syncfusion<sup style="font-size:70%">&reg;</sup> Angular Modern Rich Text Editor is displayed in the browser as shown below.
 
 ![Syncfusion Angular Modern Rich Text Editor output](images/getting-started.png)
+
+## Get the editor content
+
+Call the editor's methods to read its content. `getHtml()` returns the content as an HTML string, and `getDocument()` returns it as a document object. Call them on the editor instance, for example through a `@ViewChild` reference.
+
+```ts
+const html: string = editor.getHtml();       // HTML string
+const documentJson = editor.getDocument();   // Document object
+```
+
+To load or save content in other formats, see [Editor value](./editor-value).
 
 ## Troubleshoot getting started
 

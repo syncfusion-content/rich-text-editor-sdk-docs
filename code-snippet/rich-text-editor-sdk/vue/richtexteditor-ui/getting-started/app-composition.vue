@@ -4,6 +4,7 @@
 
 <script setup>
 import { RichTextEditorUIComponent as EjsRichtexteditorUi } from '@syncfusion/ej2-vue-richtexteditor-ui';
+
 </script>
 
 <style>
