@@ -12,6 +12,19 @@ appliesto: UI Component Suite, Rich Text Editor SDK
 
 The [.NET MAUI Rich Text Editor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html) converts between Markdown and rich text on the device. It does not use a conversion service, so these features work without network access.
 
+## Enable File Access Permission
+
+On MacCatalyst devices, you need to enable file access for Markdown import and export operations by adding the required permission in the platform specific `Entitlements.plist` file located under Platforms → MacCatalyst → Entitlements.plist in your .NET MAUI project, as illustrated in the following code snippet.
+
+{% tabs %}
+{% highlight C# tabtitle="Entitlements.plist" %}
+
+<key>com.apple.security.files.user-selected.read-write</key>
+<true/>
+
+{% endhighlight %}
+{% endtabs %}
+
 ## Toolbar items
 
 Add `ImportMarkdown` and `ExportMarkdown` to [ToolbarItems](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_ToolbarItems).

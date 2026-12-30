@@ -14,6 +14,19 @@ The [.NET MAUI Rich Text Editor](https://help.syncfusion.com/cr/maui/Syncfusion.
 
 N> The editor does not convert Word files itself. It sends the document or the editor HTML to a conversion service that you provide, so you must set the service URLs before either operation works. Use a service that you trust and control, because the full content is sent to it.
 
+## Enable File Access Permission
+
+On MacCatalyst devices, you need to enable file access for Word import and export operations by adding the required permission in the platform specific `Entitlements.plist` file located under Platforms → MacCatalyst → Entitlements.plist in your .NET MAUI project, as illustrated in the following code snippet.
+
+{% tabs %}
+{% highlight C# tabtitle="Entitlements.plist" %}
+
+<key>com.apple.security.files.user-selected.read-write</key>
+<true/>
+
+{% endhighlight %}
+{% endtabs %}
+
 ## Word settings
 
 Set [WordSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.SfRichTextEditor.html#Syncfusion_Maui_RichTextEditor_SfRichTextEditor_WordSettings) of type [RichTextEditorWordSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.RichTextEditor.RichTextEditorWordSettings.html) to configure the conversion service. The default value is `null`.
