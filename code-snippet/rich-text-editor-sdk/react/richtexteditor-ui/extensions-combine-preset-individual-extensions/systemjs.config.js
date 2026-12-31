@@ -14,7 +14,7 @@ System.config({
         }
     },
     paths: {
-        "syncfusion:": "https://cdn.syncfusion.com/ej2/36.1.1/"
+        "syncfusion:": "https://cdn.syncfusion.com/ej2/36.1.28/"
     },
     map: {
         app: 'app',
@@ -23,6 +23,7 @@ System.config({
         "react": "https://unpkg.com/react@18.3.1/umd/react.development.js",
         "react-dom": "https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js",
         "@syncfusion/ej2-base": "syncfusion:ej2-base/dist/ej2-base.umd.min.js",
+        "@syncfusion/ej2-svg-base": "syncfusion:ej2-svg-base/dist/ej2-svg-base.umd.min.js",
         "@syncfusion/ej2-data": "syncfusion:ej2-data/dist/ej2-data.umd.min.js",
         "@syncfusion/ej2-buttons": "syncfusion:ej2-buttons/dist/ej2-buttons.umd.min.js",
         "@syncfusion/ej2-inputs": "syncfusion:ej2-inputs/dist/ej2-inputs.umd.min.js",
