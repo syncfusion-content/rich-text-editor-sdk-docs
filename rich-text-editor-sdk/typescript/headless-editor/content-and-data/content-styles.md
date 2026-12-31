@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Content Styles in TypeScript Headless Editor | Syncfusion
-description: Learn how to load and customize non-interactive content styles for the TypeScript Headless Editor.
+description: Learn how to load and customize content styles for displaying TypeScript Headless Editor documents outside the editor.
 platform: rich-text-editor-sdk
 control: Headless Editor
 documentation: ug
