@@ -25,8 +25,8 @@ The collaboration extension can be used with Yjs connection providers, including
 | y-webrtc | [GitHub repository](https://github.com/yjs/y-webrtc) |
 | Hocuspocus | [Documentation](https://tiptap.dev/docs/hocuspocus/getting-started/overview) |
 | Liveblocks | [Yjs documentation](https://liveblocks.io/docs/api-reference/liveblocks-yjs) |
-| y-sweet | [Documentation](https://docs.jamsocket.com/y-sweet) |
-| y-webxdc | [Project repository](https://codeberg.org/WofWca/webxdc-yjs-provider) |
+| y-sweet | [GitHub repository](https://github.com/jamsocket/y-sweet) |
+| y-webxdc | [Documentation](https://webxdc.codeberg.page/y-webxdc/) |
 | SuperViz | [Documentation](https://docs.superviz.com/realtime/) |
 
 ## Register the extension
