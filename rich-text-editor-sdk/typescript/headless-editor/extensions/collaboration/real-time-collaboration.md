@@ -15,6 +15,20 @@ The `collaborationExtension` synchronizes the editor document between several cl
 
 The editor does not bundle Yjs. You install `yjs`, create the document, and pass the `yjs` module to the extension, so the editor, your document, and your network provider all use one Yjs runtime. The extension does not provide a network provider. Use any Yjs provider, such as `y-websocket`.
 
+## Connection providers
+
+The collaboration extension can be used with Yjs connection providers, including:
+
+| Connection provider | Documentation |
+|---|---|
+| y-websocket | [Yjs documentation](https://docs.yjs.dev/ecosystem/connection-provider/y-websocket) |
+| y-webrtc | [GitHub repository](https://github.com/yjs/y-webrtc) |
+| Hocuspocus | [Documentation](https://tiptap.dev/docs/hocuspocus/getting-started/overview) |
+| Liveblocks | [Yjs documentation](https://liveblocks.io/docs/api-reference/liveblocks-yjs) |
+| y-sweet | [GitHub repository](https://github.com/jamsocket/y-sweet) |
+| y-webxdc | [Documentation](https://webxdc.codeberg.page/y-webxdc/) |
+| SuperViz | [Documentation](https://docs.superviz.com/realtime/) |
+
 ## Register the extension
 
 Create the Yjs document, fragment, and provider first. Then pass them to `collaborationExtension.configure()`.

@@ -142,7 +142,7 @@ The options object, `HtmlWithInlineStylesOptions`, is the payload that sets the 
 | Option | Type | Description |
 |--------|------|-------------|
 | `stylesheets` | `string[]` | CSS file paths or CDN stylesheet URLs. The styles are applied in the order listed. When omitted, the bundled Tailwind 3 content styles are used. |
-| `inlineCss` | `string` | CSS rules as a string. Applied after the stylesheets, so its rules override them. |
+| `inlineCss` | `string` | CSS rules as a string. Applied after the stylesheets, so its rules override them. Use it to customize the content styles or override their CSS variables. |
 
 ### Using a Local CSS File
 
@@ -172,13 +172,21 @@ const html: string = await editor.getHtmlWithInlineStyles({
 
 ### Using Custom Inline CSS
 
-Pass CSS rules as a string in `inlineCss`:
+Pass CSS rules as a string in `inlineCss`. For the available `--editor-content-*` variables, see [Content Styles](content-styles).
 
 ```ts
 const html: string = await editor.getHtmlWithInlineStyles({
-  inlineCss: 'h2 { color: green; }'
+  inlineCss: `
+    .e-headless-editor {
+      --editor-content-font-family: Arial, sans-serif;
+      --editor-content-text-color: #242424;
+      --editor-content-link-anchor-color: #5b3cc4;
+    }
+  `
 });
 ```
+
+You can also pass regular CSS rules, such as `h2 { color: green; }`. The customized styles are resolved and written inline in the returned HTML.
 
 ### Default Stylesheet Behavior
 
